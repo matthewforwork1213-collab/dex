@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-27T22:12",
+ "generated": "2026-11-29T10:51",
  "html": "C:\\Users\\oem\\Desktop\\tethermax_project\\DEX\\_프로토타입_전체\\_latest.html",
  "results": [
   {
@@ -296,62 +296,7 @@
     "fw": 335,
     "pw": 335,
     "scope": true,
-    "excepted": [
-     {
-      "type": "가로 위치",
-      "label": "all",
-      "figma": [
-       12,
-       19,
-       64,
-       17
-      ],
-      "proto": [
-       17,
-       19,
-       17,
-       16
-      ],
-      "d": 5,
-      "rule": "EX-C19"
-     },
-     {
-      "type": "가로 위치",
-      "label": "all cex exchanges",
-      "figma": [
-       12,
-       63,
-       122,
-       20
-      ],
-      "proto": [
-       -6,
-       64,
-       119,
-       16
-      ],
-      "d": -18,
-      "rule": "EX-C19"
-     },
-     {
-      "type": "가로 위치",
-      "label": "centralised exchanges",
-      "figma": [
-       12,
-       100,
-       145,
-       16
-      ],
-      "proto": [
-       -6,
-       100,
-       129,
-       14
-      ],
-      "d": -18,
-      "rule": "EX-C19"
-     }
-    ]
+    "excepted": []
    },
    "scope_overlay": true
   },
@@ -393,62 +338,7 @@
     "fw": 335,
     "pw": 335,
     "scope": true,
-    "excepted": [
-     {
-      "type": "가로 위치",
-      "label": "all",
-      "figma": [
-       12,
-       19,
-       64,
-       17
-      ],
-      "proto": [
-       17,
-       19,
-       17,
-       16
-      ],
-      "d": 5,
-      "rule": "EX-C19"
-     },
-     {
-      "type": "가로 위치",
-      "label": "all dex exchanges",
-      "figma": [
-       12,
-       63,
-       121,
-       20
-      ],
-      "proto": [
-       -6,
-       64,
-       118,
-       16
-      ],
-      "d": -18,
-      "rule": "EX-C19"
-     },
-     {
-      "type": "가로 위치",
-      "label": "decentralised exchanges",
-      "figma": [
-       12,
-       100,
-       160,
-       16
-      ],
-      "proto": [
-       -6,
-       100,
-       143,
-       14
-      ],
-      "d": -18,
-      "rule": "EX-C19"
-     }
-    ]
+    "excepted": []
    },
    "scope_overlay": true
   },

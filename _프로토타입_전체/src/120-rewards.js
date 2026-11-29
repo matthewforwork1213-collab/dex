@@ -316,23 +316,23 @@ function lgRow(i,ind){const mo=MO();
 const lgTabs=(on)=>{const mo=MO();const second=on==='ind'?['individual','Individual League']:['normal','Team League'];
  return `<div style="display:grid;grid-template-columns:1fr 1fr">${[['summary','Summary'],second].map(([k,l])=>{const sel=k==='summary'?on==='summary':on!=='summary';return `<span data-go="league.main:${k}" style="cursor:pointer;height:42px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;line-height:24px;letter-spacing:-.14px;${sel?'color:var(--blue);border-bottom:2px solid var(--blue)':'color:var(--text-secondary);border-bottom:1px solid var(--divider)'}">${l}</span>`}).join('')}</div>`};
 // 페이지 이동 9칸 — PC 40 / 모바일 26, 간격 6
-const lgPager=()=>{const s=MO()?26:40;const b=(t,on,dis)=>`<span style="width:${s}px;height:${s}px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;line-height:20px;${on?'background:rgba(0,0,0,.08)':''};${dis?'color:var(--text-disabled)':''}">${t}</span>`;
- return `<div class="row" style="gap:6px;justify-content:center">${b('⏮',0,1)}${b('‹',0,1)}${b('1',1)}${[2,3,4,5].map(n=>b(n)).join('')}${b('›')}${b('⏭')}</div>`};
+const lgPager=()=>{const s=MO()?26:40;const b=(t,on,dis,k)=>`<span data-lg-pg="${k||t}" style="cursor:pointer;width:${s}px;height:${s}px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;line-height:20px;${on?'background:rgba(0,0,0,.08)':''};${dis?'color:var(--text-disabled)':''}">${t}</span>`;
+ return `<div class="row" data-lg-pager="1" style="gap:6px;justify-content:center">${b('⏮',0,1,'first')}${b('‹',0,1,'prev')}${b('1',1)}${[2,3,4,5].map(n=>b(n)).join('')}${b('›',0,0,'next')}${b('⏭',0,0,'last')}</div>`};
 const lgCountries=w=>`<div class="row between" style="width:${w}px;height:36px;box-sizing:border-box;border:1px solid rgba(0,0,0,.23);border-radius:4px;padding:0 8px 0 12px;background:#fff;flex:none"><span style="font-size:14px;line-height:20px">All Countries</span>${ic('arrow-drop-down')}</div>`;
 const lgSearch=w=>`<div class="row" style="${w?`width:${w}px;flex:none`:'flex:1;min-width:0'};height:${MO()?40:36}px;box-sizing:border-box;border:1px solid rgba(0,0,0,.23);border-radius:4px;padding:0 12px;gap:${MO()?8:8}px;background:#fff"><img src="${A('rw-ic-search.svg')}" style="width:${MO()?24:20}px;height:${MO()?24:20}px" alt=""><span style="font-size:14px;line-height:20px;color:var(--text-secondary)">Search</span></div>`;
 // Event Rules — PC 안쪽 40 · 제목 24/32 · 본문 14/20(규칙 사이 32 · 기간 설명 줄 간격 없음) / 모바일 안쪽 16 · 240 높이에서 잘림 + Show More
 function lgRulesBox(rules,period){const mo=MO(),gap=rules===LG_IND_RULES?35:34.33;
  const body=`<div class="c2" style="font-size:14px;line-height:20px">${rules.map(r=>`<p style="margin:0 0 ${mo?20:gap}px">${esc(r)}</p>`).join('')}<p style="margin:0">Period Description<br>${period.map(esc).join('<br>')}</p></div>`;
- return `<div style="gap:0;background:#fff;border-radius:8px;padding:${mo?16:40}px;${mo?'height:240px;box-sizing:border-box;overflow:hidden':''}" class="col"><span style="font-size:24px;font-weight:700;line-height:32px;margin-bottom:16px">Event Rules</span>${body}</div>${mo?`<button class="btn text black md" style="height:32px;width:100%;margin-top:8px;color:var(--text-secondary)">Show More ${ic('arrow-drop-down','ic16')}</button>`:''}`}
+ return `<div style="gap:0;background:#fff;border-radius:8px;padding:${mo?16:40}px;${mo?'height:240px;box-sizing:border-box;overflow:hidden':''}" class="col"><span style="font-size:24px;font-weight:700;line-height:32px;margin-bottom:16px">Event Rules</span>${body}</div>${mo?`<button class="btn text black md" data-lg-more="1" style="height:32px;width:100%;margin-top:8px;color:var(--text-secondary)">Show More ${ic('arrow-drop-down','ic16')}</button>`:''}`}
 // 순위표 카드 — PC: 제목 32/42 + Next Update 14/20 · 오른쪽 위 검색·국가(·My Score) / 모바일: 전체 폭 흰 띠 · 제목 24/32 · 검색 + 필터 버튼
 function lgBoard(o){const mo=MO();
  const head=mo?`<div class="row between" style="align-items:flex-start"><span style="font-size:24px;font-weight:700;line-height:32px">${o.title}</span>${o.myScore?`<button class="btn text black sm" style="height:28px;margin-top:2px" data-go="league.main:locked">My Score</button>`:''}${o.filterTop?`<button class="icon-btn" style="margin-top:-4px"><img src="${A('rw-ic-filter.svg')}" class="ic" alt=""></button>`:''}</div><span style="font-size:10px;line-height:10px;color:var(--text-secondary);margin-top:4px">Next Update: 22:30</span>${o.search===false?'':`<div class="row" style="gap:16px;margin-top:16px">${lgSearch()}<button class="icon-btn" style="width:40px;height:40px"><img src="${A('rw-ic-filter.svg')}" class="ic" alt=""></button></div>`}`
   :`<div class="row between" style="align-items:flex-start"><div style="gap:0" class="col"><span style="font-size:32px;font-weight:700;line-height:42px">${o.title}</span>${o.update===false?'':`<span style="font-size:14px;line-height:20px;color:var(--text-secondary);margin-top:4px">Next Update: 22:30</span>`}</div><div class="row" style="gap:8px;${o.update===false?'margin-top:3px':''}">${o.search===false?'':lgSearch(o.myScore?262:240)}${lgCountries(180)}${o.myScore?`<button class="btn outlined black md" style="width:92px;height:36px;flex:none" data-go="league.main:locked">My Score</button>`:''}</div></div>`;
  const labels=`<div style="position:relative;height:${mo?10:20}px;margin-top:${mo?16:24}px;font-size:${mo?10:14}px;line-height:${mo?10:20}px;color:var(--text-secondary)"><span style="position:absolute;left:8px">Ranking</span><span style="position:absolute;left:${mo?61:138}px">${o.ind?'Traders':'Team'}</span><span style="position:absolute;right:12px">Total Score</span></div>`;
- const rows=`<div class="col" style="gap:8px;margin-top:${mo?8:16}px">${Array.from({length:10},(_,i)=>lgRow(i,o.ind)).join('')}</div>`;
+ const rows=`<div class="col" data-lg-rows="${o.ind?'ind':'team'}" style="gap:8px;margin-top:${mo?8:16}px">${Array.from({length:10},(_,i)=>lgRow(i,o.ind)).join('')}</div>`;
  return `<div style="gap:0;background:#fff;${mo?'':'border-radius:8px;'}padding:${mo?16:40}px" class="col">${head}${labels}${rows}<div style="margin-top:${mo?16:24}px">${lgPager()}</div></div>`}
 // 상금 풀 카드 266 — 안쪽 16 · 그림 80 · 16 · 숫자 34/42 · 8 · 라벨 14/22 · 24 · 버튼 42(PC 240 · 모바일 꽉)
-const lgPool=(ind)=>`<div style="background:rgba(255,255,255,.5);border:.5px solid rgba(0,0,0,.12);border-radius:8px;padding:16px;display:flex;flex-direction:column;align-items:center"><img src="${A('rw-lg-pocket.png')}" style="width:80px;height:80px" alt=""><span style="margin-top:16px;font-size:34px;font-weight:700;line-height:42px;letter-spacing:.25px">${ind?'75,000':'175,000'}</span><span style="margin-top:8px;font-size:14px;font-weight:500;line-height:22px;color:var(--text-secondary)">${ind?'INDIVIDUAL PRIZE POOL (USDT)':'TEAM PRIZE POOL (USDT)'}</span><button class="btn contained primary lg" style="margin-top:24px;height:42px;${MO()?'width:100%':'width:240px'};box-shadow:var(--elev2)" data-go="league.main:${ind?'indPick':'create'}">${ind?'Register':'Create Team'}</button></div>`;
+const lgPool=(ind)=>`<div style="background:rgba(255,255,255,.5);border:.5px solid rgba(0,0,0,.12);border-radius:8px;padding:16px;display:flex;flex-direction:column;align-items:center"><img src="${A('rw-lg-pocket.png')}" style="width:80px;height:80px" alt=""><span style="margin-top:16px;font-size:34px;font-weight:700;line-height:42px;letter-spacing:.25px">${ind?'75,000':'175,000'}</span><span style="margin-top:8px;font-size:14px;font-weight:500;line-height:22px;color:var(--text-secondary)">${ind?'INDIVIDUAL PRIZE POOL (USDT)':'TEAM PRIZE POOL (USDT)'}</span><button class="btn contained primary lg" style="margin-top:24px;height:42px;${MO()?'width:100%':'width:240px'};box-shadow:var(--elev2)" data-go="league.main:${lgEntry(ind?'indPick':'create')}">${ind?'Register':'Create Team'}</button></div>`;
 function leaguePage(kind){const mo=MO(),ind=kind==='ind';
  const board=lgBoard({title:ind?'Individual Rankings':'All Teams',ind,myScore:ind});
  const rules=ind?lgRulesBox(LG_IND_RULES,LG_IND_PERIOD):lgRulesBox(LG_RULES,LG_PERIOD);
@@ -344,7 +344,7 @@ function leagueSummary(){const mo=MO();
  const banner=(w,h)=>`<div style="width:${w};height:${h}px;background:#3a3a3a;display:flex;align-items:center;justify-content:center;color:#ccc;font-size:11px;line-height:14px;text-align:center">Banner<br>Image</div>`;
  const pool=`<div style="background:#121212;border:1px solid rgba(255,255,255,.2);border-radius:4px;padding:16px;display:flex;flex-direction:column;align-items:center;${mo?'height:94px;box-sizing:border-box':''}"><span style="font-size:14px;line-height:22px">TOTAL PRIZE POOL (USDT)</span><span style="margin-top:8px;font-size:${mo?28:40}px;line-height:${mo?32:48}px;font-weight:800;background:linear-gradient(180deg,#fff,#7aa7ff);-webkit-background-clip:text;background-clip:text;color:transparent">250,000</span></div>`;
  const title=`<div style="font-size:34px;font-weight:700;line-height:42px;letter-spacing:.5px;text-align:center">GLOBAL LEAGUE</div><div style="margin-top:4px;font-size:20px;line-height:32px;color:rgba(255,255,255,.8);text-align:center">Stand A Chance To Win A Share Of</div>`;
- const join=`<button class="btn contained primary lg full" style="height:42px;margin-top:24px" data-go="league.main:joinPick">Join Team</button>`;
+ const join=`<button class="btn contained primary lg full" style="height:42px;margin-top:24px" data-go="league.main:${lgEntry('joinPick')}">Join Team</button>`;
  const hero=mo?`<section style="background:#000;color:#fff;padding:24px 16px 40px"><div style="margin-bottom:16px">${logos}</div>${banner('100%',300)}<div style="margin-top:16px">${title}</div><div style="margin-top:16px">${pool}</div>${join}</section>`
   :`<section style="background:#000;color:#fff;padding:64px 0 80px"><div class="row" style="max-width:1140px;margin:0 auto;justify-content:space-between;align-items:center"><div class="col" style="gap:0;width:420px">${title}<div style="margin-top:24px">${pool}</div>${join}</div><div class="col" style="gap:24px;width:620px;margin-right:-40px">${banner('620px',452)}${logos}</div></div></section>`;
  const stat=(icn,l,v)=>`<div style="gap:0;background:#fff;border-radius:8px;padding:16px;height:80px;box-sizing:border-box;${mo?'width:calc(50% - 4px)':'flex:1'}" class="col"><span class="row" style="gap:8px;font-size:14px;line-height:20px;color:var(--text-secondary)"><span style="width:16px;text-align:center">${icn}</span>${l}</span><span style="margin-top:4px;font-size:16px;line-height:24px;font-weight:600">${v}</span></div>`;
@@ -365,10 +365,63 @@ function leagueSummary(){const mo=MO();
  return `${hero}<div style="max-width:1120px;margin:0 auto;padding:${mo?'48px 16px 48px':'40px 0 80px'}">${body}</div>`}
 // 지갑 선택 대화상자(Figma 118054~118203): PC 480 · 모바일 343(가운데 팝업) · 안쪽 24 · 제목 24/32 · 안내 14/20 · `Decentralised exchanges` · 지갑 행(PC 60 · 모바일 75) · Cancel / Confirm 42
 function lgPick(title,sub,ok){const mo=MO();const rows=(mo?LG_WALLETS:LG_WALLETS.slice(0,3)).map((a,i)=>`<label class="radio${i===0?' on':''}" style="display:flex;gap:12px;align-items:center;box-sizing:border-box;min-height:${mo?75:60}px;border:1px solid ${i===0?'var(--blue)':'var(--divider)'};border-radius:12px;padding:11px;cursor:pointer">${C.dex('EdgeX',36)}<span style="font-size:14px;line-height:17px;word-break:break-all;min-width:0">Wallet<br>${a}</span></label>`).join('');
- return `<div style="gap:0;background:#fff;border-radius:4px;box-shadow:var(--elev24);width:${mo?'343px':'480px'};max-width:calc(100vw - 32px);box-sizing:border-box;padding:24px" class="col${mo?'':' dialog'}"><span style="font-size:24px;font-weight:600;line-height:32px;text-align:center">${title}</span><span style="margin-top:8px;font-size:14px;line-height:20px;color:var(--text-secondary);text-align:center">${sub}</span><span style="margin-top:24px;font-size:14px;line-height:20px;color:var(--text-secondary)">Decentralised exchanges</span><div class="col" style="gap:8px;margin-top:8px">${rows}</div><div class="row g8" style="margin-top:24px">${greyBtn('Cancel',BG_LG)}${C.btn('Confirm',{full:true,go:ok})}</div></div>`}
+ return `<div style="gap:0;background:#fff;border-radius:4px;box-shadow:var(--elev24);width:${mo?'343px':'480px'};max-width:calc(100vw - 32px);box-sizing:border-box;padding:24px" class="col${mo?'':' dialog'}"><span style="font-size:24px;font-weight:600;line-height:32px;text-align:center">${title}</span><span style="margin-top:8px;font-size:14px;line-height:20px;color:var(--text-secondary);text-align:center">${sub}</span><span style="margin-top:24px;font-size:14px;line-height:20px;color:var(--text-secondary)">Decentralised exchanges</span><div class="col" data-lg-pick="1" style="gap:8px;margin-top:8px">${rows}</div><div class="row g8" style="margin-top:24px">${greyBtn('Cancel',BG_LG)}${C.btn('Confirm',{full:true,go:ok})}</div></div>`}
 // 안내 대화상자(Figma 118240 · 118258): 343 · 안쪽 24 · 제목 20/32 · 16 · 본문 14/20 · 24 · 버튼 42
 const lgDialog=(t,b,btns)=>`<div style="gap:0;background:#fff;border-radius:4px;box-shadow:var(--elev24);width:343px;max-width:calc(100vw - 32px);box-sizing:border-box;padding:24px" class="col"><span style="font-size:20px;font-weight:600;line-height:32px">${t}</span><span style="margin-top:16px;font-size:14px;line-height:20px;color:var(--text-secondary)">${b}</span><div class="row g8" style="margin-top:24px">${btns}</div></div>`;
 const BG_LG='league.main:normal';
+// ---- 리그 동작(목록판). 대화상자(팀 생성 · 지갑 선택 · 안내 · 참가 지갑)는 실사이트 모달처럼 브라우저 기록에 쌓지 않는다:
+//  연 페이지(Summary · Team League · Individual League) 위에 뜨고, 닫기 X · Cancel · OK · Close · Confirm = 그 페이지로. 브라우저 뒤로 = 리그 페이지 이전 화면
+let LG_FROM=null;const LG_PAGES=['summary','normal','individual'];
+const lgFrom=d=>LG_FROM&&LG_PAGES.includes(LG_FROM)?LG_FROM:d;
+// 회원·연동0(s3) = 참가할 연동 계정 없음 → Create Team · Join Team · Register = 지갑 미연동 안내(REQ-389 · G-188)
+const lgEntry=k=>S.auth==='s3'?'notLinked':k;
+if(!window.__lgBound&&typeof document!=='undefined'&&document.addEventListener){window.__lgBound=1;
+ const onLg=()=>!document.body.classList.contains('site')&&S.screen==='league.main';
+ const inFrame=t=>{const fr=document.getElementById('pt-frame');return fr&&fr.contains(t)};
+ // 리그 안 이동: 대화상자 열기·닫기·다음 단계는 기록 없이(replace), 페이지 탭 이동은 기록에 쌓음(기본 go)
+ window.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest||!onLg()||!inFrame(t))return;
+  // 배경막 클릭 = 닫기(실사이트 팝업: X · 배경 클릭으로 닫힘, Esc로는 안 닫힘)
+  if(t.classList.contains('scrim')&&!LG_PAGES.includes(S.state)&&!/^(card|lighter)$/.test(S.state)){e.preventDefault();e.stopImmediatePropagation();go('league.main:'+lgFrom(/^(indPick|locked)$/.test(S.state)?'individual':'normal'),{noPush:true});return}
+  const g=t.closest('[data-go]');if(!g||g.disabled)return;const key=g.dataset.go||'';
+  if(S.state==='card')return;   // 혜택 목록 카드 → 리그 페이지(기본 이동)
+  const fromPage=LG_PAGES.includes(S.state)||S.state==='lighter';
+  if(/^league\.main:/.test(key)){const to=key.split(':')[1];
+   if(fromPage&&LG_PAGES.includes(to))return;   // 탭
+   if(to==='card')return;
+   e.preventDefault();e.stopImmediatePropagation();
+   if(fromPage)LG_FROM=S.state==='lighter'?'normal':S.state;
+   go('league.main:'+(LG_PAGES.includes(to)?lgFrom(to):to),{noPush:true});return}
+  // 대화상자에서 다른 화면으로(Link → 연동): 기록에는 연 페이지가 남게 하고 이동
+  if(!fromPage){const base=lgFrom('normal');S.state=base;history.replaceState(null,'','#league.main/'+base)}
+ },true);
+ document.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest||!onLg()||!inFrame(t))return;
+  // 지갑 선택 행: 하나만 선택(선택 행 = 파란 테두리)
+  const w=t.closest('[data-lg-pick] label.radio');
+  if(w){e.preventDefault();w.parentElement.querySelectorAll(':scope > label.radio').forEach(x=>{const on=x===w;x.classList.toggle('on',on);x.style.borderColor=on?'var(--blue)':'var(--divider)'});return}
+  // 팀 생성 동의 체크 ×4 — 팀 이름 + 4개 모두 체크해야 Confirm 활성(REQ-388)
+  const a=t.closest('[data-lg-agree]');
+  if(a){e.preventDefault();a.classList.toggle('on');lgOk(a);return}
+  // Add Team Photo — 이미지 파일 선택 → 원 안에 미리보기
+  const ph=t.closest('[data-lg-photo]');
+  if(ph){e.preventDefault();const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.onchange=()=>{const f=inp.files&&inp.files[0];if(!f)return;const c=ph.firstElementChild;c.style.backgroundImage=`url(${URL.createObjectURL(f)})`;c.textContent=''};inp.click();return}
+  // 모바일 Event Rules `Show More` — 잘린 규칙을 펼침
+  const m=t.closest('[data-lg-more]');
+  if(m){e.preventDefault();const box=m.previousElementSibling;if(box){const h=box.scrollHeight;box.style.overflow='hidden';if(box.animate)box.animate([{height:box.offsetHeight+'px'},{height:h+'px'}],{duration:250,easing:'ease-out'});box.style.height='auto'}m.hidden=true;return}
+  // 페이지 이동(10개/페이지 · 5페이지 묶음): 번호 · ‹ › · ⏮ ⏭. 순위표는 그 페이지 순위로 다시 그림
+  const pg=t.closest('[data-lg-pg]');
+  if(pg){e.preventDefault();const bar=pg.closest('[data-lg-pager]');const btns=[...bar.querySelectorAll('[data-lg-pg]')];const nums=btns.filter(x=>/^\d+$/.test(x.dataset.lgPg));
+   const cur=+(nums.find(x=>x.style.background)||nums[0]).dataset.lgPg,last=nums.length;const k=pg.dataset.lgPg;
+   const n=k==='first'?1:k==='prev'?Math.max(1,cur-1):k==='next'?Math.min(last,cur+1):k==='last'?last:+k;if(n===cur)return;
+   nums.forEach(x=>x.style.background=+x.dataset.lgPg===n?'rgba(0,0,0,.08)':'');
+   btns.forEach(x=>{const d=(n===1&&/^(first|prev)$/.test(x.dataset.lgPg))||(n===last&&/^(next|last)$/.test(x.dataset.lgPg));x.style.color=d?'var(--text-disabled)':''});
+   const rows=bar.parentElement&&bar.parentElement.parentElement&&bar.parentElement.parentElement.querySelector(':scope > [data-lg-rows]');
+   if(rows){rows.innerHTML=Array.from({length:10},(_,i)=>lgRow((n-1)*10+i,rows.dataset.lgRows==='ind')).join('');if(rows.animate)rows.animate([{opacity:0},{opacity:1}],{duration:200})}
+   return}
+ });
+ document.addEventListener('input',e=>{const t=e.target;if(t&&t.closest&&onLg()&&t.closest('.tf'))lgOk(t)});
+ function lgOk(el){const d=el.closest('.scrim,.col');const root=el.closest('.scrim')||(d&&d.parentElement)||document;const ok=root.querySelector('.lg-create-ok');if(!ok)return;
+  const ags=[...root.querySelectorAll('[data-lg-agree]')],nm=root.querySelector('.tf input');ok.disabled=!(nm&&nm.value.trim()&&ags.length&&ags.every(x=>x.classList.contains('on')))}
+}
 R.screen({id:'league.main',group:'rewards',title:'글로벌 리그',route:'/global-league',fu:['FU-064'],shell:{nav:'rewards',accent:true,moTitle:['Global League','글로벌 리그'],moNav:'benefits'},
  states:[
   {id:'summary',label:'Summary 탭 — 회원 · 자동 지급 차감 반영',figma:{pc:'29184:118620',mo:'29184:118995'},note:'Figma A10 「회원 Summary · 자동 지급 차감 반영」 — 자동 지급 12.00 USDT 신청이 생기면 같은 새로고침에서 Total Cashback 42.00 → 30.00 USDT(REQ-395 선차감). 순위 점수는 커미션 적립 실적. 배너 이미지는 운영 등록값. PC Figma 일정의 <code>P3 Pending</code> · <code>P3 Results</code>는 모바일 프레임대로 P4 · P5'},
@@ -385,12 +438,12 @@ R.screen({id:'league.main',group:'rewards',title:'글로벌 리그',route:'/glob
   {id:'card',label:'혜택 목록 · EdgeX 리그 카드',figma:{pc:'29185:121040',mo:'29185:121059'},note:'Figma A10 — 리그를 등록하면 혜택 카드 한 장 자동 생성. 팀전·개인전 링크는 기존 <code>golbal_league</code> URL 패턴에 거래소 슬러그(REQ-394 · G-398, 원문 오타 유지)'},
  ],
  render(st){
-  const ov=(inner,base)=>ovSelf('league.main',base||'normal',inner,true);
+  const ov=(inner,base)=>ovSelf('league.main',lgFrom(base||'normal'),inner,true);
   if(st==='summary')return leagueSummary();
   if(st==='normal'||st==='lighter')return leaguePage('team')+(st==='lighter'?C.note('Lighter 리그 생성 선택지 0 — Lighter 온보딩 보류(REQ-393 · G-189 · G-428). 화면 변화 없음'):'');
   if(st==='individual')return leaguePage('ind');
   if(st==='create'){const mo=MO();const ck=['I understand that if there is even one team member, I cannot disband the team or leave it voluntarily.','I agree that upon deleting my account, leadership authority will be automatically delegated to a team member.','I acknowledge that prize money may be forfeited if fraudulent activities, such as self-trading, are detected.','I acknowledge that teams may be forcibly removed if TetherMax deems them inappropriate.'];
-   const body=`<div class="col center" style="align-items:center;gap:${mo?8:4}px;text-align:center"><span style="font-size:${mo?24:20}px;font-weight:700;line-height:1.334">Create Team</span><span class="${mo?'b1':'cap'} c2">Set up your team to compete in the league</span></div><div class="col center" style="align-items:center;gap:8px;margin-top:16px"><span style="width:${mo?70:46}px;height:${mo?70:46}px;border-radius:50%;background:#e0e0e0;display:inline-flex;align-items:center;justify-content:center">📷</span><span class="cap c2">Add Team Photo</span></div>${C.field({ph:'Enter team name'})}<div class="row between ${mo?'b1':'cap'}"><span class="c2">Current Region</span><span style="text-decoration:underline dotted">South Korea</span></div><div class="col" style="gap:${mo?16:8}px">${ck.map(t=>`<label class="chk" style="align-items:flex-start"><i style="margin-top:2px"></i><span class="${mo?'b1':'cap'} c2">${t}</span></label>`).join('')}</div><div class="row g8" style="margin-top:8px">${greyBtn('Cancel',BG_LG)}${C.btn('Confirm',{full:true,go:'league.main:createPick'})}</div>`;
+   const body=`<div class="col center" style="align-items:center;gap:${mo?8:4}px;text-align:center"><span style="font-size:${mo?24:20}px;font-weight:700;line-height:1.334">Create Team</span><span class="${mo?'b1':'cap'} c2">Set up your team to compete in the league</span></div><div class="col center" data-lg-photo="1" style="align-items:center;gap:8px;margin-top:16px;cursor:pointer"><span style="width:${mo?70:46}px;height:${mo?70:46}px;border-radius:50%;background:#e0e0e0 center/cover no-repeat;display:inline-flex;align-items:center;justify-content:center">📷</span><span class="cap c2">Add Team Photo</span></div>${C.field({ph:'Enter team name'})}<div class="row between ${mo?'b1':'cap'}"><span class="c2">Current Region</span><span style="text-decoration:underline dotted">South Korea</span></div><div class="col" style="gap:${mo?16:8}px">${ck.map(t=>`<label class="chk" data-lg-agree="1" style="align-items:flex-start"><i style="margin-top:2px"></i><span class="${mo?'b1':'cap'} c2">${t}</span></label>`).join('')}</div><div class="row g8" style="margin-top:8px">${greyBtn('Cancel',BG_LG)}${C.btn('Confirm',{full:true,go:'league.main:createPick',disabled:true,cls:'lg-create-ok'})}</div>`;
    if(mo)return `<div style="background:#fff;min-height:756px;padding:16px 24px 24px;position:relative" class="col g16"><button class="icon-btn" style="position:absolute;right:8px;top:8px" data-go="${BG_LG}">${ic('close')}</button>${body}</div>`;
    return ov(`<div style="background:#fff;border-radius:4px;box-shadow:var(--elev24);width:590px;padding:24px" class="col g16">${body}</div>`)}
   if(st==='unable')return ov(lgDialog('Unable to create team','You can create a team if you are a TetherMax Affiliate, your linked accounts have earned at least 500 USDT in commission cashback in total, or they have earned at least 100 USDT in the last 30 days. CEX and DEX cashback count.',C.btn('OK',{full:true,go:BG_LG})));

@@ -94,7 +94,7 @@ function landingEnhance() {
   // 요율 큰 숫자 = 공통 모듈 숫자 굴림(03-motion.js)
   carousel();
 }
-// 프로모 배너 캐러셀 — 슬라이드: Figma DEX 배너(Aster) + 실사이트 거래소 목록 상단 배너(Bitget, 같은 어드민 배너 — 결정 D7 · Q7)
+// 프로모 배너 캐러셀 — 슬라이드: Figma DEX 배너(Aster) + 운영자 입력 항목 표본(Bitget — 실사이트 배너 원문 재사용). 항목은 DEX 개요 배너 전용 어드민 입력(REQ-735)
 let carTimer = null;
 function carousel() {
   clearInterval(carTimer);

@@ -178,7 +178,7 @@ function routes(){
   :`<div class="row between" style="align-items:flex-start;gap:120px"><h2 class="h3" style="margin:0;width:504px">${t}</h2><p class="b1 c2" style="margin:8px 0 0;width:576px">${d}</p></div>`;
  return `${head}<div class="col" style="gap:16px;margin-top:32px;filter:drop-shadow(0 10px 10px rgba(0,0,0,.06))">${mo()?'':rule()}${rows.map(row).join('')}</div>
   <p class="b2 c2" style="margin:32px 0 0">"Up to" is the highest rate among the partners on that route. Each partner's own rate is in the table and on its page.</p>
-  ${C.note('라우트 순서 CEX → DEX → Brokers 고정(G-138 확정 — Figma는 DEX 첫 행). `UP TO` = 그 라우트 레코드 최고 요율 계산값(REQ-297): CEX 85%(Bitunix) — Figma 하드코딩 90%와 다름, Brokers 84%는 INFINOX `Up to 84% off`. 세 번째 줄은 Figma `Automatic payouts from 10 USDT`(정책 RT-3 원문 `Paid daily, withdraw from 10 USDT`와 다름 → 질문_hub #4). 행 → CEX = 허브 CEX 탭(결정 12차) · DEX = DEX 랜딩 · Brokers = Brokers 페이지 `/brokers`(결정 12차 「Brokers 페이지」).')}`}
+  ${C.note('라우트 순서 CEX → DEX → Brokers 고정(G-138 확정 — Figma는 DEX 첫 행). `UP TO` = 그 라우트 레코드 최고 요율 계산값(REQ-297): CEX 85%(Bitunix) — Figma 하드코딩 90%와 다름, Brokers 84%는 INFINOX `Up to 84% off`. 세 번째 줄은 Figma `Automatic payouts from 10 USDT`(정책 RT-3 원문 `Paid daily, withdraw from 10 USDT`와 다름 → 질문_hub #4). 행 → CEX = 기존 CEX 거래소 목록 `/{lang}/affiliated`(결정 12차) · DEX = DEX 랜딩 · Brokers = Brokers 페이지 `/brokers`(결정 12차 「Brokers 페이지」).')}`}
 
 // ---------- 비교표 FU-048 ----------
 function compare(chip,c){

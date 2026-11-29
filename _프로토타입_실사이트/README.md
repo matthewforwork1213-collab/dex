@@ -132,7 +132,7 @@
 | 흐름 | 동작 |
 |---|---|
 | GNB(D4) · 드로어(N1) | 실사이트 드롭다운 · DEX 앱 GNB · 모바일 드로어 모두 `Cashback Hub` · `Cashback Calculator`, 단독 `Calculator` 없음. 드로어 `Cashback Hub` → 캐시백 허브, `Brokers` 행 없음 |
-| DEX 랜딩 | 리스트/카드 전환, 카드 → 상세, glance·요율 카운트업, 프로모 배너 캐러셀(5초 자동 · 화살표 · 점, 마우스 올리면 멈춤). 슬라이드 = Figma Aster 배너 + 실사이트 거래소 목록 상단 Bitget 배너(같은 어드민 배너 — 결정 D7·Q7) |
+| DEX 랜딩 | 리스트/카드 전환, 카드 → 상세, glance·요율 카운트업, 프로모 배너 캐러셀(5초 자동 · 화살표 · 점, 마우스 올리면 멈춤). 슬라이드 = Figma Aster 배너 + 운영자 입력 항목 표본(Bitget — 실사이트 배너 원문 재사용). 항목은 DEX 개요 배너 전용 어드민 입력(REQ-735) |
 | DEX 상세 | 탭 바 고정(헤더 아래) + 스크롤 위치 연동 + 밑줄 색 전환, 탭 클릭 → 그 구역으로, Taker/Maker 토글 → 오퍼 박스 단계 표(할인 있을 때만 `After discount` 행)·계산기 값, 계산기 슬라이더(눈금 Min 100K~10M), 단계 가이드 단계 클릭 → 패널·미디어(교차 페이드), `How this works` 모달(현재 거래량·Taker/Maker 반영), FAQ 여러 구역 동시 펼침, 리뷰 정렬 · `Read more`, `Get Started`·`Join Now` 새 탭 |
 | 상세 회원 상태 | 게스트 `Sign Up` · 미연동 `Link Wallet` → 그 DEX가 선택된 연동 모달 · 연동 완료 `Auto Claim`(비활성) + `My review` · 확인 중 지갑만 → 비활성 `Trying to link`(결정 Q6 B) |
 | 홈 `See All` | 수집본 CEX 계정 + 연동한 DEX 계정, 거래소별 묶음 · 계정 수 · 합계 · 상태 점, All/CEX/DEX 칩 실제 필터, 행 → 상세, `Close` |
@@ -193,7 +193,7 @@
 
 **캐시백 계산기** — 셸 `/en/payback`을 DEX 앱 `#/payback`으로 보낸다(DEXR 한 줄). 실서비스 6단계(소개 → 거래소 선택 → 거래 프로필 → 로딩 1.9초 → What You're Missing Out On(`#/payback?step=result`) → Summary) · 문구 · 기본값(10x · 1,000 USDT · Taker 100%) · 계산식(잔고 × 레버리지 × 월 거래 횟수 × Taker/Maker 수수료 × 캐시백률)을 라이브에서 역산해 그대로 구현했다. DEX 4곳 타일 · DEX 결과 `Did you know?` 숨김 · DEX 각주 · 전 플랫폼 `Daily`는 정책 B-19. `Start {exchange} Cashback`은 그 거래소 상세로 이동(DEX = `#/dex/{slug}`, CEX = `/en/exchangeDetail/{slug}-referral`, 결정 12차).
 
-**허브 목적지(결정 12차)** — 계산기 카드 `Learn More` = 그 파트너 상세(Brokers = 브로커 상세). 비교표 `Join {partner}`(웹 표·카드 뷰 · 모바일 카드 끝 전폭 버튼, 정책 B-5-8) = CEX·DEX는 레퍼럴 가입 새 탭, 브로커는 브로커 상세(현재 탭). 라우트 Brokers 행 = Brokers 페이지(`/brokers`). 목록판에서는 브로커 화면이 목록판 화면(`brokers.*`)으로 열린다.
+**허브 목적지(결정 12차)** — 계산기 카드 `Learn More` = 그 파트너 상세(Brokers = 브로커 상세). 비교표 `Join {partner}`(웹 표·카드 뷰 · 모바일 카드 끝 전폭 버튼, 정책 B-5-8) = 그 파트너 상세(현재 탭) — CEX = 거래소 상세, DEX = DEX 상세, 브로커 = 브로커 상세. 라우트 Brokers 행 = Brokers 페이지(`/brokers`). 목록판에서는 브로커 화면이 목록판 화면(`brokers.*`)으로 열린다.
 
 **넓은 화면 배치** — 허브 히어로: 배경 전체 폭, 헤드라인 왼쪽 120px, 영수증 카드 오른쪽 120px(Figma 1440 오른쪽 여백), 3D 배지 묶음은 영수증 왼쪽에 붙어 함께 오른쪽 정렬(1440보다 좁으면 Figma 1440 배치). 히어로 아래 구역(라우트 · 비교표 · 이유 카드)은 실사이트 규칙대로 최대 1200px 가운데. DEX 상세 탭 바의 1px 가로줄은 바 전체 폭(Figma 28960:127486), 탭은 높이 42 · 간격 8.
 

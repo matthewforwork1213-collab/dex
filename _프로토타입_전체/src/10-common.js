@@ -128,7 +128,7 @@ R.screen({id:'cmn.appnav',group:'common',title:'앱 하단 내비',route:'앱',f
   return `<div style="background:#e9ecef;padding:${mo()?0:24}px"><div style="width:375px;height:812px;display:flex;flex-direction:column;background:#fff;margin:0 auto;box-shadow:var(--elev8)">${main}${moNav(on,{app:true})}</div></div>${C.note(notes[st])}`;
  }});
 
-// Exchange Listings 화면 없음 — 거래소 목록 자리 = 캐시백 허브 CEX 탭(결정 12차 「허브 CEX 라우트 행 목적지」 · 사용자 2026-11-27)
+// CEX 거래소 목록(기존 Exchange Listings `/{lang}/affiliated`) = 150-cex.js `cex.list`(실서비스 수집본) — 결정 「CEX 거래소 목록 페이지」 · 12차 「허브 CEX 라우트 행 목적지」
 
 // ---------- 공지 (웹 목록 디자인 없음 → [MAX-1244] Newsletter 목록 컴포넌트 재사용) ----------
 R.screen({id:'notice.list',group:'common',title:'공지',route:'/notice',fu:['FU-086'],shell:{nav:'discover',accent:true,moTitle:['Notices','공지'],back:'back:home.main'},
@@ -227,7 +227,7 @@ for(const f of RULES.R){
   states:[{id:'normal',label:'규칙 원문 ('+f.rows.map(r=>r[0]).join(' · ')+')',figma:null}],
   render(){
    const tbl=`<div class="tblwrap" style="background:#fff"><table class="tbl"><thead><tr><th>REQ</th><th>구분</th><th>내용</th><th>인수 기준</th><th>우선순위</th><th>상태</th></tr></thead><tbody>${f.rows.map(r=>`<tr>${r.slice(0,5).map(c=>`<td style="vertical-align:top">${rmd(c)}</td>`).join('')}<td style="vertical-align:top">${statusCell(r[5])}</td></tr>`).join('')}</tbody></table></div>`;
-   return docWrap(`${f.id}. ${esc(f.title)}`,`<div class="note" style="border:0;background:none;color:inherit;padding:0;margin:0;font-size:inherit"><p class="b2 c2" style="margin:0">${rmd(f.desc)}</p>${C.note('화면이 아니라 규칙인 기능 — 기능명세서 원문(V2.2 rule/'+f.id+'). 상태 열의 G-nnn은 2026-11-25 확정 결정이 있으면 확정값으로 표시. 디자인 대상 아님.'+(f.id==='FU-089'?' <b>CEX 회귀 방지</b>: CEX 배지 추가 없음 · CEX 이메일 템플릿·UID 마스킹·알림 17행 그대로 — 이 프로토타입의 CEX 화면(<a data-go="hub.main:cex">허브 CEX 탭</a>)에도 DEX를 넣지 않는다.':''))}${tbl}</div>`);
+   return docWrap(`${f.id}. ${esc(f.title)}`,`<div class="note" style="border:0;background:none;color:inherit;padding:0;margin:0;font-size:inherit"><p class="b2 c2" style="margin:0">${rmd(f.desc)}</p>${C.note('화면이 아니라 규칙인 기능 — 기능명세서 원문(V2.2 rule/'+f.id+'). 상태 열의 G-nnn은 2026-11-25 확정 결정이 있으면 확정값으로 표시. 디자인 대상 아님.'+(f.id==='FU-089'?' <b>CEX 회귀 방지</b>: CEX 배지 추가 없음 · CEX 이메일 템플릿·UID 마스킹·알림 17행 그대로 — 이 프로토타입의 CEX 화면(<a data-go="cex.list">CEX 거래소 목록</a> · <a data-go="hub.main:cex">허브 CEX 탭</a>)에도 DEX를 넣지 않는다.':''))}${tbl}</div>`);
   }});
 }
 

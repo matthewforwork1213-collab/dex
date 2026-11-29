@@ -639,7 +639,10 @@ def geom_compare(fg, pg, tol, vp=None):
     if vp and not screen_sized(fg['w'], fg['h'], vp):
         pr0 = _pair([(akey(t), r) for t, k, *r in fg['texts'] if ok(t)], [(akey(t), r) for t, r in pg['texts'] if ok(t)])
         if pr0:
-            dx = sorted(b[0] - a[0] for k, a, b in pr0)[len(pr0) // 2]; dy = sorted(b[1] - a[1] for k, a, b in pr0)[len(pr0) // 2]
+            # 가로 원점은 글상자 폭 ≈ 글자 폭인 짝으로만 잰다. Figma 글상자가 글자보다 넓으면(고정 폭) 정렬 기준(왼·가운데·오른쪽)을 몰라
+            # 왼쪽 끝 차이가 정렬 여백만큼 틀어진다(예: 칩 폭 64에 고정된 가운데 정렬 라벨). 모두 고정 폭이면 전부 쓴다
+            px0 = [(k, a, b) for k, a, b in pr0 if a[2] - b[2] <= 4] or pr0
+            dx = sorted(b[0] - a[0] for k, a, b in px0)[len(px0) // 2]; dy = sorted(b[1] - a[1] for k, a, b in pr0)[len(pr0) // 2]
             if abs(dx) > tol or abs(dy) > tol:
                 mv = lambda r: [r[0] - dx, r[1] - dy] + list(r[2:])
                 pg = {**pg, 'texts': [(t, mv(r)) for t, r in pg['texts']], 'els': [(k, lb, mv(r)) for k, lb, r in pg['els']], 'cards': [mv(r) for r in pg['cards']]}

@@ -14,7 +14,7 @@
 
 | 구분 | 권장 |
 |---|---|
-| **없앨 페이지** | **없음.** 기존 거래소 목록(`/affiliated`)을 없앨 수 있었던 것은 허브 CEX 탭이 목록 기능(검색·정렬·평점·행 이동)을 그대로 받기 때문입니다(B-21-5). Brokers 5페이지는 허브가 그 내용을 담지 않습니다 — `/brokers`는 목록이 아니라 FX 소개·위험 고지 페이지이고, `/brokers/compare`는 허브 비교표와 **행(브로커 2곳)만 같고 열은 하나도 겹치지 않습니다.** |
+| **없앨 페이지** | **없음.** 기존 CEX 거래소 목록(`/affiliated`)도 실서비스 그대로 둡니다(결정 「CEX 거래소 목록 페이지」 · B-21-5). Brokers 5페이지는 허브가 그 내용을 담지 않습니다 — `/brokers`는 목록이 아니라 FX 소개·위험 고지 페이지이고, `/brokers/compare`는 허브 비교표와 **행(브로커 2곳)만 같고 열은 하나도 겹치지 않습니다.** |
 | **없앨 것(페이지가 아닌 진입)** | 헤더 `Cashback ˅` 패널의 `Brokers` 행 — 실서비스 패널은 지금 `Exchanges · Brokers · Cashback Calculator`이고, 결정 D4로 `Cashback Hub · Cashback Calculator`가 됩니다. 이후 `/brokers` 진입은 허브 Brokers 라우트 행(RT-2)과 브로커 페이지 간 링크입니다 |
 | **유지할 페이지** | `/brokers`(허브 Brokers 라우트 행 목적지) · `/brokers/learn` · `/brokers/compare` · `/brokers/rs-finance` · `/brokers/infinox` — 모두 현재 실서비스 그대로. 정책상 브로커는 대상 외·하드코딩(정책 493행 · 9-1 · C-5)이고 기존 페이지는 회귀 금지(NFR-2) |
 | **`/brokers/compare` 조건부** | 줄이고 싶다면 없앨 수 있는 페이지는 이것뿐입니다(DEX도 「허브 비교표 외 전용 비교 페이지 없음」, B-21-1). 다만 정성 비교 8행을 허브로 옮기고, 이 페이지로 오는 CTA 4곳과 이메일 링크를 바꿔야 해서 별도 결정이 필요합니다 → ❓ 사용자 확인 #B1 |

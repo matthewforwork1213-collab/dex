@@ -84,7 +84,7 @@ function ovBanner(){
   <div>${C.btn('Join Now')}</div></div>`;
  const box=mo()?`<div style="background:#151515;border-radius:8px;overflow:hidden"><div style="height:130px;background:url(${A('dex-ov-banner-mo.jpg')}) center/cover"></div>${copy}</div>`
   :`<div style="background:#151515 url(${A('dex-ov-banner.jpg')}) right center/auto 100% no-repeat;border-radius:8px;overflow:hidden;height:350px">${copy}</div>`;
- return `<section style="background:#fff;padding:0 0 ${mo()?8:24}px">${wrap(`<div class="col" style="gap:24px">${box}${dots}</div>`)}${C.note('프로모 배너(DX-14) — Figma 그대로. 배너는 어드민 DEX Landing Page 프로모 배너 영역에서 관리(G-156). 게시 슬라이드 0개면 렌더하지 않음(상태 <code>noBanner</code>)')}</section>`;
+ return `<section style="background:#fff;padding:0 0 ${mo()?8:24}px">${wrap(`<div class="col" style="gap:24px">${box}${dots}</div>`)}${C.note('프로모 배너(DX-14) — Figma 그대로. 배너는 DEX 개요 배너 전용 어드민에서 관리(REQ-735 · API-138, 위치 ❓ 사용자 확인 #51). 게시 슬라이드 0개면 렌더하지 않음(상태 <code>noBanner</code>)')}</section>`;
 }
 function venueCard(d,c,i){
  const box=(k,v)=>`<div style="flex:1 1 0;min-width:0;border:1px solid var(--divider);border-radius:8px;padding:10px 12px" class="col g4"><span class="cap c2">${k}</span><span class="b2 semi"${/^(TVL|24H Vol)$/.test(k)?' style="line-height:23px"':''}>${v}</span></div>`;
@@ -197,7 +197,7 @@ function ovPage(c){
  if(c==='lighter')notes.push('Lighter 카드 — <b>Lighter 온보딩 후 표시(현재 보류)</b>. benefit 4줄은 G-157 확정(입금 칩·혜택 줄은 상세에만, 카드는 오퍼 3줄만)에 따라 카드에 넣지 않는다. V2.2 <code>lnd/LANDING#lighter</code>');
  if(c==='overflow')notes.push('Figma 전용 프레임 「8 partner DEXs (overflow)」 — glance 가로 스크롤·양끝 페이드 검증용. Hyperliquid·dYdX·GMX·Drift는 레이아웃 검증용 이름(Figma 그대로), 파트너 아님. 마크 미보유라 글자 마크');
  if(empty)notes.push('노출 DEX 0개 — G-160 확정: glance·배너·venue 영역을 숨기고 빈 상태 화면은 두지 않는다 · 히어로 숫자 줄 0 · 디자인 없음. V2.2 <code>lnd/LANDING#empty</code>');
- if(c==='noBanner')notes.push('게시 배너 0개 — 배너 영역을 렌더하지 않고 빈 공간도 남기지 않는다(REQ-324) · 관리 = DEX Landing Page 프로모 배너 영역(G-156) · 디자인 없음. V2.2 <code>lnd/LANDING#noBanner</code>');
+ if(c==='noBanner')notes.push('게시 배너 0개 — 배너 영역을 렌더하지 않고 빈 공간도 남기지 않는다(REQ-324) · 관리 = DEX 개요 배너 전용 어드민(REQ-735 · G-156) · 디자인 없음. V2.2 <code>lnd/LANDING#noBanner</code>');
  if(c==='member')notes.push('로그인 — Learn and Earn 띠로 끝(이유 카드·마지막 CTA 띠 없음, REQ-318). V2.2 <code>lnd/LANDING#member</code>');
  const hero=empty?ovHero([]).replace(/0 partner DEXs you can start earning Cashback with/,'0 partner DEXs you can start earning Cashback with'):ovHero(list);
  return `${notes.length?`<div style="padding:8px 16px">${notes.map(C.note).join('')}</div>`:''}${hero}
