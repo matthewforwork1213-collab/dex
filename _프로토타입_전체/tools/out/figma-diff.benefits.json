@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T11:33",
+ "generated": "2026-11-29T11:50",
  "html": "C:\\Users\\oem\\Desktop\\tethermax_project\\DEX\\_프로토타입_전체\\_latest.html",
  "results": [
   {
@@ -739,108 +739,16 @@
    "below_frame": 0,
    "frame_cut": null,
    "unverifiable": 0,
-   "diff": [
+   "diff": [],
+   "excepted": [
     {
-     "figma": "Top traders each month earn exclusive rewards based on trading activity.",
-     "proto": "Top traders each month earn exclusive rewards based on cashback earned.",
-     "ratio": 0.82,
-     "kind": "text"
+     "type": "diff",
+     "t": "Top traders each month earn exclusive rewards based on trading activity. ⇄ Top traders each month earn exclusive rewards based on cashback earned.",
+     "rule": "EX-BD01"
     }
    ],
-   "excepted": [],
    "geom": {
     "issues": [
-     {
-      "type": "카드 높이",
-      "label": "no ranking available",
-      "figma": [
-       256,
-       770,
-       928,
-       200
-      ],
-      "proto": [
-       256,
-       750,
-       928,
-       92
-      ],
-      "d": -108,
-      "card": [
-       256,
-       770,
-       928,
-       200
-      ],
-      "pcard": [
-       256,
-       750,
-       928,
-       92
-      ]
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "no ranking available",
-      "figma": [
-       272,
-       850,
-       896,
-       20
-      ],
-      "proto": [
-       649,
-       776,
-       143,
-       16
-      ],
-      "d": -56,
-      "fv": 90,
-      "pv": 34,
-      "card": [
-       256,
-       770,
-       928,
-       200
-      ],
-      "pcard": [
-       256,
-       750,
-       928,
-       92
-      ]
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "link your account to view your ranking",
-      "figma": [
-       272,
-       874,
-       896,
-       16
-      ],
-      "proto": [
-       608,
-       800,
-       225,
-       14
-      ],
-      "d": -55,
-      "fv": 112,
-      "pv": 57,
-      "card": [
-       256,
-       770,
-       928,
-       200
-      ],
-      "pcard": [
-       256,
-       750,
-       928,
-       92
-      ]
-     },
      {
       "type": "안쪽 왼쪽 여백",
       "label": "% account",
@@ -852,7 +760,7 @@
       ],
       "proto": [
        1059,
-       949,
+       1057,
        109,
        14
       ],
@@ -867,7 +775,7 @@
       ],
       "pcard": [
        256,
-       866,
+       974,
        928,
        144
       ]
@@ -911,43 +819,10 @@
     "text"
    ],
    "nF": 17,
-   "nP": 24,
-   "matched": 15,
-   "missing": [
-    {
-     "t": "Payment method",
-     "kind": "text"
-    }
-   ],
+   "nP": 18,
+   "matched": 16,
+   "missing": [],
    "added": [
-    {
-     "t": "Reward amount",
-     "kind": "text"
-    },
-    {
-     "t": "Applies only to cashback payments made from the 1st place to the last day of each month (UTC).",
-     "kind": "text"
-    },
-    {
-     "t": "Event rewards are calculated according to the cashback history for the month and are paid within 5 days after the end of the month.",
-     "kind": "text"
-    },
-    {
-     "t": "This event is eligible to traders who have cashback history in that month.",
-     "kind": "text"
-    },
-    {
-     "t": "Since each exchange processes it individually, you can receive rewards from more than one exchange.",
-     "kind": "text"
-    },
-    {
-     "t": "The ranking criteria are based on each account referred to the TetherMax account in exchange.",
-     "kind": "text"
-    },
-    {
-     "t": "This benefit may change at any time depending on our circumstances.",
-     "kind": "text"
-    },
     {
      "t": "Sign Up to Get Started",
      "kind": "button"
@@ -956,180 +831,24 @@
    "below_frame": 0,
    "frame_cut": null,
    "unverifiable": 0,
-   "diff": [
+   "diff": [],
+   "excepted": [
     {
-     "figma": "Top traders each month earn exclusive rewards based on trading activity.",
-     "proto": "Top traders each month earn exclusive rewards based on cashback earned.",
-     "ratio": 0.82,
-     "kind": "text"
+     "type": "diff",
+     "t": "Top traders each month earn exclusive rewards based on trading activity. ⇄ Top traders each month earn exclusive rewards based on cashback earned.",
+     "rule": "EX-BD01"
     }
    ],
-   "excepted": [],
    "geom": {
-    "issues": [
-     {
-      "type": "카드 높이",
-      "label": "no ranking available",
-      "figma": [
-       16,
-       706,
-       343,
-       72
-      ],
-      "proto": [
-       16,
-       672,
-       343,
-       92
-      ],
-      "d": 20,
-      "card": [
-       16,
-       706,
-       343,
-       72
-      ],
-      "pcard": [
-       16,
-       672,
-       343,
-       92
-      ]
-     },
-     {
-      "type": "카드 높이",
-      "label": "terms & conditions",
-      "figma": [
-       16,
-       954,
-       343,
-       62
-      ],
-      "proto": [
-       16,
-       956,
-       343,
-       432
-      ],
-      "d": 370,
-      "card": [
-       16,
-       954,
-       343,
-       62
-      ],
-      "pcard": [
-       16,
-       956,
-       343,
-       432
-      ]
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "no ranking available",
-      "figma": [
-       32,
-       722,
-       311,
-       20
-      ],
-      "proto": [
-       116,
-       698,
-       143,
-       16
-      ],
-      "d": 8,
-      "fv": 26,
-      "pv": 34,
-      "card": [
-       16,
-       706,
-       343,
-       72
-      ],
-      "pcard": [
-       16,
-       672,
-       343,
-       92
-      ]
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "link your account to view your ranking",
-      "figma": [
-       32,
-       746,
-       311,
-       16
-      ],
-      "proto": [
-       75,
-       722,
-       225,
-       14
-      ],
-      "d": 9,
-      "fv": 48,
-      "pv": 57,
-      "card": [
-       16,
-       706,
-       343,
-       72
-      ],
-      "pcard": [
-       16,
-       672,
-       343,
-       92
-      ]
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "terms & conditions",
-      "figma": [
-       32,
-       973,
-       150,
-       24
-      ],
-      "proto": [
-       32,
-       974,
-       149,
-       19
-      ],
-      "d": -3,
-      "fv": 31,
-      "pv": 28,
-      "card": [
-       16,
-       954,
-       343,
-       62
-      ],
-      "pcard": [
-       16,
-       956,
-       343,
-       432
-      ]
-     }
-    ],
-    "pairs": 16,
+    "issues": [],
+    "pairs": 17,
     "cards": 3,
     "fw": 375,
     "pw": 375,
     "scope": false,
     "excepted": []
    },
-   "scope_overlay": false,
-   "same_node": [
-    "benefits.detail:monthly-noacct"
-   ]
+   "scope_overlay": false
   },
   {
    "screen": "benefits.detail",
@@ -1167,108 +886,16 @@
    "below_frame": 0,
    "frame_cut": null,
    "unverifiable": 0,
-   "diff": [
+   "diff": [],
+   "excepted": [
     {
-     "figma": "Top traders each month earn exclusive rewards based on trading activity.",
-     "proto": "Top traders each month earn exclusive rewards based on cashback earned.",
-     "ratio": 0.82,
-     "kind": "text"
+     "type": "diff",
+     "t": "Top traders each month earn exclusive rewards based on trading activity. ⇄ Top traders each month earn exclusive rewards based on cashback earned.",
+     "rule": "EX-BD01"
     }
    ],
-   "excepted": [],
    "geom": {
     "issues": [
-     {
-      "type": "카드 높이",
-      "label": "no ranking available",
-      "figma": [
-       256,
-       770,
-       928,
-       200
-      ],
-      "proto": [
-       256,
-       750,
-       928,
-       92
-      ],
-      "d": -108,
-      "card": [
-       256,
-       770,
-       928,
-       200
-      ],
-      "pcard": [
-       256,
-       750,
-       928,
-       92
-      ]
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "no ranking available",
-      "figma": [
-       272,
-       850,
-       896,
-       20
-      ],
-      "proto": [
-       649,
-       776,
-       143,
-       16
-      ],
-      "d": -56,
-      "fv": 90,
-      "pv": 34,
-      "card": [
-       256,
-       770,
-       928,
-       200
-      ],
-      "pcard": [
-       256,
-       750,
-       928,
-       92
-      ]
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "link your account to view your ranking",
-      "figma": [
-       272,
-       874,
-       896,
-       16
-      ],
-      "proto": [
-       608,
-       800,
-       225,
-       14
-      ],
-      "d": -55,
-      "fv": 112,
-      "pv": 57,
-      "card": [
-       256,
-       770,
-       928,
-       200
-      ],
-      "pcard": [
-       256,
-       750,
-       928,
-       92
-      ]
-     },
      {
       "type": "안쪽 왼쪽 여백",
       "label": "% account",
@@ -1280,7 +907,7 @@
       ],
       "proto": [
        1059,
-       949,
+       1057,
        109,
        14
       ],
@@ -1295,7 +922,7 @@
       ],
       "pcard": [
        256,
-       866,
+       974,
        928,
        144
       ]
@@ -1339,43 +966,10 @@
     "text"
    ],
    "nF": 17,
-   "nP": 24,
-   "matched": 15,
-   "missing": [
-    {
-     "t": "Payment method",
-     "kind": "text"
-    }
-   ],
+   "nP": 18,
+   "matched": 16,
+   "missing": [],
    "added": [
-    {
-     "t": "Reward amount",
-     "kind": "text"
-    },
-    {
-     "t": "Applies only to cashback payments made from the 1st place to the last day of each month (UTC).",
-     "kind": "text"
-    },
-    {
-     "t": "Event rewards are calculated according to the cashback history for the month and are paid within 5 days after the end of the month.",
-     "kind": "text"
-    },
-    {
-     "t": "This event is eligible to traders who have cashback history in that month.",
-     "kind": "text"
-    },
-    {
-     "t": "Since each exchange processes it individually, you can receive rewards from more than one exchange.",
-     "kind": "text"
-    },
-    {
-     "t": "The ranking criteria are based on each account referred to the TetherMax account in exchange.",
-     "kind": "text"
-    },
-    {
-     "t": "This benefit may change at any time depending on our circumstances.",
-     "kind": "text"
-    },
     {
      "t": "Link Account",
      "kind": "button"
@@ -1384,170 +978,17 @@
    "below_frame": 0,
    "frame_cut": null,
    "unverifiable": 0,
-   "diff": [
+   "diff": [],
+   "excepted": [
     {
-     "figma": "Top traders each month earn exclusive rewards based on trading activity.",
-     "proto": "Top traders each month earn exclusive rewards based on cashback earned.",
-     "ratio": 0.82,
-     "kind": "text"
+     "type": "diff",
+     "t": "Top traders each month earn exclusive rewards based on trading activity. ⇄ Top traders each month earn exclusive rewards based on cashback earned.",
+     "rule": "EX-BD01"
     }
    ],
-   "excepted": [],
    "geom": {
-    "issues": [
-     {
-      "type": "카드 높이",
-      "label": "no ranking available",
-      "figma": [
-       16,
-       706,
-       343,
-       72
-      ],
-      "proto": [
-       16,
-       672,
-       343,
-       92
-      ],
-      "d": 20,
-      "card": [
-       16,
-       706,
-       343,
-       72
-      ],
-      "pcard": [
-       16,
-       672,
-       343,
-       92
-      ]
-     },
-     {
-      "type": "카드 높이",
-      "label": "terms & conditions",
-      "figma": [
-       16,
-       954,
-       343,
-       62
-      ],
-      "proto": [
-       16,
-       956,
-       343,
-       432
-      ],
-      "d": 370,
-      "card": [
-       16,
-       954,
-       343,
-       62
-      ],
-      "pcard": [
-       16,
-       956,
-       343,
-       432
-      ]
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "no ranking available",
-      "figma": [
-       32,
-       722,
-       311,
-       20
-      ],
-      "proto": [
-       116,
-       698,
-       143,
-       16
-      ],
-      "d": 8,
-      "fv": 26,
-      "pv": 34,
-      "card": [
-       16,
-       706,
-       343,
-       72
-      ],
-      "pcard": [
-       16,
-       672,
-       343,
-       92
-      ]
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "link your account to view your ranking",
-      "figma": [
-       32,
-       746,
-       311,
-       16
-      ],
-      "proto": [
-       75,
-       722,
-       225,
-       14
-      ],
-      "d": 9,
-      "fv": 48,
-      "pv": 57,
-      "card": [
-       16,
-       706,
-       343,
-       72
-      ],
-      "pcard": [
-       16,
-       672,
-       343,
-       92
-      ]
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "terms & conditions",
-      "figma": [
-       32,
-       973,
-       150,
-       24
-      ],
-      "proto": [
-       32,
-       974,
-       149,
-       19
-      ],
-      "d": -3,
-      "fv": 31,
-      "pv": 28,
-      "card": [
-       16,
-       954,
-       343,
-       62
-      ],
-      "pcard": [
-       16,
-       956,
-       343,
-       432
-      ]
-     }
-    ],
-    "pairs": 16,
+    "issues": [],
+    "pairs": 17,
     "cards": 3,
     "fw": 375,
     "pw": 375,
@@ -1605,46 +1046,16 @@
    "below_frame": 0,
    "frame_cut": null,
    "unverifiable": 0,
-   "diff": [
+   "diff": [],
+   "excepted": [
     {
-     "figma": "Top traders each month earn exclusive rewards based on trading activity.",
-     "proto": "Top traders each month earn exclusive rewards based on cashback earned.",
-     "ratio": 0.82,
-     "kind": "text"
+     "type": "diff",
+     "t": "Top traders each month earn exclusive rewards based on trading activity. ⇄ Top traders each month earn exclusive rewards based on cashback earned.",
+     "rule": "EX-BD01"
     }
    ],
-   "excepted": [],
    "geom": {
     "issues": [
-     {
-      "type": "카드 높이",
-      "label": "your § cashback ranking",
-      "figma": [
-       256,
-       704,
-       928,
-       116
-      ],
-      "proto": [
-       256,
-       684,
-       928,
-       250
-      ],
-      "d": 134,
-      "card": [
-       256,
-       704,
-       928,
-       116
-      ],
-      "pcard": [
-       256,
-       684,
-       928,
-       250
-      ]
-     },
      {
       "type": "안쪽 왼쪽 여백",
       "label": "% account",
@@ -1682,13 +1093,40 @@
     "fw": 1440,
     "pw": 1440,
     "scope": false,
-    "excepted": []
+    "excepted": [
+     {
+      "type": "카드 높이",
+      "label": "your § cashback ranking",
+      "figma": [
+       256,
+       704,
+       928,
+       116
+      ],
+      "proto": [
+       256,
+       684,
+       928,
+       250
+      ],
+      "d": 134,
+      "card": [
+       256,
+       704,
+       928,
+       116
+      ],
+      "pcard": [
+       256,
+       684,
+       928,
+       250
+      ],
+      "rule": "EX-BD09"
+     }
+    ]
    },
-   "scope_overlay": false,
-   "same_node": [
-    "benefits.detail:monthly-guest",
-    "benefits.detail:monthly-noacct"
-   ]
+   "scope_overlay": false
   },
   {
    "screen": "benefits.detail",
@@ -1714,13 +1152,13 @@
    "replaced": 0,
    "allow_added": [],
    "nF": 0,
-   "nP": 26,
+   "nP": 20,
    "matched": 0,
    "missing": [],
    "added": [],
    "below_frame": 0,
    "frame_cut": 1169.0,
-   "unverifiable": 26,
+   "unverifiable": 20,
    "diff": [],
    "excepted": [],
    "geom": null,
@@ -1790,13 +1228,13 @@
    "replaced": 0,
    "allow_added": [],
    "nF": 4,
-   "nP": 30,
+   "nP": 24,
    "matched": 4,
    "missing": [],
    "added": [],
    "below_frame": 0,
    "frame_cut": null,
-   "unverifiable": 26,
+   "unverifiable": 20,
    "diff": [],
    "excepted": [],
    "geom": null,
@@ -1809,13 +1247,13 @@
    "state": "monthly-prize",
    "label": "MONTHLY CASHBACK · 회원 · 지난달 입상 안내 모달",
    "vp": "pc",
-   "node": "29547:142928",
+   "node": "29547:142934",
    "src": "정밀",
-   "node_name": "CEX · Frame 1984078632 (원본 28972:60379)",
+   "node_name": "<Paper>",
    "found": true,
    "fig_hidden": false,
-   "full": true,
-   "scoped": false,
+   "full": false,
+   "scoped": true,
    "lang": "en",
    "auth": "s4",
    "render_err": null,
@@ -1830,262 +1268,26 @@
     "tab",
     "text"
    ],
-   "nF": 9,
-   "nP": 36,
-   "matched": 9,
+   "nF": 6,
+   "nP": 6,
+   "matched": 6,
    "missing": [],
-   "added": [
-    {
-     "t": "Monthly Top Trader Rewards",
-     "kind": "text"
-    },
-    {
-     "t": "Top traders each month earn exclusive rewards based on cashback earned.",
-     "kind": "text"
-    },
-    {
-     "t": "Up to 100 USDT",
-     "kind": "text"
-    },
-    {
-     "t": "1st place Prize",
-     "kind": "text"
-    },
-    {
-     "t": "2nd place Prize",
-     "kind": "text"
-    },
-    {
-     "t": "3rd place Prize",
-     "kind": "text"
-    },
-    {
-     "t": "Within top 10 %",
-     "kind": "text"
-    },
-    {
-     "t": "Your May Cashback Ranking",
-     "kind": "text"
-    },
-    {
-     "t": "Rankings are updated daily at 00:01",
-     "kind": "text"
-    }
-   ],
-   "below_frame": 19,
-   "frame_cut": 794,
+   "added": [],
+   "below_frame": 0,
+   "frame_cut": null,
    "unverifiable": 0,
    "diff": [],
    "excepted": [],
    "geom": {
-    "issues": [
-     {
-      "type": "카드 높이",
-      "label": "#st place",
-      "figma": [
-       0,
-       296,
-       480,
-       458
-      ],
-      "proto": [
-       772,
-       312,
-       480,
-       408
-      ],
-      "d": -50,
-      "card": [
-       0,
-       296,
-       480,
-       458
-      ],
-      "pcard": [
-       772,
-       312,
-       480,
-       408
-      ]
-     },
-     {
-      "type": "카드 폭",
-      "label": "#nd place",
-      "figma": [
-       510,
-       296,
-       480,
-       458
-      ],
-      "proto": [
-       548,
-       684,
-       928,
-       351
-      ],
-      "d": 448,
-      "card": [
-       510,
-       296,
-       480,
-       458
-      ],
-      "pcard": [
-       548,
-       684,
-       928,
-       351
-      ]
-     },
-     {
-      "type": "카드 높이",
-      "label": "#nd place",
-      "figma": [
-       510,
-       296,
-       480,
-       458
-      ],
-      "proto": [
-       548,
-       684,
-       928,
-       351
-      ],
-      "d": -107,
-      "card": [
-       510,
-       296,
-       480,
-       458
-      ],
-      "pcard": [
-       548,
-       684,
-       928,
-       351
-      ]
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "#st place",
-      "figma": [
-       401,
-       648,
-       55,
-       16
-      ],
-      "proto": [
-       1178,
-       621,
-       50,
-       14
-      ],
-      "d": -44,
-      "fv": 360,
-      "pv": 316,
-      "card": [
-       0,
-       296,
-       480,
-       458
-      ],
-      "pcard": [
-       772,
-       312,
-       480,
-       408
-      ]
-     },
-     {
-      "type": "안쪽 왼쪽 여백",
-      "label": "#nd place",
-      "figma": [
-       907,
-       648,
-       59,
-       16
-      ],
-      "proto": [
-       1404,
-       767,
-       56,
-       14
-      ],
-      "d": 459,
-      "fv": 397,
-      "pv": 856,
-      "card": [
-       510,
-       296,
-       480,
-       458
-      ],
-      "pcard": [
-       548,
-       684,
-       928,
-       351
-      ]
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "#nd place",
-      "figma": [
-       907,
-       648,
-       59,
-       16
-      ],
-      "proto": [
-       1404,
-       767,
-       56,
-       14
-      ],
-      "d": -270,
-      "fv": 360,
-      "pv": 90,
-      "card": [
-       510,
-       296,
-       480,
-       458
-      ],
-      "pcard": [
-       548,
-       684,
-       928,
-       351
-      ]
-     },
-     {
-      "type": "가로 위치",
-      "label": "top #%",
-      "figma": [
-       1946,
-       556,
-       54,
-       16
-      ],
-      "proto": [
-       1402,
-       844,
-       58,
-       14
-      ],
-      "d": -544
-     }
-    ],
-    "pairs": 3,
-    "cards": 2,
-    "fw": 2024,
-    "pw": 2024,
-    "scope": false,
+    "issues": [],
+    "pairs": 6,
+    "cards": 1,
+    "fw": 480,
+    "pw": 1440,
+    "scope": true,
     "excepted": []
    },
-   "scope_overlay": false,
-   "same_node": []
+   "scope_overlay": true
   },
   {
    "screen": "benefits.detail",
@@ -2094,13 +1296,13 @@
    "state": "monthly-prizewallet",
    "label": "MONTHLY CASHBACK · 회원 · 지난달 입상 안내 모달 (DEX 지갑 입상)",
    "vp": "pc",
-   "node": "29547:143052",
+   "node": "29547:143058",
    "src": "정밀",
-   "node_name": "DEX · Frame 1984078632 (원본 28972:60379)",
+   "node_name": "<Paper>",
    "found": true,
    "fig_hidden": false,
-   "full": true,
-   "scoped": false,
+   "full": false,
+   "scoped": true,
    "lang": "en",
    "auth": "s4",
    "render_err": null,
@@ -2115,261 +1317,26 @@
     "tab",
     "text"
    ],
-   "nF": 10,
-   "nP": 37,
-   "matched": 10,
+   "nF": 7,
+   "nP": 7,
+   "matched": 7,
    "missing": [],
-   "added": [
-    {
-     "t": "Monthly Top Trader Rewards",
-     "kind": "text"
-    },
-    {
-     "t": "Top traders each month earn exclusive rewards based on cashback earned.",
-     "kind": "text"
-    },
-    {
-     "t": "Up to 100 USDT",
-     "kind": "text"
-    },
-    {
-     "t": "1st place Prize",
-     "kind": "text"
-    },
-    {
-     "t": "2nd place Prize",
-     "kind": "text"
-    },
-    {
-     "t": "3rd place Prize",
-     "kind": "text"
-    },
-    {
-     "t": "Within top 10 %",
-     "kind": "text"
-    },
-    {
-     "t": "Your May Cashback Ranking",
-     "kind": "text"
-    },
-    {
-     "t": "Rankings are updated daily at 00:01",
-     "kind": "text"
-    }
-   ],
-   "below_frame": 19,
-   "frame_cut": 794,
+   "added": [],
+   "below_frame": 0,
+   "frame_cut": null,
    "unverifiable": 0,
    "diff": [],
    "excepted": [],
    "geom": {
-    "issues": [
-     {
-      "type": "카드 높이",
-      "label": "#st place",
-      "figma": [
-       0,
-       296,
-       480,
-       458
-      ],
-      "proto": [
-       772,
-       312,
-       480,
-       408
-      ],
-      "d": -50,
-      "card": [
-       0,
-       296,
-       480,
-       458
-      ],
-      "pcard": [
-       772,
-       312,
-       480,
-       408
-      ]
-     },
-     {
-      "type": "카드 폭",
-      "label": "#nd place",
-      "figma": [
-       510,
-       296,
-       480,
-       458
-      ],
-      "proto": [
-       548,
-       684,
-       928,
-       351
-      ],
-      "d": 448,
-      "card": [
-       510,
-       296,
-       480,
-       458
-      ],
-      "pcard": [
-       548,
-       684,
-       928,
-       351
-      ]
-     },
-     {
-      "type": "카드 높이",
-      "label": "#nd place",
-      "figma": [
-       510,
-       296,
-       480,
-       458
-      ],
-      "proto": [
-       548,
-       684,
-       928,
-       351
-      ],
-      "d": -107,
-      "card": [
-       510,
-       296,
-       480,
-       458
-      ],
-      "pcard": [
-       548,
-       684,
-       928,
-       351
-      ]
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "#st place",
-      "figma": [
-       401,
-       648,
-       55,
-       16
-      ],
-      "proto": [
-       1178,
-       621,
-       50,
-       14
-      ],
-      "d": -44,
-      "fv": 360,
-      "pv": 316,
-      "card": [
-       0,
-       296,
-       480,
-       458
-      ],
-      "pcard": [
-       772,
-       312,
-       480,
-       408
-      ]
-     },
-     {
-      "type": "안쪽 왼쪽 여백",
-      "label": "#nd place",
-      "figma": [
-       907,
-       648,
-       59,
-       16
-      ],
-      "proto": [
-       1404,
-       767,
-       56,
-       14
-      ],
-      "d": 459,
-      "fv": 397,
-      "pv": 856,
-      "card": [
-       510,
-       296,
-       480,
-       458
-      ],
-      "pcard": [
-       548,
-       684,
-       928,
-       351
-      ]
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "#nd place",
-      "figma": [
-       907,
-       648,
-       59,
-       16
-      ],
-      "proto": [
-       1404,
-       767,
-       56,
-       14
-      ],
-      "d": -270,
-      "fv": 360,
-      "pv": 90,
-      "card": [
-       510,
-       296,
-       480,
-       458
-      ],
-      "pcard": [
-       548,
-       684,
-       928,
-       351
-      ]
-     },
-     {
-      "type": "가로 위치",
-      "label": "top #%",
-      "figma": [
-       1946,
-       556,
-       54,
-       16
-      ],
-      "proto": [
-       1402,
-       844,
-       58,
-       14
-      ],
-      "d": -544
-     }
-    ],
-    "pairs": 3,
-    "cards": 2,
-    "fw": 2024,
-    "pw": 2024,
-    "scope": false,
+    "issues": [],
+    "pairs": 7,
+    "cards": 1,
+    "fw": 480,
+    "pw": 1440,
+    "scope": true,
     "excepted": []
    },
-   "scope_overlay": false
+   "scope_overlay": true
   },
   {
    "screen": "benefits.detail",
@@ -2401,19 +1368,9 @@
    ],
    "nF": 18,
    "nP": 18,
-   "matched": 17,
-   "missing": [
-    {
-     "t": "TetherMax Referral Code",
-     "kind": "text"
-    }
-   ],
-   "added": [
-    {
-     "t": "TetherMax Invitation Code",
-     "kind": "text"
-    }
-   ],
+   "matched": 18,
+   "missing": [],
+   "added": [],
    "below_frame": 0,
    "frame_cut": null,
    "unverifiable": 0,
@@ -2421,66 +1378,6 @@
    "excepted": [],
    "geom": {
     "issues": [
-     {
-      "type": "카드 높이",
-      "label": "invite code",
-      "figma": [
-       560,
-       488,
-       319,
-       50
-      ],
-      "proto": [
-       589,
-       442,
-       318,
-       56
-      ],
-      "d": 6,
-      "card": [
-       560,
-       488,
-       319,
-       50
-      ],
-      "pcard": [
-       589,
-       442,
-       318,
-       56
-      ]
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "invite code",
-      "figma": [
-       572,
-       496,
-       63,
-       10
-      ],
-      "proto": [
-       602,
-       453,
-       65,
-       12
-      ],
-      "d": 4,
-      "fv": 13,
-      "pv": 17,
-      "card": [
-       560,
-       488,
-       319,
-       50
-      ],
-      "pcard": [
-       589,
-       442,
-       318,
-       56
-      ]
-     },
      {
       "type": "안쪽 왼쪽 여백",
       "label": "invitation reward",
@@ -2492,7 +1389,7 @@
       ],
       "proto": [
        1071,
-       700,
+       753,
        97,
        14
       ],
@@ -2507,7 +1404,7 @@
       ],
       "pcard": [
        256,
-       645,
+       698,
        928,
        144
       ]
@@ -2523,7 +1420,7 @@
       ],
       "proto": [
        1059,
-       728,
+       781,
        109,
        14
       ],
@@ -2538,21 +1435,20 @@
       ],
       "pcard": [
        256,
-       645,
+       698,
        928,
        144
       ]
      }
     ],
-    "pairs": 18,
+    "pairs": 19,
     "cards": 3,
     "fw": 1440,
     "pw": 1440,
     "scope": false,
     "excepted": []
    },
-   "scope_overlay": false,
-   "same_node": []
+   "scope_overlay": false
   },
   {
    "screen": "benefits.detail",
@@ -2584,13 +1480,8 @@
    ],
    "nF": 17,
    "nP": 18,
-   "matched": 14,
-   "missing": [
-    {
-     "t": "Rewards on friend’s cashback",
-     "kind": "text"
-    }
-   ],
+   "matched": 15,
+   "missing": [],
    "added": [
     {
      "t": "Sign Up to Invite Friends",
@@ -2600,238 +1491,33 @@
    "below_frame": 0,
    "frame_cut": null,
    "unverifiable": 0,
-   "diff": [
+   "diff": [],
+   "excepted": [
     {
-     "figma": "TetherMax Invitaion Code",
-     "proto": "TetherMax Invitation Code",
-     "ratio": 0.97,
-     "kind": "text"
+     "type": "missing",
+     "t": "Rewards on friend’s cashback",
+     "rule": "EX-BD05"
     },
     {
-     "figma": "Reward Type",
-     "proto": "Reward payout time",
-     "ratio": 0.62,
-     "kind": "text"
+     "type": "diff",
+     "t": "Reward Type ⇄ Reward payout time",
+     "rule": "EX-BD05"
     }
    ],
-   "excepted": [],
    "geom": {
     "issues": [
-     {
-      "type": "카드 폭",
-      "label": "invite code",
-      "figma": [
-       28,
-       415,
-       319,
-       50
-      ],
-      "proto": [
-       44,
-       364,
-       202,
-       56
-      ],
-      "d": -117,
-      "card": [
-       28,
-       415,
-       319,
-       50
-      ],
-      "pcard": [
-       44,
-       364,
-       202,
-       56
-      ]
-     },
-     {
-      "type": "카드 높이",
-      "label": "invite code",
-      "figma": [
-       28,
-       415,
-       319,
-       50
-      ],
-      "proto": [
-       44,
-       364,
-       202,
-       56
-      ],
-      "d": 6,
-      "card": [
-       28,
-       415,
-       319,
-       50
-      ],
-      "pcard": [
-       44,
-       364,
-       202,
-       56
-      ]
-     },
-     {
-      "type": "카드 높이",
-      "label": "reward details",
-      "figma": [
-       16,
-       633,
-       343,
-       144
-      ],
-      "proto": [
-       16,
-       567,
-       343,
-       164
-      ],
-      "d": 20,
-      "card": [
-       16,
-       633,
-       343,
-       144
-      ],
-      "pcard": [
-       16,
-       567,
-       343,
-       164
-      ]
-     },
-     {
-      "type": "가로 위치",
-      "label": "invite your friends",
-      "figma": [
-       59,
-       385,
-       102,
-       16
-      ],
-      "proto": [
-       44,
-       340,
-       98,
-       14
-      ],
-      "d": -15
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "invite code",
-      "figma": [
-       40,
-       423,
-       63,
-       10
-      ],
-      "proto": [
-       57,
-       375,
-       65,
-       12
-      ],
-      "d": 4,
-      "fv": 13,
-      "pv": 17,
-      "card": [
-       28,
-       415,
-       319,
-       50
-      ],
-      "pcard": [
-       44,
-       364,
-       202,
-       56
-      ]
-     },
-     {
-      "type": "가로 위치",
-      "label": "share with friends who trade crypto",
-      "figma": [
-       61,
-       489,
-       204,
-       16
-      ],
-      "proto": [
-       44,
-       438,
-       197,
-       14
-      ],
-      "d": -17
-     },
-     {
-      "type": "가로 위치",
-      "label": "they sign up for an exchange via your link",
-      "figma": [
-       61,
-       513,
-       282,
-       16
-      ],
-      "proto": [
-       44,
-       464,
-       244,
-       14
-      ],
-      "d": -17
-     },
-     {
-      "type": "가로 위치",
-      "label": "earn rewards when your friends claim their cashback",
-      "figma": [
-       61,
-       553,
-       299,
-       16
-      ],
-      "proto": [
-       44,
-       500,
-       289,
-       14
-      ],
-      "d": -17
-     },
-     {
-      "type": "가로 위치",
-      "label": "your rewards is updated daily",
-      "figma": [
-       61,
-       577,
-       282,
-       16
-      ],
-      "proto": [
-       44,
-       525,
-       173,
-       14
-      ],
-      "d": -17
-     },
      {
       "type": "안쪽 왼쪽 여백",
       "label": "invitation reward",
       "figma": [
        243,
-       685,
+       701,
        100,
        20
       ],
       "proto": [
        246,
-       622,
+       691,
        97,
        14
       ],
@@ -2840,27 +1526,57 @@
       "pv": 230,
       "card": [
        16,
-       633,
+       649,
        343,
        144
       ],
       "pcard": [
        16,
-       567,
+       636,
        343,
        164
       ]
      }
     ],
-    "pairs": 15,
-    "cards": 3,
+    "pairs": 16,
+    "cards": 4,
     "fw": 375,
     "pw": 375,
     "scope": false,
-    "excepted": []
+    "excepted": [
+     {
+      "type": "카드 높이",
+      "label": "reward details",
+      "figma": [
+       16,
+       649,
+       343,
+       144
+      ],
+      "proto": [
+       16,
+       636,
+       343,
+       164
+      ],
+      "d": 20,
+      "card": [
+       16,
+       649,
+       343,
+       144
+      ],
+      "pcard": [
+       16,
+       636,
+       343,
+       164
+      ],
+      "rule": "EX-BD06"
+     }
+    ]
    },
-   "scope_overlay": false,
-   "same_node": []
+   "scope_overlay": false
   },
   {
    "screen": "benefits.detail",
@@ -2892,7 +1608,7 @@
    ],
    "nF": 17,
    "nP": 18,
-   "matched": 15,
+   "matched": 16,
    "missing": [],
    "added": [
     {
@@ -2901,194 +1617,30 @@
     }
    ],
    "below_frame": 0,
-   "frame_cut": 1057,
+   "frame_cut": 1073,
    "unverifiable": 0,
-   "diff": [
+   "diff": [],
+   "excepted": [
     {
-     "figma": "TetherMax Invitaion Code",
-     "proto": "TetherMax Invitation Code",
-     "ratio": 0.97,
-     "kind": "text"
-    },
-    {
-     "figma": "Your rewards are updated daily",
-     "proto": "Your rewards is updated daily",
-     "ratio": 0.92,
-     "kind": "text"
+     "type": "diff",
+     "t": "Your rewards are updated daily ⇄ Your rewards is updated daily",
+     "rule": "EX-BD02"
     }
    ],
-   "excepted": [],
    "geom": {
     "issues": [
-     {
-      "type": "카드 폭",
-      "label": "invite code",
-      "figma": [
-       28,
-       415,
-       319,
-       50
-      ],
-      "proto": [
-       44,
-       364,
-       202,
-       56
-      ],
-      "d": -117,
-      "card": [
-       28,
-       415,
-       319,
-       50
-      ],
-      "pcard": [
-       44,
-       364,
-       202,
-       56
-      ]
-     },
-     {
-      "type": "카드 높이",
-      "label": "invite code",
-      "figma": [
-       28,
-       415,
-       319,
-       50
-      ],
-      "proto": [
-       44,
-       364,
-       202,
-       56
-      ],
-      "d": 6,
-      "card": [
-       28,
-       415,
-       319,
-       50
-      ],
-      "pcard": [
-       44,
-       364,
-       202,
-       56
-      ]
-     },
-     {
-      "type": "가로 위치",
-      "label": "invite your friends",
-      "figma": [
-       59,
-       385,
-       102,
-       16
-      ],
-      "proto": [
-       44,
-       340,
-       98,
-       14
-      ],
-      "d": -15
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "invite code",
-      "figma": [
-       40,
-       423,
-       63,
-       10
-      ],
-      "proto": [
-       57,
-       375,
-       65,
-       12
-      ],
-      "d": 4,
-      "fv": 13,
-      "pv": 17,
-      "card": [
-       28,
-       415,
-       319,
-       50
-      ],
-      "pcard": [
-       44,
-       364,
-       202,
-       56
-      ]
-     },
-     {
-      "type": "가로 위치",
-      "label": "share with friends who trade crypto",
-      "figma": [
-       61,
-       489,
-       204,
-       16
-      ],
-      "proto": [
-       44,
-       438,
-       197,
-       14
-      ],
-      "d": -17
-     },
-     {
-      "type": "가로 위치",
-      "label": "they sign up for an exchange via your link",
-      "figma": [
-       61,
-       513,
-       282,
-       16
-      ],
-      "proto": [
-       44,
-       464,
-       244,
-       14
-      ],
-      "d": -17
-     },
-     {
-      "type": "가로 위치",
-      "label": "earn rewards when your friends claim their cashback",
-      "figma": [
-       61,
-       553,
-       299,
-       16
-      ],
-      "proto": [
-       44,
-       500,
-       289,
-       14
-      ],
-      "d": -17
-     },
      {
       "type": "안쪽 왼쪽 여백",
       "label": "invitation reward",
       "figma": [
        243,
-       685,
+       701,
        100,
        20
       ],
       "proto": [
        246,
-       622,
+       691,
        97,
        14
       ],
@@ -3097,89 +1649,26 @@
       "pv": 230,
       "card": [
        16,
-       633,
+       649,
        343,
        164
       ],
       "pcard": [
        16,
-       567,
-       343,
-       164
-      ]
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "reward payout time",
-      "figma": [
-       32,
-       741,
-       114,
-       16
-      ],
-      "proto": [
-       32,
-       679,
-       86,
-       30
-      ],
-      "d": 11,
-      "fv": 116,
-      "pv": 127,
-      "card": [
-       16,
-       633,
-       343,
-       164
-      ],
-      "pcard": [
-       16,
-       567,
-       343,
-       164
-      ]
-     },
-     {
-      "type": "요소 간격",
-      "label": "issued to → reward payout time",
-      "figma": [
-       32,
-       741,
-       114,
-       16
-      ],
-      "proto": [
-       32,
-       679,
-       86,
-       30
-      ],
-      "d": 12,
-      "fv": 26,
-      "pv": 38,
-      "card": [
-       16,
-       633,
-       343,
-       164
-      ],
-      "pcard": [
-       16,
-       567,
+       636,
        343,
        164
       ]
      }
     ],
-    "pairs": 16,
-    "cards": 3,
+    "pairs": 17,
+    "cards": 4,
     "fw": 375,
     "pw": 375,
     "scope": false,
     "excepted": []
    },
-   "scope_overlay": false,
-   "same_node": []
+   "scope_overlay": false
   },
   {
    "screen": "benefits.detail",
@@ -3212,12 +1701,7 @@
    "nF": 17,
    "nP": 19,
    "matched": 14,
-   "missing": [
-    {
-     "t": "Rewards on friend’s cashback",
-     "kind": "text"
-    }
-   ],
+   "missing": [],
    "added": [
     {
      "t": "Copy Invite",
@@ -3231,221 +1715,38 @@
    "below_frame": 0,
    "frame_cut": 852,
    "unverifiable": 0,
-   "diff": [
+   "diff": [],
+   "excepted": [
     {
-     "figma": "Your rewards are updated daily",
-     "proto": "Your rewards is updated daily",
-     "ratio": 0.92,
-     "kind": "text"
+     "type": "missing",
+     "t": "Rewards on friend’s cashback",
+     "rule": "EX-BD05"
     },
     {
-     "figma": "Reward Type",
-     "proto": "Reward payout time",
-     "ratio": 0.62,
-     "kind": "text"
+     "type": "diff",
+     "t": "Your rewards are updated daily ⇄ Your rewards is updated daily",
+     "rule": "EX-BD02"
+    },
+    {
+     "type": "diff",
+     "t": "Reward Type ⇄ Reward payout time",
+     "rule": "EX-BD05"
     }
    ],
-   "excepted": [],
    "geom": {
     "issues": [
-     {
-      "type": "카드 폭",
-      "label": "invite code",
-      "figma": [
-       28,
-       415,
-       319,
-       50
-      ],
-      "proto": [
-       44,
-       364,
-       135,
-       58
-      ],
-      "d": -184,
-      "card": [
-       28,
-       415,
-       319,
-       50
-      ],
-      "pcard": [
-       44,
-       364,
-       135,
-       58
-      ]
-     },
-     {
-      "type": "카드 높이",
-      "label": "invite code",
-      "figma": [
-       28,
-       415,
-       319,
-       50
-      ],
-      "proto": [
-       44,
-       364,
-       135,
-       58
-      ],
-      "d": 8,
-      "card": [
-       28,
-       415,
-       319,
-       50
-      ],
-      "pcard": [
-       44,
-       364,
-       135,
-       58
-      ]
-     },
-     {
-      "type": "카드 높이",
-      "label": "reward details",
-      "figma": [
-       16,
-       633,
-       343,
-       144
-      ],
-      "proto": [
-       16,
-       569,
-       343,
-       164
-      ],
-      "d": 20,
-      "card": [
-       16,
-       633,
-       343,
-       144
-      ],
-      "pcard": [
-       16,
-       569,
-       343,
-       164
-      ]
-     },
-     {
-      "type": "가로 위치",
-      "label": "invite your friends",
-      "figma": [
-       59,
-       385,
-       102,
-       16
-      ],
-      "proto": [
-       44,
-       340,
-       98,
-       14
-      ],
-      "d": -15
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "invite code",
-      "figma": [
-       40,
-       423,
-       63,
-       10
-      ],
-      "proto": [
-       57,
-       376,
-       65,
-       12
-      ],
-      "d": 5,
-      "fv": 13,
-      "pv": 18,
-      "card": [
-       28,
-       415,
-       319,
-       50
-      ],
-      "pcard": [
-       44,
-       364,
-       135,
-       58
-      ]
-     },
-     {
-      "type": "가로 위치",
-      "label": "share with friends who trade crypto",
-      "figma": [
-       61,
-       489,
-       204,
-       16
-      ],
-      "proto": [
-       44,
-       440,
-       197,
-       14
-      ],
-      "d": -17
-     },
-     {
-      "type": "가로 위치",
-      "label": "they sign up for an exchange via your link",
-      "figma": [
-       61,
-       513,
-       282,
-       16
-      ],
-      "proto": [
-       44,
-       466,
-       244,
-       14
-      ],
-      "d": -17
-     },
-     {
-      "type": "가로 위치",
-      "label": "earn rewards when your friends claim their cashback",
-      "figma": [
-       61,
-       553,
-       299,
-       16
-      ],
-      "proto": [
-       44,
-       502,
-       289,
-       14
-      ],
-      "d": -17
-     },
      {
       "type": "안쪽 왼쪽 여백",
       "label": "invitation reward",
       "figma": [
        243,
-       685,
+       701,
        100,
        20
       ],
       "proto": [
        246,
-       624,
+       691,
        97,
        14
       ],
@@ -3454,44 +1755,57 @@
       "pv": 230,
       "card": [
        16,
-       633,
+       649,
        343,
        144
       ],
       "pcard": [
        16,
-       569,
+       636,
        343,
        164
       ]
-     },
-     {
-      "type": "가로 위치",
-      "label": "invitation code issued",
-      "figma": [
-       32,
-       701,
-       311,
-       23
-      ],
-      "proto": [
-       40,
-       931,
-       129,
-       15
-      ],
-      "d": 8
      }
     ],
-    "pairs": 15,
+    "pairs": 14,
     "cards": 3,
     "fw": 375,
     "pw": 375,
     "scope": false,
-    "excepted": []
+    "excepted": [
+     {
+      "type": "카드 높이",
+      "label": "reward details",
+      "figma": [
+       16,
+       649,
+       343,
+       144
+      ],
+      "proto": [
+       16,
+       636,
+       343,
+       164
+      ],
+      "d": 20,
+      "card": [
+       16,
+       649,
+       343,
+       144
+      ],
+      "pcard": [
+       16,
+       636,
+       343,
+       164
+      ],
+      "rule": "EX-BD07"
+     }
+    ]
    },
-   "scope_overlay": false,
-   "same_node": []
+   "scope_overlay": false
   },
   {
    "screen": "benefits.detail",
@@ -3534,66 +1848,6 @@
    "geom": {
     "issues": [
      {
-      "type": "카드 높이",
-      "label": "invite code",
-      "figma": [
-       560,
-       488,
-       319,
-       50
-      ],
-      "proto": [
-       589,
-       444,
-       318,
-       58
-      ],
-      "d": 8,
-      "card": [
-       560,
-       488,
-       319,
-       50
-      ],
-      "pcard": [
-       589,
-       444,
-       318,
-       58
-      ]
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "invite code",
-      "figma": [
-       572,
-       496,
-       63,
-       10
-      ],
-      "proto": [
-       602,
-       456,
-       65,
-       12
-      ],
-      "d": 5,
-      "fv": 13,
-      "pv": 18,
-      "card": [
-       560,
-       488,
-       319,
-       50
-      ],
-      "pcard": [
-       589,
-       444,
-       318,
-       58
-      ]
-     },
-     {
       "type": "안쪽 왼쪽 여백",
       "label": "invitation reward",
       "figma": [
@@ -3604,7 +1858,7 @@
       ],
       "proto": [
        1071,
-       704,
+       755,
        97,
        14
       ],
@@ -3619,7 +1873,7 @@
       ],
       "pcard": [
        256,
-       649,
+       700,
        928,
        144
       ]
@@ -3635,7 +1889,7 @@
       ],
       "proto": [
        1059,
-       732,
+       783,
        109,
        14
       ],
@@ -3650,7 +1904,7 @@
       ],
       "pcard": [
        256,
-       649,
+       700,
        928,
        144
       ]
@@ -3710,186 +1964,28 @@
    "below_frame": 0,
    "frame_cut": null,
    "unverifiable": 0,
-   "diff": [
+   "diff": [],
+   "excepted": [
     {
-     "figma": "Your rewards are updated daily",
-     "proto": "Your rewards is updated daily",
-     "ratio": 0.92,
-     "kind": "text"
+     "type": "diff",
+     "t": "Your rewards are updated daily ⇄ Your rewards is updated daily",
+     "rule": "EX-BD02"
     }
    ],
-   "excepted": [],
    "geom": {
     "issues": [
-     {
-      "type": "카드 폭",
-      "label": "invite code",
-      "figma": [
-       28,
-       415,
-       319,
-       50
-      ],
-      "proto": [
-       44,
-       364,
-       135,
-       58
-      ],
-      "d": -184,
-      "card": [
-       28,
-       415,
-       319,
-       50
-      ],
-      "pcard": [
-       44,
-       364,
-       135,
-       58
-      ]
-     },
-     {
-      "type": "카드 높이",
-      "label": "invite code",
-      "figma": [
-       28,
-       415,
-       319,
-       50
-      ],
-      "proto": [
-       44,
-       364,
-       135,
-       58
-      ],
-      "d": 8,
-      "card": [
-       28,
-       415,
-       319,
-       50
-      ],
-      "pcard": [
-       44,
-       364,
-       135,
-       58
-      ]
-     },
-     {
-      "type": "가로 위치",
-      "label": "invite your friends",
-      "figma": [
-       59,
-       385,
-       102,
-       16
-      ],
-      "proto": [
-       44,
-       340,
-       98,
-       14
-      ],
-      "d": -15
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "invite code",
-      "figma": [
-       40,
-       423,
-       63,
-       10
-      ],
-      "proto": [
-       57,
-       376,
-       65,
-       12
-      ],
-      "d": 5,
-      "fv": 13,
-      "pv": 18,
-      "card": [
-       28,
-       415,
-       319,
-       50
-      ],
-      "pcard": [
-       44,
-       364,
-       135,
-       58
-      ]
-     },
-     {
-      "type": "가로 위치",
-      "label": "share with friends who trade crypto",
-      "figma": [
-       61,
-       489,
-       204,
-       16
-      ],
-      "proto": [
-       44,
-       440,
-       197,
-       14
-      ],
-      "d": -17
-     },
-     {
-      "type": "가로 위치",
-      "label": "they sign up for an exchange via your link",
-      "figma": [
-       61,
-       513,
-       282,
-       16
-      ],
-      "proto": [
-       44,
-       466,
-       244,
-       14
-      ],
-      "d": -17
-     },
-     {
-      "type": "가로 위치",
-      "label": "earn rewards when your friends claim their cashback",
-      "figma": [
-       61,
-       553,
-       299,
-       16
-      ],
-      "proto": [
-       44,
-       502,
-       289,
-       14
-      ],
-      "d": -17
-     },
      {
       "type": "안쪽 왼쪽 여백",
       "label": "invitation reward",
       "figma": [
        243,
-       685,
+       701,
        100,
        20
       ],
       "proto": [
        246,
-       624,
+       691,
        97,
        14
       ],
@@ -3898,89 +1994,26 @@
       "pv": 230,
       "card": [
        16,
-       633,
+       649,
        343,
        164
       ],
       "pcard": [
        16,
-       569,
-       343,
-       164
-      ]
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "reward payout time",
-      "figma": [
-       32,
-       741,
-       114,
-       16
-      ],
-      "proto": [
-       32,
-       681,
-       86,
-       30
-      ],
-      "d": 11,
-      "fv": 116,
-      "pv": 127,
-      "card": [
-       16,
-       633,
-       343,
-       164
-      ],
-      "pcard": [
-       16,
-       569,
-       343,
-       164
-      ]
-     },
-     {
-      "type": "요소 간격",
-      "label": "issued to → reward payout time",
-      "figma": [
-       32,
-       741,
-       114,
-       16
-      ],
-      "proto": [
-       32,
-       681,
-       86,
-       30
-      ],
-      "d": 12,
-      "fv": 26,
-      "pv": 38,
-      "card": [
-       16,
-       633,
-       343,
-       164
-      ],
-      "pcard": [
-       16,
-       569,
+       636,
        343,
        164
       ]
      }
     ],
     "pairs": 17,
-    "cards": 3,
+    "cards": 4,
     "fw": 375,
     "pw": 375,
     "scope": false,
     "excepted": []
    },
-   "scope_overlay": false,
-   "same_node": []
+   "scope_overlay": false
   },
   {
    "screen": "benefits.detail",
@@ -4028,66 +2061,6 @@
    "geom": {
     "issues": [
      {
-      "type": "카드 높이",
-      "label": "invite code",
-      "figma": [
-       560,
-       488,
-       319,
-       50
-      ],
-      "proto": [
-       589,
-       444,
-       318,
-       58
-      ],
-      "d": 8,
-      "card": [
-       560,
-       488,
-       319,
-       50
-      ],
-      "pcard": [
-       589,
-       444,
-       318,
-       58
-      ]
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "invite code",
-      "figma": [
-       572,
-       496,
-       63,
-       10
-      ],
-      "proto": [
-       602,
-       456,
-       65,
-       12
-      ],
-      "d": 5,
-      "fv": 13,
-      "pv": 18,
-      "card": [
-       560,
-       488,
-       319,
-       50
-      ],
-      "pcard": [
-       589,
-       444,
-       318,
-       58
-      ]
-     },
-     {
       "type": "안쪽 왼쪽 여백",
       "label": "invitation reward",
       "figma": [
@@ -4098,7 +2071,7 @@
       ],
       "proto": [
        1071,
-       704,
+       755,
        97,
        14
       ],
@@ -4113,7 +2086,7 @@
       ],
       "pcard": [
        256,
-       649,
+       700,
        928,
        144
       ]
@@ -4129,7 +2102,7 @@
       ],
       "proto": [
        1059,
-       732,
+       783,
        109,
        14
       ],
@@ -4144,7 +2117,7 @@
       ],
       "pcard": [
        256,
-       649,
+       700,
        928,
        144
       ]
@@ -5589,7 +3562,13 @@
    "diff": [],
    "excepted": [],
    "geom": {
-    "issues": [
+    "issues": [],
+    "pairs": 10,
+    "cards": 2,
+    "fw": 375,
+    "pw": 375,
+    "scope": false,
+    "excepted": [
      {
       "type": "카드 높이",
       "label": "reward details",
@@ -5603,9 +3582,9 @@
        16,
        386,
        343,
-       172
+       169
       ],
-      "d": 31,
+      "d": 28,
       "card": [
        16,
        428,
@@ -5616,111 +3595,14 @@
        16,
        386,
        343,
-       172
-      ]
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "event reward",
-      "figma": [
-       265,
-       505,
-       78,
-       20
+       169
       ],
-      "proto": [
-       267,
-       469,
-       76,
-       14
-      ],
-      "d": 3,
-      "fv": 87,
-      "pv": 90,
-      "card": [
-       16,
-       428,
-       343,
-       141
-      ],
-      "pcard": [
-       16,
-       386,
-       343,
-       172
-      ]
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "my coupon",
-      "figma": [
-       278,
-       533,
-       65,
-       20
-      ],
-      "proto": [
-       280,
-       497,
-       63,
-       14
-      ],
-      "d": 3,
-      "fv": 115,
-      "pv": 118,
-      "card": [
-       16,
-       428,
-       343,
-       141
-      ],
-      "pcard": [
-       16,
-       386,
-       343,
-       172
-      ]
-     },
-     {
-      "type": "요소 간격",
-      "label": "reward amount → event reward",
-      "figma": [
-       265,
-       505,
-       78,
-       20
-      ],
-      "proto": [
-       267,
-       469,
-       76,
-       14
-      ],
-      "d": 3,
-      "fv": 26,
-      "pv": 29,
-      "card": [
-       16,
-       428,
-       343,
-       141
-      ],
-      "pcard": [
-       16,
-       386,
-       343,
-       172
-      ]
+      "rule": "EX-BD08"
      }
-    ],
-    "pairs": 10,
-    "cards": 2,
-    "fw": 375,
-    "pw": 375,
-    "scope": false,
-    "excepted": []
+    ]
    },
-   "scope_overlay": false
+   "scope_overlay": false,
+   "same_node": []
   },
   {
    "screen": "benefits.detail",
@@ -6388,7 +4270,7 @@
    "state": "monthly-prize",
    "label": "MONTHLY CASHBACK · 회원 · 지난달 입상 안내 모달",
    "missing_vp": "mo",
-   "has": "29547:142928",
+   "has": "29547:142934",
    "group": "rewards"
   },
   {
@@ -6396,7 +4278,7 @@
    "state": "monthly-prizewallet",
    "label": "MONTHLY CASHBACK · 회원 · 지난달 입상 안내 모달 (DEX 지갑 입상)",
    "missing_vp": "mo",
-   "has": "29547:143052",
+   "has": "29547:143058",
    "group": "rewards"
   },
   {
@@ -6451,96 +4333,51 @@
  "geom_top": [
   {
    "i": 1,
-   "node": "29547:142928",
+   "node": "29547:139920",
    "screen": "benefits.detail",
-   "state": "monthly-prize",
+   "state": "invite-guest",
    "vp": "pc",
    "type": "안쪽 왼쪽 여백",
-   "label": "#nd place",
+   "label": "invitation reward",
    "crop": [
-    510,
-    296,
-    480,
-    458
+    256,
+    714,
+    928,
+    144
    ]
   },
   {
    "i": 2,
-   "node": "29547:143052",
+   "node": "29547:139506",
    "screen": "benefits.detail",
-   "state": "monthly-prizewallet",
+   "state": "invite-code",
    "vp": "pc",
    "type": "안쪽 왼쪽 여백",
-   "label": "#nd place",
+   "label": "invitation reward",
    "crop": [
-    510,
-    296,
-    480,
-    458
+    256,
+    714,
+    928,
+    144
    ]
   },
   {
    "i": 3,
-   "node": "29547:141073",
+   "node": "29547:140364",
    "screen": "benefits.detail",
-   "state": "invite-guest",
-   "vp": "mo",
+   "state": "invite-codecopied",
+   "vp": "pc",
    "type": "안쪽 왼쪽 여백",
    "label": "invitation reward",
    "crop": [
-    16,
-    633,
-    343,
+    256,
+    714,
+    928,
     144
    ]
   },
   {
    "i": 4,
-   "node": "29547:141938",
-   "screen": "benefits.detail",
-   "state": "invite-issued",
-   "vp": "mo",
-   "type": "안쪽 왼쪽 여백",
-   "label": "invitation reward",
-   "crop": [
-    16,
-    633,
-    343,
-    144
-   ]
-  },
-  {
-   "i": 5,
-   "node": "29547:140694",
-   "screen": "benefits.detail",
-   "state": "invite-code",
-   "vp": "mo",
-   "type": "요소 간격",
-   "label": "issued to → reward payout time",
-   "crop": [
-    16,
-    633,
-    343,
-    164
-   ]
-  },
-  {
-   "i": 6,
-   "node": "29547:141496",
-   "screen": "benefits.detail",
-   "state": "invite-nocode",
-   "vp": "mo",
-   "type": "요소 간격",
-   "label": "issued to → reward payout time",
-   "crop": [
-    16,
-    633,
-    343,
-    164
-   ]
-  },
-  {
-   "i": 7,
    "node": "29547:136613",
    "screen": "benefits.detail",
    "state": "monthly-guest",
@@ -6555,7 +4392,7 @@
    ]
   },
   {
-   "i": 8,
+   "i": 5,
    "node": "29547:137012",
    "screen": "benefits.detail",
    "state": "monthly-noacct",
@@ -6570,37 +4407,7 @@
    ]
   },
   {
-   "i": 9,
-   "node": "29547:137713",
-   "screen": "benefits.detail",
-   "state": "monthly-guest",
-   "vp": "mo",
-   "type": "카드 높이",
-   "label": "no ranking available",
-   "crop": [
-    16,
-    706,
-    343,
-    72
-   ]
-  },
-  {
-   "i": 10,
-   "node": "29547:138089",
-   "screen": "benefits.detail",
-   "state": "monthly-noacct",
-   "vp": "mo",
-   "type": "카드 높이",
-   "label": "no ranking available",
-   "crop": [
-    16,
-    706,
-    343,
-    72
-   ]
-  },
-  {
-   "i": 11,
+   "i": 6,
    "node": "29547:137411",
    "screen": "benefits.detail",
    "state": "monthly-unranked",
@@ -6615,18 +4422,63 @@
    ]
   },
   {
-   "i": 12,
-   "node": "29547:139027",
+   "i": 7,
+   "node": "29547:141073",
    "screen": "benefits.detail",
-   "state": "first-noacct",
+   "state": "invite-guest",
    "vp": "mo",
-   "type": "요소 간격",
-   "label": "reward amount → event reward",
+   "type": "안쪽 왼쪽 여백",
+   "label": "invitation reward",
    "crop": [
     16,
-    428,
+    649,
     343,
-    141
+    144
+   ]
+  },
+  {
+   "i": 8,
+   "node": "29547:141496",
+   "screen": "benefits.detail",
+   "state": "invite-nocode",
+   "vp": "mo",
+   "type": "안쪽 왼쪽 여백",
+   "label": "invitation reward",
+   "crop": [
+    16,
+    649,
+    343,
+    164
+   ]
+  },
+  {
+   "i": 9,
+   "node": "29547:141938",
+   "screen": "benefits.detail",
+   "state": "invite-issued",
+   "vp": "mo",
+   "type": "안쪽 왼쪽 여백",
+   "label": "invitation reward",
+   "crop": [
+    16,
+    649,
+    343,
+    144
+   ]
+  },
+  {
+   "i": 10,
+   "node": "29547:140694",
+   "screen": "benefits.detail",
+   "state": "invite-code",
+   "vp": "mo",
+   "type": "안쪽 왼쪽 여백",
+   "label": "invitation reward",
+   "crop": [
+    16,
+    649,
+    343,
+    164
    ]
   }
  ]

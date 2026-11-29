@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T10:53",
+ "generated": "2026-11-29T11:52",
  "html": "C:\\Users\\oem\\Desktop\\tethermax_project\\DEX\\_프로토타입_전체\\_latest.html",
  "results": [
   {
@@ -1430,7 +1430,7 @@
    "geom": {
     "issues": [],
     "pairs": 20,
-    "cards": 9,
+    "cards": 10,
     "fw": 1440,
     "pw": 1440,
     "scope": false,
@@ -2495,7 +2495,7 @@
    "auth": "s4",
    "render_err": null,
    "opaque": {},
-   "generic": 0,
+   "generic": 1,
    "replaced": 0,
    "allow_added": [
     "badge",
@@ -2505,11 +2505,16 @@
     "tab",
     "text"
    ],
-   "nF": 18,
+   "nF": 17,
    "nP": 26,
-   "matched": 17,
+   "matched": 16,
    "missing": [],
-   "added": [],
+   "added": [
+    {
+     "t": "Invite code copied",
+     "kind": "text"
+    }
+   ],
    "below_frame": 0,
    "frame_cut": 940,
    "unverifiable": 0,
@@ -5468,7 +5473,7 @@
    "auth": "s4",
    "render_err": null,
    "opaque": {},
-   "generic": 0,
+   "generic": 1,
    "replaced": 0,
    "allow_added": [
     "badge",
@@ -5478,14 +5483,18 @@
     "tab",
     "text"
    ],
-   "nF": 13,
+   "nF": 12,
    "nP": 42,
-   "matched": 13,
+   "matched": 12,
    "missing": [],
    "added": [
     {
      "t": "Coupons 7",
      "kind": "tab"
+    },
+    {
+     "t": "CASHBACK PREVIEW",
+     "kind": "text"
     },
     {
      "t": "To use a coupon, you must link at least one account (UID or wallet).",
@@ -5522,7 +5531,7 @@
    "auth": "s4",
    "render_err": null,
    "opaque": {},
-   "generic": 0,
+   "generic": 1,
    "replaced": 0,
    "allow_added": [
     "badge",
@@ -5532,14 +5541,18 @@
     "tab",
     "text"
    ],
-   "nF": 13,
+   "nF": 12,
    "nP": 13,
-   "matched": 13,
+   "matched": 12,
    "missing": [],
    "added": [
     {
      "t": "Coupons 7",
      "kind": "tab"
+    },
+    {
+     "t": "CASHBACK PREVIEW",
+     "kind": "text"
     }
    ],
    "below_frame": 0,
@@ -7467,7 +7480,7 @@
    "auth": "s4",
    "render_err": null,
    "opaque": {},
-   "generic": 15,
+   "generic": 16,
    "replaced": 0,
    "allow_added": [
     "badge",
@@ -7477,9 +7490,9 @@
     "tab",
     "text"
    ],
-   "nF": 39,
+   "nF": 38,
    "nP": 41,
-   "matched": 38,
+   "matched": 37,
    "missing": [
     {
      "t": "Bind your exchange UID",
@@ -7490,6 +7503,10 @@
     {
      "t": "Ongoing 10",
      "kind": "tab"
+    },
+    {
+     "t": "CASHBACK PREVIEW",
+     "kind": "text"
     },
     {
      "t": "Link a CEX UID to Get Cashback",
@@ -7838,7 +7855,7 @@
    "auth": "guest",
    "render_err": null,
    "opaque": {},
-   "generic": 5,
+   "generic": 6,
    "replaced": 0,
    "allow_added": [
     "badge",
@@ -7848,14 +7865,18 @@
     "tab",
     "text"
    ],
-   "nF": 36,
+   "nF": 35,
    "nP": 38,
-   "matched": 36,
+   "matched": 35,
    "missing": [],
    "added": [
     {
      "t": "Ongoing 10",
      "kind": "tab"
+    },
+    {
+     "t": "CASHBACK PREVIEW",
+     "kind": "text"
     }
    ],
    "below_frame": 0,
@@ -8872,7 +8893,8 @@
     "scope": false,
     "excepted": []
    },
-   "scope_overlay": false
+   "scope_overlay": false,
+   "same_node": []
   },
   {
    "screen": "tp.main",
@@ -9105,9 +9127,9 @@
    "state": "monthly-guest",
    "label": "MONTHLY CASHBACK · 게스트",
    "vp": "pc",
-   "node": "9814:197465",
-   "src": "색인",
-   "node_name": "Web",
+   "node": "29547:136613",
+   "src": "정밀",
+   "node_name": "Web (원본 9814:197465)",
    "found": true,
    "fig_hidden": false,
    "full": true,
@@ -9115,23 +9137,74 @@
    "lang": "en",
    "auth": "guest",
    "render_err": null,
-   "opaque": {
-    "content": 1
-   },
-   "generic": 0,
+   "opaque": {},
+   "generic": 17,
    "replaced": 0,
-   "allow_added": [],
-   "nF": 0,
+   "allow_added": [
+    "badge",
+    "button",
+    "chip",
+    "input",
+    "tab",
+    "text"
+   ],
+   "nF": 19,
    "nP": 24,
-   "matched": 0,
+   "matched": 18,
    "missing": [],
    "added": [],
    "below_frame": 0,
-   "frame_cut": 1864.0,
-   "unverifiable": 24,
+   "frame_cut": null,
+   "unverifiable": 0,
    "diff": [],
-   "excepted": [],
-   "geom": null,
+   "excepted": [
+    {
+     "type": "diff",
+     "t": "Top traders each month earn exclusive rewards based on trading activity. ⇄ Top traders each month earn exclusive rewards based on cashback earned.",
+     "rule": "EX-BD01"
+    }
+   ],
+   "geom": {
+    "issues": [
+     {
+      "type": "안쪽 왼쪽 여백",
+      "label": "% account",
+      "figma": [
+       1056,
+       1074,
+       112,
+       20
+      ],
+      "proto": [
+       1059,
+       1057,
+       109,
+       14
+      ],
+      "d": 3,
+      "fv": 800,
+      "pv": 803,
+      "card": [
+       256,
+       994,
+       928,
+       144
+      ],
+      "pcard": [
+       256,
+       974,
+       928,
+       144
+      ]
+     }
+    ],
+    "pairs": 18,
+    "cards": 3,
+    "fw": 1440,
+    "pw": 1440,
+    "scope": false,
+    "excepted": []
+   },
    "scope_overlay": false
   },
   {
@@ -9141,9 +9214,9 @@
    "state": "monthly-guest",
    "label": "MONTHLY CASHBACK · 게스트",
    "vp": "mo",
-   "node": "9622:114576",
-   "src": "색인",
-   "node_name": "mWeb/allPartnerExchange",
+   "node": "29547:137713",
+   "src": "정밀",
+   "node_name": "mWeb/allPartnerExchange (원본 9622:114576)",
    "found": true,
    "fig_hidden": false,
    "full": true,
@@ -9151,23 +9224,47 @@
    "lang": "en",
    "auth": "guest",
    "render_err": null,
-   "opaque": {
-    "content": 1
-   },
-   "generic": 0,
+   "opaque": {},
+   "generic": 13,
    "replaced": 0,
-   "allow_added": [],
-   "nF": 0,
-   "nP": 24,
-   "matched": 0,
+   "allow_added": [
+    "badge",
+    "button",
+    "chip",
+    "input",
+    "tab",
+    "text"
+   ],
+   "nF": 17,
+   "nP": 18,
+   "matched": 16,
    "missing": [],
-   "added": [],
+   "added": [
+    {
+     "t": "Sign Up to Get Started",
+     "kind": "button"
+    }
+   ],
    "below_frame": 0,
-   "frame_cut": 1772.0,
-   "unverifiable": 24,
+   "frame_cut": null,
+   "unverifiable": 0,
    "diff": [],
-   "excepted": [],
-   "geom": null,
+   "excepted": [
+    {
+     "type": "diff",
+     "t": "Top traders each month earn exclusive rewards based on trading activity. ⇄ Top traders each month earn exclusive rewards based on cashback earned.",
+     "rule": "EX-BD01"
+    }
+   ],
+   "geom": {
+    "issues": [],
+    "pairs": 17,
+    "cards": 3,
+    "fw": 375,
+    "pw": 375,
+    "scope": false,
+    "excepted": []
+   },
    "scope_overlay": false
   },
   {
@@ -9177,9 +9274,9 @@
    "state": "monthly-noacct",
    "label": "MONTHLY CASHBACK · 회원 연동 계정 없음",
    "vp": "pc",
-   "node": "10976:50393",
-   "src": "색인",
-   "node_name": "Web",
+   "node": "29547:137012",
+   "src": "정밀",
+   "node_name": "Web (원본 10976:50393)",
    "found": true,
    "fig_hidden": false,
    "full": true,
@@ -9187,23 +9284,74 @@
    "lang": "en",
    "auth": "s4",
    "render_err": null,
-   "opaque": {
-    "content": 1
-   },
-   "generic": 0,
+   "opaque": {},
+   "generic": 15,
    "replaced": 0,
-   "allow_added": [],
-   "nF": 0,
+   "allow_added": [
+    "badge",
+    "button",
+    "chip",
+    "input",
+    "tab",
+    "text"
+   ],
+   "nF": 19,
    "nP": 24,
-   "matched": 0,
+   "matched": 18,
    "missing": [],
    "added": [],
    "below_frame": 0,
-   "frame_cut": 1851.0,
-   "unverifiable": 24,
+   "frame_cut": null,
+   "unverifiable": 0,
    "diff": [],
-   "excepted": [],
-   "geom": null,
+   "excepted": [
+    {
+     "type": "diff",
+     "t": "Top traders each month earn exclusive rewards based on trading activity. ⇄ Top traders each month earn exclusive rewards based on cashback earned.",
+     "rule": "EX-BD01"
+    }
+   ],
+   "geom": {
+    "issues": [
+     {
+      "type": "안쪽 왼쪽 여백",
+      "label": "% account",
+      "figma": [
+       1056,
+       1074,
+       112,
+       20
+      ],
+      "proto": [
+       1059,
+       1057,
+       109,
+       14
+      ],
+      "d": 3,
+      "fv": 800,
+      "pv": 803,
+      "card": [
+       256,
+       994,
+       928,
+       144
+      ],
+      "pcard": [
+       256,
+       974,
+       928,
+       144
+      ]
+     }
+    ],
+    "pairs": 18,
+    "cards": 3,
+    "fw": 1440,
+    "pw": 1440,
+    "scope": false,
+    "excepted": []
+   },
    "scope_overlay": false
   },
   {
@@ -9213,9 +9361,9 @@
    "state": "monthly-noacct",
    "label": "MONTHLY CASHBACK · 회원 연동 계정 없음",
    "vp": "mo",
-   "node": "11731:355965",
-   "src": "색인",
-   "node_name": "mWeb/allPartnerExchange",
+   "node": "29547:138089",
+   "src": "정밀",
+   "node_name": "mWeb/allPartnerExchange (원본 11731:355965)",
    "found": true,
    "fig_hidden": false,
    "full": true,
@@ -9223,23 +9371,47 @@
    "lang": "en",
    "auth": "s4",
    "render_err": null,
-   "opaque": {
-    "content": 1
-   },
-   "generic": 0,
+   "opaque": {},
+   "generic": 13,
    "replaced": 0,
-   "allow_added": [],
-   "nF": 0,
-   "nP": 24,
-   "matched": 0,
+   "allow_added": [
+    "badge",
+    "button",
+    "chip",
+    "input",
+    "tab",
+    "text"
+   ],
+   "nF": 17,
+   "nP": 18,
+   "matched": 16,
    "missing": [],
-   "added": [],
+   "added": [
+    {
+     "t": "Link Account",
+     "kind": "button"
+    }
+   ],
    "below_frame": 0,
-   "frame_cut": 1772.0,
-   "unverifiable": 24,
+   "frame_cut": null,
+   "unverifiable": 0,
    "diff": [],
-   "excepted": [],
-   "geom": null,
+   "excepted": [
+    {
+     "type": "diff",
+     "t": "Top traders each month earn exclusive rewards based on trading activity. ⇄ Top traders each month earn exclusive rewards based on cashback earned.",
+     "rule": "EX-BD01"
+    }
+   ],
+   "geom": {
+    "issues": [],
+    "pairs": 17,
+    "cards": 3,
+    "fw": 375,
+    "pw": 375,
+    "scope": false,
+    "excepted": []
+   },
    "scope_overlay": false
   },
   {
@@ -9249,9 +9421,9 @@
    "state": "monthly-unranked",
    "label": "MONTHLY CASHBACK · 회원 · 연동 · 순위 밖(–)",
    "vp": "pc",
-   "node": "10976:50392",
-   "src": "색인",
-   "node_name": "Web",
+   "node": "29547:137411",
+   "src": "정밀",
+   "node_name": "Web (원본 10976:50392)",
    "found": true,
    "fig_hidden": false,
    "full": true,
@@ -9259,23 +9431,118 @@
    "lang": "en",
    "auth": "s4",
    "render_err": null,
-   "opaque": {
-    "content": 1
-   },
-   "generic": 0,
+   "opaque": {},
+   "generic": 15,
    "replaced": 0,
-   "allow_added": [],
-   "nF": 0,
+   "allow_added": [
+    "badge",
+    "button",
+    "chip",
+    "input",
+    "tab",
+    "text"
+   ],
+   "nF": 18,
    "nP": 26,
-   "matched": 0,
+   "matched": 17,
    "missing": [],
-   "added": [],
+   "added": [
+    {
+     "t": "Wallet 0x7a3f…51e9",
+     "kind": "text"
+    },
+    {
+     "t": "Cashback under 0.01 USDT isn’t included in the rankings.",
+     "kind": "text"
+    },
+    {
+     "t": "Ranking rewards can’t be claimed on their own. They’re matched 1:1 with the same account’s cashback.",
+     "kind": "text"
+    }
+   ],
    "below_frame": 0,
-   "frame_cut": 1709.0,
-   "unverifiable": 26,
+   "frame_cut": null,
+   "unverifiable": 0,
    "diff": [],
-   "excepted": [],
-   "geom": null,
+   "excepted": [
+    {
+     "type": "diff",
+     "t": "Top traders each month earn exclusive rewards based on trading activity. ⇄ Top traders each month earn exclusive rewards based on cashback earned.",
+     "rule": "EX-BD01"
+    }
+   ],
+   "geom": {
+    "issues": [
+     {
+      "type": "안쪽 왼쪽 여백",
+      "label": "% account",
+      "figma": [
+       1056,
+       924,
+       112,
+       20
+      ],
+      "proto": [
+       1059,
+       1041,
+       109,
+       14
+      ],
+      "d": 3,
+      "fv": 800,
+      "pv": 803,
+      "card": [
+       256,
+       844,
+       928,
+       144
+      ],
+      "pcard": [
+       256,
+       958,
+       928,
+       144
+      ]
+     }
+    ],
+    "pairs": 16,
+    "cards": 3,
+    "fw": 1440,
+    "pw": 1440,
+    "scope": false,
+    "excepted": [
+     {
+      "type": "카드 높이",
+      "label": "your § cashback ranking",
+      "figma": [
+       256,
+       704,
+       928,
+       116
+      ],
+      "proto": [
+       256,
+       684,
+       928,
+       250
+      ],
+      "d": 134,
+      "card": [
+       256,
+       704,
+       928,
+       116
+      ],
+      "pcard": [
+       256,
+       684,
+       928,
+       250
+      ],
+      "rule": "EX-BD09"
+     }
+    ]
+   },
    "scope_overlay": false
   },
   {
@@ -9302,13 +9569,13 @@
    "replaced": 0,
    "allow_added": [],
    "nF": 0,
-   "nP": 26,
+   "nP": 20,
    "matched": 0,
    "missing": [],
    "added": [],
    "below_frame": 0,
    "frame_cut": 1169.0,
-   "unverifiable": 26,
+   "unverifiable": 20,
    "diff": [],
    "excepted": [],
    "geom": null,
@@ -9378,13 +9645,13 @@
    "replaced": 0,
    "allow_added": [],
    "nF": 4,
-   "nP": 30,
+   "nP": 24,
    "matched": 4,
    "missing": [],
    "added": [],
    "below_frame": 0,
    "frame_cut": null,
-   "unverifiable": 26,
+   "unverifiable": 20,
    "diff": [],
    "excepted": [],
    "geom": null,
@@ -9397,34 +9664,96 @@
    "state": "monthly-prize",
    "label": "MONTHLY CASHBACK · 회원 · 지난달 입상 안내 모달",
    "vp": "pc",
-   "node": "28972:60379",
-   "src": "색인",
-   "node_name": "Frame 1984078632",
+   "node": "29547:142934",
+   "src": "정밀",
+   "node_name": "<Paper>",
    "found": true,
    "fig_hidden": false,
-   "full": true,
-   "scoped": false,
+   "full": false,
+   "scoped": true,
    "lang": "en",
    "auth": "s4",
    "render_err": null,
-   "opaque": {
-    "content": 4
-   },
-   "generic": 9,
+   "opaque": {},
+   "generic": 0,
    "replaced": 0,
-   "allow_added": [],
+   "allow_added": [
+    "badge",
+    "button",
+    "chip",
+    "input",
+    "tab",
+    "text"
+   ],
+   "nF": 6,
+   "nP": 6,
+   "matched": 6,
+   "missing": [],
+   "added": [],
+   "below_frame": 0,
+   "frame_cut": null,
+   "unverifiable": 0,
+   "diff": [],
+   "excepted": [],
+   "geom": {
+    "issues": [],
+    "pairs": 6,
+    "cards": 1,
+    "fw": 480,
+    "pw": 1440,
+    "scope": true,
+    "excepted": []
+   },
+   "scope_overlay": true
+  },
+  {
+   "screen": "benefits.detail",
+   "group": "rewards",
+   "title": "혜택 상세",
+   "state": "monthly-prizewallet",
+   "label": "MONTHLY CASHBACK · 회원 · 지난달 입상 안내 모달 (DEX 지갑 입상)",
+   "vp": "pc",
+   "node": "29547:143058",
+   "src": "정밀",
+   "node_name": "<Paper>",
+   "found": true,
+   "fig_hidden": false,
+   "full": false,
+   "scoped": true,
+   "lang": "en",
+   "auth": "s4",
+   "render_err": null,
+   "opaque": {},
+   "generic": 0,
+   "replaced": 0,
+   "allow_added": [
+    "badge",
+    "button",
+    "chip",
+    "input",
+    "tab",
+    "text"
+   ],
    "nF": 7,
-   "nP": 36,
+   "nP": 7,
    "matched": 7,
    "missing": [],
    "added": [],
    "below_frame": 0,
-   "frame_cut": 794.0,
-   "unverifiable": 30,
+   "frame_cut": null,
+   "unverifiable": 0,
    "diff": [],
    "excepted": [],
-   "geom": null,
-   "scope_overlay": false
+   "geom": {
+    "issues": [],
+    "pairs": 7,
+    "cards": 1,
+    "fw": 480,
+    "pw": 1440,
+    "scope": true,
+    "excepted": []
+   },
+   "scope_overlay": true
   },
   {
    "screen": "benefits.detail",
@@ -9433,9 +9762,9 @@
    "state": "invite-guest",
    "label": "INVITE FRIENDS & EARN · 게스트",
    "vp": "pc",
-   "node": "9961:167635",
-   "src": "색인",
-   "node_name": "Web",
+   "node": "29547:139920",
+   "src": "정밀",
+   "node_name": "Web (원본 9961:167635)",
    "found": true,
    "fig_hidden": false,
    "full": true,
@@ -9443,23 +9772,99 @@
    "lang": "en",
    "auth": "guest",
    "render_err": null,
-   "opaque": {
-    "content": 1
-   },
-   "generic": 0,
+   "opaque": {},
+   "generic": 17,
    "replaced": 0,
-   "allow_added": [],
-   "nF": 0,
+   "allow_added": [
+    "badge",
+    "button",
+    "chip",
+    "input",
+    "tab",
+    "text"
+   ],
+   "nF": 18,
    "nP": 18,
-   "matched": 0,
+   "matched": 18,
    "missing": [],
    "added": [],
    "below_frame": 0,
-   "frame_cut": 1388.0,
-   "unverifiable": 18,
+   "frame_cut": null,
+   "unverifiable": 0,
    "diff": [],
    "excepted": [],
-   "geom": null,
+   "geom": {
+    "issues": [
+     {
+      "type": "안쪽 왼쪽 여백",
+      "label": "invitation reward",
+      "figma": [
+       1068,
+       766,
+       100,
+       20
+      ],
+      "proto": [
+       1071,
+       753,
+       97,
+       14
+      ],
+      "d": 3,
+      "fv": 812,
+      "pv": 815,
+      "card": [
+       256,
+       714,
+       928,
+       144
+      ],
+      "pcard": [
+       256,
+       698,
+       928,
+       144
+      ]
+     },
+     {
+      "type": "안쪽 왼쪽 여백",
+      "label": "% account",
+      "figma": [
+       1056,
+       794,
+       112,
+       20
+      ],
+      "proto": [
+       1059,
+       781,
+       109,
+       14
+      ],
+      "d": 3,
+      "fv": 800,
+      "pv": 803,
+      "card": [
+       256,
+       714,
+       928,
+       144
+      ],
+      "pcard": [
+       256,
+       698,
+       928,
+       144
+      ]
+     }
+    ],
+    "pairs": 19,
+    "cards": 3,
+    "fw": 1440,
+    "pw": 1440,
+    "scope": false,
+    "excepted": []
+   },
    "scope_overlay": false
   },
   {
@@ -9469,9 +9874,9 @@
    "state": "invite-guest",
    "label": "INVITE FRIENDS & EARN · 게스트",
    "vp": "mo",
-   "node": "9622:104684",
-   "src": "색인",
-   "node_name": "mWeb/allPartnerExchange",
+   "node": "29547:141073",
+   "src": "정밀",
+   "node_name": "mWeb/allPartnerExchange (원본 9622:104684)",
    "found": true,
    "fig_hidden": false,
    "full": true,
@@ -9479,23 +9884,115 @@
    "lang": "en",
    "auth": "guest",
    "render_err": null,
-   "opaque": {
-    "content": 1
-   },
-   "generic": 0,
+   "opaque": {},
+   "generic": 13,
    "replaced": 0,
-   "allow_added": [],
-   "nF": 0,
+   "allow_added": [
+    "badge",
+    "button",
+    "chip",
+    "input",
+    "tab",
+    "text"
+   ],
+   "nF": 17,
    "nP": 18,
-   "matched": 0,
+   "matched": 15,
    "missing": [],
-   "added": [],
+   "added": [
+    {
+     "t": "Sign Up to Invite Friends",
+     "kind": "button"
+    }
+   ],
    "below_frame": 0,
-   "frame_cut": 1618.0,
-   "unverifiable": 18,
+   "frame_cut": null,
+   "unverifiable": 0,
    "diff": [],
-   "excepted": [],
-   "geom": null,
+   "excepted": [
+    {
+     "type": "missing",
+     "t": "Rewards on friend’s cashback",
+     "rule": "EX-BD05"
+    },
+    {
+     "type": "diff",
+     "t": "Reward Type ⇄ Reward payout time",
+     "rule": "EX-BD05"
+    }
+   ],
+   "geom": {
+    "issues": [
+     {
+      "type": "안쪽 왼쪽 여백",
+      "label": "invitation reward",
+      "figma": [
+       243,
+       701,
+       100,
+       20
+      ],
+      "proto": [
+       246,
+       691,
+       97,
+       14
+      ],
+      "d": 3,
+      "fv": 227,
+      "pv": 230,
+      "card": [
+       16,
+       649,
+       343,
+       144
+      ],
+      "pcard": [
+       16,
+       636,
+       343,
+       164
+      ]
+     }
+    ],
+    "pairs": 16,
+    "cards": 4,
+    "fw": 375,
+    "pw": 375,
+    "scope": false,
+    "excepted": [
+     {
+      "type": "카드 높이",
+      "label": "reward details",
+      "figma": [
+       16,
+       649,
+       343,
+       144
+      ],
+      "proto": [
+       16,
+       636,
+       343,
+       164
+      ],
+      "d": 20,
+      "card": [
+       16,
+       649,
+       343,
+       144
+      ],
+      "pcard": [
+       16,
+       636,
+       343,
+       164
+      ],
+      "rule": "EX-BD06"
+     }
+    ]
+   },
    "scope_overlay": false
   },
   {
@@ -9505,9 +10002,9 @@
    "state": "invite-nocode",
    "label": "INVITE FRIENDS & EARN · 회원 · 초대 코드 없음",
    "vp": "mo",
-   "node": "12340:51395",
-   "src": "색인",
-   "node_name": "mWeb/allPartnerExchange",
+   "node": "29547:141496",
+   "src": "정밀",
+   "node_name": "mWeb/allPartnerExchange (원본 12340:51395)",
    "found": true,
    "fig_hidden": false,
    "full": true,
@@ -9515,23 +10012,79 @@
    "lang": "en",
    "auth": "s4",
    "render_err": null,
-   "opaque": {
-    "content": 1
-   },
-   "generic": 0,
+   "opaque": {},
+   "generic": 3,
    "replaced": 0,
-   "allow_added": [],
-   "nF": 0,
+   "allow_added": [
+    "badge",
+    "button",
+    "chip",
+    "input",
+    "tab",
+    "text"
+   ],
+   "nF": 17,
    "nP": 18,
-   "matched": 0,
+   "matched": 16,
    "missing": [],
-   "added": [],
+   "added": [
+    {
+     "t": "Issue invitation code",
+     "kind": "button"
+    }
+   ],
    "below_frame": 0,
-   "frame_cut": 1057.0,
-   "unverifiable": 18,
+   "frame_cut": 1073,
+   "unverifiable": 0,
    "diff": [],
-   "excepted": [],
-   "geom": null,
+   "excepted": [
+    {
+     "type": "diff",
+     "t": "Your rewards are updated daily ⇄ Your rewards is updated daily",
+     "rule": "EX-BD02"
+    }
+   ],
+   "geom": {
+    "issues": [
+     {
+      "type": "안쪽 왼쪽 여백",
+      "label": "invitation reward",
+      "figma": [
+       243,
+       701,
+       100,
+       20
+      ],
+      "proto": [
+       246,
+       691,
+       97,
+       14
+      ],
+      "d": 3,
+      "fv": 227,
+      "pv": 230,
+      "card": [
+       16,
+       649,
+       343,
+       164
+      ],
+      "pcard": [
+       16,
+       636,
+       343,
+       164
+      ]
+     }
+    ],
+    "pairs": 17,
+    "cards": 4,
+    "fw": 375,
+    "pw": 375,
+    "scope": false,
+    "excepted": []
+   },
    "scope_overlay": false
   },
   {
@@ -9541,9 +10094,9 @@
    "state": "invite-issued",
    "label": "INVITE FRIENDS & EARN · 회원 · 코드 발급 토스트",
    "vp": "mo",
-   "node": "12340:51396",
-   "src": "색인",
-   "node_name": "mWeb/allPartnerExchange",
+   "node": "29547:141938",
+   "src": "정밀",
+   "node_name": "mWeb/allPartnerExchange (원본 12340:51396)",
    "found": true,
    "fig_hidden": false,
    "full": true,
@@ -9551,23 +10104,124 @@
    "lang": "en",
    "auth": "s4",
    "render_err": null,
-   "opaque": {
-    "content": 1
-   },
-   "generic": 0,
+   "opaque": {},
+   "generic": 4,
    "replaced": 0,
-   "allow_added": [],
-   "nF": 0,
+   "allow_added": [
+    "badge",
+    "button",
+    "chip",
+    "input",
+    "tab",
+    "text"
+   ],
+   "nF": 17,
    "nP": 19,
-   "matched": 0,
+   "matched": 14,
    "missing": [],
-   "added": [],
+   "added": [
+    {
+     "t": "Copy Invite",
+     "kind": "button"
+    },
+    {
+     "t": "Invite Friends",
+     "kind": "button"
+    }
+   ],
    "below_frame": 0,
-   "frame_cut": 852.0,
-   "unverifiable": 19,
+   "frame_cut": 852,
+   "unverifiable": 0,
    "diff": [],
-   "excepted": [],
-   "geom": null,
+   "excepted": [
+    {
+     "type": "missing",
+     "t": "Rewards on friend’s cashback",
+     "rule": "EX-BD05"
+    },
+    {
+     "type": "diff",
+     "t": "Your rewards are updated daily ⇄ Your rewards is updated daily",
+     "rule": "EX-BD02"
+    },
+    {
+     "type": "diff",
+     "t": "Reward Type ⇄ Reward payout time",
+     "rule": "EX-BD05"
+    }
+   ],
+   "geom": {
+    "issues": [
+     {
+      "type": "안쪽 왼쪽 여백",
+      "label": "invitation reward",
+      "figma": [
+       243,
+       701,
+       100,
+       20
+      ],
+      "proto": [
+       246,
+       691,
+       97,
+       14
+      ],
+      "d": 3,
+      "fv": 227,
+      "pv": 230,
+      "card": [
+       16,
+       649,
+       343,
+       144
+      ],
+      "pcard": [
+       16,
+       636,
+       343,
+       164
+      ]
+     }
+    ],
+    "pairs": 14,
+    "cards": 3,
+    "fw": 375,
+    "pw": 375,
+    "scope": false,
+    "excepted": [
+     {
+      "type": "카드 높이",
+      "label": "reward details",
+      "figma": [
+       16,
+       649,
+       343,
+       144
+      ],
+      "proto": [
+       16,
+       636,
+       343,
+       164
+      ],
+      "d": 20,
+      "card": [
+       16,
+       649,
+       343,
+       144
+      ],
+      "pcard": [
+       16,
+       636,
+       343,
+       164
+      ],
+      "rule": "EX-BD07"
+     }
+    ]
+   },
    "scope_overlay": false
   },
   {
@@ -9577,9 +10231,9 @@
    "state": "invite-code",
    "label": "INVITE FRIENDS & EARN · 회원 · 초대 코드 있음",
    "vp": "pc",
-   "node": "10976:47799",
-   "src": "색인",
-   "node_name": "Web",
+   "node": "29547:139506",
+   "src": "정밀",
+   "node_name": "Web (원본 10976:47799)",
    "found": true,
    "fig_hidden": false,
    "full": true,
@@ -9587,23 +10241,99 @@
    "lang": "en",
    "auth": "s4",
    "render_err": null,
-   "opaque": {
-    "content": 1
-   },
-   "generic": 0,
+   "opaque": {},
+   "generic": 15,
    "replaced": 0,
-   "allow_added": [],
-   "nF": 0,
+   "allow_added": [
+    "badge",
+    "button",
+    "chip",
+    "input",
+    "tab",
+    "text"
+   ],
+   "nF": 18,
    "nP": 18,
-   "matched": 0,
+   "matched": 18,
    "missing": [],
    "added": [],
    "below_frame": 0,
-   "frame_cut": 1386.0,
-   "unverifiable": 18,
+   "frame_cut": null,
+   "unverifiable": 0,
    "diff": [],
    "excepted": [],
-   "geom": null,
+   "geom": {
+    "issues": [
+     {
+      "type": "안쪽 왼쪽 여백",
+      "label": "invitation reward",
+      "figma": [
+       1068,
+       766,
+       100,
+       20
+      ],
+      "proto": [
+       1071,
+       755,
+       97,
+       14
+      ],
+      "d": 3,
+      "fv": 812,
+      "pv": 815,
+      "card": [
+       256,
+       714,
+       928,
+       144
+      ],
+      "pcard": [
+       256,
+       700,
+       928,
+       144
+      ]
+     },
+     {
+      "type": "안쪽 왼쪽 여백",
+      "label": "% account",
+      "figma": [
+       1056,
+       794,
+       112,
+       20
+      ],
+      "proto": [
+       1059,
+       783,
+       109,
+       14
+      ],
+      "d": 3,
+      "fv": 800,
+      "pv": 803,
+      "card": [
+       256,
+       714,
+       928,
+       144
+      ],
+      "pcard": [
+       256,
+       700,
+       928,
+       144
+      ]
+     }
+    ],
+    "pairs": 20,
+    "cards": 3,
+    "fw": 1440,
+    "pw": 1440,
+    "scope": false,
+    "excepted": []
+   },
    "scope_overlay": false
   },
   {
@@ -9613,9 +10343,9 @@
    "state": "invite-code",
    "label": "INVITE FRIENDS & EARN · 회원 · 초대 코드 있음",
    "vp": "mo",
-   "node": "10739:232634",
-   "src": "색인",
-   "node_name": "mWeb/allPartnerExchange",
+   "node": "29547:140694",
+   "src": "정밀",
+   "node_name": "mWeb/allPartnerExchange (원본 10739:232634)",
    "found": true,
    "fig_hidden": false,
    "full": true,
@@ -9623,23 +10353,83 @@
    "lang": "en",
    "auth": "s4",
    "render_err": null,
-   "opaque": {
-    "content": 1
-   },
-   "generic": 0,
+   "opaque": {},
+   "generic": 14,
    "replaced": 0,
-   "allow_added": [],
-   "nF": 0,
+   "allow_added": [
+    "badge",
+    "button",
+    "chip",
+    "input",
+    "tab",
+    "text"
+   ],
+   "nF": 16,
    "nP": 18,
-   "matched": 0,
+   "matched": 15,
    "missing": [],
-   "added": [],
+   "added": [
+    {
+     "t": "Copy Invite",
+     "kind": "button"
+    },
+    {
+     "t": "Invite Friends",
+     "kind": "button"
+    }
+   ],
    "below_frame": 0,
-   "frame_cut": 1620.0,
-   "unverifiable": 18,
+   "frame_cut": null,
+   "unverifiable": 0,
    "diff": [],
-   "excepted": [],
-   "geom": null,
+   "excepted": [
+    {
+     "type": "diff",
+     "t": "Your rewards are updated daily ⇄ Your rewards is updated daily",
+     "rule": "EX-BD02"
+    }
+   ],
+   "geom": {
+    "issues": [
+     {
+      "type": "안쪽 왼쪽 여백",
+      "label": "invitation reward",
+      "figma": [
+       243,
+       701,
+       100,
+       20
+      ],
+      "proto": [
+       246,
+       691,
+       97,
+       14
+      ],
+      "d": 3,
+      "fv": 227,
+      "pv": 230,
+      "card": [
+       16,
+       649,
+       343,
+       164
+      ],
+      "pcard": [
+       16,
+       636,
+       343,
+       164
+      ]
+     }
+    ],
+    "pairs": 17,
+    "cards": 4,
+    "fw": 375,
+    "pw": 375,
+    "scope": false,
+    "excepted": []
+   },
    "scope_overlay": false
   },
   {
@@ -9649,9 +10439,9 @@
    "state": "invite-codecopied",
    "label": "INVITE FRIENDS & EARN · 회원 · 코드 복사 토스트",
    "vp": "pc",
-   "node": "10976:50390",
-   "src": "색인",
-   "node_name": "Web",
+   "node": "29547:140364",
+   "src": "정밀",
+   "node_name": "Web (원본 10976:50390)",
    "found": true,
    "fig_hidden": false,
    "full": true,
@@ -9659,23 +10449,104 @@
    "lang": "en",
    "auth": "s4",
    "render_err": null,
-   "opaque": {
-    "content": 1
-   },
-   "generic": 0,
+   "opaque": {},
+   "generic": 16,
    "replaced": 0,
-   "allow_added": [],
-   "nF": 0,
+   "allow_added": [
+    "badge",
+    "button",
+    "chip",
+    "input",
+    "tab",
+    "text"
+   ],
+   "nF": 18,
    "nP": 19,
-   "matched": 0,
+   "matched": 18,
    "missing": [],
-   "added": [],
+   "added": [
+    {
+     "t": "Invite code copied",
+     "kind": "text"
+    }
+   ],
    "below_frame": 0,
-   "frame_cut": 1386.0,
-   "unverifiable": 19,
+   "frame_cut": null,
+   "unverifiable": 0,
    "diff": [],
    "excepted": [],
-   "geom": null,
+   "geom": {
+    "issues": [
+     {
+      "type": "안쪽 왼쪽 여백",
+      "label": "invitation reward",
+      "figma": [
+       1068,
+       766,
+       100,
+       20
+      ],
+      "proto": [
+       1071,
+       755,
+       97,
+       14
+      ],
+      "d": 3,
+      "fv": 812,
+      "pv": 815,
+      "card": [
+       256,
+       714,
+       928,
+       144
+      ],
+      "pcard": [
+       256,
+       700,
+       928,
+       144
+      ]
+     },
+     {
+      "type": "안쪽 왼쪽 여백",
+      "label": "% account",
+      "figma": [
+       1056,
+       794,
+       112,
+       20
+      ],
+      "proto": [
+       1059,
+       783,
+       109,
+       14
+      ],
+      "d": 3,
+      "fv": 800,
+      "pv": 803,
+      "card": [
+       256,
+       714,
+       928,
+       144
+      ],
+      "pcard": [
+       256,
+       700,
+       928,
+       144
+      ]
+     }
+    ],
+    "pairs": 20,
+    "cards": 3,
+    "fw": 1440,
+    "pw": 1440,
+    "scope": false,
+    "excepted": []
+   },
    "scope_overlay": false
   },
   {
@@ -11063,9 +11934,9 @@
    "state": "first-noacct",
    "label": "FIRST CASHBACK · 회원 연동 계정 없음",
    "vp": "mo",
-   "node": "11446:138576",
-   "src": "색인",
-   "node_name": "mWeb/allPartnerExchange",
+   "node": "29547:139027",
+   "src": "정밀",
+   "node_name": "mWeb/allPartnerExchange (원본 11446:138576)",
    "found": true,
    "fig_hidden": false,
    "full": true,
@@ -11073,23 +11944,80 @@
    "lang": "en",
    "auth": "s4",
    "render_err": null,
-   "opaque": {
-    "content": 1
-   },
-   "generic": 0,
+   "opaque": {},
+   "generic": 13,
    "replaced": 0,
-   "allow_added": [],
-   "nF": 0,
+   "allow_added": [
+    "badge",
+    "button",
+    "chip",
+    "input",
+    "tab",
+    "text"
+   ],
+   "nF": 9,
    "nP": 12,
-   "matched": 0,
+   "matched": 9,
    "missing": [],
-   "added": [],
+   "added": [
+    {
+     "t": "Eligible Exchanges",
+     "kind": "text"
+    },
+    {
+     "t": "CEX and DEX",
+     "kind": "text"
+    },
+    {
+     "t": "Link Account",
+     "kind": "button"
+    }
+   ],
    "below_frame": 0,
-   "frame_cut": 1424.0,
-   "unverifiable": 12,
+   "frame_cut": null,
+   "unverifiable": 0,
    "diff": [],
    "excepted": [],
-   "geom": null,
+   "geom": {
+    "issues": [],
+    "pairs": 10,
+    "cards": 2,
+    "fw": 375,
+    "pw": 375,
+    "scope": false,
+    "excepted": [
+     {
+      "type": "카드 높이",
+      "label": "reward details",
+      "figma": [
+       16,
+       428,
+       343,
+       141
+      ],
+      "proto": [
+       16,
+       386,
+       343,
+       169
+      ],
+      "d": 28,
+      "card": [
+       16,
+       428,
+       343,
+       141
+      ],
+      "pcard": [
+       16,
+       386,
+       343,
+       169
+      ],
+      "rule": "EX-BD08"
+     }
+    ]
+   },
    "scope_overlay": false
   },
   {
@@ -24286,10 +25214,14 @@
     "text"
    ],
    "nF": 54,
-   "nP": 55,
-   "matched": 54,
+   "nP": 57,
+   "matched": 53,
    "missing": [],
    "added": [
+    {
+     "t": "1 lot",
+     "kind": "text"
+    },
     {
      "t": "Highest payout",
      "kind": "badge"
@@ -24299,7 +25231,13 @@
    "frame_cut": 3271,
    "unverifiable": 0,
    "diff": [],
-   "excepted": [],
+   "excepted": [
+    {
+     "type": "diff",
+     "t": "Monthly trading volume ⇄ Monthly lots traded",
+     "rule": "EX-A48"
+    }
+   ],
    "geom": null,
    "scope_overlay": false
   },
@@ -24332,18 +25270,9 @@
     "text"
    ],
    "nF": 59,
-   "nP": 57,
-   "matched": 56,
-   "missing": [
-    {
-     "t": "Never connect a wallet",
-     "kind": "text"
-    },
-    {
-     "t": "1 lot",
-     "kind": "text"
-    }
-   ],
+   "nP": 59,
+   "matched": 58,
+   "missing": [],
    "added": [
     {
      "t": "Highest payout",
@@ -24353,26 +25282,24 @@
    "below_frame": 0,
    "frame_cut": null,
    "unverifiable": 0,
-   "diff": [
+   "diff": [],
+   "excepted": [
     {
-     "figma": "Monthly lots traded",
-     "proto": "Monthly trading volume",
-     "ratio": 0.63,
-     "kind": "input"
+     "type": "missing",
+     "t": "Never connect a wallet",
+     "rule": "EX-A49"
     }
    ],
-   "excepted": [],
    "geom": {
     "issues": [],
-    "pairs": 73,
+    "pairs": 77,
     "cards": 8,
     "fw": 375,
     "pw": 375,
     "scope": false,
     "excepted": []
    },
-   "scope_overlay": false,
-   "same_node": []
+   "scope_overlay": false
   },
   {
    "screen": "hub.main",
@@ -24436,7 +25363,7 @@
       ],
       "proto": [
        712,
-       142,
+       136,
        608,
        820
       ],
@@ -24449,7 +25376,7 @@
       ],
       "pcard": [
        712,
-       142,
+       136,
        608,
        820
       ],
@@ -24521,7 +25448,7 @@
       ],
       "proto": [
        16,
-       480,
+       474,
        343,
        898
       ],
@@ -24534,7 +25461,7 @@
       ],
       "pcard": [
        16,
-       480,
+       474,
        343,
        898
       ],
@@ -24551,7 +25478,7 @@
       ],
       "proto": [
        36,
-       1058,
+       1052,
        210,
        19
       ],
@@ -24566,7 +25493,7 @@
       ],
       "pcard": [
        16,
-       480,
+       474,
        343,
        898
       ],
@@ -24583,7 +25510,7 @@
       ],
       "proto": [
        36,
-       1102,
+       1096,
        222,
        19
       ],
@@ -24598,7 +25525,7 @@
       ],
       "pcard": [
        16,
-       480,
+       474,
        343,
        898
       ],
@@ -24615,8 +25542,8 @@
       ],
       "proto": [
        36,
-       1192,
-       90,
+       1186,
+       88,
        16
       ],
       "d": -23,
@@ -24630,7 +25557,7 @@
       ],
       "pcard": [
        16,
-       480,
+       474,
        343,
        898
       ],
@@ -24646,9 +25573,9 @@
        20
       ],
       "proto": [
-       142,
-       1192,
-       102,
+       140,
+       1186,
+       103,
        16
       ],
       "d": -23,
@@ -24662,7 +25589,7 @@
       ],
       "pcard": [
        16,
-       480,
+       474,
        343,
        898
       ],
@@ -24679,7 +25606,7 @@
       ],
       "proto": [
        36,
-       1306,
+       1300,
        303,
        48
       ],
@@ -24694,7 +25621,7 @@
       ],
       "pcard": [
        16,
-       480,
+       474,
        343,
        898
       ],
@@ -24711,7 +25638,7 @@
       ],
       "proto": [
        36,
-       1058,
+       1052,
        210,
        19
       ],
@@ -24726,7 +25653,7 @@
       ],
       "pcard": [
        16,
-       480,
+       474,
        343,
        898
       ],
@@ -24743,7 +25670,7 @@
       ],
       "proto": [
        36,
-       1306,
+       1300,
        303,
        48
       ],
@@ -24758,7 +25685,7 @@
       ],
       "pcard": [
        16,
-       480,
+       474,
        343,
        898
       ],
@@ -26663,7 +27590,7 @@
       ],
       "proto": [
        500,
-       974,
+       968,
        230,
        276
       ],
@@ -26676,7 +27603,7 @@
       ],
       "pcard": [
        500,
-       974,
+       968,
        230,
        276
       ],
@@ -26693,7 +27620,7 @@
       ],
       "proto": [
        525,
-       1079,
+       1073,
        180,
        69
       ],
@@ -26706,7 +27633,7 @@
       ],
       "pcard": [
        525,
-       1079,
+       1073,
        180,
        69
       ],
@@ -26723,7 +27650,7 @@
       ],
       "proto": [
        525,
-       1156,
+       1150,
        180,
        69
       ],
@@ -26736,7 +27663,7 @@
       ],
       "pcard": [
        525,
-       1156,
+       1150,
        180,
        69
       ],
@@ -26874,7 +27801,7 @@
       ],
       "proto": [
        500,
-       990,
+       984,
        230,
        276
       ],
@@ -26887,7 +27814,7 @@
       ],
       "pcard": [
        500,
-       990,
+       984,
        230,
        276
       ],
@@ -26904,7 +27831,7 @@
       ],
       "proto": [
        525,
-       1095,
+       1089,
        180,
        69
       ],
@@ -26917,7 +27844,7 @@
       ],
       "pcard": [
        525,
-       1095,
+       1089,
        180,
        69
       ],
@@ -26934,7 +27861,7 @@
       ],
       "proto": [
        525,
-       1172,
+       1166,
        180,
        69
       ],
@@ -26947,7 +27874,7 @@
       ],
       "pcard": [
        525,
-       1172,
+       1166,
        180,
        69
       ],
@@ -27344,7 +28271,7 @@
       ],
       "proto": [
        210,
-       5885,
+       5879,
        27,
        15
       ],
@@ -27359,7 +28286,7 @@
       ],
       "pcard": [
        14,
-       5873,
+       5867,
        347,
        40
       ]
@@ -27375,7 +28302,7 @@
       ],
       "proto": [
        262,
-       5885,
+       5879,
        65,
        15
       ],
@@ -27390,7 +28317,7 @@
       ],
       "pcard": [
        14,
-       5873,
+       5867,
        347,
        40
       ]
@@ -27406,7 +28333,7 @@
       ],
       "proto": [
        186,
-       6236,
+       6230,
        88,
        16
       ],
@@ -27421,7 +28348,7 @@
       ],
       "pcard": [
        0,
-       5152,
+       5146,
        375,
        1835
       ]
@@ -27432,8 +28359,7 @@
     "fw": 375,
     "pw": 375,
     "scope": false,
-    "excepted": [],
-    "shot": "프로토타입_Figma_자동대조_img/g_01_proto.jpg"
+    "excepted": []
    },
    "scope_overlay": false
   },
@@ -27535,7 +28461,7 @@
       ],
       "proto": [
        192,
-       3834,
+       3828,
        1056,
        1173
       ],
@@ -27548,7 +28474,7 @@
       ],
       "pcard": [
        192,
-       3834,
+       3828,
        1056,
        1173
       ],
@@ -27565,13 +28491,13 @@
       ],
       "proto": [
        739,
-       4376,
+       4371,
        63,
        14
       ],
-      "d": -232,
+      "d": -231,
       "fv": 781,
-      "pv": 549,
+      "pv": 550,
       "card": [
        192,
        3707,
@@ -27580,7 +28506,7 @@
       ],
       "pcard": [
        192,
-       3834,
+       3828,
        1056,
        1173
       ],
@@ -27597,13 +28523,13 @@
       ],
       "proto": [
        233,
-       4375,
+       4370,
        49,
        16
       ],
-      "d": -232,
+      "d": -231,
       "fv": 781,
-      "pv": 549,
+      "pv": 550,
       "card": [
        192,
        3707,
@@ -27612,7 +28538,7 @@
       ],
       "pcard": [
        192,
-       3834,
+       3828,
        1056,
        1173
       ],
@@ -27629,13 +28555,13 @@
       ],
       "proto": [
        314,
-       4375,
+       4370,
        43,
        16
       ],
-      "d": -232,
+      "d": -231,
       "fv": 781,
-      "pv": 549,
+      "pv": 550,
       "card": [
        192,
        3707,
@@ -27644,7 +28570,7 @@
       ],
       "pcard": [
        192,
-       3834,
+       3828,
        1056,
        1173
       ],
@@ -27661,13 +28587,13 @@
       ],
       "proto": [
        389,
-       4375,
+       4370,
        88,
        16
       ],
-      "d": -232,
+      "d": -231,
       "fv": 781,
-      "pv": 549,
+      "pv": 550,
       "card": [
        192,
        3707,
@@ -27676,7 +28602,7 @@
       ],
       "pcard": [
        192,
-       3834,
+       3828,
        1056,
        1173
       ],
@@ -27693,13 +28619,13 @@
       ],
       "proto": [
        508,
-       4375,
+       4370,
        85,
        16
       ],
-      "d": -232,
+      "d": -231,
       "fv": 781,
-      "pv": 549,
+      "pv": 550,
       "card": [
        192,
        3707,
@@ -27708,7 +28634,7 @@
       ],
       "pcard": [
        192,
-       3834,
+       3828,
        1056,
        1173
       ],
@@ -27725,13 +28651,13 @@
       ],
       "proto": [
        624,
-       4375,
+       4370,
        74,
        16
       ],
-      "d": -232,
+      "d": -231,
       "fv": 781,
-      "pv": 549,
+      "pv": 550,
       "card": [
        192,
        3707,
@@ -27740,7 +28666,7 @@
       ],
       "pcard": [
        192,
-       3834,
+       3828,
        1056,
        1173
       ],
@@ -27757,13 +28683,13 @@
       ],
       "proto": [
        257,
-       4476,
+       4471,
        61,
        16
       ],
-      "d": -234,
+      "d": -233,
       "fv": 884,
-      "pv": 650,
+      "pv": 651,
       "card": [
        192,
        3707,
@@ -27772,7 +28698,7 @@
       ],
       "pcard": [
        192,
-       3834,
+       3828,
        1056,
        1173
       ],
@@ -27789,13 +28715,13 @@
       ],
       "proto": [
        342,
-       4477,
+       4472,
        44,
        14
       ],
-      "d": -234,
+      "d": -233,
       "fv": 884,
-      "pv": 650,
+      "pv": 651,
       "card": [
        192,
        3707,
@@ -27804,7 +28730,7 @@
       ],
       "pcard": [
        192,
-       3834,
+       3828,
        1056,
        1173
       ],
@@ -27821,13 +28747,13 @@
       ],
       "proto": [
        342,
-       4732,
+       4727,
        44,
        14
       ],
-      "d": -233,
+      "d": -232,
       "fv": 1138,
-      "pv": 905,
+      "pv": 906,
       "card": [
        192,
        3707,
@@ -27836,7 +28762,7 @@
       ],
       "pcard": [
        192,
-       3834,
+       3828,
        1056,
        1173
       ],
@@ -27853,7 +28779,7 @@
       ],
       "proto": [
        217,
-       4510,
+       4505,
        185,
        19
       ],
@@ -27868,7 +28794,7 @@
       ],
       "pcard": [
        192,
-       3834,
+       3828,
        1056,
        1173
       ],
@@ -27885,13 +28811,13 @@
       ],
       "proto": [
        217,
-       4542,
+       4537,
        886,
        16
       ],
-      "d": -234,
+      "d": -233,
       "fv": 950,
-      "pv": 716,
+      "pv": 717,
       "card": [
        192,
        3707,
@@ -27900,7 +28826,7 @@
       ],
       "pcard": [
        192,
-       3834,
+       3828,
        1056,
        1173
       ],
@@ -27917,13 +28843,13 @@
       ],
       "proto": [
        217,
-       4571,
+       4566,
        64,
        15
       ],
-      "d": -233,
+      "d": -231,
       "fv": 977,
-      "pv": 744,
+      "pv": 746,
       "card": [
        192,
        3707,
@@ -27932,7 +28858,7 @@
       ],
       "pcard": [
        192,
-       3834,
+       3828,
        1056,
        1173
       ],
@@ -27949,7 +28875,7 @@
       ],
       "proto": [
        217,
-       4826,
+       4821,
        64,
        15
       ],
@@ -27964,7 +28890,7 @@
       ],
       "pcard": [
        192,
-       3834,
+       3828,
        1056,
        1173
       ],
@@ -27981,13 +28907,13 @@
       ],
       "proto": [
        217,
-       4638,
+       4633,
        53,
        16
       ],
-      "d": -232,
+      "d": -231,
       "fv": 1044,
-      "pv": 812,
+      "pv": 813,
       "card": [
        192,
        3707,
@@ -27996,7 +28922,7 @@
       ],
       "pcard": [
        192,
-       3834,
+       3828,
        1056,
        1173
       ],
@@ -28013,13 +28939,13 @@
       ],
       "proto": [
        217,
-       4893,
+       4888,
        53,
        16
       ],
-      "d": -231,
+      "d": -230,
       "fv": 1298,
-      "pv": 1067,
+      "pv": 1068,
       "card": [
        192,
        3707,
@@ -28028,7 +28954,7 @@
       ],
       "pcard": [
        192,
-       3834,
+       3828,
        1056,
        1173
       ],
@@ -28045,13 +28971,13 @@
       ],
       "proto": [
        305,
-       4638,
+       4633,
        41,
        16
       ],
-      "d": -232,
+      "d": -231,
       "fv": 1044,
-      "pv": 812,
+      "pv": 813,
       "card": [
        192,
        3707,
@@ -28060,7 +28986,7 @@
       ],
       "pcard": [
        192,
-       3834,
+       3828,
        1056,
        1173
       ],
@@ -28077,13 +29003,13 @@
       ],
       "proto": [
        305,
-       4893,
+       4888,
        41,
        16
       ],
-      "d": -231,
+      "d": -230,
       "fv": 1298,
-      "pv": 1067,
+      "pv": 1068,
       "card": [
        192,
        3707,
@@ -28092,7 +29018,7 @@
       ],
       "pcard": [
        192,
-       3834,
+       3828,
        1056,
        1173
       ],
@@ -28109,13 +29035,13 @@
       ],
       "proto": [
        999,
-       4638,
+       4633,
        138,
        14
       ],
-      "d": -233,
+      "d": -232,
       "fv": 1044,
-      "pv": 811,
+      "pv": 812,
       "card": [
        192,
        3707,
@@ -28124,7 +29050,7 @@
       ],
       "pcard": [
        192,
-       3834,
+       3828,
        1056,
        1173
       ],
@@ -28141,13 +29067,13 @@
       ],
       "proto": [
        1145,
-       4638,
+       4633,
        78,
        14
       ],
-      "d": -233,
+      "d": -232,
       "fv": 1044,
-      "pv": 811,
+      "pv": 812,
       "card": [
        192,
        3707,
@@ -28156,7 +29082,7 @@
       ],
       "pcard": [
        192,
-       3834,
+       3828,
        1056,
        1173
       ],
@@ -28173,13 +29099,13 @@
       ],
       "proto": [
        257,
-       4731,
+       4726,
        61,
        16
       ],
-      "d": -233,
+      "d": -232,
       "fv": 1138,
-      "pv": 905,
+      "pv": 906,
       "card": [
        192,
        3707,
@@ -28188,7 +29114,7 @@
       ],
       "pcard": [
        192,
-       3834,
+       3828,
        1056,
        1173
       ],
@@ -28205,13 +29131,13 @@
       ],
       "proto": [
        217,
-       4765,
+       4760,
        212,
        19
       ],
-      "d": -234,
+      "d": -232,
       "fv": 1174,
-      "pv": 940,
+      "pv": 942,
       "card": [
        192,
        3707,
@@ -28220,7 +29146,7 @@
       ],
       "pcard": [
        192,
-       3834,
+       3828,
        1056,
        1173
       ],
@@ -28237,13 +29163,13 @@
       ],
       "proto": [
        1125,
-       4893,
+       4888,
        98,
        14
       ],
-      "d": -232,
+      "d": -231,
       "fv": 1298,
-      "pv": 1066,
+      "pv": 1067,
       "card": [
        192,
        3707,
@@ -28252,7 +29178,7 @@
       ],
       "pcard": [
        192,
-       3834,
+       3828,
        1056,
        1173
       ],
@@ -28269,7 +29195,7 @@
       ],
       "proto": [
        233,
-       4375,
+       4370,
        49,
        16
       ],
@@ -28284,7 +29210,7 @@
       ],
       "pcard": [
        192,
-       3834,
+       3828,
        1056,
        1173
       ],
@@ -28399,7 +29325,7 @@
       ],
       "proto": [
        210,
-       6033,
+       6027,
        27,
        15
       ],
@@ -28414,7 +29340,7 @@
       ],
       "pcard": [
        14,
-       6021,
+       6015,
        347,
        40
       ]
@@ -28437,7 +29363,7 @@
       ],
       "proto": [
        0,
-       5300,
+       5294,
        375,
        1539
       ],
@@ -28450,7 +29376,7 @@
       ],
       "pcard": [
        0,
-       5300,
+       5294,
        375,
        1539
       ],
@@ -28467,7 +29393,7 @@
       ],
       "proto": [
        152,
-       6127,
+       6121,
        71,
        16
       ],
@@ -28482,7 +29408,7 @@
       ],
       "pcard": [
        0,
-       5300,
+       5294,
        375,
        1539
       ],
@@ -28499,7 +29425,7 @@
       ],
       "proto": [
        262,
-       6033,
+       6027,
        65,
        15
       ],
@@ -28514,7 +29440,7 @@
       ],
       "pcard": [
        14,
-       6021,
+       6015,
        347,
        40
       ],
@@ -28531,7 +29457,7 @@
       ],
       "proto": [
        97,
-       6376,
+       6370,
        65,
        15
       ],
@@ -28546,7 +29472,7 @@
       ],
       "pcard": [
        0,
-       5300,
+       5294,
        375,
        1539
       ],
@@ -28563,7 +29489,7 @@
       ],
       "proto": [
        97,
-       6677,
+       6671,
        65,
        15
       ],
@@ -28578,7 +29504,7 @@
       ],
       "pcard": [
        0,
-       5300,
+       5294,
        375,
        1539
       ],
@@ -28595,7 +29521,7 @@
       ],
       "proto": [
        30,
-       6088,
+       6082,
        49,
        16
       ],
@@ -28610,7 +29536,7 @@
       ],
       "pcard": [
        0,
-       5300,
+       5294,
        375,
        1539
       ],
@@ -28627,7 +29553,7 @@
       ],
       "proto": [
        111,
-       6088,
+       6082,
        43,
        16
       ],
@@ -28642,7 +29568,7 @@
       ],
       "pcard": [
        0,
-       5300,
+       5294,
        375,
        1539
       ],
@@ -28659,7 +29585,7 @@
       ],
       "proto": [
        186,
-       6088,
+       6082,
        88,
        16
       ],
@@ -28674,7 +29600,7 @@
       ],
       "pcard": [
        0,
-       5300,
+       5294,
        375,
        1539
       ],
@@ -28691,7 +29617,7 @@
       ],
       "proto": [
        186,
-       6088,
+       6082,
        88,
        16
       ],
@@ -28706,7 +29632,7 @@
       ],
       "pcard": [
        0,
-       5300,
+       5294,
        375,
        1539
       ],
@@ -28723,7 +29649,7 @@
       ],
       "proto": [
        14,
-       6268,
+       6262,
        333,
        56
       ],
@@ -28738,7 +29664,7 @@
       ],
       "pcard": [
        0,
-       5300,
+       5294,
        375,
        1539
       ],
@@ -28755,7 +29681,7 @@
       ],
       "proto": [
        14,
-       6339,
+       6333,
        64,
        15
       ],
@@ -28770,7 +29696,7 @@
       ],
       "pcard": [
        0,
-       5300,
+       5294,
        375,
        1539
       ],
@@ -28787,7 +29713,7 @@
       ],
       "proto": [
        14,
-       6640,
+       6634,
        64,
        15
       ],
@@ -28802,7 +29728,7 @@
       ],
       "pcard": [
        0,
-       5300,
+       5294,
        375,
        1539
       ],
@@ -28819,7 +29745,7 @@
       ],
       "proto": [
        14,
-       6413,
+       6407,
        48,
        15
       ],
@@ -28834,7 +29760,7 @@
       ],
       "pcard": [
        0,
-       5300,
+       5294,
        375,
        1539
       ],
@@ -28851,7 +29777,7 @@
       ],
       "proto": [
        14,
-       6714,
+       6708,
        48,
        15
       ],
@@ -28866,7 +29792,7 @@
       ],
       "pcard": [
        0,
-       5300,
+       5294,
        375,
        1539
       ],
@@ -28883,7 +29809,7 @@
       ],
       "proto": [
        97,
-       6413,
+       6407,
        41,
        16
       ],
@@ -28898,7 +29824,7 @@
       ],
       "pcard": [
        0,
-       5300,
+       5294,
        375,
        1539
       ],
@@ -28915,7 +29841,7 @@
       ],
       "proto": [
        97,
-       6714,
+       6708,
        41,
        16
       ],
@@ -28930,7 +29856,7 @@
       ],
       "pcard": [
        0,
-       5300,
+       5294,
        375,
        1539
       ],
@@ -28947,7 +29873,7 @@
       ],
       "proto": [
        14,
-       6445,
+       6439,
        138,
        14
       ],
@@ -28962,7 +29888,7 @@
       ],
       "pcard": [
        0,
-       5300,
+       5294,
        375,
        1539
       ],
@@ -28979,7 +29905,7 @@
       ],
       "proto": [
        156,
-       6445,
+       6439,
        78,
        14
       ],
@@ -28994,7 +29920,7 @@
       ],
       "pcard": [
        0,
-       5300,
+       5294,
        375,
        1539
       ],
@@ -29011,7 +29937,7 @@
       ],
       "proto": [
        14,
-       6746,
+       6740,
        98,
        14
       ],
@@ -29026,7 +29952,7 @@
       ],
       "pcard": [
        0,
-       5300,
+       5294,
        375,
        1539
       ],
@@ -29043,7 +29969,7 @@
       ],
       "proto": [
        30,
-       6088,
+       6082,
        49,
        16
       ],
@@ -29058,7 +29984,7 @@
       ],
       "pcard": [
        0,
-       5300,
+       5294,
        375,
        1539
       ],
@@ -29222,7 +30148,7 @@
       ],
       "proto": [
        192,
-       106,
+       100,
        1056,
        455
       ],
@@ -29235,7 +30161,7 @@
       ],
       "pcard": [
        192,
-       106,
+       100,
        1056,
        455
       ],
@@ -29252,7 +30178,7 @@
       ],
       "proto": [
        849,
-       248,
+       242,
        359,
        179
       ],
@@ -29265,7 +30191,7 @@
       ],
       "pcard": [
        849,
-       248,
+       242,
        359,
        179
       ],
@@ -29282,7 +30208,7 @@
       ],
       "proto": [
        216,
-       296,
+       290,
        73,
        16
       ],
@@ -29297,7 +30223,7 @@
       ],
       "pcard": [
        192,
-       106,
+       100,
        1056,
        455
       ],
@@ -29314,7 +30240,7 @@
       ],
       "proto": [
        306,
-       298,
+       292,
        42,
        15
       ],
@@ -29329,7 +30255,7 @@
       ],
       "pcard": [
        192,
-       106,
+       100,
        1056,
        455
       ],
@@ -29346,7 +30272,7 @@
       ],
       "proto": [
        306,
-       338,
+       332,
        42,
        15
       ],
@@ -29361,7 +30287,7 @@
       ],
       "pcard": [
        192,
-       106,
+       100,
        1056,
        455
       ],
@@ -29378,7 +30304,7 @@
       ],
       "proto": [
        306,
-       338,
+       332,
        42,
        15
       ],
@@ -29393,7 +30319,7 @@
       ],
       "pcard": [
        192,
-       106,
+       100,
        1056,
        455
       ],
@@ -29410,7 +30336,7 @@
       ],
       "proto": [
        216,
-       338,
+       332,
        52,
        16
       ],
@@ -29425,7 +30351,7 @@
       ],
       "pcard": [
        192,
-       106,
+       100,
        1056,
        455
       ],
@@ -29442,7 +30368,7 @@
       ],
       "proto": [
        1117,
-       263,
+       257,
        74,
        16
       ],
@@ -29457,7 +30383,7 @@
       ],
       "pcard": [
        849,
-       248,
+       242,
        359,
        179
       ],
@@ -29474,7 +30400,7 @@
       ],
       "proto": [
        894,
-       397,
+       391,
        102,
        16
       ],
@@ -29489,7 +30415,7 @@
       ],
       "pcard": [
        849,
-       248,
+       242,
        359,
        179
       ],
@@ -29506,7 +30432,7 @@
       ],
       "proto": [
        216,
-       296,
+       290,
        73,
        16
       ],
@@ -29521,7 +30447,7 @@
       ],
       "pcard": [
        192,
-       106,
+       100,
        1056,
        455
       ],
@@ -29538,7 +30464,7 @@
       ],
       "proto": [
        216,
-       338,
+       332,
        52,
        16
       ],
@@ -29553,7 +30479,7 @@
       ],
       "pcard": [
        192,
-       106,
+       100,
        1056,
        455
       ],
@@ -29570,7 +30496,7 @@
       ],
       "proto": [
        894,
-       397,
+       391,
        102,
        16
       ],
@@ -29585,7 +30511,7 @@
       ],
       "pcard": [
        849,
-       248,
+       242,
        359,
        179
       ],
@@ -29910,7 +30836,7 @@
       ],
       "proto": [
        192,
-       106,
+       100,
        1056,
        412
       ],
@@ -29923,7 +30849,7 @@
       ],
       "pcard": [
        192,
-       106,
+       100,
        1056,
        412
       ],
@@ -29940,7 +30866,7 @@
       ],
       "proto": [
        849,
-       248,
+       242,
        359,
        136
       ],
@@ -29953,7 +30879,7 @@
       ],
       "pcard": [
        849,
-       248,
+       242,
        359,
        136
       ],
@@ -29970,7 +30896,7 @@
       ],
       "proto": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -29983,7 +30909,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -30000,7 +30926,7 @@
       ],
       "proto": [
        894,
-       354,
+       348,
        102,
        16
       ],
@@ -30015,7 +30941,7 @@
       ],
       "pcard": [
        849,
-       248,
+       242,
        359,
        136
       ],
@@ -30032,13 +30958,13 @@
       ],
       "proto": [
        739,
-       4333,
+       4328,
        63,
        14
       ],
-      "d": -232,
+      "d": -231,
       "fv": 781,
-      "pv": 549,
+      "pv": 550,
       "card": [
        192,
        3707,
@@ -30047,7 +30973,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -30064,13 +30990,13 @@
       ],
       "proto": [
        233,
-       4332,
+       4327,
        49,
        16
       ],
-      "d": -232,
+      "d": -231,
       "fv": 781,
-      "pv": 549,
+      "pv": 550,
       "card": [
        192,
        3707,
@@ -30079,7 +31005,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -30096,13 +31022,13 @@
       ],
       "proto": [
        314,
-       4332,
+       4327,
        43,
        16
       ],
-      "d": -232,
+      "d": -231,
       "fv": 781,
-      "pv": 549,
+      "pv": 550,
       "card": [
        192,
        3707,
@@ -30111,7 +31037,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -30128,13 +31054,13 @@
       ],
       "proto": [
        389,
-       4332,
+       4327,
        88,
        16
       ],
-      "d": -232,
+      "d": -231,
       "fv": 781,
-      "pv": 549,
+      "pv": 550,
       "card": [
        192,
        3707,
@@ -30143,7 +31069,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -30160,13 +31086,13 @@
       ],
       "proto": [
        508,
-       4332,
+       4327,
        85,
        16
       ],
-      "d": -232,
+      "d": -231,
       "fv": 781,
-      "pv": 549,
+      "pv": 550,
       "card": [
        192,
        3707,
@@ -30175,7 +31101,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -30192,13 +31118,13 @@
       ],
       "proto": [
        624,
-       4332,
+       4327,
        74,
        16
       ],
-      "d": -232,
+      "d": -231,
       "fv": 781,
-      "pv": 549,
+      "pv": 550,
       "card": [
        192,
        3707,
@@ -30207,7 +31133,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -30224,13 +31150,13 @@
       ],
       "proto": [
        257,
-       4433,
+       4428,
        61,
        16
       ],
-      "d": -234,
+      "d": -233,
       "fv": 884,
-      "pv": 650,
+      "pv": 651,
       "card": [
        192,
        3707,
@@ -30239,7 +31165,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -30256,13 +31182,13 @@
       ],
       "proto": [
        342,
-       4434,
+       4429,
        44,
        14
       ],
-      "d": -234,
+      "d": -233,
       "fv": 884,
-      "pv": 650,
+      "pv": 651,
       "card": [
        192,
        3707,
@@ -30271,7 +31197,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -30288,13 +31214,13 @@
       ],
       "proto": [
        342,
-       4689,
+       4684,
        44,
        14
       ],
-      "d": -233,
+      "d": -232,
       "fv": 1138,
-      "pv": 905,
+      "pv": 906,
       "card": [
        192,
        3707,
@@ -30303,7 +31229,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -30320,7 +31246,7 @@
       ],
       "proto": [
        217,
-       4467,
+       4462,
        185,
        19
       ],
@@ -30335,7 +31261,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -30352,13 +31278,13 @@
       ],
       "proto": [
        217,
-       4499,
+       4494,
        879,
        16
       ],
-      "d": -234,
+      "d": -233,
       "fv": 950,
-      "pv": 716,
+      "pv": 717,
       "card": [
        192,
        3707,
@@ -30367,7 +31293,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -30384,13 +31310,13 @@
       ],
       "proto": [
        217,
-       4528,
+       4523,
        64,
        15
       ],
-      "d": -233,
+      "d": -231,
       "fv": 977,
-      "pv": 744,
+      "pv": 746,
       "card": [
        192,
        3707,
@@ -30399,7 +31325,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -30416,7 +31342,7 @@
       ],
       "proto": [
        217,
-       4783,
+       4778,
        64,
        15
       ],
@@ -30431,7 +31357,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -30448,13 +31374,13 @@
       ],
       "proto": [
        217,
-       4595,
+       4590,
        53,
        16
       ],
-      "d": -232,
+      "d": -231,
       "fv": 1044,
-      "pv": 812,
+      "pv": 813,
       "card": [
        192,
        3707,
@@ -30463,7 +31389,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -30480,13 +31406,13 @@
       ],
       "proto": [
        217,
-       4850,
+       4845,
        53,
        16
       ],
-      "d": -231,
+      "d": -230,
       "fv": 1298,
-      "pv": 1067,
+      "pv": 1068,
       "card": [
        192,
        3707,
@@ -30495,7 +31421,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -30512,13 +31438,13 @@
       ],
       "proto": [
        305,
-       4595,
+       4590,
        41,
        16
       ],
-      "d": -232,
+      "d": -231,
       "fv": 1044,
-      "pv": 812,
+      "pv": 813,
       "card": [
        192,
        3707,
@@ -30527,7 +31453,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -30544,13 +31470,13 @@
       ],
       "proto": [
        305,
-       4850,
+       4845,
        41,
        16
       ],
-      "d": -231,
+      "d": -230,
       "fv": 1298,
-      "pv": 1067,
+      "pv": 1068,
       "card": [
        192,
        3707,
@@ -30559,7 +31485,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -30576,13 +31502,13 @@
       ],
       "proto": [
        999,
-       4595,
+       4590,
        138,
        14
       ],
-      "d": -233,
+      "d": -232,
       "fv": 1044,
-      "pv": 811,
+      "pv": 812,
       "card": [
        192,
        3707,
@@ -30591,7 +31517,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -30608,13 +31534,13 @@
       ],
       "proto": [
        1145,
-       4595,
+       4590,
        78,
        14
       ],
-      "d": -233,
+      "d": -232,
       "fv": 1044,
-      "pv": 811,
+      "pv": 812,
       "card": [
        192,
        3707,
@@ -30623,7 +31549,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -30640,13 +31566,13 @@
       ],
       "proto": [
        257,
-       4688,
+       4683,
        61,
        16
       ],
-      "d": -233,
+      "d": -232,
       "fv": 1138,
-      "pv": 905,
+      "pv": 906,
       "card": [
        192,
        3707,
@@ -30655,7 +31581,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -30672,13 +31598,13 @@
       ],
       "proto": [
        217,
-       4722,
+       4717,
        212,
        19
       ],
-      "d": -234,
+      "d": -232,
       "fv": 1174,
-      "pv": 940,
+      "pv": 942,
       "card": [
        192,
        3707,
@@ -30687,7 +31613,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -30704,13 +31630,13 @@
       ],
       "proto": [
        1125,
-       4850,
+       4845,
        98,
        14
       ],
-      "d": -232,
+      "d": -231,
       "fv": 1298,
-      "pv": 1066,
+      "pv": 1067,
       "card": [
        192,
        3707,
@@ -30719,7 +31645,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -30736,7 +31662,7 @@
       ],
       "proto": [
        849,
-       396,
+       390,
        359,
        42
       ],
@@ -30751,7 +31677,7 @@
       ],
       "pcard": [
        192,
-       106,
+       100,
        1056,
        412
       ],
@@ -30768,7 +31694,7 @@
       ],
       "proto": [
        849,
-       396,
+       390,
        359,
        42
       ],
@@ -30783,7 +31709,7 @@
       ],
       "pcard": [
        192,
-       106,
+       100,
        1056,
        412
       ],
@@ -30800,7 +31726,7 @@
       ],
       "proto": [
        894,
-       354,
+       348,
        102,
        16
       ],
@@ -30815,7 +31741,7 @@
       ],
       "pcard": [
        849,
-       248,
+       242,
        359,
        136
       ],
@@ -30832,7 +31758,7 @@
       ],
       "proto": [
        233,
-       4332,
+       4327,
        49,
        16
       ],
@@ -30847,7 +31773,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -30967,7 +31893,7 @@
       ],
       "proto": [
        205,
-       5997,
+       5992,
        27,
        15
       ],
@@ -30982,7 +31908,7 @@
       ],
       "pcard": [
        14,
-       5985,
+       5980,
        347,
        40
       ]
@@ -31005,7 +31931,7 @@
       ],
       "proto": [
        33,
-       560,
+       554,
        310,
        136
       ],
@@ -31018,7 +31944,7 @@
       ],
       "pcard": [
        33,
-       560,
+       554,
        310,
        136
       ],
@@ -31035,7 +31961,7 @@
       ],
       "proto": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
@@ -31048,7 +31974,7 @@
       ],
       "pcard": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
@@ -31065,7 +31991,7 @@
       ],
       "proto": [
        78,
-       666,
+       660,
        102,
        16
       ],
@@ -31080,7 +32006,7 @@
       ],
       "pcard": [
        33,
-       560,
+       554,
        310,
        136
       ],
@@ -31097,13 +32023,13 @@
       ],
       "proto": [
        152,
-       6091,
+       6086,
        71,
        16
       ],
-      "d": -297,
+      "d": -296,
       "fv": 1131,
-      "pv": 834,
+      "pv": 835,
       "card": [
        0,
        5377,
@@ -31112,7 +32038,7 @@
       ],
       "pcard": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
@@ -31129,7 +32055,7 @@
       ],
       "proto": [
        256,
-       5997,
+       5992,
        65,
        15
       ],
@@ -31144,7 +32070,7 @@
       ],
       "pcard": [
        14,
-       5985,
+       5980,
        347,
        40
       ],
@@ -31161,13 +32087,13 @@
       ],
       "proto": [
        91,
-       6340,
+       6335,
        65,
        15
       ],
-      "d": -296,
+      "d": -294,
       "fv": 1378,
-      "pv": 1082,
+      "pv": 1084,
       "card": [
        0,
        5377,
@@ -31176,7 +32102,7 @@
       ],
       "pcard": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
@@ -31193,7 +32119,7 @@
       ],
       "proto": [
        91,
-       6641,
+       6636,
        65,
        15
       ],
@@ -31208,7 +32134,7 @@
       ],
       "pcard": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
@@ -31225,13 +32151,13 @@
       ],
       "proto": [
        30,
-       6052,
+       6047,
        49,
        16
       ],
-      "d": -297,
+      "d": -296,
       "fv": 1092,
-      "pv": 795,
+      "pv": 796,
       "card": [
        0,
        5377,
@@ -31240,7 +32166,7 @@
       ],
       "pcard": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
@@ -31257,13 +32183,13 @@
       ],
       "proto": [
        111,
-       6052,
+       6047,
        43,
        16
       ],
-      "d": -297,
+      "d": -296,
       "fv": 1092,
-      "pv": 795,
+      "pv": 796,
       "card": [
        0,
        5377,
@@ -31272,7 +32198,7 @@
       ],
       "pcard": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
@@ -31289,7 +32215,7 @@
       ],
       "proto": [
        186,
-       6052,
+       6047,
        88,
        16
       ],
@@ -31304,7 +32230,7 @@
       ],
       "pcard": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
@@ -31321,13 +32247,13 @@
       ],
       "proto": [
        186,
-       6052,
+       6047,
        88,
        16
       ],
-      "d": -297,
+      "d": -296,
       "fv": 1092,
-      "pv": 795,
+      "pv": 796,
       "card": [
        0,
        5377,
@@ -31336,7 +32262,7 @@
       ],
       "pcard": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
@@ -31353,13 +32279,13 @@
       ],
       "proto": [
        14,
-       6232,
+       6227,
        326,
        56
       ],
-      "d": -295,
+      "d": -294,
       "fv": 1290,
-      "pv": 995,
+      "pv": 996,
       "card": [
        0,
        5377,
@@ -31368,7 +32294,7 @@
       ],
       "pcard": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
@@ -31385,7 +32311,7 @@
       ],
       "proto": [
        14,
-       6303,
+       6298,
        64,
        15
       ],
@@ -31400,7 +32326,7 @@
       ],
       "pcard": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
@@ -31417,13 +32343,13 @@
       ],
       "proto": [
        14,
-       6604,
+       6599,
        64,
        15
       ],
-      "d": -296,
+      "d": -294,
       "fv": 1642,
-      "pv": 1346,
+      "pv": 1348,
       "card": [
        0,
        5377,
@@ -31432,7 +32358,7 @@
       ],
       "pcard": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
@@ -31449,7 +32375,7 @@
       ],
       "proto": [
        14,
-       6377,
+       6372,
        48,
        15
       ],
@@ -31464,7 +32390,7 @@
       ],
       "pcard": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
@@ -31481,13 +32407,13 @@
       ],
       "proto": [
        14,
-       6678,
+       6673,
        48,
        15
       ],
-      "d": -296,
+      "d": -294,
       "fv": 1716,
-      "pv": 1420,
+      "pv": 1422,
       "card": [
        0,
        5377,
@@ -31496,7 +32422,7 @@
       ],
       "pcard": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
@@ -31513,13 +32439,13 @@
       ],
       "proto": [
        97,
-       6377,
+       6372,
        41,
        16
       ],
-      "d": -295,
+      "d": -294,
       "fv": 1415,
-      "pv": 1120,
+      "pv": 1121,
       "card": [
        0,
        5377,
@@ -31528,7 +32454,7 @@
       ],
       "pcard": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
@@ -31545,13 +32471,13 @@
       ],
       "proto": [
        97,
-       6678,
+       6673,
        41,
        16
       ],
-      "d": -295,
+      "d": -294,
       "fv": 1716,
-      "pv": 1421,
+      "pv": 1422,
       "card": [
        0,
        5377,
@@ -31560,7 +32486,7 @@
       ],
       "pcard": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
@@ -31577,13 +32503,13 @@
       ],
       "proto": [
        14,
-       6409,
+       6404,
        138,
        14
       ],
-      "d": -295,
+      "d": -294,
       "fv": 1446,
-      "pv": 1151,
+      "pv": 1152,
       "card": [
        0,
        5377,
@@ -31592,7 +32518,7 @@
       ],
       "pcard": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
@@ -31609,13 +32535,13 @@
       ],
       "proto": [
        156,
-       6409,
+       6404,
        78,
        14
       ],
-      "d": -295,
+      "d": -294,
       "fv": 1446,
-      "pv": 1151,
+      "pv": 1152,
       "card": [
        0,
        5377,
@@ -31624,7 +32550,7 @@
       ],
       "pcard": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
@@ -31641,13 +32567,13 @@
       ],
       "proto": [
        14,
-       6710,
+       6705,
        98,
        14
       ],
-      "d": -295,
+      "d": -294,
       "fv": 1747,
-      "pv": 1452,
+      "pv": 1453,
       "card": [
        0,
        5377,
@@ -31656,7 +32582,7 @@
       ],
       "pcard": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
@@ -31673,7 +32599,7 @@
       ],
       "proto": [
        78,
-       666,
+       660,
        102,
        16
       ],
@@ -31688,7 +32614,7 @@
       ],
       "pcard": [
        33,
-       560,
+       554,
        310,
        136
       ],
@@ -31705,7 +32631,7 @@
       ],
       "proto": [
        30,
-       6052,
+       6047,
        49,
        16
       ],
@@ -31720,14 +32646,13 @@
       ],
       "pcard": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
       "rule": "EX-A37"
      }
-    ],
-    "shot": "프로토타입_Figma_자동대조_img/g_04_proto.jpg"
+    ]
    },
    "scope_overlay": false
   },
@@ -31834,7 +32759,7 @@
       ],
       "proto": [
        192,
-       105,
+       100,
        1056,
        412
       ],
@@ -31847,7 +32772,7 @@
       ],
       "pcard": [
        192,
-       105,
+       100,
        1056,
        412
       ],
@@ -31864,7 +32789,7 @@
       ],
       "proto": [
        849,
-       247,
+       242,
        359,
        136
       ],
@@ -31877,7 +32802,7 @@
       ],
       "pcard": [
        849,
-       247,
+       242,
        359,
        136
       ],
@@ -31894,7 +32819,7 @@
       ],
       "proto": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -31907,7 +32832,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -31924,7 +32849,7 @@
       ],
       "proto": [
        894,
-       353,
+       348,
        102,
        16
       ],
@@ -31939,7 +32864,7 @@
       ],
       "pcard": [
        849,
-       247,
+       242,
        359,
        136
       ],
@@ -31956,13 +32881,13 @@
       ],
       "proto": [
        739,
-       4333,
+       4328,
        63,
        14
       ],
-      "d": -232,
+      "d": -231,
       "fv": 781,
-      "pv": 549,
+      "pv": 550,
       "card": [
        192,
        3707,
@@ -31971,7 +32896,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -31988,13 +32913,13 @@
       ],
       "proto": [
        233,
-       4332,
+       4327,
        49,
        16
       ],
-      "d": -232,
+      "d": -231,
       "fv": 781,
-      "pv": 549,
+      "pv": 550,
       "card": [
        192,
        3707,
@@ -32003,7 +32928,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -32020,13 +32945,13 @@
       ],
       "proto": [
        314,
-       4332,
+       4327,
        43,
        16
       ],
-      "d": -232,
+      "d": -231,
       "fv": 781,
-      "pv": 549,
+      "pv": 550,
       "card": [
        192,
        3707,
@@ -32035,7 +32960,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -32052,13 +32977,13 @@
       ],
       "proto": [
        389,
-       4332,
+       4327,
        88,
        16
       ],
-      "d": -232,
+      "d": -231,
       "fv": 781,
-      "pv": 549,
+      "pv": 550,
       "card": [
        192,
        3707,
@@ -32067,7 +32992,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -32084,13 +33009,13 @@
       ],
       "proto": [
        508,
-       4332,
+       4327,
        85,
        16
       ],
-      "d": -232,
+      "d": -231,
       "fv": 781,
-      "pv": 549,
+      "pv": 550,
       "card": [
        192,
        3707,
@@ -32099,7 +33024,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -32116,13 +33041,13 @@
       ],
       "proto": [
        624,
-       4332,
+       4327,
        74,
        16
       ],
-      "d": -232,
+      "d": -231,
       "fv": 781,
-      "pv": 549,
+      "pv": 550,
       "card": [
        192,
        3707,
@@ -32131,7 +33056,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -32148,13 +33073,13 @@
       ],
       "proto": [
        257,
-       4433,
+       4428,
        61,
        16
       ],
-      "d": -234,
+      "d": -233,
       "fv": 884,
-      "pv": 650,
+      "pv": 651,
       "card": [
        192,
        3707,
@@ -32163,7 +33088,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -32180,13 +33105,13 @@
       ],
       "proto": [
        342,
-       4434,
+       4429,
        44,
        14
       ],
-      "d": -234,
+      "d": -233,
       "fv": 884,
-      "pv": 650,
+      "pv": 651,
       "card": [
        192,
        3707,
@@ -32195,7 +33120,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -32212,13 +33137,13 @@
       ],
       "proto": [
        342,
-       4689,
+       4684,
        44,
        14
       ],
-      "d": -233,
+      "d": -232,
       "fv": 1138,
-      "pv": 905,
+      "pv": 906,
       "card": [
        192,
        3707,
@@ -32227,7 +33152,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -32244,7 +33169,7 @@
       ],
       "proto": [
        217,
-       4467,
+       4462,
        185,
        19
       ],
@@ -32259,7 +33184,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -32276,13 +33201,13 @@
       ],
       "proto": [
        217,
-       4499,
+       4494,
        880,
        16
       ],
-      "d": -234,
+      "d": -233,
       "fv": 950,
-      "pv": 716,
+      "pv": 717,
       "card": [
        192,
        3707,
@@ -32291,7 +33216,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -32308,13 +33233,13 @@
       ],
       "proto": [
        217,
-       4528,
+       4523,
        64,
        15
       ],
-      "d": -233,
+      "d": -231,
       "fv": 977,
-      "pv": 744,
+      "pv": 746,
       "card": [
        192,
        3707,
@@ -32323,7 +33248,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -32340,7 +33265,7 @@
       ],
       "proto": [
        217,
-       4783,
+       4778,
        64,
        15
       ],
@@ -32355,7 +33280,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -32372,13 +33297,13 @@
       ],
       "proto": [
        217,
-       4595,
+       4590,
        53,
        16
       ],
-      "d": -232,
+      "d": -231,
       "fv": 1044,
-      "pv": 812,
+      "pv": 813,
       "card": [
        192,
        3707,
@@ -32387,7 +33312,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -32404,13 +33329,13 @@
       ],
       "proto": [
        217,
-       4850,
+       4845,
        53,
        16
       ],
-      "d": -231,
+      "d": -230,
       "fv": 1298,
-      "pv": 1067,
+      "pv": 1068,
       "card": [
        192,
        3707,
@@ -32419,7 +33344,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -32436,13 +33361,13 @@
       ],
       "proto": [
        305,
-       4595,
+       4590,
        41,
        16
       ],
-      "d": -232,
+      "d": -231,
       "fv": 1044,
-      "pv": 812,
+      "pv": 813,
       "card": [
        192,
        3707,
@@ -32451,7 +33376,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -32468,13 +33393,13 @@
       ],
       "proto": [
        305,
-       4850,
+       4845,
        41,
        16
       ],
-      "d": -231,
+      "d": -230,
       "fv": 1298,
-      "pv": 1067,
+      "pv": 1068,
       "card": [
        192,
        3707,
@@ -32483,7 +33408,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -32500,13 +33425,13 @@
       ],
       "proto": [
        999,
-       4595,
+       4590,
        138,
        14
       ],
-      "d": -233,
+      "d": -232,
       "fv": 1044,
-      "pv": 811,
+      "pv": 812,
       "card": [
        192,
        3707,
@@ -32515,7 +33440,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -32532,13 +33457,13 @@
       ],
       "proto": [
        1145,
-       4595,
+       4590,
        78,
        14
       ],
-      "d": -233,
+      "d": -232,
       "fv": 1044,
-      "pv": 811,
+      "pv": 812,
       "card": [
        192,
        3707,
@@ -32547,7 +33472,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -32564,13 +33489,13 @@
       ],
       "proto": [
        257,
-       4688,
+       4683,
        61,
        16
       ],
-      "d": -233,
+      "d": -232,
       "fv": 1138,
-      "pv": 905,
+      "pv": 906,
       "card": [
        192,
        3707,
@@ -32579,7 +33504,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -32596,13 +33521,13 @@
       ],
       "proto": [
        217,
-       4722,
+       4717,
        212,
        19
       ],
-      "d": -234,
+      "d": -232,
       "fv": 1174,
-      "pv": 940,
+      "pv": 942,
       "card": [
        192,
        3707,
@@ -32611,7 +33536,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -32628,13 +33553,13 @@
       ],
       "proto": [
        1125,
-       4850,
+       4845,
        98,
        14
       ],
-      "d": -232,
+      "d": -231,
       "fv": 1298,
-      "pv": 1066,
+      "pv": 1067,
       "card": [
        192,
        3707,
@@ -32643,7 +33568,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -32660,7 +33585,7 @@
       ],
       "proto": [
        849,
-       395,
+       390,
        359,
        42
       ],
@@ -32675,7 +33600,7 @@
       ],
       "pcard": [
        192,
-       105,
+       100,
        1056,
        412
       ],
@@ -32692,7 +33617,7 @@
       ],
       "proto": [
        894,
-       353,
+       348,
        102,
        16
       ],
@@ -32707,7 +33632,7 @@
       ],
       "pcard": [
        849,
-       247,
+       242,
        359,
        136
       ],
@@ -32724,7 +33649,7 @@
       ],
       "proto": [
        233,
-       4332,
+       4327,
        49,
        16
       ],
@@ -32739,7 +33664,7 @@
       ],
       "pcard": [
        192,
-       3791,
+       3785,
        1056,
        1173
       ],
@@ -32859,7 +33784,7 @@
       ],
       "proto": [
        203,
-       5998,
+       5992,
        27,
        15
       ],
@@ -32874,7 +33799,7 @@
       ],
       "pcard": [
        14,
-       5986,
+       5980,
        347,
        40
       ]
@@ -32897,7 +33822,7 @@
       ],
       "proto": [
        33,
-       560,
+       554,
        310,
        136
       ],
@@ -32910,7 +33835,7 @@
       ],
       "pcard": [
        33,
-       560,
+       554,
        310,
        136
       ],
@@ -32927,7 +33852,7 @@
       ],
       "proto": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
@@ -32940,7 +33865,7 @@
       ],
       "pcard": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
@@ -32957,7 +33882,7 @@
       ],
       "proto": [
        78,
-       666,
+       660,
        102,
        16
       ],
@@ -32972,7 +33897,7 @@
       ],
       "pcard": [
        33,
-       560,
+       554,
        310,
        136
       ],
@@ -32989,7 +33914,7 @@
       ],
       "proto": [
        152,
-       6092,
+       6086,
        71,
        16
       ],
@@ -33004,7 +33929,7 @@
       ],
       "pcard": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
@@ -33021,7 +33946,7 @@
       ],
       "proto": [
        254,
-       5998,
+       5992,
        65,
        15
       ],
@@ -33036,7 +33961,7 @@
       ],
       "pcard": [
        14,
-       5986,
+       5980,
        347,
        40
       ],
@@ -33053,7 +33978,7 @@
       ],
       "proto": [
        89,
-       6341,
+       6335,
        65,
        15
       ],
@@ -33068,7 +33993,7 @@
       ],
       "pcard": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
@@ -33085,7 +34010,7 @@
       ],
       "proto": [
        89,
-       6642,
+       6636,
        65,
        15
       ],
@@ -33100,7 +34025,7 @@
       ],
       "pcard": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
@@ -33117,7 +34042,7 @@
       ],
       "proto": [
        30,
-       6053,
+       6047,
        49,
        16
       ],
@@ -33132,7 +34057,7 @@
       ],
       "pcard": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
@@ -33149,7 +34074,7 @@
       ],
       "proto": [
        111,
-       6053,
+       6047,
        43,
        16
       ],
@@ -33164,7 +34089,7 @@
       ],
       "pcard": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
@@ -33181,7 +34106,7 @@
       ],
       "proto": [
        186,
-       6053,
+       6047,
        88,
        16
       ],
@@ -33196,7 +34121,7 @@
       ],
       "pcard": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
@@ -33213,7 +34138,7 @@
       ],
       "proto": [
        186,
-       6053,
+       6047,
        88,
        16
       ],
@@ -33228,7 +34153,7 @@
       ],
       "pcard": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
@@ -33245,7 +34170,7 @@
       ],
       "proto": [
        14,
-       6233,
+       6227,
        326,
        56
       ],
@@ -33260,7 +34185,7 @@
       ],
       "pcard": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
@@ -33277,7 +34202,7 @@
       ],
       "proto": [
        14,
-       6304,
+       6298,
        64,
        15
       ],
@@ -33292,7 +34217,7 @@
       ],
       "pcard": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
@@ -33309,7 +34234,7 @@
       ],
       "proto": [
        14,
-       6605,
+       6599,
        64,
        15
       ],
@@ -33324,7 +34249,7 @@
       ],
       "pcard": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
@@ -33341,7 +34266,7 @@
       ],
       "proto": [
        14,
-       6378,
+       6372,
        48,
        15
       ],
@@ -33356,7 +34281,7 @@
       ],
       "pcard": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
@@ -33373,7 +34298,7 @@
       ],
       "proto": [
        14,
-       6679,
+       6673,
        48,
        15
       ],
@@ -33388,7 +34313,7 @@
       ],
       "pcard": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
@@ -33405,7 +34330,7 @@
       ],
       "proto": [
        97,
-       6378,
+       6372,
        41,
        16
       ],
@@ -33420,7 +34345,7 @@
       ],
       "pcard": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
@@ -33437,7 +34362,7 @@
       ],
       "proto": [
        97,
-       6679,
+       6673,
        41,
        16
       ],
@@ -33452,7 +34377,7 @@
       ],
       "pcard": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
@@ -33469,7 +34394,7 @@
       ],
       "proto": [
        14,
-       6410,
+       6404,
        138,
        14
       ],
@@ -33484,7 +34409,7 @@
       ],
       "pcard": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
@@ -33501,7 +34426,7 @@
       ],
       "proto": [
        156,
-       6410,
+       6404,
        78,
        14
       ],
@@ -33516,7 +34441,7 @@
       ],
       "pcard": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
@@ -33533,7 +34458,7 @@
       ],
       "proto": [
        14,
-       6711,
+       6705,
        98,
        14
       ],
@@ -33548,7 +34473,7 @@
       ],
       "pcard": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
@@ -33565,7 +34490,7 @@
       ],
       "proto": [
        78,
-       666,
+       660,
        102,
        16
       ],
@@ -33580,7 +34505,7 @@
       ],
       "pcard": [
        33,
-       560,
+       554,
        310,
        136
       ],
@@ -33597,7 +34522,7 @@
       ],
       "proto": [
        30,
-       6053,
+       6047,
        49,
        16
       ],
@@ -33612,14 +34537,13 @@
       ],
       "pcard": [
        0,
-       5265,
+       5259,
        375,
        1539
       ],
       "rule": "EX-A38"
      }
-    ],
-    "shot": "프로토타입_Figma_자동대조_img/g_05_proto.jpg"
+    ]
    },
    "scope_overlay": false
   },
@@ -33720,7 +34644,7 @@
       ],
       "proto": [
        192,
-       3915,
+       3909,
        1056,
        1173
       ],
@@ -33733,7 +34657,7 @@
       ],
       "pcard": [
        192,
-       3915,
+       3909,
        1056,
        1173
       ],
@@ -33750,7 +34674,7 @@
       ],
       "proto": [
        739,
-       4458,
+       4452,
        63,
        14
       ],
@@ -33765,7 +34689,7 @@
       ],
       "pcard": [
        192,
-       3915,
+       3909,
        1056,
        1173
       ],
@@ -33782,7 +34706,7 @@
       ],
       "proto": [
        233,
-       4457,
+       4451,
        49,
        16
       ],
@@ -33797,7 +34721,7 @@
       ],
       "pcard": [
        192,
-       3915,
+       3909,
        1056,
        1173
       ],
@@ -33814,7 +34738,7 @@
       ],
       "proto": [
        314,
-       4457,
+       4451,
        43,
        16
       ],
@@ -33829,7 +34753,7 @@
       ],
       "pcard": [
        192,
-       3915,
+       3909,
        1056,
        1173
       ],
@@ -33846,7 +34770,7 @@
       ],
       "proto": [
        389,
-       4457,
+       4451,
        88,
        16
       ],
@@ -33861,7 +34785,7 @@
       ],
       "pcard": [
        192,
-       3915,
+       3909,
        1056,
        1173
       ],
@@ -33878,7 +34802,7 @@
       ],
       "proto": [
        508,
-       4457,
+       4451,
        85,
        16
       ],
@@ -33893,7 +34817,7 @@
       ],
       "pcard": [
        192,
-       3915,
+       3909,
        1056,
        1173
       ],
@@ -33910,7 +34834,7 @@
       ],
       "proto": [
        624,
-       4457,
+       4451,
        74,
        16
       ],
@@ -33925,7 +34849,7 @@
       ],
       "pcard": [
        192,
-       3915,
+       3909,
        1056,
        1173
       ],
@@ -33942,13 +34866,13 @@
       ],
       "proto": [
        257,
-       4557,
+       4552,
        61,
        16
       ],
-      "d": -234,
+      "d": -233,
       "fv": 884,
-      "pv": 650,
+      "pv": 651,
       "card": [
        192,
        3789,
@@ -33957,7 +34881,7 @@
       ],
       "pcard": [
        192,
-       3915,
+       3909,
        1056,
        1173
       ],
@@ -33974,13 +34898,13 @@
       ],
       "proto": [
        342,
-       4558,
+       4553,
        44,
        14
       ],
-      "d": -234,
+      "d": -233,
       "fv": 884,
-      "pv": 650,
+      "pv": 651,
       "card": [
        192,
        3789,
@@ -33989,7 +34913,7 @@
       ],
       "pcard": [
        192,
-       3915,
+       3909,
        1056,
        1173
       ],
@@ -34006,13 +34930,13 @@
       ],
       "proto": [
        342,
-       4813,
+       4808,
        44,
        14
       ],
-      "d": -233,
+      "d": -232,
       "fv": 1138,
-      "pv": 905,
+      "pv": 906,
       "card": [
        192,
        3789,
@@ -34021,7 +34945,7 @@
       ],
       "pcard": [
        192,
-       3915,
+       3909,
        1056,
        1173
       ],
@@ -34038,7 +34962,7 @@
       ],
       "proto": [
        217,
-       4591,
+       4586,
        185,
        19
       ],
@@ -34053,7 +34977,7 @@
       ],
       "pcard": [
        192,
-       3915,
+       3909,
        1056,
        1173
       ],
@@ -34070,13 +34994,13 @@
       ],
       "proto": [
        217,
-       4623,
+       4618,
        890,
        16
       ],
-      "d": -234,
+      "d": -233,
       "fv": 950,
-      "pv": 716,
+      "pv": 717,
       "card": [
        192,
        3789,
@@ -34085,7 +35009,7 @@
       ],
       "pcard": [
        192,
-       3915,
+       3909,
        1056,
        1173
       ],
@@ -34102,13 +35026,13 @@
       ],
       "proto": [
        217,
-       4652,
+       4647,
        64,
        15
       ],
-      "d": -233,
+      "d": -231,
       "fv": 977,
-      "pv": 744,
+      "pv": 746,
       "card": [
        192,
        3789,
@@ -34117,7 +35041,7 @@
       ],
       "pcard": [
        192,
-       3915,
+       3909,
        1056,
        1173
       ],
@@ -34134,7 +35058,7 @@
       ],
       "proto": [
        217,
-       4907,
+       4902,
        64,
        15
       ],
@@ -34149,7 +35073,7 @@
       ],
       "pcard": [
        192,
-       3915,
+       3909,
        1056,
        1173
       ],
@@ -34166,13 +35090,13 @@
       ],
       "proto": [
        217,
-       4719,
+       4714,
        53,
        16
       ],
-      "d": -232,
+      "d": -231,
       "fv": 1044,
-      "pv": 812,
+      "pv": 813,
       "card": [
        192,
        3789,
@@ -34181,7 +35105,7 @@
       ],
       "pcard": [
        192,
-       3915,
+       3909,
        1056,
        1173
       ],
@@ -34198,13 +35122,13 @@
       ],
       "proto": [
        217,
-       4974,
+       4969,
        53,
        16
       ],
-      "d": -231,
+      "d": -230,
       "fv": 1298,
-      "pv": 1067,
+      "pv": 1068,
       "card": [
        192,
        3789,
@@ -34213,7 +35137,7 @@
       ],
       "pcard": [
        192,
-       3915,
+       3909,
        1056,
        1173
       ],
@@ -34230,13 +35154,13 @@
       ],
       "proto": [
        305,
-       4719,
+       4714,
        41,
        16
       ],
-      "d": -232,
+      "d": -231,
       "fv": 1044,
-      "pv": 812,
+      "pv": 813,
       "card": [
        192,
        3789,
@@ -34245,7 +35169,7 @@
       ],
       "pcard": [
        192,
-       3915,
+       3909,
        1056,
        1173
       ],
@@ -34262,13 +35186,13 @@
       ],
       "proto": [
        305,
-       4974,
+       4969,
        41,
        16
       ],
-      "d": -231,
+      "d": -230,
       "fv": 1298,
-      "pv": 1067,
+      "pv": 1068,
       "card": [
        192,
        3789,
@@ -34277,7 +35201,7 @@
       ],
       "pcard": [
        192,
-       3915,
+       3909,
        1056,
        1173
       ],
@@ -34294,13 +35218,13 @@
       ],
       "proto": [
        999,
-       4719,
+       4714,
        138,
        14
       ],
-      "d": -233,
+      "d": -232,
       "fv": 1044,
-      "pv": 811,
+      "pv": 812,
       "card": [
        192,
        3789,
@@ -34309,7 +35233,7 @@
       ],
       "pcard": [
        192,
-       3915,
+       3909,
        1056,
        1173
       ],
@@ -34326,13 +35250,13 @@
       ],
       "proto": [
        1145,
-       4719,
+       4714,
        78,
        14
       ],
-      "d": -233,
+      "d": -232,
       "fv": 1044,
-      "pv": 811,
+      "pv": 812,
       "card": [
        192,
        3789,
@@ -34341,7 +35265,7 @@
       ],
       "pcard": [
        192,
-       3915,
+       3909,
        1056,
        1173
       ],
@@ -34358,13 +35282,13 @@
       ],
       "proto": [
        257,
-       4812,
+       4807,
        61,
        16
       ],
-      "d": -233,
+      "d": -232,
       "fv": 1138,
-      "pv": 905,
+      "pv": 906,
       "card": [
        192,
        3789,
@@ -34373,7 +35297,7 @@
       ],
       "pcard": [
        192,
-       3915,
+       3909,
        1056,
        1173
       ],
@@ -34390,13 +35314,13 @@
       ],
       "proto": [
        217,
-       4846,
+       4841,
        212,
        19
       ],
-      "d": -234,
+      "d": -232,
       "fv": 1174,
-      "pv": 940,
+      "pv": 942,
       "card": [
        192,
        3789,
@@ -34405,7 +35329,7 @@
       ],
       "pcard": [
        192,
-       3915,
+       3909,
        1056,
        1173
       ],
@@ -34422,13 +35346,13 @@
       ],
       "proto": [
        1125,
-       4974,
+       4969,
        98,
        14
       ],
-      "d": -232,
+      "d": -231,
       "fv": 1298,
-      "pv": 1066,
+      "pv": 1067,
       "card": [
        192,
        3789,
@@ -34437,7 +35361,7 @@
       ],
       "pcard": [
        192,
-       3915,
+       3909,
        1056,
        1173
       ],
@@ -34454,7 +35378,7 @@
       ],
       "proto": [
        233,
-       4457,
+       4451,
        49,
        16
       ],
@@ -34469,39 +35393,7 @@
       ],
       "pcard": [
        192,
-       3915,
-       1056,
-       1173
-      ],
-      "rule": "EX-A39"
-     },
-     {
-      "type": "요소 간격",
-      "label": "# reviews → 연동고민중",
-      "figma": [
-       256,
-       4663,
-       62,
-       20
-      ],
-      "proto": [
-       257,
-       4557,
-       61,
-       16
-      ],
-      "d": -3,
-      "fv": 103,
-      "pv": 100,
-      "card": [
-       192,
-       3789,
-       1056,
-       1404
-      ],
-      "pcard": [
-       192,
-       3915,
+       3909,
        1056,
        1173
       ],
@@ -34611,7 +35503,7 @@
       ],
       "proto": [
        211,
-       6357,
+       6352,
        27,
        15
       ],
@@ -34626,7 +35518,7 @@
       ],
       "pcard": [
        14,
-       6345,
+       6340,
        347,
        40
       ]
@@ -34649,7 +35541,7 @@
       ],
       "proto": [
        0,
-       5625,
+       5619,
        375,
        1539
       ],
@@ -34662,7 +35554,7 @@
       ],
       "pcard": [
        0,
-       5625,
+       5619,
        375,
        1539
       ],
@@ -34679,13 +35571,13 @@
       ],
       "proto": [
        152,
-       6451,
+       6446,
        71,
        16
       ],
-      "d": -297,
+      "d": -296,
       "fv": 1131,
-      "pv": 834,
+      "pv": 835,
       "card": [
        0,
        5693,
@@ -34694,7 +35586,7 @@
       ],
       "pcard": [
        0,
-       5625,
+       5619,
        375,
        1539
       ],
@@ -34711,7 +35603,7 @@
       ],
       "proto": [
        262,
-       6357,
+       6352,
        65,
        15
       ],
@@ -34726,7 +35618,7 @@
       ],
       "pcard": [
        14,
-       6345,
+       6340,
        347,
        40
       ],
@@ -34743,13 +35635,13 @@
       ],
       "proto": [
        97,
-       6700,
+       6695,
        65,
        15
       ],
-      "d": -296,
+      "d": -294,
       "fv": 1378,
-      "pv": 1082,
+      "pv": 1084,
       "card": [
        0,
        5693,
@@ -34758,7 +35650,7 @@
       ],
       "pcard": [
        0,
-       5625,
+       5619,
        375,
        1539
       ],
@@ -34775,7 +35667,7 @@
       ],
       "proto": [
        97,
-       7001,
+       6996,
        65,
        15
       ],
@@ -34790,7 +35682,7 @@
       ],
       "pcard": [
        0,
-       5625,
+       5619,
        375,
        1539
       ],
@@ -34807,13 +35699,13 @@
       ],
       "proto": [
        30,
-       6412,
+       6407,
        49,
        16
       ],
-      "d": -297,
+      "d": -296,
       "fv": 1092,
-      "pv": 795,
+      "pv": 796,
       "card": [
        0,
        5693,
@@ -34822,7 +35714,7 @@
       ],
       "pcard": [
        0,
-       5625,
+       5619,
        375,
        1539
       ],
@@ -34839,13 +35731,13 @@
       ],
       "proto": [
        111,
-       6412,
+       6407,
        43,
        16
       ],
-      "d": -297,
+      "d": -296,
       "fv": 1092,
-      "pv": 795,
+      "pv": 796,
       "card": [
        0,
        5693,
@@ -34854,7 +35746,7 @@
       ],
       "pcard": [
        0,
-       5625,
+       5619,
        375,
        1539
       ],
@@ -34871,7 +35763,7 @@
       ],
       "proto": [
        186,
-       6412,
+       6407,
        88,
        16
       ],
@@ -34886,7 +35778,7 @@
       ],
       "pcard": [
        0,
-       5625,
+       5619,
        375,
        1539
       ],
@@ -34903,13 +35795,13 @@
       ],
       "proto": [
        186,
-       6412,
+       6407,
        88,
        16
       ],
-      "d": -297,
+      "d": -296,
       "fv": 1092,
-      "pv": 795,
+      "pv": 796,
       "card": [
        0,
        5693,
@@ -34918,7 +35810,7 @@
       ],
       "pcard": [
        0,
-       5625,
+       5619,
        375,
        1539
       ],
@@ -34935,13 +35827,13 @@
       ],
       "proto": [
        14,
-       6592,
+       6587,
        336,
        56
       ],
-      "d": -295,
+      "d": -294,
       "fv": 1290,
-      "pv": 995,
+      "pv": 996,
       "card": [
        0,
        5693,
@@ -34950,7 +35842,7 @@
       ],
       "pcard": [
        0,
-       5625,
+       5619,
        375,
        1539
       ],
@@ -34967,7 +35859,7 @@
       ],
       "proto": [
        14,
-       6663,
+       6658,
        64,
        15
       ],
@@ -34982,7 +35874,7 @@
       ],
       "pcard": [
        0,
-       5625,
+       5619,
        375,
        1539
       ],
@@ -34999,13 +35891,13 @@
       ],
       "proto": [
        14,
-       6964,
+       6959,
        64,
        15
       ],
-      "d": -296,
+      "d": -294,
       "fv": 1642,
-      "pv": 1346,
+      "pv": 1348,
       "card": [
        0,
        5693,
@@ -35014,7 +35906,7 @@
       ],
       "pcard": [
        0,
-       5625,
+       5619,
        375,
        1539
       ],
@@ -35031,7 +35923,7 @@
       ],
       "proto": [
        14,
-       6737,
+       6732,
        48,
        15
       ],
@@ -35046,7 +35938,7 @@
       ],
       "pcard": [
        0,
-       5625,
+       5619,
        375,
        1539
       ],
@@ -35063,13 +35955,13 @@
       ],
       "proto": [
        14,
-       7038,
+       7033,
        48,
        15
       ],
-      "d": -296,
+      "d": -294,
       "fv": 1716,
-      "pv": 1420,
+      "pv": 1422,
       "card": [
        0,
        5693,
@@ -35078,7 +35970,7 @@
       ],
       "pcard": [
        0,
-       5625,
+       5619,
        375,
        1539
       ],
@@ -35095,13 +35987,13 @@
       ],
       "proto": [
        97,
-       6737,
+       6732,
        41,
        16
       ],
-      "d": -295,
+      "d": -294,
       "fv": 1415,
-      "pv": 1120,
+      "pv": 1121,
       "card": [
        0,
        5693,
@@ -35110,7 +36002,7 @@
       ],
       "pcard": [
        0,
-       5625,
+       5619,
        375,
        1539
       ],
@@ -35127,13 +36019,13 @@
       ],
       "proto": [
        97,
-       7038,
+       7033,
        41,
        16
       ],
-      "d": -295,
+      "d": -294,
       "fv": 1716,
-      "pv": 1421,
+      "pv": 1422,
       "card": [
        0,
        5693,
@@ -35142,7 +36034,7 @@
       ],
       "pcard": [
        0,
-       5625,
+       5619,
        375,
        1539
       ],
@@ -35159,13 +36051,13 @@
       ],
       "proto": [
        14,
-       6769,
+       6764,
        138,
        14
       ],
-      "d": -295,
+      "d": -294,
       "fv": 1446,
-      "pv": 1151,
+      "pv": 1152,
       "card": [
        0,
        5693,
@@ -35174,7 +36066,7 @@
       ],
       "pcard": [
        0,
-       5625,
+       5619,
        375,
        1539
       ],
@@ -35191,13 +36083,13 @@
       ],
       "proto": [
        156,
-       6769,
+       6764,
        78,
        14
       ],
-      "d": -295,
+      "d": -294,
       "fv": 1446,
-      "pv": 1151,
+      "pv": 1152,
       "card": [
        0,
        5693,
@@ -35206,7 +36098,7 @@
       ],
       "pcard": [
        0,
-       5625,
+       5619,
        375,
        1539
       ],
@@ -35223,13 +36115,13 @@
       ],
       "proto": [
        14,
-       7070,
+       7065,
        98,
        14
       ],
-      "d": -295,
+      "d": -294,
       "fv": 1747,
-      "pv": 1452,
+      "pv": 1453,
       "card": [
        0,
        5693,
@@ -35238,7 +36130,7 @@
       ],
       "pcard": [
        0,
-       5625,
+       5619,
        375,
        1539
       ],
@@ -35255,7 +36147,7 @@
       ],
       "proto": [
        30,
-       6412,
+       6407,
        49,
        16
       ],
@@ -35270,14 +36162,13 @@
       ],
       "pcard": [
        0,
-       5625,
+       5619,
        375,
        1539
       ],
       "rule": "EX-A39"
      }
-    ],
-    "shot": "프로토타입_Figma_자동대조_img/g_02_proto.jpg"
+    ]
    },
    "scope_overlay": false
   },
@@ -37755,8 +38646,7 @@
       ],
       "rule": "EX-A40"
      }
-    ],
-    "shot": "프로토타입_Figma_자동대조_img/g_03_proto.jpg"
+    ]
    },
    "scope_overlay": false
   },
@@ -40863,7 +41753,15 @@
    "state": "monthly-prize",
    "label": "MONTHLY CASHBACK · 회원 · 지난달 입상 안내 모달",
    "missing_vp": "mo",
-   "has": "28972:60379",
+   "has": "29547:142934",
+   "group": "rewards"
+  },
+  {
+   "screen": "benefits.detail",
+   "state": "monthly-prizewallet",
+   "label": "MONTHLY CASHBACK · 회원 · 지난달 입상 안내 모달 (DEX 지갑 입상)",
+   "missing_vp": "mo",
+   "has": "29547:143058",
    "group": "rewards"
   },
   {
@@ -40871,7 +41769,7 @@
    "state": "invite-nocode",
    "label": "INVITE FRIENDS & EARN · 회원 · 초대 코드 없음",
    "missing_vp": "pc",
-   "has": "12340:51395",
+   "has": "29547:141496",
    "group": "rewards"
   },
   {
@@ -40879,7 +41777,7 @@
    "state": "invite-issued",
    "label": "INVITE FRIENDS & EARN · 회원 · 코드 발급 토스트",
    "missing_vp": "pc",
-   "has": "12340:51396",
+   "has": "29547:141938",
    "group": "rewards"
   },
   {
@@ -40887,7 +41785,7 @@
    "state": "invite-codecopied",
    "label": "INVITE FRIENDS & EARN · 회원 · 코드 복사 토스트",
    "missing_vp": "mo",
-   "has": "10976:50390",
+   "has": "29547:140364",
    "group": "rewards"
   },
   {
@@ -40903,7 +41801,7 @@
    "state": "first-noacct",
    "label": "FIRST CASHBACK · 회원 연동 계정 없음",
    "missing_vp": "pc",
-   "has": "11446:138576",
+   "has": "29547:139027",
    "group": "rewards"
   },
   {
@@ -41485,6 +42383,51 @@
   },
   {
    "i": 2,
+   "node": "29547:139920",
+   "screen": "benefits.detail",
+   "state": "invite-guest",
+   "vp": "pc",
+   "type": "안쪽 왼쪽 여백",
+   "label": "invitation reward",
+   "crop": [
+    256,
+    714,
+    928,
+    144
+   ]
+  },
+  {
+   "i": 3,
+   "node": "29547:139506",
+   "screen": "benefits.detail",
+   "state": "invite-code",
+   "vp": "pc",
+   "type": "안쪽 왼쪽 여백",
+   "label": "invitation reward",
+   "crop": [
+    256,
+    714,
+    928,
+    144
+   ]
+  },
+  {
+   "i": 4,
+   "node": "29547:140364",
+   "screen": "benefits.detail",
+   "state": "invite-codecopied",
+   "vp": "pc",
+   "type": "안쪽 왼쪽 여백",
+   "label": "invitation reward",
+   "crop": [
+    256,
+    714,
+    928,
+    144
+   ]
+  },
+  {
+   "i": 5,
    "node": "29360:146954",
    "screen": "dex.detail",
    "state": "lighter",
@@ -41499,7 +42442,7 @@
    ]
   },
   {
-   "i": 3,
+   "i": 6,
    "node": "29360:142096",
    "screen": "dex.detail",
    "state": "step3",
@@ -41514,33 +42457,93 @@
    ]
   },
   {
-   "i": 4,
-   "node": "29360:145006",
-   "screen": "dex.detail",
-   "state": "aster",
-   "vp": "mo",
+   "i": 7,
+   "node": "29547:136613",
+   "screen": "benefits.detail",
+   "state": "monthly-guest",
+   "vp": "pc",
    "type": "안쪽 왼쪽 여백",
-   "label": "#fee",
+   "label": "% account",
    "crop": [
-    14,
-    6098,
-    347,
-    41
+    256,
+    994,
+    928,
+    144
    ]
   },
   {
-   "i": 5,
-   "node": "29360:145980",
-   "screen": "dex.detail",
-   "state": "apex",
+   "i": 8,
+   "node": "29547:137012",
+   "screen": "benefits.detail",
+   "state": "monthly-noacct",
+   "vp": "pc",
+   "type": "안쪽 왼쪽 여백",
+   "label": "% account",
+   "crop": [
+    256,
+    994,
+    928,
+    144
+   ]
+  },
+  {
+   "i": 9,
+   "node": "29547:137411",
+   "screen": "benefits.detail",
+   "state": "monthly-unranked",
+   "vp": "pc",
+   "type": "안쪽 왼쪽 여백",
+   "label": "% account",
+   "crop": [
+    256,
+    844,
+    928,
+    144
+   ]
+  },
+  {
+   "i": 10,
+   "node": "29547:141073",
+   "screen": "benefits.detail",
+   "state": "invite-guest",
    "vp": "mo",
    "type": "안쪽 왼쪽 여백",
-   "label": "#fee",
+   "label": "invitation reward",
    "crop": [
-    14,
-    6098,
-    347,
-    41
+    16,
+    649,
+    343,
+    144
+   ]
+  },
+  {
+   "i": 11,
+   "node": "29547:141496",
+   "screen": "benefits.detail",
+   "state": "invite-nocode",
+   "vp": "mo",
+   "type": "안쪽 왼쪽 여백",
+   "label": "invitation reward",
+   "crop": [
+    16,
+    649,
+    343,
+    164
+   ]
+  },
+  {
+   "i": 12,
+   "node": "29547:141938",
+   "screen": "benefits.detail",
+   "state": "invite-issued",
+   "vp": "mo",
+   "type": "안쪽 왼쪽 여백",
+   "label": "invitation reward",
+   "crop": [
+    16,
+    649,
+    343,
+    144
    ]
   }
  ]
