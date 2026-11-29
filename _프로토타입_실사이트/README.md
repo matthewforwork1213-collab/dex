@@ -258,7 +258,7 @@
 |---|---|---|---|
 | 정상 · 캐시백 0 | 초록 | 없음(0이면 `0.00 USDT`) | 지갑/UID 상세 |
 | 확인 중 · 소유권 심사 중 | 처리 중(파랑) | 정보 `Trying to link` · `Verifying ownership` | 지갑/UID 상세 |
-| 연동 실패 | 빨강 | 분홍 `UID Linking was unsuccessful. View reason.` / `Wallet linking was unsuccessful. View reason.` | 모달 `UID Linking Unsuccessful`(`Wallet Linking Unsuccessful`) · `Remove UID`/`Remove Wallet`(행 삭제) · `UID Link`/`Link Wallet`(연동 모달) |
+| 연동 실패 | 빨강 | 분홍 `UID Linking was unsuccessful. View reason.` / `Wallet Linking was unsuccessful. View reason.` | 모달 `UID Linking Unsuccessful`(`Wallet Linking Unsuccessful`) · `Remove UID`/`Remove Wallet`(행 삭제) · `UID Link`/`Wallet Link`(연동 모달) |
 | 소유권 인증 실패 | 빨강 | 분홍 `Ownership verification was unsuccessful. View reason.` | 소유권 심사 결과(거절) 모달 |
 | 연동 해제(되찾기) | 빨강 | 주황 `This UID has been unlinked. Tap to verify ownership and reclaim it.` / `This wallet has been unlinked. …` | 소유권 인증 화면 |
 | 이슈(오프보딩 포함) | 빨강 | 없음 | 행 → 모달 `There is a problem with this UID.`(`… this wallet.`) · `Contact Support` |

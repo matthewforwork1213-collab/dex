@@ -194,7 +194,7 @@ R.screen({id:'link.select',group:'link',title:'거래소 선택',route:'/link (�
  render(st){
   const mo=S.vp==='mo';
   if(st==='intro'){
-   const body=`<p class="h6" style="margin:0">${T('Have you registered a trading account with the TetherMax referral code?')}</p><p class="b1 c2" style="margin:0">${T('You must link your account to receive USDT from TetherMax.','테더맥스에서 USDT를 받으려면 거래 계정 연동이 꼭 필요해요.')}</p>`;
+   const body=`<p class="h6" style="margin:0">${T('Have you registered a trading account with the TetherMax referral code?')}</p><p class="b1 c2" style="margin:0">${T('You must link your account to claim USDT from TetherMax.','테더맥스에서 USDT를 출금하기 위해서 꼭 필요해요')}</p>`;
    return C.overlay('home.main',linkModal(body,`${C.btn(T('Yes, I have one!'),{full:true,go:'link.select:normal'})}${C.btn(T('No, not yet!'),{v:'outlined',c:'black',full:true,go:'link.select:normal'})}${signUp()}`));
   }
   if(st==='normal')return uidLinkForm('empty');   // 결정 12차: 연동 모달 첫 상태 = 첫 거래소(WOO X Pro) 기본 선택 — 실서비스와 같음

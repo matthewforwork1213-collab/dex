@@ -22,10 +22,10 @@ const TPL = {
  INTEGRATION_FAIL: { fcm: 23, en: ['💡 UID linking failed', '{ex} {uid} linking failed. Please try again.'] },                 // dev 실측
  NEW_EVENT_REGIST: { fcm: 27, en: ['🎉 New Event Registered!', 'New {ex} event you might like has just been added.'] },       // dev 실측
  DEX_LINK_DONE: { fcm: 100, en: ['💡 Wallet linking completed', '{ex} {w} linking completed.'], ko: ['💡 지갑 연동완료 알림', '{ex} {w} 연동이 완료되었어요'] },
- DEX_LINK_FAIL: { fcm: 101, en: ['💡 Wallet linking failed', '{ex} {w} linking failed. Please check the reason. {why}'], ko: ['💡 지갑 연동실패 알림', '{ex} {w} 연동에 실패했어요. 사유를 확인해 주세요 {why}'] },
+ DEX_LINK_FAIL: { fcm: 101, en: ['💡 Wallet linking failed', '{ex} {w} linking failed. Please check the reason. {why}'], ko: ['💡 지갑 연동실패 알림', '{ex} {w} 연동 실패했어요. 사유를 확인해 주세요 {why}'] },
  DEX_CASHBACK: { fcm: 103, en: ['💡 Cashback Added', '{amt} USDT {ex} cashback has been added. Check your withdrawable balance.'], ko: ['💡 캐시백 적립 알림', '{ex} 캐시백 {amt} USDT가 적립됐어요. 출금 가능 금액을 확인해 보세요'] },
- DEX_WD_DONE: { fcm: 104, en: ['💡 Withdrawal completed', '{ex} {w} — {amt} USDT has been withdrawn.'], ko: ['💡 출금 완료 알림', '{ex} {w}로 {amt} USDT가 출금되었습니다.'] },
- DEX_WD_FAIL: { fcm: 105, en: ['💡 Withdrawal failed', '{ex} {w} — withdrawal of {amt} USDT failed.'], ko: ['💡 출금 실패 알림', '{ex} {w} 신청하신 {amt} USDT가 출금 실패되었습니다.'] },
+ DEX_WD_DONE: { fcm: 104, en: ['💡 Withdrawal completed', '{ex} {w} — {amt} USDT has been withdrawn.'], ko: ['💡 출금 완료 알림', '{ex} {w} {amt} USDT가 출금되었습니다.'] },
+ DEX_WD_FAIL: { fcm: 105, en: ['💡 Withdrawal failed', '{ex} {w} — withdrawal of {amt} USDT failed.'], ko: ['💡 출금 실패 알림', '{ex} {w} {amt} USDT가 출금 실패되었습니다.'] },
 };
 // 연동 실패 사유 표본 = 문구표 #97(레퍼럴 아님)
 const WHY = { en: "This wallet isn't registered with TetherMax's referral, so it can't earn cashback.", ko: '테더맥스 레퍼럴로 가입한 지갑이 아니라 캐시백을 받을 수 없어요.' };

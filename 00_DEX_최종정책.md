@@ -819,7 +819,7 @@ STG(`www-dev.tethermax.io`, 2026-11-16, 게스트·회원 · PC·390) 순회에�
 | 쿠폰함 약관 `/coupon` `Terms & Conditions` | `In order to use a coupon, ‘UID binding’ must be completed with at least one exchange.` · `• Coupon for UID binding` / `'Coupon for UID binding' is given after finishing binding exchanges' UID for the first time.` | 쿠폰 사용은 DEX 지갑 포함(8-14) → 사용 조건을 「거래 계정(UID 또는 지갑) 1개 이상 연동」으로. 첫 연동 쿠폰은 발급이 CEX 첫 연동만이므로 그대로 두되 「거래소 UID 첫 연동」임이 드러나게. 문구 (G-419 확정: ①②③ 모두 진행 — 문구표에서 확정) | S-07 |
 | 개인정보처리방침 `/terms/privacy` | (b) 회원 수집 항목 `exchange name, exchange UID, exchange futures transaction history (date, volume)` · (c) 비회원 수집 항목 같은 형식 | (b)에 **지갑 주소 · DEX 거래 기록(수수료·거래 시각 등)** 추가, (c) 비회원 조회 식별자 처리 범위는 개정 6-5를 반영해 법무 검토. 개정 문안·시행 절차 ❓ (G-425, 법무) | S-08 |
 | 이용약관 `/terms/use` 6.8 | `Users who have their own user code can link multiple UIDs, but only their own UIDs can be bound.` | 거래 계정(UID · 지갑) 기준으로 — 본인 지갑만 연동 가능. 문안 ❓ (G-425, 법무) | S-09 |
-| Beginner's Guide `Cashback Basics` `/beginner-guide/cashback-basics` | `Minimum claim: … for a UID reaches 10 USDT` · `Event reward rule: … for the same UID, at a 1:1 ratio` · `How: Members log in and click Claim from the home screen. Guest can select their exchange, enter their UID, and claim cashback from the homepage.` · `Link your UID: 3 USDT` | UID → 거래 계정 · 「Claim을 눌러 받는다」 → 10 USDT 이상이면 자동 지급(6-1) · 게스트 조회 가능·연동 후 지급으로 수정(6-5) · `Link your UID: 3 USDT`는 CEX 첫 연동만이므로 그대로 · 소제목 `Withdraw cashback and rewards` → `Claim cashback and rewards`(요청·동작 = Claim, 사용자 2026-11-27). 문구 (G-419 확정: ①②③ 모두 진행 — 문구표에서 확정) | S-10 |
+| Beginner's Guide `Cashback Basics` `/beginner-guide/cashback-basics` | `Minimum claim: … for a UID reaches 10 USDT` · `Event reward rule: … for the same UID, at a 1:1 ratio` · `How: Members log in and click Claim from the home screen. Guest can select their exchange, enter their UID, and claim cashback from the homepage.` · `Link your UID: 3 USDT` | UID → 거래 계정 · 「Claim을 눌러 받는다」 → 10 USDT 이상이면 자동 지급(6-1) · 게스트 조회 가능·연동 후 지급으로 수정(6-5) · `Link your UID: 3 USDT`는 CEX 첫 연동만이므로 그대로 · 소제목은 웹 현행 `Claim cashback and rewards` 그대로 · 요약 박스 `KEY TAKEAWAYS`는 웹 현행 3줄에서 3번째 줄의 `UID`만 거래 계정으로. 문구 (G-419 확정: ①②③ 모두 진행 — 문구표에서 확정) | S-10 |
 | 홈 FAQ `/` | 회원 답변 `select your exchange, UID, and cashback type` · 비회원 답변 `Search for your exchange and UID on the TetherMax homepage…` · `Search for your exchange and UID to view your available cashback…` | 회원 답변 UID → 거래 계정 · 비회원 답변 삭제(6-5). 문구 (G-419 확정: ①②③ 모두 진행 — 문구표에서 확정) | S-11 |
 | 서비스 소개 `/service-intro-new` · TP `/tethermax-point` | `Join an exchange with your TetherMax code and just enter your UID.` · `links a UID` · `UID linked` · `trade using the exchange UID linked to your TetherMax account` | **UID → 거래 계정으로 교체**(G-424). 문구 (G-419 확정: ①②③ 모두 진행 — 문구표에서 확정) | S-13 |
 | 웹 UID 연동 `/uidlinking` (`?page=1` · `?page=2`) | `Have you registered a trading account with the TetherMax referral code?` · `You must link your UID to claim USDT from TetherMax.` · `Yes, I have one!` / `No, not yet!` · 2단계 `Please select the exchange…` + 거래소 배지 | 웹 연동은 **현행 프로덕트의 꽉 찬(전체 화면) 모달**(`/uidlinking`)에 DEX 분기(거래소 선택에 DEX · 지갑 주소 입력)를 넣음. 디자인의 화면 일부 모달은 꽉 찬 모달로 수정(G-423). 문구 UID → 거래 계정 / 지갑 | S-15 |
@@ -1090,7 +1090,7 @@ PRD 숫자 설정: 탭 CEX / DEX · `Default Exchange` · `Select Partner` · Mi
 
 ## 10-5. DEX 해당 없음
 
-- FCM 24 (소유권 이전으로 연동 해제) · FCM 25 (소유권 인정)는 **DEX에도 발송**(5-10) — 단어 `UID` → `wallet`/`지갑`, `{UID}` → `{지갑주소}`. 24 `💡 지갑 연동해제 알림` / `💡 Wallet unlinked` · `{거래소} {지갑주소} 다른 누군가가 소유권을 인정받았어요` / `Ownership issue raised for {거래소} wallet {지갑주소}.` · 25 `💡 지갑 소유권 인정 알림` / `💡 Wallet ownership confirmed` · `{거래소} {지갑주소} 을 당신의 소유로 인정합니다! 땅땅!!` / `Your ownership of {거래소} wallet {지갑주소} confirmed.` 영문 제목은 FCM 100 · 101과 같이 `linking` 계열 · 문장형 대소문자(`Unbound` 안 씀, 사용자 2026-11-29 N-5).
+- FCM 24 (소유권 이전으로 연동 해제) · FCM 25 (소유권 인정)는 **DEX에도 발송**(5-10) — 단어 `UID` → `wallet`/`지갑`, `{UID}` → `{지갑주소}`. 24 `💡 지갑 연동해제 알림` / `💡 Wallet Unbound` · `{거래소} {지갑주소} 다른 누군가가 소유권을 인정받았어요` / `Ownership issue raised for {거래소} wallet {지갑주소}.` · 25 `💡 지갑 소유권 인정 알림` / `💡 Wallet Ownership Confirmed` · `{거래소} {지갑주소} 을 당신의 소유로 인정합니다! 땅땅!!` / `Your ownership of {거래소} wallet {지갑주소} Confirmed.` 대소문자 · 단어(`Unbound`)는 시트 원문 그대로(N-5).
 - **Aster 만료 4건 (FCM 107·108 · EMAIL 26·27)** — 바인딩 연속 유지로 삭제. **Aster 서면 확인 전까지는 지우지 말고 보류.** 백엔드의 파트너 웹훅(R8) 연결과 운영 알림 `MSG-15`(Aster expiry operations alert)도 함께 보류. 복원용 원문(시트 전 컬럼)은 부록 D-8.
 
 ## 10-6. 백엔드 신규 연결 — 5개
@@ -2412,7 +2412,7 @@ Lighter 화면 어디에도 `Withdraw on Lighter`·인티그레이터 승인 상
 |---|---|---|
 | 소유 확인 실패 배너 `View reason.` | 본인 신청이 거절된 행은 `Ownership Verification Unsuccessful`(REQ-728, `OK`)을, 연동 해제 행에서 낸 재청구가 거절된 행은 사유 다이얼로그(REQ-729, `Reason from review: {reason}` · `Remove Wallet` · `Apply for Ownership`)를 연다 | REQ-273 |
 | 수동 연동 실패 모달 `Remove UID`/`Remove Wallet` | 그 실패 행(연동 실패 기록)을 지우고 모달을 닫는다(기존 동작 — 연동 완료 계정의 해제가 아니므로 REQ-113과 별개) | REQ-273 |
-| 수동 연동 실패 모달 `UID Link`/`Link Wallet` | 그 거래소가 선택된 연동 모달(입력 비움)을 연다 | REQ-273 |
+| 수동 연동 실패 모달 `UID Link`/`Wallet Link` | 그 거래소가 선택된 연동 모달(입력 비움)을 연다 | REQ-273 |
 | 수동 연동 실패 모달 닫기 X | 모달을 닫는다(기존 동작) | REQ-273 |
 | 이슈 모달 닫기 X | 모달을 닫는다(기존 동작) | REQ-273 |
 
@@ -2426,8 +2426,8 @@ Lighter 화면 어디에도 `Withdraw on Lighter`·인티그레이터 승인 상
 
 | 요소 | 원문·규칙 |
 |---|---|
-| 섹션 제목 | `지금 이 순간에도 누군가는 캐시백을 받고 있어요` (제목 구조 수정 없음) |
-| 부제 | `쌓인 캐시백을 한 푼도 빠짐없이 받아가세요` |
+| 섹션 제목 | 화면별 현행 그대로 — 게스트 홈 `지금 이 순간에도 누군가는 캐시백을 받고 있어요` / `Someone is cashing out right now` · 서비스 소개 `지금 이 순간에도 캐시백을 받아 가고 있어요!` / `Someone just got paid. Watch it happen.` (제목 구조 수정 없음) |
+| 부제 | 두 화면 모두 게스트 홈 현행 `쌓인 캐시백을 한 푼도 빠짐없이 받아가세요` / `Claim every cent you've earned` — 서비스 소개 현행 부제 `With 24/7 real-time cashback, every cent you earn is paid out, instantly.`(`24시간 실시간 캐시백 출금으로…`)는 10분 주기 자동 지급과 맞지 않아 교체 |
 | 컬럼 매핑 | 현행 `UID / 거래소 / 캐시백 / 출금 시각 / 상태` → `거래 계정 / 거래소 / 캐시백 / 출금 시각 / 상태` |
 | 거래 계정 표시 | 공개 피드의 DEX 지갑은 고정 마스크와 원문 끝 4자리만 표시한다(예 `********…51e9`). CEX UID는 기존 방식으로 끝 4자리만 표시한다. 서버에서 마스킹한 값만 내려주고 전체 보기·원문 복사를 제공하지 않는다 |
 | 송금 실패 | 피드는 지급 완료 건만 — 실패 건은 `Sent` 항목이 생기지 않아 행 없음. 실패를 보일지는 (G-137 확정: 완료 건만(원본) — 실패 사유 미표시) |
@@ -3202,9 +3202,9 @@ Per day  = 월 ÷ 30       Per year = 월 × 12      (월 전체 금액에서 �
 | 첫 출금 10 USDT | 부제 | `첫 캐시백을 출금하고 10 USDT 쿠폰을 받으세요.` | `Withdraw your first cashback to receive a 10 USDT coupon.` |
 | 〃 | 적용 거래소 | `CEX · DEX 모두` | `CEX and DEX` |
 | 〃 | 유지 문구 | `이 리워드는 계정당 한 번만 수령가능 합니다.` | |
-| 〃 | 연동 계정 없음 CTA | `거래 계정 연동하기` | `Link Account` (기존 `Link UID`, G-196 · 사용자 2026-11-29) |
+| 〃 | 연동 계정 없음 CTA | `거래 계정 연동` | `Link Account` (기존 `Link UID` / `UID 연동`, G-196 · 사용자 2026-11-29) |
 | 월간 랭킹 (Priority 19) | 랭킹 칸 부제(게스트 · 연동 계정 없음) | `랭킹을 보려면 거래 계정을 연동하세요` | `Link your account to view your ranking` |
-| 〃 | 연동 계정 없음 CTA | `거래 계정 연동하기` | `Link Account` (G-196) |
+| 〃 | 연동 계정 없음 CTA | `거래 계정 연동` | `Link Account` (기존 `Link UID` / `UID 연동`, G-196) |
 | 〃 | 약관 순위 기준 | 국문 언어팩 확인 | `The ranking criteria are based on each account referred to the TetherMax account in exchange.` |
 | 〃 | 지난달 입상 안내 모달 계정 행 | CEX `UID` / DEX `지갑 주소` + 주소 전체 | CEX `UID` / DEX `Wallet` + 주소 전체 (8-14 완료 화면 규칙) |
 | 〃 | 지난달 입상 안내 모달 아래 안내(DEX 지갑 입상) | `초대 보상을 위한 출금 거래소나 지갑을 변경하려면 고객 지원팀에 문의하십시오.` (CEX는 `초대 보상을 위한 출금 거래소나 UID를 변경하려면 고객 지원팀에 문의하십시오.` 그대로) | `To change the withdrawal exchange or wallet for invitation rewards, please contact support.` (CEX는 `UID` 그대로) |
@@ -5573,7 +5573,7 @@ DEX에는 "캐시백 배치"가 없고 파트너 원장 수신 → 테더맥스 
 | 카테고리 · 주기 · 시각 · 요일 · 방식 | `Essential` · immediately · immediately · - · FCM |
 | 이동 경로 | 홈의 연동 계정 목록(`Linked Accounts`) — 연동 실패 지갑은 지갑 상세 화면이 없음(앱 푸시 탭 기준, 사용자 2026-11-29) |
 | 제목 | `💡 지갑 연동실패 알림` / `💡 Wallet linking failed` |
-| 본문 | `{거래소} {지갑주소} 연동에 실패했어요. 사유를 확인해 주세요` / `{거래소} {지갑주소} linking failed. Please check the reason.` |
+| 본문 | `{거래소} {지갑주소} 연동 실패했어요. 사유를 확인해 주세요` / `{거래소} {지갑주소} linking failed. Please check the reason.` |
 | 메모 | 사유별 분기 필요. 레퍼럴 귀속 미확인은 사용자가 고칠 수 없는 영구 거부이므로 재시도를 권하는 문구를 쓰면 안 된다. 이미 다른 회원이 연동한 지갑은 소유권 인증(본문 5-10) 또는 고객센터로 해결된다 |
 | 운영자 거절 | 확인 중 건을 운영자가 거절하면 알림에 **운영자가 고른 거절 사유**를 담는다(MSG-12). 알림 발송이 실패해도 판정은 유지하고 실패를 기록 |
 
@@ -5628,7 +5628,7 @@ DEX에는 "캐시백 배치"가 없고 파트너 원장 수신 → 테더맥스 
 | 카테고리 · 주기 · 시각 · 요일 · 방식 | `Essential` · immediately · immediately · - · FCM |
 | 이동 경로 | 해당 DEX 지갑 상세 (딥링크, G-284) |
 | 제목 | `💡 출금 완료 알림` / `💡 Withdrawal completed` |
-| 본문 | `{거래소} {지갑주소}로 {금액} USDT가 출금되었습니다.` / `{거래소} {지갑주소} — {금액} USDT has been withdrawn.` |
+| 본문 | `{거래소} {지갑주소} {금액} USDT가 출금되었습니다.` / `{거래소} {지갑주소} — {금액} USDT has been withdrawn.` |
 | 메모 | 출금은 CEX·DEX 통합 1건이지만 알림은 계정 단위 — 발송 단위는 현행 정책(2026-11-24)을 따름(G-277). 통합 신청에서 DEX만 온체인 실패하면 성공·실패 알림이 섞여 도착. **가스비는 테더맥스 부담이며 문구에 표시하지 않는다** |
 | CEX 원형 (20행) | 트리거 `Manual) When approved by the administrator / Automatic) When the history status reaches 'complete'` · 본문 `{거래소} {UID} 신청하신 {금액} USDT가 출금되었습니다.` / `[{거래소} {UID}] {금액} USDT Withdrawal Success for your cashback.` · M `Last 4 digits of UID masked` |
 
@@ -5641,7 +5641,7 @@ DEX에는 "캐시백 배치"가 없고 파트너 원장 수신 → 테더맥스 
 | 카테고리 · 주기 · 시각 · 요일 · 방식 | `Essential` · immediately · immediately · - · FCM |
 | 이동 경로 | 해당 DEX 지갑 상세 (딥링크, G-284) |
 | 제목 | `💡 출금 실패 알림` / `💡 Withdrawal failed` |
-| 본문 | `{거래소} {지갑주소} 신청하신 {금액} USDT가 출금 실패되었습니다.` / `{거래소} {지갑주소} — withdrawal of {금액} USDT failed.` — 기존 FCM 21 형식에 계정 이름만 넣음, 실패한 계정마다 1건 (G-278 · G-290) |
+| 본문 | `{거래소} {지갑주소} {금액} USDT가 출금 실패되었습니다.` / `{거래소} {지갑주소} — withdrawal of {금액} USDT failed.` — 기존 FCM 21 형식에 계정 이름을 넣고 자동 지급이라 「신청하신」만 뺌, 실패한 계정마다 1건 (G-278 · G-290) |
 | 메모 | CEX 출금은 내부 장부 이동이라 거의 실패하지 않지만 DEX는 정보가 정확해도 실패한다. RPC 타임아웃 상태에 "다시 시도해 주세요"를 쓰면 이중 전송 요청이 들어옴(알림 결정 N-3). 다중 출금 부분 실패는 실패한 계정마다 1건 (G-278) |
 | CEX 원형 (21행) | 본문 `{거래소} {UID} 신청하신 {금액} USDT가 출금 실패되었습니다.` / `[{거래소} {UID}] {금액} USDT Withdrawal Failed.` — 105는 이 어투에 맞춤 (G-290) |
 
@@ -5812,7 +5812,7 @@ DEX(ko): 메일 제목은 `[TetherMax] 지갑 연동이 완료됐어요`(EMAIL 3
 | 13~19 | 시크릿 쿠폰 · 쿠폰 소멸 예정 | Marketing | 식별자 없음 | ➖ (DEX에서 쓸 수 있는 쿠폰도 그대로 포함) |
 | 20·21 | CEX 출금 성공·실패 | Essential · 즉시 | D-5-5·D-5-6 원형 | CEX 그대로. DEX = 104·105 |
 | 22·23 | CEX UID 연동 완료·실패 | Essential · 즉시 | `💡 UID 연동완료 알림` 등 | CEX 그대로. DEX = 100·101 |
-| 24·25 | UID 연동해제(소유권 이전) · 소유권 인정 | Essential | `{거래소} {UID} 다른 누군가가 소유권을 인정받았어요` · `{거래소} {UID} 을 당신의 소유로 인정합니다! 땅땅!!` | ✅ DEX에도 발송(본문 5-10) — `{UID}` → `{지갑주소}`, 이동 = 그 지갑 행. DEX 문안은 본문 10-5(24 `💡 Wallet unlinked` · 25 `💡 Wallet ownership confirmed`). 반려 알림은 시트에 별도 행이 없음 |
+| 24·25 | UID 연동해제(소유권 이전) · 소유권 인정 | Essential | `{거래소} {UID} 다른 누군가가 소유권을 인정받았어요` · `{거래소} {UID} 을 당신의 소유로 인정합니다! 땅땅!!` | ✅ DEX에도 발송(본문 5-10) — `{UID}` → `{지갑주소}`, 이동 = 그 지갑 행. DEX 문안은 본문 10-5(24 `💡 Wallet Unbound` · 25 `💡 Wallet Ownership Confirmed`). 반려 알림은 시트에 별도 행이 없음 |
 | 26 | 출금 가능 알림 — `Accounts with a UID in a fully linked state holding 50 USDT or more - Sent per UID` | **Marketing** · 즉시 | `💡 출금 가능 알림` / `💡 Notification: Ready for withdrawal` · `{거래소} {UID} 캐시백 출금이 가능해요.` / `{Exchange} {UID} cashback withdrawal is available.` | 트리거 `When the linked/owned UID reaches 50 or more due to commission updates and event reward payments`. 메모 `0 → 49.9 → Not dispatched / 89 → 101 → Not dispatched / 49.9 → 50.1 → Dispatched` — **임계를 넘는 순간에만** 발송. DEX: `{UID}` → `{지갑주소}`(마스킹) — `{거래소} {지갑주소} 캐시백 출금이 가능해요.` / `{Exchange} {지갑주소} cashback withdrawal is available.`(본문 10-4). 조건은 `A + MIN(B, A)`로 교정, 임계값 50 유지(G-280). 오발송 실사례: 운영 캡처 `D-1a` `거래소 캐시백 0.00 / 이벤트 리워드 992.44 / 출금 가능 0.00`. DEX 발화원 = 원장 반영(연결 #4)·이벤트 리워드 지급. Lighter는 주 1회 한꺼번에 들어와 49→120처럼 건너뛰므로 "넘는 순간" 판정이 배치 데이터로 되는지 확인 |
 | 27 | 신규 이벤트 등록(with 타입) | Marketing · 즉시 · 이동 `Benefits → Event Page` | `🎉 신규 이벤트 등록 알림` / `🎉 Notification: New event arrived!` · `트레이더님이 관심 가질만한 {영문 거래소명} 이벤트가 등록됐어요` / `An event of {Exchange} that you may be interested in has been uploaded.` | 트리거 `When the tethering is complete and the TetherMax limited-time event is registered`. **DEX 이벤트 등록 시에도 발화**(본문 8-19), `{영문 거래소명}` = DEX 이름 |
 | 28 | 테더맥스 타입 이벤트 등록 | Marketing | 거래소 없음 | ➖ |
@@ -8092,7 +8092,7 @@ PRD 작성자에게 검토 PDF·피드백 문서를 넘길 때 **함께 가면 �
 | ID | 항목 | 선택지·권고 | 막히는 것 | 근거 |
 |---|---|---|---|---|
 | G-277 | ~~자동 지급 푸시 발송 여부 · 단위~~ | 확정: 현행 정책(2026-11-24 운영 중인 동작)을 따름 — DEX 지갑도 같은 동작 (자동 지급 푸시 · FCM 26 포함, 사용자 2026-11-24) |
-| G-278 | ~~FCM 105 문구 · 다중 출금 부분 실패~~ | 확정: 실패한 계정마다 1건, 문구는 기존 FCM 21 형식에 계정 이름만 넣음 — `{거래소} {지갑주소} 신청하신 {금액} USDT가 출금 실패되었습니다.` / `{거래소} {지갑주소} — withdrawal of {금액} USDT failed.` — 영문은 현행 서비스 알림 형식 (사용자 2026-11-27 · 영문 형식 2026-11-29) |
+| G-278 | ~~FCM 105 문구 · 다중 출금 부분 실패~~ | 확정: 실패한 계정마다 1건, 문구는 기존 FCM 21 형식에 계정 이름을 넣고 자동 지급이라 「신청하신」만 뺌 — `{거래소} {지갑주소} {금액} USDT가 출금 실패되었습니다.` / `{거래소} {지갑주소} — withdrawal of {금액} USDT failed.` — 영문은 현행 서비스 알림 형식 (사용자 2026-11-27 · 영문 형식 2026-11-29) |
 | G-279 | ~~DEX 푸시 지갑 마스킹 형식~~ | 확정: 앞 6 + 뒤 4(`0x5290…9EE7`) — 화면 축약과 같은 형식 (사용자 2026-11-25) |
 | G-280 | ~~FCM 26 발송 조건~~ | 확정: `A + MIN(B, A)`로 교정, 임계값 50 유지 (사용자 2026-11-27) |
 | G-281 | ~~이메일 언어 범위~~ | 확정: 기존 시스템 메일과 같은 언어 범위 (사용자 2026-11-27) |

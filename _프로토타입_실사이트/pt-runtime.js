@@ -699,16 +699,13 @@
   // ④ 문구 — Figma DEX(revision) 2·3차 수정 결과 · 문구표_DEX · 9차 결정과 같게(랜딩 `/en` · 서비스 소개만)
   var COPY = {
     en: {
-      'Get paid daily in USDT': 'Get cashback in USDT automatically',                                   // 문구표 #44
-      'Trade, and cashback accrues automatically': 'Each linked account is paid automatically once its claimable balance reaches 10 USDT.',
+      'Get paid daily in USDT': 'Get paid in USDT',                                                     // 문구표 #44 — DEX 정산이 매일이 아니라 `daily`만 뺌
       'Link your exchange UID': 'Link your exchange account',                                           // Figma 랜딩 28960:128375
       'Link your exchange UID to TetherMax': 'Link your exchange UID or wallet address to TetherMax',
       'Top Exchanges': 'Our Partners'                                                                   // Figma 랜딩 모바일 29386:140183
     },
     'en__service-intro-new': {
-      'Someone just got paid.': 'Someone is cashing out right now',                                     // 문구표 #41
-      'Watch it happen.': '',
-      'With 24/7 real-time cashback, every cent you earn is paid out, instantly.': "Claim every cent you've earned",
+      'With 24/7 real-time cashback, every cent you earn is paid out, instantly.': "Claim every cent you've earned",   // 문구표 #117 — 제목은 웹 그대로
       'Join an exchange with your TetherMax code and just enter your UID. Done, under 3 minutes!': 'Join an exchange with your TetherMax code and just link your account. Done, under 3 minutes!',   // 문구표 #75
       'Every time a trader you invite links a UID and trades, you earn rewards.': 'Every time a trader you invite links an account and trades, you earn rewards.',                            // 문구표 #76
       'UID linked': 'Account linked',
@@ -811,7 +808,7 @@
     ok: {}, zero: {},
     pend: { dot: 'proc', clock: 1 },                 // 확인 중 = 분홍 점 + 시계(Figma 29447:141189 · 기존 9401:87675)
     own: { dot: 'own', clock: 1, line: 1 },          // 소유 확인 중 = 파란 점 + 시계 + 「Ownership verification in progress · 경과 시간」(MAX-561 12792:231646)
-    fail: { dot: 'err', ban: 'Error', text: { CEX: 'UID Linking was unsuccessful. View reason.', DEX: 'Wallet linking was unsuccessful. View reason.' } },
+    fail: { dot: 'err', ban: 'Error', text: { CEX: 'UID Linking was unsuccessful. View reason.', DEX: 'Wallet Linking was unsuccessful. View reason.' } },
     ownfail: { dot: 'err', ban: 'Error', text: 'Ownership verification was unsuccessful. Please try again.' },
     reclaimfail: { dot: 'err', ban: 'Error', text: 'Ownership verification was unsuccessful. View reason.' },
     unlinked: { dot: 'warn', ban: 'Warning', text: { CEX: 'This UID has been unlinked. Tap to verify ownership and reclaim it.', DEX: 'This wallet has been unlinked. Tap to verify ownership and reclaim it.' } },
@@ -854,7 +851,7 @@
   function rowBannerClick(id) {
     var Sx = window.DEXSTATE, st = Sx.load(), a = st.accounts.filter(function (y) { return y.id === id })[0]; if (!a) return;
     popAcc = a; var dex = a.type === 'DEX';
-    if (a.st === 'fail') return centerPopup(dex ? 'Wallet Linking Unsuccessful' : 'UID Linking Unsuccessful', a.reason || (dex ? '{Reason provided by backend}' : 'UID is not found in the tetherMax database. Please contact customer service for assistance.'), [[dex ? 'Remove Wallet' : 'Remove UID', 'remove'], [dex ? 'Link Wallet' : 'UID Link', 'relink']]);
+    if (a.st === 'fail') return centerPopup(dex ? 'Wallet Linking Unsuccessful' : 'UID Linking Unsuccessful', a.reason || (dex ? '{Reason provided by backend}' : 'UID is not found in the tetherMax database. Please contact customer service for assistance.'), [[dex ? 'Remove Wallet' : 'Remove UID', 'remove'], [dex ? 'Wallet Link' : 'UID Link', 'relink']]);
     if (a.st === 'ownfail') return centerPopup('Ownership Verification Unsuccessful', 'We were unable to verify your wallet ownership. Please review your submission and try again.', [['OK', 'close']]);
     if (a.st === 'reclaimfail') { st.own = { ex: a.ex, type: a.type, id: a.id }; Sx.save(st); return post({ dexLink: { mode: 'own', r: 'reclaimRejected' } }) }   // O16 — 심사 사유 · Remove Wallet · Apply for Ownership
     if (a.st === 'unlinked') return dex ? centerPopup('Verify Ownership to Reclaim This Wallet', 'This wallet address was unlinked after another user verified ownership. If it belongs to you, submit a new claim.', [['Submit Wallet Ownership', 'reclaim'], ['Remove Wallet', 'remove']])

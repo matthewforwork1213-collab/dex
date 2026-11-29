@@ -48,7 +48,7 @@ const ownBanner=a=>`<div data-own-elapsed="${a.ts||''}" style="display:flex;back
 const svgI=(d,s=20)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true" style="display:block;fill:currentColor"><path d="${d}"/></svg>`;
 function rowBanner(a){
  const cex=isCex(a.ex);
- const b={fail:['err',cex?T('UID Linking was unsuccessful. View reason.'):T('Wallet linking was unsuccessful. View reason.'),cex?'home.main:linkFail':'home.main:linkFailWallet'],
+ const b={fail:['err',cex?T('UID Linking was unsuccessful. View reason.'):T('Wallet Linking was unsuccessful. View reason.'),cex?'home.main:linkFail':'home.main:linkFailWallet'],
   ownfail:['err',T('Ownership verification was unsuccessful. Please try again.'),'own.home:rejected'],
   reclaimfail:['err',T('Ownership verification was unsuccessful. View reason.'),'own.home:reclaimRejected'],
   unlinked:['warn',cex?T('This UID has been unlinked. Tap to verify ownership and reclaim it.'):T('This wallet has been unlinked. Tap to verify ownership and reclaim it.'),cex?'own.home:reclaimUid':'own.home:reclaim']}[a.st];
@@ -63,7 +63,7 @@ const dBtn=(label,go,white)=>`<button class="btn lg" style="${white?'background:
 const issueDialog=dex=>rowDialog(dex?T('There is a problem with this wallet.'):T('There is a problem with this UID.'),T('Please contact our support team for assistance.'),dBtn(T('Contact Support'),'support.main'),'home.main:normal');
 // 사유 문구는 거래소 응답별 — CEX는 결정 기록 예시 문구, DEX 사유 원문은 아직 없음
 const failDialog=dex=>rowDialog(dex?T('Wallet Linking Unsuccessful'):T('UID Linking Unsuccessful'),dex?'{Reason provided by backend}':T('UID is not found in the tetherMax database. Please contact customer service for assistance.'),
- dBtn(dex?T('Remove Wallet'):T('Remove UID'),'home.main:normal',true)+dBtn(dex?T('Link Wallet'):T('UID Link'),dex?'link.addr:lighter':'link.uid:empty'));
+ dBtn(dex?T('Remove Wallet'):T('Remove UID'),'home.main:normal',true)+dBtn(dex?T('Wallet Link'):T('UID Link'),dex?'link.addr:lighter':'link.uid:empty'));
 // 칩: Figma HW1(주의 = 채움 #e65100) · S4-6(진행 = 파랑 외곽선) · PW1(완료 = 연녹 채움). 실패/해제는 MUI 기본 칩
 function hChip(label,tone){
  const base='display:inline-flex;align-items:center;max-height:24px;min-height:24px;border-radius:100px;font-size:13px;line-height:18px;letter-spacing:.16px;white-space:nowrap;padding:3px 10px;';
@@ -281,7 +281,7 @@ const HOME_STATES=[
  {id:'statuses',label:'상태 행(CEX) — 점 색 · 시계(확인 중 · 소유 확인 중) · 배너(수동 연동 실패 · 소유 확인 실패 · 해제), 칩 없음',note:'V2.2 home/S4#statuses · REQ-272 · 결정 10차: 자동 연동 실패 행 없음, 칩 대신 기존 디자인(9401:87675 계열 행 점 + 행 아래 배너). '+N_FIG},
  {id:'walletStates',label:'상태 행(DEX 지갑) — wallet 문구 분기',note:'결정 10차 — DEX 행은 `UID` 자리를 `Wallet`/`wallet`로'},
  {id:'linkFail',label:'수동 연동 실패 배너 탭 → UID Linking Unsuccessful',note:'결정 10차 — 사유 문구는 거래소 응답별(예시 문구) · `Remove UID` · `UID Link`'},
- {id:'linkFailWallet',label:'수동 연동 실패(DEX) → Wallet Linking Unsuccessful',note:'결정 10차 — `Remove Wallet` · `Link Wallet`. DEX 사유 원문 없음'},
+ {id:'linkFailWallet',label:'수동 연동 실패(DEX) → Wallet Linking Unsuccessful',note:'결정 10차 — `Remove Wallet` · `Wallet Link`. DEX 사유 원문 없음'},
  {id:'issue',label:'이슈 행 탭 → 문제 안내 모달',note:'결정 10차 — `There is a problem with this UID.` / `Please contact our support team for assistance.` / `Contact Support`'},
  {id:'issueWallet',label:'이슈(DEX) → There is a problem with this wallet.',note:'결정 10차 — DEX 행 문구 분기'},
  {id:'errToast',label:'공통 오류 토스트 — Something went wrong. Please try again.',figma:{pc:'29449:145568'},note:'Figma 29449:145568([MAX-426, MAX-498] Error 토스트) · 429 · 중복 요청 · 잘못된 값 공통(결정 3차 #10 · G-459)'},

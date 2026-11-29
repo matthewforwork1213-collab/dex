@@ -104,8 +104,8 @@ function prizeModal(dex){const mo=MO();
 function monthlyPage(st){const mo=MO(),member=st!=='monthly-guest';
  const prize=MB_PRIZE.map(([l,v,ico,bg,c])=>`<div class="row between" style="background:linear-gradient(90deg,${bg},#fff);border:1px solid ${bg==='#fff8e1'?'#ffe082':'var(--divider)'};border-radius:4px;height:48px;padding:0 16px 0 0"><span class="row" style="gap:8px"><img src="${A(ico)}" style="width:50px;height:46px" alt=""><span class="b2 semi" style="color:${c}">${l}</span></span><span style="font-size:12px;font-weight:600">${v.replace(' USDT','')} <span style="font-size:9px">USDT</span></span></div>`).join('')
   +`<div class="row between" style="background:#fff;border:1px solid var(--divider);border-radius:4px;height:36px;padding:0 16px;font-size:12px"><span>Within top 10 %</span><span>10 USDT</span></div>`;
- const cta=st==='monthly-guest'?btnP('Sign Up to Get Started','auth.signup',{w:300}):st==='monthly-noacct'?btnP(T('Link Account','거래 계정 연동하기'),'link.select',{w:300}):'';
- const moCta=st==='monthly-guest'?C.btn('Sign Up to Get Started',{full:true,go:'auth.signup'}):st==='monthly-noacct'?C.btn(T('Link Account','거래 계정 연동하기'),{full:true,go:'link.select'}):'';
+ const cta=st==='monthly-guest'?btnP('Sign Up to Get Started','auth.signup',{w:300}):st==='monthly-noacct'?btnP(T('Link Account','거래 계정 연동'),'link.select',{w:300}):'';
+ const moCta=st==='monthly-guest'?C.btn('Sign Up to Get Started',{full:true,go:'auth.signup'}):st==='monthly-noacct'?C.btn(T('Link Account','거래 계정 연동'),{full:true,go:'link.select'}):'';
  return page({member,noCoupon:true,hero:{img:img('rw-bd-monthly.png',220,220),title:'Monthly Top Trader Rewards',sub:'Top traders each month earn exclusive rewards based on cashback earned.',amt:'Up to 100 USDT'},cta,moCta,
   mid:`<div class="col" style="gap:8px;width:100%">${prize}</div>${mbRank(st)}`,
   rows:[[mo?'Payment method':'Reward amount','Event Reward'],issued(),['Participation','Every Month']],after:mo?termsFold(MB_TERMS):termsCard(MB_TERMS),overlay:st==='monthly-prize'?prizeModal():st==='monthly-prizewallet'?prizeModal(true):''})}
@@ -147,7 +147,7 @@ function couponPage(key,step){const c=CP[key],mo=MO(),guest=step==='guest';
  let cta='',moCta='';
  if(guest){const [l,g]=c.guestCta||['Sign Up to Get Started','auth.signup'];cta=btnP(l,g,{w:300});moCta=C.btn(l,{full:true,go:g})}
  else if(step==='before'){const [l,g,dis]=c.before;cta=btnP(l,g,{dis,w:dis?308:200});moCta=dis?`<button class="btn contained primary lg full" disabled>${l}</button>`:C.btn(c.moBefore||l,{full:true,go:g})}
- else if(step==='noacct'){const l=T('Link Account','거래 계정 연동하기');cta=btnP(l,'link.select');moCta=C.btn(l,{full:true,go:'link.select'})}
+ else if(step==='noacct'){const l=T('Link Account','거래 계정 연동');cta=btnP(l,'link.select');moCta=C.btn(l,{full:true,go:'link.select'})}
  else if(step==='ready'||step==='draw'||step==='drawn'){const nx=c.draw?G(key+'-draw'):G(key+'-claimed');cta=btnP(c.ready,nx);moCta=C.btn(c.moReady||c.ready,{full:true,go:nx})}
  else if(got){const [l,g]=c.doneCta;cta=btnP(l,g);moCta=c.moDoneCta===false?'':C.btn(l,{full:true,go:g})}
  const rows=[['Reward amount',got?`${c.got} USDT`:c.amt.replace('+',''),1],['Payment method','Event Reward'],issued()];
