@@ -5446,7 +5446,7 @@ function panelCard(c){
   const sub2=T('From events. Invitation rewards are separate.','이벤트에서 받은 리워드예요. 초대 리워드는 따로 쌓여요.');
   return receipt(`${rHead('YOUR CASHBACK')}${rule()}${seg('CEX')}<div class="row">${partnerSel(HB_CEX.find(x=>x.id==='bybit'))}</div>${bigLine('Total available cashback',amt(w))}${rule()}
    ${lineKV('Total exchange cashback','From your Bybit trades',amt(a))}${lineKV('Total event reward',sub2,amt(b),{subSize:'b2'})}${rule()}
-   ${low?capRow(T(`You can claim if you receive an additional ${amt(n).replace(' USDT','')} USDT in exchange cashback.`,`거래소 캐시백을 ${amt(n).replace(' USDT','')} USDT 더 받으면 출금할 수 있어요.`),'Minimum 10 USDT',{blue:true}):capRow(`Claimable ${amt(w)}`,'Minimum 10 USDT')}
+   ${low?capRow(T(`You can claim cashback if you receive an additional ${amt(n).replace(' USDT','')} USDT in exchange Cashback.`,`거래소 캐시백을 ${amt(n).replace(' USDT','')} USDT 더 받으면 출금할 수 있어요.`),'Minimum 10 USDT',{blue:true}):capRow(`Claimable ${amt(w)}`,'Minimum 10 USDT')}
    ${autoClaim()}<p class="cap c2" style="margin:0">${low?'Cashback is claimed automatically once your claimable amount reaches 10 USDT.':'Cashback is paid to your TetherMax balance.'}</p>`)+
    C.note(low?'H4 CEX 잔액 10 USDT 미만 — 넛지는 G-139 확정 문구(Figma `Just 3.00 USDT more to qualify.` 대신), 금액은 매칭 기준 부족분(A=5 · B=2 → 3.00). Figma에만 있는 상태(정책 B-5-4 유효).':'H3 CEX UID 연동 — Figma에만 있는 상태(정책 B-5-4 유효). 금액 = 매칭 후 A + MIN(B, A). `Events and invites` 하위 줄은 정책상 틀림(G-140 미정).')}
  const SP=window.SITEH&&SITEH.panel;const pid=(SP&&SP.pid)||{aster:'aster',lighterAccruing:'lighter'}[c]||'edgex';
@@ -5473,7 +5473,7 @@ function panelCard(c){
  const claimed=lineKV('Total claimed','',c==='totalClaimed'?'240.00 USDT':'0.00 USDT');
  const multiNote=c==='dexMulti'?`<p class="b2 c2" style="margin:0">${T('Wallets: 12.00 (auto-paid next cycle) · 4.00 (not included)','지갑 12.00(다음 10분 주기 자동 지급) · 4.00(제외)')}</p>`:'';
  const accr='';
- const bottom=c==='dexBelowMin'?`${rule()}${capRow(T(`You can claim if you receive an additional ${amt(n).replace(' USDT','')} USDT in exchange cashback.`,`거래소 캐시백을 ${amt(n).replace(' USDT','')} USDT 더 받으면 출금할 수 있어요.`),'Minimum 10 USDT',{blue:true})}${autoClaim()}<p class="cap c2" style="margin:0">${T('Cashback is claimed automatically once your claimable amount reaches 10 USDT.','출금 가능액이 10 USDT가 되면 자동으로 출금돼요.')}</p>${dest}`
+ const bottom=c==='dexBelowMin'?`${rule()}${capRow(T(`You can claim cashback if you receive an additional ${amt(n).replace(' USDT','')} USDT in exchange Cashback.`,`거래소 캐시백을 ${amt(n).replace(' USDT','')} USDT 더 받으면 출금할 수 있어요.`),'Minimum 10 USDT',{blue:true})}${autoClaim()}<p class="cap c2" style="margin:0">${T('Cashback is claimed automatically once your claimable amount reaches 10 USDT.','출금 가능액이 10 USDT가 되면 자동으로 출금돼요.')}</p>${dest}`
   :`${paid}${autoClaim()}${dest}`;
  const notes={
   dexPartial:'A=3 · B=8 → 3 + MIN(8, 3) = 6.00. 패널은 H5(28960:126908) 구성, 매칭 설명 3줄은 DEX(revision) 지갑 잔액 카드 「부분 매칭 · 최소액 미만」(29026:97704) 문구·스타일 그대로(<code>Matched … in event rewards</code> · <code>Claimable … · Minimum 10 USDT</code> · <code>Additional exchange cashback needed</code>). Total event reward 줄 = 매칭된 금액 min(A,B). V2.2 `hub/HUB#dexPartial`(V2.2 안내 문장 대신 Figma 문구).',

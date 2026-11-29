@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T11:12",
+ "generated": "2026-11-29T12:21",
  "html": "C:\\Users\\oem\\Desktop\\tethermax_project\\DEX\\_프로토타입_전체\\_latest.html",
  "results": [
   {
@@ -858,7 +858,7 @@
    ],
    "nF": 40,
    "nP": 41,
-   "matched": 39,
+   "matched": 40,
    "missing": [],
    "added": [
     {
@@ -870,13 +870,7 @@
    "frame_cut": 3828,
    "unverifiable": 0,
    "diff": [],
-   "excepted": [
-    {
-     "type": "diff",
-     "t": "You can claim cashback if you receive an additional 3.00 USDT in exchange Cashback. ⇄ You can claim if you receive an additional 3.00 USDT in exchange cashback.",
-     "rule": "EX-A01"
-    }
-   ],
+   "excepted": [],
    "geom": null,
    "scope_overlay": false
   },
@@ -910,7 +904,7 @@
    ],
    "nF": 42,
    "nP": 43,
-   "matched": 41,
+   "matched": 42,
    "missing": [],
    "added": [
     {
@@ -926,16 +920,10 @@
    "frame_cut": null,
    "unverifiable": 0,
    "diff": [],
-   "excepted": [
-    {
-     "type": "diff",
-     "t": "You can claim cashback if you receive an additional 3.00 USDT in exchange Cashback. ⇄ You can claim if you receive an additional 3.00 USDT in exchange cashback.",
-     "rule": "EX-A01"
-    }
-   ],
+   "excepted": [],
    "geom": {
     "issues": [],
-    "pairs": 109,
+    "pairs": 110,
     "cards": 20,
     "fw": 375,
     "pw": 375,
@@ -1042,7 +1030,7 @@
    ],
    "nF": 40,
    "nP": 42,
-   "matched": 35,
+   "matched": 36,
    "missing": [],
    "added": [
     {
@@ -1092,11 +1080,6 @@
     },
     {
      "type": "diff",
-     "t": "You can claim cashback if you receive an additional 3.00 USDT in exchange Cashback. ⇄ You can claim if you receive an additional 3.00 USDT in exchange cashback.",
-     "rule": "EX-A01"
-    },
-    {
-     "type": "diff",
      "t": "Search for a partner ⇄ Search for a DEX",
      "rule": "EX-A02"
     }
@@ -1134,7 +1117,7 @@
    ],
    "nF": 42,
    "nP": 44,
-   "matched": 36,
+   "matched": 37,
    "missing": [],
    "added": [
     {
@@ -1184,11 +1167,6 @@
     },
     {
      "type": "diff",
-     "t": "You can claim cashback if you receive an additional 3.00 USDT in exchange Cashback. ⇄ You can claim if you receive an additional 3.00 USDT in exchange cashback.",
-     "rule": "EX-A01"
-    },
-    {
-     "type": "diff",
      "t": "Compare cashback across 16 exchanges ⇄ Compare cashback across 4 DEXs",
      "rule": "EX-A02"
     },
@@ -1199,8 +1177,71 @@
     }
    ],
    "geom": {
-    "issues": [],
-    "pairs": 41,
+    "issues": [
+     {
+      "type": "안쪽 세로 위치(중심)",
+      "label": "you can claim cashback if you receive an additional # usdt in exchange cashback",
+      "figma": [
+       36,
+       1068,
+       224,
+       60
+      ],
+      "proto": [
+       36,
+       1130,
+       210,
+       56
+      ],
+      "d": 108,
+      "fv": 576,
+      "pv": 684,
+      "card": [
+       16,
+       522,
+       343,
+       776
+      ],
+      "pcard": [
+       16,
+       474,
+       343,
+       944
+      ]
+     },
+     {
+      "type": "요소 간격",
+      "label": "from events. invitation rewards are separate → you can claim cashback if you receive an additional # usdt in exchange cashback",
+      "figma": [
+       36,
+       1068,
+       224,
+       60
+      ],
+      "proto": [
+       36,
+       1130,
+       210,
+       56
+      ],
+      "d": 89,
+      "fv": 93,
+      "pv": 182,
+      "card": [
+       16,
+       522,
+       343,
+       776
+      ],
+      "pcard": [
+       16,
+       474,
+       343,
+       944
+      ]
+     }
+    ],
+    "pairs": 42,
     "cards": 4,
     "fw": 375,
     "pw": 375,
@@ -1382,38 +1423,6 @@
       "d": 20,
       "fv": 66,
       "pv": 86,
-      "card": [
-       16,
-       522,
-       343,
-       776
-      ],
-      "pcard": [
-       16,
-       474,
-       343,
-       944
-      ],
-      "rule": "EX-A46"
-     },
-     {
-      "type": "요소 간격",
-      "label": "from events. invitation rewards are separate → minimum # usdt",
-      "figma": [
-       36,
-       1132,
-       116,
-       20
-      ],
-      "proto": [
-       36,
-       1194,
-       116,
-       16
-      ],
-      "d": 89,
-      "fv": 137,
-      "pv": 226,
       "card": [
        16,
        522,
@@ -2546,5 +2555,21 @@
    "group": "hub"
   }
  ],
- "geom_top": []
+ "geom_top": [
+  {
+   "i": 1,
+   "node": "29515:140513",
+   "screen": "hub.main",
+   "state": "dexBelowMin",
+   "vp": "mo",
+   "type": "요소 간격",
+   "label": "from events. invitation rewards are separate → you can claim cashback if you receive an additional # usdt in exchange cashback",
+   "crop": [
+    16,
+    522,
+    343,
+    776
+   ]
+  }
+ ]
 }

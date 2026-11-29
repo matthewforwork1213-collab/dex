@@ -2607,7 +2607,7 @@ Per day  = 월 ÷ 30       Per year = 월 × 12      (월 전체 금액에서 �
 | 로딩 | 0 대신 로딩 상태 |
 | 로드 실패 | `Cashback could not load` · `We could not load your cashback. Please try again.` · `Try again` |
 | 최소액 미만 | 버튼 **숨기지 않고 비활성.** `Withdrawable {amount} USDT` 줄을 넛지로 교체 + `Minimum 10 USDT` 병기 + 각주 `You can withdraw once your available cashback reaches 10 USDT.` 10 도달 시 넛지 → `Withdrawable {amount} USDT` + 활성 |
-| 넛지 문구 | 원본 `Just {amount} USDT more to withdraw!`(단순 합 기준) / 기존 문구 en `You can claim cashback if you receive an additional {n} USDT in exchange Cashback.`(STG 현행, G-418)·ko `거래소 캐시백을 {n} USDT 더 받으면 출금할 수 있어요.` — **금액은 매칭 기준 계산값**(본문 4-1), 허브 패널 영문 문구 선택 ❓ |
+| 넛지 문구 | 원본 `Just {amount} USDT more to withdraw!`(단순 합 기준) / 기존 문구 en `You can claim cashback if you receive an additional {n} USDT in exchange Cashback.`(STG 현행, G-418)·ko `거래소 캐시백을 {n} USDT 더 받으면 출금할 수 있어요.` — **금액은 매칭 기준 계산값**(본문 4-1). 허브 패널도 같은 STG 현행 문구(G-139) |
 | 같은 DEX 지갑 여러 개 | 패널 버튼은 `Auto Claim`(비활성). 넛지 금액은 10에 가장 가까운 지갑의 부족분 |
 | 데이터 지연 | 마지막 보고 금액만(반영 지연 표시 없음). 최소액 충족 계정은 자동 지급 대상 유지. 지연 판정은 운영 알림용(G-348) |
 | 원장 하나만 실패 | 그 DEX 카드 `We can't load your latest {DEX} cashback right now.` + `Try again`, 다른 카드 정상, 적립분은 `Available Cashback`에 그대로, 자격 계정 버튼 활성 유지 |
@@ -7921,7 +7921,7 @@ PRD 작성자에게 검토 PDF·피드백 문서를 넘길 때 **함께 가면 �
 | ID | 항목 | 선택지·권고 | 막히는 것 | 근거 |
 |---|---|---|---|---|
 | G-138 | ~~허브 라우트 순서~~ | 확정: CEX → DEX → Brokers 고정(GL-2 · CH-4) (사용자 2026-11-25) |
-| G-139 | ~~허브 패널 넛지 영문 문구~~ | 확정: `You can claim if you receive an additional {n} USDT in exchange cashback.`(금액은 매칭 계산값) (사용자 2026-11-25) |
+| G-139 | ~~허브 패널 넛지 영문 문구~~ | 확정: `You can claim cashback if you receive an additional {n} USDT in exchange Cashback.`(STG 현행 · G-418, 금액은 매칭 계산값) (사용자 2026-11-25 · 문구 기준 2026-11-27) |
 | G-140 | ~~CEX 패널 `Total event reward` 하위 줄~~ | 확정: `Events and invites (CEX only)` / `이벤트 · 초대 리워드 (CEX 전용)` — 문구표 승인 대상 (사용자 2026-11-27) |
 | G-141 | ~~허브 출금 HC2 초대 리워드 문구~~ | 확정: 허브 출금 팝업 없음 — 문구 불필요(자동 지급, 본문 6-1) |
 | G-142 | ~~계산기 탭 기본 파트너에 요율이 없을 때 · CEX 기본 파트너~~ | 확정: 요율 없는 기본 파트너면 첫 설정 파트너로 + 백오피스 경고. CEX 기본은 Bybit(REQ-295 지정 예정값) (사용자 2026-11-25) |
