@@ -161,7 +161,7 @@
 | MB-API-115 | GET | `/api/admin/maxboard/exchanges` | 맥스보드 생성 거래소 목록 | FA-019 · FA-061 · BA-045 · BA-092 | 기존·변경 | G-317 확정: ① 목록에서 뺌(Lighter 보류 중) · G-318 확정: `LIGHTER` · `APEX` · `EDGEX` · `ASTER`(기존 대문자 규칙) |
 | API-201 | POST | `/api/webhooks/dex/apex` | ApeX 웹훅 수신 | BA-025 · BA-028 | 신규 | ❓ G-024 |
 | API-202 | POST | `/api/webhooks/dex/edgex` | EdgeX 웹훅 수신 (로드맵) | BA-025 · BA-029 | 신규 | ⏳ G-033 |
-| API-203 | POST | `/api/webhooks/dex/aster` | Aster 웹훅 수신 (요청 단계) | BA-025 | 신규 | ⏳ G-035 |
+| API-203 | POST | `/api/webhooks/dex/aster` | Aster 웹훅 수신 (요청 단계) | BA-025 | 신규 | 확정 (G-035) |
 
 ### 경로 확정 필요 (⚠경로) — 19개
 
@@ -1713,7 +1713,7 @@
 | EdgeX | 귀속 단건 조회 | "attribution endpoint"(Alignment D2·D3 원칙 수락, 경로·파라미터 통합 문서 대기). 요청안 `GET /api/v2/partner/referral/getReferralByEthAddress?ethAddress=`(v1.2 초안, 발송 기록 없음). 가입을 끝낸 사용자만 반환 | ⏳ G-031 · G-345 · G-346 | API-007 |
 | EdgeX | 리베이트 레코드 | 회원당 일 1건(`id` · `partnerCommissionAmount` · `payoutId` · `transferId` · `collateralTransactionId` · `accruingAmount` · `pendingAmount` · `totalPaidAmount`), 01:00 UTC까지 조회 가능 | ✔ 구조 / ⏳ 경로 | JOB-D03 |
 | EdgeX | 웹훅 | 일별 리베이트 푸시 + `user.rate_changed` | ✔ 있음 / 포맷 ⏳ G-033 | API-202 |
-| Aster | 귀속 조회 | `GET /fapi/v3/referral/userStatus?address=` → `address` · `userId`(있으면) · `isTethermaxReferral` · `bindTime` · `rebateRate` | ➜ 요청안(PM 구두 수락, 사양·일정 없음) ⏳ G-035 | API-007 |
+| Aster | 귀속 조회 | `GET /fapi/v3/referral/userStatus?address=` → `address` · `userId`(있으면) · `isTethermaxReferral` · `bindTime` · `rebateRate` | ➜ 요청안(PM 구두 수락, 사양·일정 없음) 확정 (G-035) | API-007 |
 | Aster | 리베이트 원장 | `GET /fapi/v3/referral/userIncome?address=&incomeType=REFERRAL_KICKBACK,COMMISSION_REBATE&startTime=`(`tranId`·`address`·`incomeType`·`asset`·`feeBasis`·`income`·`payoutPrice`·`priceTime`·`usdtValue`) | ➜ 요청안 🔴 G-035 · G-373 · G-038 | JOB-D04 |
 | Aster | 현존 API(대체 불가) | `GET /fapi/v3/income`(계정 소유자만 — 추천 사용자 리베이트를 테더맥스가 읽을 수 없음) · `/fapi/v3/builder/userTrades` · `/builder/userCommissionRates` · `/builder/userBalances` · `/builder/approvedUserList` | ✔ 현존이나 귀속·원장 용도로 쓸 수 없음 → 요청안 API 없이는 출시 차단 | — |
 | 4곳 공통 | 제한(restrictions) | 파트너별 | ApeX만 회신 | JOB-D08 |
