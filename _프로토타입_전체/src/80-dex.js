@@ -187,7 +187,7 @@ function ovCta(){
  const call=`<div class="col" style="gap:28px;max-width:620px"><h2 style="margin:0;font-weight:400;font-size:${mo()?34:60}px;line-height:1.2;color:#fff;${mo()?'':'white-space:nowrap'}">Your keys. Your trades.<br>Your Cashback.</h2><p class="b1" style="margin:0;color:rgba(255,255,255,.7);max-width:446px">Join TetherMax, pick a partner Decentralised Exchange, and the Cashback starts with your next trade.</p><div>${C.btn('Sign Up Now',{go:'auth.signup'}).replace('<button ','<button data-after="dex.overview" ')}</div></div>`;
  const bg='linear-gradient(180deg,#a7aab0,#acb0b6)';
  if(mo())return `<section style="background:${bg}"><div style="height:340px;background:url(${A('dex-ov-keychain.jpg')}) center/cover"></div><div style="padding:24px 16px 48px">${call}</div></section>`;
- return `<section style="position:relative;height:640px;background:${bg};overflow:hidden"><img src="${A('dex-ov-keychain.jpg')}" style="position:absolute;right:0;top:0;width:746px;height:640px;object-fit:cover" alt=""><div style="position:absolute;left:120px;top:175px">${call}</div></section>`;
+ return `<section style="position:relative;height:640px;background:${bg};overflow:hidden"><img src="${A('dex-ov-keychain.jpg')}" style="position:absolute;right:0;top:0;width:746px;height:640px;object-fit:cover" alt=""><div style="position:absolute;left:max(120px,calc(50% - 600px));top:175px">${call}</div></section>`;   // 넓은 화면: 배경·사진은 전체 폭, 문구는 아래·위 구역과 같은 1200 가운데 틀 왼쪽 끝(1440에서 x120 = Figma)
 }
 function ovPage(c){
  const guest=c!=='member';

@@ -2566,41 +2566,42 @@ const MB_PRIZE=[['1st place Prize','100 USDT','rw-bd-medal1.png','#fff8e1','#f9a
 const MB_ROWS={ranked:[{p:'Bitget',id:'UID 1210910640',rank:'2nd place',msg:'win'},{p:'EdgeX',w:W_EDGEX,rank:'Top 100%',msg:'more'},{p:'OKX',id:'UID 617755618866586639',rank:'-'}],
  unranked:[{p:'Bitget',id:'UID 1210910640',rank:'-'},{p:'EdgeX',w:W_EDGEX,rank:'-'}]};
 function mbRank(st){const mo=MO();
- if(st==='monthly-guest'||st==='monthly-noacct')return `<div style="background:#fff;border-radius:8px;padding:24px 16px;width:100%;text-align:center" class="col g4"><span class="b2 semi">No Ranking Available</span><span class="cap c2">Link your UID to view your ranking</span></div>`;
+ if(st==='monthly-guest'||st==='monthly-noacct')return `<div style="background:#fff;border-radius:8px;padding:24px 16px;width:100%;text-align:center" class="col g4"><span class="b2 semi">No Ranking Available</span><span class="cap c2">${T('Link your account to view your ranking','랭킹을 보려면 거래 계정을 연동하세요')}</span></div>`;
  const rows=MB_ROWS[st==='monthly-unranked'?'unranked':'ranked'].map(r=>{const id=r.w?`Wallet ${short(r.w)}`:r.id;
   const msg=r.msg==='win'?`<div class="row" style="gap:4px;padding-left:36px"><img src="${A('sum-ic-trophy.svg')}" style="width:16px;height:16px" alt=""><span style="font-size:12px;line-height:1.66;letter-spacing:.4px;color:var(--success)">You're in the reward zone.</span></div>`
    :r.msg==='more'?`<div style="padding-left:36px;font-size:12px;line-height:1.66;letter-spacing:.4px;color:var(--text-secondary)">Trade more to get a reward.</div>`:'';
   return `<div class="col" style="gap:4px"><div class="row" style="gap:8px">${logo(r.p,28)}<div class="col grow" style="gap:0;min-width:0;font-size:12px"><span style="font-weight:500;line-height:1.4">${r.p}</span><span style="line-height:1.66;letter-spacing:.4px;color:var(--text-secondary)">${id}</span></div><span style="font-size:12px;line-height:20px;letter-spacing:.14px;font-weight:500">${r.rank}</span></div>${msg}</div>`}).join('');
  return `<div style="background:#fff;border-radius:8px;padding:16px;width:100%" class="col g16"><div class="col" style="gap:4px"><span class="b2 semi">Your May Cashback Ranking</span><span style="font-size:12px;line-height:1.33;letter-spacing:.2px;color:var(--text-secondary)">Rankings are updated daily at 00:01</span></div><div class="col" style="gap:16px">${rows}</div>
   <div class="col" style="gap:4px;border-top:1px solid var(--divider);padding-top:12px"><span class="cap c2">${T('Cashback under 0.01 USDT isn’t included in the rankings.','캐시백 0.01 USDT 미만은 순위에 포함되지 않습니다.')}</span><span class="cap c2">${T('Ranking rewards can’t be claimed on their own. They’re matched 1:1 with the same account’s cashback.','랭킹 리워드만으로는 출금할 수 없어요. 같은 계정의 캐시백과 1:1로 매칭돼요.')}</span></div></div>`}
-const MB_TERMS=['Applies only to cashback payments made from the 1st place to the last day of each month (UTC).','Event rewards are calculated according to the cashback history for the month and are paid within 5 days after the end of the month.','This event is eligible to traders who have cashback history in that month.','Since each exchange processes it individually, you can receive rewards from more than one exchange.','The ranking criteria are based on each UID referred to the TetherMax account in exchange.','This benefit may change at any time depending on our circumstances.'];
+const MB_TERMS=['Applies only to cashback payments made from the 1st place to the last day of each month (UTC).','Event rewards are calculated according to the cashback history for the month and are paid within 5 days after the end of the month.','This event is eligible to traders who have cashback history in that month.','Since each exchange processes it individually, you can receive rewards from more than one exchange.','The ranking criteria are based on each account referred to the TetherMax account in exchange.','This benefit may change at any time depending on our circumstances.'];
 // 지난달 입상 안내 모달 — Figma 28972:60379(1st·2nd·3rd·Top 10% 4종 중 1st). Figma 메모: 매월 1일 배치 후 그 TUID로 로그인하면 자동 안내
-function prizeModal(){const mo=MO();
+// 입상 계정 행 = 쿠폰함 적용 완료 화면 규칙(정책 8-14 · 결정 B-3): CEX `UID` + UID / DEX `Wallet` + 주소 전체
+function prizeModal(dex){const mo=MO();
  const row=(k,v)=>`<div class="row between" style="font-size:12px;line-height:20px"><span class="c2">${k}</span><b style="font-weight:600">${v}</b></div>`;
  return `<div style="background:#fff;border-radius:${mo?'16px 16px 0 0':'4px'};width:${mo?'100%':'480px'};${mo?'align-self:flex-end':''};box-shadow:0 11px 15px -7px rgba(0,0,0,.2),0 24px 38px 3px rgba(0,0,0,.14);padding:24px" class="col g16">${mo?'<div class="sheet-grab"></div>':''}
   <div class="col center" style="gap:4px;align-items:center;text-align:center"><img src="${A('rw-bd-prize1.png')}" style="width:177px;height:134px;margin-bottom:16px" alt="100 USDT"><span style="font-size:20px;font-weight:500;line-height:1.6">Cashback Ranking Reward</span><span class="b2 c2">Check last month’s ranking to claim prize</span></div>
-  <div class="col g8">${row('Exchange','Binance')}${row('UID','1222787462')}${row('Ranking','1st place')}</div>
+  <div class="col g8">${dex?row('Exchange','EdgeX')+row(T('Wallet','지갑 주소'),`<span style="word-break:break-all;text-align:right">${W_EDGEX}</span>`):row('Exchange','Binance')+row('UID','1222787462')}${row('Ranking','1st place')}</div>
   ${btnP('Close',G('monthly-ranked'),{full:true})}</div>`}
 function monthlyPage(st){const mo=MO(),member=st!=='monthly-guest';
  const prize=MB_PRIZE.map(([l,v,ico,bg,c])=>`<div class="row between" style="background:linear-gradient(90deg,${bg},#fff);border:1px solid ${bg==='#fff8e1'?'#ffe082':'var(--divider)'};border-radius:4px;height:48px;padding:0 16px 0 0"><span class="row" style="gap:8px"><img src="${A(ico)}" style="width:50px;height:46px" alt=""><span class="b2 semi" style="color:${c}">${l}</span></span><span style="font-size:12px;font-weight:600">${v.replace(' USDT','')} <span style="font-size:9px">USDT</span></span></div>`).join('')
   +`<div class="row between" style="background:#fff;border:1px solid var(--divider);border-radius:4px;height:36px;padding:0 16px;font-size:12px"><span>Within top 10 %</span><span>10 USDT</span></div>`;
- const cta=st==='monthly-guest'?btnP('Sign Up to Get Started','auth.signup',{w:300}):st==='monthly-noacct'?btnP('Link UID','link.select',{w:300}):'';
- const moCta=st==='monthly-guest'?C.btn('Sign Up to Get Started',{full:true,go:'auth.signup'}):st==='monthly-noacct'?C.btn('Link UID',{full:true,go:'link.select'}):'';
+ const cta=st==='monthly-guest'?btnP('Sign Up to Get Started','auth.signup',{w:300}):st==='monthly-noacct'?btnP(T('Link Account','거래 계정 연동하기'),'link.select',{w:300}):'';
+ const moCta=st==='monthly-guest'?C.btn('Sign Up to Get Started',{full:true,go:'auth.signup'}):st==='monthly-noacct'?C.btn(T('Link Account','거래 계정 연동하기'),{full:true,go:'link.select'}):'';
  return page({member,noCoupon:true,hero:{img:img('rw-bd-monthly.png',220,220),title:'Monthly Top Trader Rewards',sub:'Top traders each month earn exclusive rewards based on cashback earned.',amt:'Up to 100 USDT'},cta,moCta,
   mid:`<div class="col" style="gap:8px;width:100%">${prize}</div>${mbRank(st)}`,
-  rows:[['Reward amount','Event Reward'],issued(),['Participation','Every Month']],after:termsCard(MB_TERMS),overlay:st==='monthly-prize'?prizeModal():''})}
+  rows:[['Reward amount','Event Reward'],issued(),['Participation','Every Month']],after:termsCard(MB_TERMS),overlay:st==='monthly-prize'?prizeModal():st==='monthly-prizewallet'?prizeModal(true):''})}
 
 // 3. INVITE FRIENDS & EARN — [MAX-468] 「Invite friends Get extra profits」(PC 10976:47799 · 10976:50390 / 게스트 9961:167635 / 모바일 10739:232634 · 12340:51395 · 12340:51396)
 function invitePage(st){const mo=MO(),guest=st==='invite-guest',noCode=st==='invite-nocode',has=!guest&&!noCode;
  const code=has?'654321T':'TetherMax Invitation Code';
  const step=(n,t,s)=>`<div class="row" style="gap:8px;align-items:flex-start"><span style="width:20px;height:20px;border-radius:50%;background:var(--blue);color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center;flex:none;position:relative;z-index:1">${n}</span><div class="col" style="gap:8px;padding-top:1px"><span style="font-size:12px;line-height:1.4">${t}</span>${s||''}</div></div>`;
  const codeBox=`<div class="row between" style="border:1px solid var(--divider);border-radius:8px;background:#fff;padding:10px 12px;width:${mo?'100%':'318px'}"><div class="col" style="gap:2px"><span style="font-size:10px;letter-spacing:.4px;color:var(--text-secondary)">INVITE CODE</span><span class="b2${has?'':' c2'}" style="font-weight:500">${code}</span></div>${has?`<button class="icon-btn" data-go="${G('invite-codecopied')}"><img src="${A('inv-ic-copy.svg')}" style="width:20px;height:20px" alt="copy"></button>`:''}</div>`;
- const steps=`<div style="position:relative;width:${mo?'100%':'318px'}"><span style="position:absolute;left:9px;top:14px;bottom:30px;width:2px;background:var(--blue)"></span><div class="col" style="gap:16px;position:relative">${step(1,'Invite your friends',codeBox)}${step(2,'Share with friends who trade crypto','<span class="cap c2">They sign up for an exchange via your link</span>')}${step(3,'Earn a rewards every time they withdraw','<span class="cap c2">Your rewards is updated daily</span>')}</div></div>`;
+ const steps=`<div style="position:relative;width:${mo?'100%':'318px'}"><span style="position:absolute;left:9px;top:14px;bottom:30px;width:2px;background:var(--blue)"></span><div class="col" style="gap:16px;position:relative">${step(1,'Invite your friends',codeBox)}${step(2,'Share with friends who trade crypto','<span class="cap c2">They sign up for an exchange via your link</span>')}${step(3,T('Earn rewards when your friends claim their cashback','친구가 캐시백 받을 때마다 리워드가 적립됩니다'),'<span class="cap c2">Your rewards is updated daily</span>')}</div></div>`;
  const pcCta=guest?btnP('Sign Up to Invite Friends','auth.signup',{w:300}):noCode?btnP('Issue invitation code',G('invite-issued'),{w:300}):`${btnO('Copy Invite',G('invite-linkcopied'),{w:300})}${btnP('Invite Friends','invite.main:code',{w:300})}`;
  const moCta=guest?C.btn('Sign Up to Invite Friends',{full:true,go:'auth.signup'}):noCode?C.btn('Issue invitation code',{full:true,go:G('invite-issued')}):`<div class="row" style="gap:12px">${btnO('Copy Invite',G('invite-linkcopied'),{full:true})}${btnP('Invite Friends','invite.main:code',{full:true})}</div>`;
  const t={'invite-issued':'Invitation code issued','invite-codecopied':'Invite code copied','invite-linkcopied':'Invite link copied'}[st];
  return page({member:!guest,noCoupon:true,hero:{img:`<div style="width:240px;height:154px;overflow:hidden;position:relative"><img src="${A('inv-hero-people.png')}" alt="" style="position:absolute;left:0;top:-27.72%;width:100%;height:155.45%;object-fit:cover"></div>`,title:'Refer a Friend &amp; Earn',sub:'Earn extra when your friends get cashback. The more they earn, the more you earn.'},
-  cta:pcCta,moCta,mid:steps,rows:[['Payment method','Invitation Reward'],issued(),['Reward Type','Rewards on friend’s cashback']],
+  cta:pcCta,moCta,mid:steps,rows:[['Payment method','Invitation Reward'],issued(),mo?['Reward payout time','When your friends claim their cashback']:['Reward Type','Rewards on friend’s cashback']],   // 모바일 셋째 줄 = Figma 10739:232634 `Reward payout time` — 값은 문구표 #112(G-198)
   info:'Your rewards depends on your friends’ trading activity. The more they trade, the more you earn. No limit on referrals.',toast:t})}
 
 // 4. 쿠폰형 공통(WELCOME GIFT · CASHBACK PREVIEW · LINK UID · FIRST CASHBACK · INVITATION REWARD)
@@ -2625,7 +2626,7 @@ function couponPage(key,step){const c=CP[key],mo=MO(),guest=step==='guest';
  let cta='',moCta='';
  if(guest){const [l,g]=c.guestCta||['Sign Up to Get Started','auth.signup'];cta=btnP(l,g,{w:300});moCta=C.btn(l,{full:true,go:g})}
  else if(step==='before'){const [l,g,dis]=c.before;cta=btnP(l,g,{dis,w:dis?308:200});moCta=dis?`<button class="btn contained primary lg full" disabled>${l}</button>`:C.btn(c.moBefore||l,{full:true,go:g})}
- else if(step==='noacct'){cta=btnP('Link Account','link.select');moCta=C.btn('Link Account',{full:true,go:'link.select'})}
+ else if(step==='noacct'){const l=T('Link Account','거래 계정 연동하기');cta=btnP(l,'link.select');moCta=C.btn(l,{full:true,go:'link.select'})}
  else if(step==='ready'||step==='draw'||step==='drawn'){const nx=c.draw?G(key+'-draw'):G(key+'-claimed');cta=btnP(c.ready,nx);moCta=C.btn(c.moReady||c.ready,{full:true,go:nx})}
  else if(got){const [l,g]=c.doneCta;cta=btnP(l,g);moCta=c.moDoneCta===false?'':C.btn(l,{full:true,go:g})}
  const rows=[['Reward amount',got?`${c.got} USDT`:c.amt.replace('+',''),1],['Payment method','Event Reward'],issued()];
@@ -2652,15 +2653,16 @@ R.screen({id:B,group:'rewards',title:'혜택 상세',route:'/benefits/{benefitId
   {id:'boost-share',label:'EXTRA CASHBACK BOOST · Share → 링크 복사 (게스트·회원 같음)',figma:{pc:'10976:50394',mo:'10739:232255'},note:'[기존 MAX-468] 「CTA &gt; Share」 — 토스트 <code>Link copied</code>'},
   // MONTHLY CASHBACK
   {id:'monthly-guest',label:'MONTHLY CASHBACK · 게스트',figma:{pc:'9814:197465',mo:'9622:114576'},note:'[기존 MAX-468] S1/S2 — CTA <code>Sign Up to Get Started</code> · 랭킹 칸 <code>No Ranking Available</code>. 부제 <code>trading activity</code> → <code>cashback earned</code>(REQ-400 · REQ-384)'},
-  {id:'monthly-noacct',label:'MONTHLY CASHBACK · 회원 연동 계정 없음',figma:{pc:'10976:50393',mo:'11731:355965'},note:'[기존 MAX-468] 「For when user has not linked any UID post-login」 — <code>Link UID</code>. DEX 지갑도 순위 대상(본문 8-10)이라 <code>Link your UID to view your ranking</code> · <code>Link UID</code> 문구는 ❓ 결정 필요 B-2(원문 유지 표시)'},
+  {id:'monthly-noacct',label:'MONTHLY CASHBACK · 회원 연동 계정 없음',figma:{pc:'10976:50393',mo:'11731:355965'},note:'[기존 MAX-468] 「For when user has not linked any UID post-login」 — DEX 지갑도 순위 대상(본문 8-10)이라 거래 계정 표현으로(결정 B-2): <code>Link UID</code> → <code>Link Account</code>(G-196 확정 버튼) · <code>Link your UID to view your ranking</code> → <code>Link your account to view your ranking</code> · 약관 <code>each UID</code> → <code>each account</code>(문구표 #107~#109)'},
   {id:'monthly-unranked',label:'MONTHLY CASHBACK · 회원 · 연동 · 순위 밖(–)',figma:{pc:'10976:50392',mo:'10730:183393'},note:'[기존 MAX-468] 「If user does not qualify in the ranks」 + MAXOP-805 카드. 행에 CEX UID와 DEX 지갑을 함께(REQ-379). 카드 아래 하한·매칭 안내 = 문구표 #52·53(본문 8-10)'},
   {id:'monthly-ranked',label:'MONTHLY CASHBACK · 회원 · 연동 · 순위 안',figma:{pc:'26651:60616',mo:'25849:1340946'},note:'MAXOP-805 「Ranking card with reward messages」 — <code>You\'re in the reward zone.</code> · <code>Trade more to get a reward.</code>(10976:50391 「If user get 1st place」를 대체한 개정)'},
-  {id:'monthly-prize',label:'MONTHLY CASHBACK · 회원 · 지난달 입상 안내 모달',figma:{pc:'28972:60379'},note:'[기존 MAX-468] 「Cashback Ranking Reward」(1st·2nd·3rd·Top 10% 4종) — <code>Close</code>. 순위 보상은 쿠폰(10/20/50/100 USDT)으로 쿠폰함에 지급. Figma 메모: 매월 1일 배치 후 그 TUID로 로그인하면 자동 안내. 노출 위치·DEX 행 라벨(<code>UID</code>→<code>Wallet</code>)은 ❓ 결정 필요 B-3'},
+  {id:'monthly-prize',label:'MONTHLY CASHBACK · 회원 · 지난달 입상 안내 모달',figma:{pc:'28972:60379'},note:'[기존 MAX-468] 「Cashback Ranking Reward」(1st·2nd·3rd·Top 10% 4종) — <code>Close</code>. 순위 보상은 쿠폰(10/20/50/100 USDT)으로 쿠폰함에 지급. Figma 메모: 매월 1일 배치 후 그 TUID로 로그인하면 자동 안내. 입상 계정 행은 쿠폰함 완료 화면 규칙(CEX <code>UID</code>, DEX는 다음 상태 — 결정 B-3). 노출 위치(혜택 상세 전용인지 로그인 직후 어느 화면에서나인지)는 기존 서비스 동작 확인 전 — 지금은 혜택 상세 위'},
+  {id:'monthly-prizewallet',label:'MONTHLY CASHBACK · 회원 · 지난달 입상 안내 모달 (DEX 지갑 입상)',note:'결정 B-3 — DEX 지갑이 입상하면 행 라벨 <code>Wallet</code> + 주소 전체(쿠폰함 적용 완료 화면 규칙, 정책 8-14). Figma 프레임 없음(28972:60379은 CEX 표본)'},
   // INVITE FRIENDS & EARN
   {id:'invite-guest',label:'INVITE FRIENDS & EARN · 게스트',figma:{pc:'9961:167635',mo:'9622:104684'},note:'PRD 5-5 #18 — 코드 자리 <code>TetherMax Invitation Code</code>(값 없음) + <code>Sign Up to Invite Friends</code>. Figma PC는 <code>TetherMax Referral Code</code>, 모바일은 오타 <code>Invitaion</code> → PRD 문구로'},
   {id:'invite-nocode',label:'INVITE FRIENDS & EARN · 회원 · 초대 코드 없음',figma:{mo:'12340:51395'},note:'[기존 MAX-468] 「Invite friends Enter before invitation code issuance」 — <code>Issue invitation code</code>(PRD 5-5 #18). PC 프레임 없음 — 같은 틀'},
   {id:'invite-issued',label:'INVITE FRIENDS & EARN · 회원 · 코드 발급 토스트',figma:{mo:'12340:51396'},note:'PRD 5-5 #18 — 새로고침 없이 코드 있는 상태로 바뀌고 토스트 <code>Invitation code issued</code>'},
-  {id:'invite-code',label:'INVITE FRIENDS & EARN · 회원 · 초대 코드 있음',figma:{pc:'10976:47799',mo:'10739:232634'},note:'<code>Copy Invite</code>(전체 링크 복사) · <code>Invite Friends</code>(파트너 → 파트너 허브, 그 외 → 초대 페이지, PRD 5-5 #18). 초대 리워드는 CEX·DEX 하위 출금 모두(본문 4-3) — 자동 지급·최소 10 USDT는 초대 페이지 쪽(이 상세에 금액 없음)'},
+  {id:'invite-code',label:'INVITE FRIENDS & EARN · 회원 · 초대 코드 있음',figma:{pc:'10976:47799',mo:'10739:232634'},note:'3단계 끝과 모바일 표 <code>Reward payout time</code> 값은 G-198 표현 <code>when your friends claim their cashback</code>(결정 B-4 · 문구표 #111 · #112). <code>Copy Invite</code>(전체 링크 복사) · <code>Invite Friends</code>(파트너 → 파트너 허브, 그 외 → 초대 페이지, PRD 5-5 #18). 초대 리워드는 CEX·DEX 하위 출금 모두(본문 4-3) — 자동 지급·최소 10 USDT는 초대 페이지 쪽(이 상세에 금액 없음)'},
   {id:'invite-codecopied',label:'INVITE FRIENDS & EARN · 회원 · 코드 복사 토스트',figma:{pc:'10976:50390'},note:'토스트 <code>Invite code copied</code>'},
   {id:'invite-linkcopied',label:'INVITE FRIENDS & EARN · 회원 · 링크 복사 토스트',note:'PRD 5-5 #18 토스트 <code>Invite link copied</code> — Figma 프레임 없음(같은 토스트 틀)'},
   // WELCOME GIFT
@@ -2677,7 +2679,7 @@ R.screen({id:B,group:'rewards',title:'혜택 상세',route:'/benefits/{benefitId
   {id:'preview-done',label:'CASHBACK PREVIEW · 회원 · 수행 후 쿠폰 수령 (Completed)',figma:{pc:'11100:200688',mo:'10739:232638'},note:'PC CTA <code>Check My Cashback</code> 유지 · 모바일 CTA 없음'},
   // NOTIFICATIONS
   {id:'notif-guest',label:'NOTIFICATIONS · 웹 (게스트)',figma:{pc:'9961:168191',mo:'9622:105026'},note:'PRD 5-5 #17 — 웹은 게스트·회원 모두 앱 설치 안내(PC QR · 모바일 <code>Download App</code>), 수령은 앱에서만. Figma PC 표 첫 줄 라벨 <code>Payment method</code>·안내문(초대 문구)은 오기 — 모바일 원문(<code>Reward amount</code> · 1회 안내)으로'},
-  {id:'notif-member',label:'NOTIFICATIONS · 웹 (회원)',figma:{pc:'10976:51542',mo:'10739:232641'},note:'게스트와 같은 화면 + 모바일 쿠폰 아이콘. 앱의 쿠폰 3상태(켜기 전 <code>Turn on</code> / 미수령 / 수령)는 웹 프로토타입 범위 밖'},
+  {id:'notif-member',label:'NOTIFICATIONS · 웹 (회원)',figma:{pc:'10976:51542',mo:'10739:232641'},note:'게스트와 같은 화면 + 모바일 쿠폰 아이콘. 혜택 목록 행 버튼은 Figma <code>Claim</code> 유지 — <code>Download App</code>은 상세 CTA만(결정 B-6, PRD 5-5 #17). 앱의 쿠폰 3상태(켜기 전 <code>Turn on</code> / 미수령 / 수령)는 웹 프로토타입 범위 밖'},
   // LINK UID
   {id:'uid-guest',label:'LINK UID · 게스트',figma:{pc:'9961:168193',mo:'9622:110779'},note:'제목·부제·적용 거래소·하단 안내는 DEX(revision) 「혜택 · UID 연동 상세」(29327:403008 · 29327:403439) 문구(REQ-396)'},
   {id:'uid-before',label:'LINK UID · 회원 · 수행 전 (CEX 첫 연동 전 — DEX 지갑만 연동 · 확인 중 포함)',figma:{pc:'29327:403008',mo:'29327:403439'},note:'<code>Link UID and Get 3 USDT</code>(모바일 <code>…Coupon</code>) → CEX UID 연동. DEX 지갑만 연동했거나 CEX 첫 연동이 확인 중이어도 이 상태(완료 판정 CEX 조건 · 확인 중은 <code>연동 완료</code> 시 발급, REQ-396 · REQ-407)'},
@@ -2686,7 +2688,7 @@ R.screen({id:B,group:'rewards',title:'혜택 상세',route:'/benefits/{benefitId
   {id:'uid-done',label:'LINK UID · 회원 · 수행 후 쿠폰 수령 (Completed)',figma:{pc:'10976:53106',mo:'11546:131473'},note:'<code>Completed</code> + <code>Link Additional UID</code>'},
   // FIRST CASHBACK
   {id:'first-guest',label:'FIRST CASHBACK · 게스트',figma:{pc:'9814:198094',mo:'29327:400148'},note:'DEX(revision) 「혜택 · 첫 캐시백 상세 / 모바일」 — <code>Sign Up to Get Started</code>. Figma PC 게스트 표의 <code>5 USDT</code>는 오기 → 10'},
-  {id:'first-noacct',label:'FIRST CASHBACK · 회원 연동 계정 없음',figma:{mo:'11446:138576'},note:'기존 「Withdraw flow | For when user has not linked any UID」의 <code>Link UID</code> → 거래 계정 연동 버튼. 문구는 ❓ 결정 필요 B-5(쿠폰 연동 안내의 확정 버튼 <code>Link Account</code>(G-196)를 표본으로 표시)'},
+  {id:'first-noacct',label:'FIRST CASHBACK · 회원 연동 계정 없음',figma:{mo:'11446:138576'},note:'기존 「Withdraw flow | For when user has not linked any UID」의 <code>Link UID</code> → 거래 계정 연동 버튼. <code>Link Account</code>(G-196 확정 버튼 — 결정 B-5)'},
   {id:'first-before',label:'FIRST CASHBACK · 회원 · 수행 전 (자동 지급 대기)',figma:{pc:'29327:399908',mo:'29381:137277'},note:'DEX(revision) — <code>Auto Claim</code> 비활성(문구표 #55 · G-419). 수행 = 첫 자동 지급 완료(G-411), CEX·DEX 모두(REQ-398). 연동 전 출금은 제외(본문 5-3)'},
   {id:'first-ready',label:'FIRST CASHBACK · 회원 · 수행 후 쿠폰 미수령',figma:{pc:'10978:69401',mo:'10739:232645'},note:'<code>Claim 10 USDT Coupon</code> · 쿠폰 버튼 빨간 점'},
   {id:'first-claimed',label:'FIRST CASHBACK · 회원 · 수령 직후',figma:{pc:'10978:69403'},note:'토스트 <code>Congrats! You got 10 USDT.</code>'},
@@ -2899,7 +2901,7 @@ try{(()=>{
 // 정의: 05.리포트/알림목록_정의.md — dev 실서비스 실측(2026-11-27, www-dev.tethermax.io) + 정책 10장 · 부록 D-5 · REQ-464 · REQ-471 · REQ-660
 // 공용 파일: 화면 목록판(build.cjs) · 실제 동작판(dex/app.html, build-site.cjs가 src를 그대로 묶음) · 실사이트 스냅숏(pt-runtime.js가 이 파일을 그대로 불러 씀).
 //   그래서 R · C · S · T 없이도 돈다(있으면 쓴다). 화면 목록판 화면 등록(cmn.notify)은 R이 있을 때만.
-// 실측 동작(dev): 벨 → 패널(480×640, 벨 아래 16px) · 열면 목록 조회 후 안 읽은 알림을 모두 읽음 처리 → 빨간 점 사라짐 · 항목 클릭 = 이동 없음(moveType 미사용)
+// 실측 동작(dev): 벨 → 패널(480×640, 벨 아래 16px) · 열면 목록 조회 후 안 읽은 알림을 모두 읽음 처리 → 빨간 점 사라짐 · 항목 클릭 = 이동 없음(moveType 미사용, DEX 알림도 같음 — 결정 N-1)
 //   · X · 바깥 클릭 · Esc로 닫힘 · 빈 목록/조회 실패 = `No Notifications` 빈 상태 · 시각 = UTC → 로컬 `MM.DD HH:mm`(타임존 라벨 없음)
 //   · 모바일 웹은 패널이 아니라 /alarm 페이지(← + `Notifications`)로 이동.
 (function () {
@@ -2913,16 +2915,20 @@ const usd = n => (Math.floor(n * 100 + 1e-6) / 100).toFixed(2);
 const h = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 // ---- 알림 종류 — 문구는 원문 그대로(정의 문서 3장 표). ko 없음 = 국문 언어팩 확인(영문 표시)
-// go: 항목 클릭 목적지. 기존 CEX = 없음(dev 실측) · DEX = REQ-660 지갑 상세 딥링크를 웹 패널에도 적용(정의 문서 「결정 필요 N-1」)
+// 웹 패널은 항목을 눌러도 이동하지 않는다 — 기존 CEX(dev 실측)와 DEX 모두(결정 N-1, 2026-11-29). REQ-660 지갑 상세 딥링크는 앱 푸시 탭 기준
+// DEX 영문 문안 = 문구표 #113(결정 N-2: 현행 CEX 형식 #105에 지갑 주소만 넣음) · 국문 = 정책 D-5 원문. FCM 101 본문 뒤에 사유 문구(#97~#99)
 const TPL = {
  INTEGRATION_FAIL: { fcm: 23, en: ['💡 UID linking failed', '{ex} {uid} linking failed. Please try again.'] },                 // dev 실측
  NEW_EVENT_REGIST: { fcm: 27, en: ['🎉 New Event Registered!', 'New {ex} event you might like has just been added.'] },       // dev 실측
- DEX_LINK_DONE: { fcm: 100, en: ['💡 Wallet Binding Completed', '{ex} wallet {w} binding completed.'], ko: ['💡 지갑 연동완료 알림', '{ex} {w} 연동이 완료되었어요'], go: 'wallet' },
- DEX_LINK_FAIL: { fcm: 101, en: ['💡 Wallet Binding Failed', '{ex} wallet {w} binding failed. Please check the reason.'], ko: ['💡 지갑 연동실패 알림', '{ex} {w} 연동에 실패했어요. 사유를 확인해 주세요'], go: 'home' },
- DEX_CASHBACK: { fcm: 103, en: ['💡 Cashback Added', '{amt} USDT {ex} cashback has been added. Check your withdrawable balance.'], ko: ['💡 캐시백 적립 알림', '{ex} 캐시백 {amt} USDT가 적립됐어요. 출금 가능 금액을 확인해 보세요'], go: 'wallet' },
- DEX_WD_DONE: { fcm: 104, en: ['💡 Withdrawal Success', '[{ex} {w}] {amt} USDT withdrawal completed.'], ko: ['💡 출금 완료 알림', '{ex} {w}로 {amt} USDT가 출금되었습니다.'], go: 'wallet' },
+ DEX_LINK_DONE: { fcm: 100, en: ['💡 Wallet linking completed', '{ex} {w} linking completed.'], ko: ['💡 지갑 연동완료 알림', '{ex} {w} 연동이 완료되었어요'] },
+ DEX_LINK_FAIL: { fcm: 101, en: ['💡 Wallet linking failed', '{ex} {w} linking failed. Please check the reason. {why}'], ko: ['💡 지갑 연동실패 알림', '{ex} {w} 연동에 실패했어요. 사유를 확인해 주세요 {why}'] },
+ DEX_CASHBACK: { fcm: 103, en: ['💡 Cashback Added', '{amt} USDT {ex} cashback has been added. Check your withdrawable balance.'], ko: ['💡 캐시백 적립 알림', '{ex} 캐시백 {amt} USDT가 적립됐어요. 출금 가능 금액을 확인해 보세요'] },
+ DEX_WD_DONE: { fcm: 104, en: ['💡 Withdrawal completed', '{ex} {w} — {amt} USDT has been withdrawn.'], ko: ['💡 출금 완료 알림', '{ex} {w}로 {amt} USDT가 출금되었습니다.'] },
+ DEX_WD_FAIL: { fcm: 105, en: ['💡 Withdrawal failed', '{ex} {w} — withdrawal of {amt} USDT failed.'], ko: ['💡 출금 실패 알림', '{ex} {w} 신청하신 {amt} USDT가 출금 실패되었습니다.'] },
 };
-const fill = (s, v) => s.replace(/\{(\w+)\}/g, (m, k) => v[k] != null ? (k === 'w' ? short(v[k]) : v[k]) : m);
+// 연동 실패 사유 표본 = 문구표 #97(레퍼럴 아님)
+const WHY = { en: "This wallet isn't registered with TetherMax's referral, so it can't earn cashback.", ko: '테더맥스 레퍼럴로 가입한 지갑이 아니라 캐시백을 받을 수 없어요.' };
+const fill = (s, v) => s.replace(/\{(\w+)\}/g, (m, k) => k === 'why' ? tx(WHY.en, WHY.ko) : v[k] != null ? (k === 'w' ? short(v[k]) : v[k]) : m);
 
 // ---- 목록 = 기존 CEX 표본(dev 실측 3건, 읽음) + DEX 연동 계정에서 만든 DEX 알림(안 읽음)
 const CEX = [
@@ -2973,7 +2979,6 @@ const CSS = `
 .nt-body{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;background:#fff}
 .nt-body::-webkit-scrollbar{width:4px}.nt-body::-webkit-scrollbar-thumb{background:rgba(0,0,0,.12);border-radius:4px}
 .nt-item{display:flex;justify-content:space-between;gap:16px;width:100%;min-height:75px;padding:16px 24px;box-sizing:border-box;transition:background-color .3s}
-.nt-item[data-nt-go]{cursor:pointer}
 .nt-h{display:flex;flex-direction:column;gap:4px;min-width:0}
 .nt-t{margin:0;font-size:14px;font-weight:500;line-height:1.43;letter-spacing:.17px;color:rgba(0,0,0,.87)}
 .nt-d{font-size:14px;font-weight:400;line-height:1.43;letter-spacing:.17px;color:rgba(0,0,0,.6);word-break:break-word}
@@ -2998,11 +3003,11 @@ const IC_BACK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 11H7.8
 
 // ---- 마크업
 function itemHTML(x) {
- const T0 = TPL[x.code], ko = lang() === 'ko' && T0.ko, src = ko ? T0.ko : T0.en, go = T0.go ? ` data-nt-go="${T0.go}"` : '';
- return `<div class="nt-item" data-nt-id="${h(x.id)}"${go}><div class="nt-h"><h4 class="nt-t">${h(fill(src[0], x.v))}</h4><span class="nt-d">${h(fill(src[1], x.v))}</span></div><span class="nt-date">${when(x.t)}</span></div>`;
+ const T0 = TPL[x.code], ko = lang() === 'ko' && T0.ko, src = ko ? T0.ko : T0.en;
+ return `<div class="nt-item" data-nt-id="${h(x.id)}"><div class="nt-h"><h4 class="nt-t">${h(fill(src[0], x.v))}</h4><span class="nt-d">${h(fill(src[1], x.v))}</span></div><span class="nt-date">${when(x.t)}</span></div>`;
 }
-// 빈 상태 — 언어팩 `no Notifications` · `no Notifications desc`(원문 그대로: 영문 원문에 아포스트로피가 빠져 있음 — 정의 문서 결정 필요 N-4)
-const emptyHTML = () => `<div class="nt-empty"><b>${tx('No Notifications', '알림 없음')}</b><span>${tx('Youre all caught up. Well notify you when there`s an update.', '모든 소식을 확인하셨습니다. 업데이트가 있으면 알려드릴게요.')}</span></div>`;
+// 빈 상태 — 언어팩 `no Notifications` · `no Notifications desc`(영문 원문의 아포스트로피 누락 · 백틱을 바로잡아 표시 — 결정 N-4)
+const emptyHTML = () => `<div class="nt-empty"><b>${tx('No Notifications', '알림 없음')}</b><span>${tx("You're all caught up. We'll notify you when there's an update.", '모든 소식을 확인하셨습니다. 업데이트가 있으면 알려드릴게요.')}</span></div>`;
 const bodyHTML = () => { const L = list(); return `<div class="nt-body">${L.length ? L.map(itemHTML).join('') : emptyHTML()}</div>` };
 const title = () => tx('Notifications', '알림');   // 언어팩 `alarm title`
 function popHTML(cls = '') { return `<div class="nt-pop ${cls}" role="dialog" aria-label="${title()}"><div class="nt-head"><p class="nt-title">${title()}</p><button class="nt-x" aria-label="close">${IC_X}</button></div>${bodyHTML()}</div>` }
@@ -3078,11 +3083,7 @@ function inside(el, e) {
  if (e.target.closest('.nt-x,.nt-back')) { e.preventDefault(); e.stopPropagation(); return inline ? NT.onInlineClose() : close() }
  const it = e.target.closest('.nt-item'); if (!it) return;
  e.preventDefault(); e.stopPropagation();
- it.classList.add('read');   // dev: 클릭하면 그 항목에 read 표시만(이동 없음)
- const g = it.getAttribute('data-nt-go'); if (!g) return;
- const x = list().find(y => y.id === it.getAttribute('data-nt-id'));
- if (!inline) close(true);
- NT.onGo(g, x);
+ it.classList.add('read');   // dev: 클릭하면 그 항목에 read 표시만 — 이동 없음(CEX · DEX 모두, 결정 N-1)
 }
 // 클릭은 모두 window 캡처 단계에서 받는다 — 화면 이동(data-go)·스냅숏 런타임(document 캡처)보다 먼저
 window.addEventListener('click', e => {
@@ -3106,11 +3107,9 @@ const NT = window.NOTIFY = {
  TPL, list, unread, dot, refresh, open, close, popHTML, pageHTML,
  guest: () => !!(typeof S !== 'undefined' && S.auth === 'guest' && !window.PT_SITE_NOTIFY),
  set(mode, readAll) { st.mode = mode; st.read = {}; if (readAll) list().forEach(x => { st.read[x.id] = 1 }); save() },
- // 목적지 — 화면 목록판: 지갑 상세(home.wallet) · 홈(home.main)
- onGo(g, x) { if (window.go) go(g === 'wallet' ? 'home.wallet' : 'home.main') },
  onInlineClose() { if (window.go) go('cmn.notify:read') },
- // 실사이트 스냅숏(pt-runtime.js) 연결: 계정 원천 · 목적지 · 점 그리기
- site(o) { window.PT_SITE_NOTIFY = 1; if (o.accounts) accSrc = o.accounts; if (o.go) NT.onGo = o.go; refresh() },
+ // 실사이트 스냅숏(pt-runtime.js) 연결: 계정 원천 · 점 그리기
+ site(o) { window.PT_SITE_NOTIFY = 1; if (o.accounts) accSrc = o.accounts; refresh() },
 };
 // 화면이 다시 그려지면(목록판 상태 전환 · 동작판 이동) 점을 다시 붙이고, 벨이 사라진 열린 패널은 닫는다
 if (window.MutationObserver) new MutationObserver(() => { if (cur && cur.bell && !document.contains(cur.bell)) close(true); if (document.querySelector(BELL + ':not(.nt-bell)')) refresh() }).observe(document.documentElement, { childList: true, subtree: true });
@@ -3120,9 +3119,9 @@ if (!window.R) return;
 const member = f => { const o = S.auth; if (o === 'guest') S.auth = 's4'; try { return f() } finally { S.auth = o } };
 const NOTE = {
  unread: '안 읽은 알림이 있으면 벨에 빨간 점(REQ-464). 벨을 누르면 패널이 열리고, 목록을 받는 즉시 안 읽은 알림을 모두 읽음 처리해 점이 사라진다(dev 실측 — 항목을 눌러야 읽는 것이 아님). 표본: 기존 CEX 3건(dev 실측, 읽음) + DEX 연동 계정에서 나온 DEX 알림(안 읽음).',
- open: 'dev 실측 AlarmCenterPopup: 480×640 · 벨 아래 16px · 제목 `Notifications`(언어팩 `alarm title`) + 닫기 X · 항목 = 제목(이모지 포함 원문) · 본문 · 오른쪽 시각 `MM.DD HH:mm`(UTC → 로컬, 타임존 라벨 없음) · 넘치면 패널 안 스크롤(4px 스크롤바). X · 바깥 클릭 · Esc = 닫힘. 열림·닫힘 = MUI Grow(불투명도 384ms · 크기 .75→1 256ms, --e-std). 기존 CEX 항목은 눌러도 이동 없음(dev: moveType 미사용) · DEX 항목은 REQ-660 지갑 상세로 이동(❓ 정의 문서 N-1).',
+ open: 'dev 실측 AlarmCenterPopup: 480×640 · 벨 아래 16px · 제목 `Notifications`(언어팩 `alarm title`) + 닫기 X · 항목 = 제목(이모지 포함 원문) · 본문 · 오른쪽 시각 `MM.DD HH:mm`(UTC → 로컬, 타임존 라벨 없음) · 넘치면 패널 안 스크롤(4px 스크롤바). X · 바깥 클릭 · Esc = 닫힘. 열림·닫힘 = MUI Grow(불투명도 384ms · 크기 .75→1 256ms, --e-std). 항목은 눌러도 이동 없음 — 기존 CEX(dev: moveType 미사용)와 DEX 모두(결정 N-1). DEX 알림 영문 = 문구표 #113(현행 CEX 형식 · 결정 N-2), 국문 = 정책 D-5.',
  read: '패널을 연 뒤 — 모두 읽음, 벨 점 없음. 목록은 그대로 남는다(삭제·「모두 읽음」 버튼 없음 — dev 실측).',
- empty: '알림 0건 — 언어팩 `no Notifications` / `no Notifications desc` 원문(EN 원문 아포스트로피 누락 ❓ N-4). 빈 상태 아이콘 없음(dev EmptyList 제목·설명만).',
+ empty: '알림 0건 — 언어팩 `no Notifications` / `no Notifications desc` (EN 원문의 아포스트로피 누락 · 백틱을 바로잡음 — 결정 N-4). 빈 상태 아이콘 없음(dev EmptyList 제목·설명만).',
  fail: '목록 조회 실패 — dev 코드는 빈 목록으로 처리해 빈 상태를 보이고, 벨 점은 숨긴다(REQ-471). 재시도 버튼·오류 문구 없음.',
 };
 R.screen({ id: 'cmn.notify', group: 'common', title: '알림 목록 (벨 → Notifications)', route: 'GNB 벨 (PC 패널) · /{lang}/alarm (모바일 웹)', fu: ['FU-083'], shell: false,
@@ -4164,8 +4163,9 @@ if(!window.__gsBound&&typeof document!=='undefined'&&document.addEventListener){
  }
  function openHelp(panel,trigger){
   const ex=panel&&panel.dataset.ex;
+  // DEX 지갑 `?` 안내 — 문구표 #106: 제목 `How to find your wallet address`(국문 `지갑 주소 찾는 방법`) · 본문 `Open {DEX} and copy the wallet address from your account.`(국문 ❓ 사용자 확인 #52 — 영문 표시)
   const html=ex&&isDexEx(ex)
-   ?gDialog('How to find your wallet address',`<p class="b2 c2" style="margin:0">Open ${ex} and copy the wallet address from your account. Paste it above.</p>`,'',{w:480,sheet:1,close:'guest.search:search'})
+   ?gDialog(T('How to find your wallet address','지갑 주소 찾는 방법'),`<p class="b2 c2" style="margin:0">Open ${ex} and copy the wallet address from your account.</p>`,'',{w:480,sheet:1,close:'guest.search:search'})
    :gDialog('What is UID?',`<p style="margin:0;font-size:12px;line-height:20px;color:var(--text-primary)">This is a unique number code that can be found in \`My Information\` after signing up for the exchange.</p>`,'',{w:480,sheet:1,close:'guest.search:search'});
   openLayer('help',html,{back:trigger,mid:true});
  }
@@ -5359,10 +5359,16 @@ const HB_CEX=[ // Figma H1-CEX 비교표 16행
  cx('bitmex','BitMEX',.05,.02,70),cx('lbank','LBank',.06,.02,65),cx('blockfin','BlockFin',.05,.02,70),{...cx('kucoin','Kucoin',.05,.02,65),lg:'kucoin'},
  cx('zoomex','Zoomex',.05,.02,50),cx('bitunix','Bitunix',.05,.02,85),cx('biofin','BioFin',.05,.02,70),cx('bvox','BVOX',.05,.02,60),
 ];
-const HB_BRK=[ // Figma H1-Broker 비교표 (lot 기준)
- {id:'rs',name:'RS Finance',cb:'$21 / lot',comm:'$30.00 / lot',disc:'$9.00 / lot',est:42,lg:'rs'},
- {id:'infinox',name:'INFINOX',cb:'Up to 84% off',comm:'$7.00 / lot',disc:'$1.40 / lot',est:11.2,lg:'infinox'},
+const HB_BRK=[ // Figma H1-Broker 비교표 (lot 기준) — 월 캐시백 = lots × (Commission − Discounted commission)
+ {id:'rs',name:'RS Finance',cb:'$21 / lot',comm:'$30.00 / lot',disc:'$9.00 / lot',lg:'rs'},
+ {id:'infinox',name:'INFINOX',cb:'Up to 84% off',comm:'$7.00 / lot',disc:'$1.40 / lot',lg:'infinox'},
 ];
+// Brokers 계산기 거래량 = 월 lot 수(사용자 결정 2026-11-29). 기본 2 lots · 범위 1 lot ~ 100 lots = Figma 모바일 H1-Broker(29515:146538) 값
+const HB_LOTS=2,HB_LOT_RANGE=[1,100];
+const lotTxt=n=>`${n} lot${n===1?'':'s'}`;
+const lotsNow=()=>window.SITEH&&SITEH.lots?SITEH.lots():HB_LOTS;   // 실제 동작판: 슬라이더 값
+const perLot=s=>parseFloat(String(s).replace(/[^\d.]/g,''));
+const brkCb=p=>fl2(perLot(p.comm)-perLot(p.disc));   // lot당 캐시백
 const HB_CEX_LOGOS=['binance','okx','bitget','bybit','gate','mexc','woox','bingx','deepcoin','bitmart','kucoin','htx','coincatch','toobit','flipster','lbank']; // 라우트 행 로고(Figma)
 let HB_VOL=100000;
 const fl2=n=>Math.floor((n+1e-9)*100)/100;
@@ -5403,16 +5409,17 @@ const autoClaim=()=>C.btn('Auto Claim',{full:true,disabled:true});
 // ---------- 계산기 (CASHBACK ESTIMATE) FU-045 ----------
 function calcCard(route,o={}){
  const p=(window.SITEH&&SITEH.partner(route,routeList(route)))||(route==='DEX'?HB_DEX.find(x=>x.id===(o.pid||'lighter')):route==='CEX'?HB_CEX.find(x=>x.id==='bybit'):HB_BRK[0]);
- const range=route==='DEX'?['$1K','$250K']:route==='CEX'?['$10K','$500K']:['$10K','$20M'];
+ const range=route==='DEX'?['$1K','$250K']:route==='CEX'?['$10K','$500K']:HB_LOT_RANGE.map(lotTxt);
+ const qLbl=route==='Brokers'?'Monthly lots traded':'Monthly trading volume',qVal=route==='Brokers'?lotTxt(lotsNow()):usd0(HB_VOL);
  const SLP=window.SITEH?SITEH.sliderPct(route):null;const slider=`<div class="col" style="gap:0"><div data-hub-slider="${route}" style="position:relative;height:25px"><div style="position:absolute;left:0;right:0;top:11px;height:4px;border-radius:100px;background:var(--blue);opacity:.15"></div><div data-sl-fill style="position:absolute;left:0;top:10px;width:${SLP==null?'44px':`calc((100% - 30px) * ${SLP} + 15px)`};height:6px;border-radius:100px;background:var(--blue)"></div><img data-sl-thumb src="${A('hub-slider-thumb.svg')}" alt="" style="position:absolute;left:${SLP==null?'33px':`calc((100% - 30px) * ${SLP})`};top:-1px;width:30px;height:30px"></div>
   <div class="row between cap c2"><span>${range[0]}</span><span>${range[1]}</span></div></div>`;
- const inputs=`<div class="row" style="gap:${mo()?16:24}px;align-items:flex-start;${mo()?'flex-direction:column;align-items:stretch':''}">${partnerSel(p)}<div class="col" style="gap:8px;flex:1"><span class="sub2 c2">Monthly trading volume</span><span class="h5" data-hub-vol aria-live="polite">${usd0(HB_VOL)}</span></div></div>`;
+ const inputs=`<div class="row" style="gap:${mo()?16:24}px;align-items:flex-start;${mo()?'flex-direction:column;align-items:stretch':''}">${partnerSel(p)}<div class="col" style="gap:8px;flex:1"><span class="sub2 c2">${qLbl}</span><span class="h5" data-hub-vol aria-live="polite">${qVal}</span></div></div>`;
  let body;
  if(o.rateFail){
   body=`<div class="col" style="gap:12px;padding:24px 0;align-items:center;text-align:center"><span class="h6">Estimate unavailable</span>${C.btn('Try again',{v:'outlined',c:'primary',size:'md'})}</div>`;
  }else{
   let fees,cb,after,feeSub,cbLbl,afterLbl='Trading fees after cashback';
-  if(route==='Brokers'){const bv=window.SITEH?HB_VOL:200000,lots=bv/100000,cl=parseFloat(String(p.comm).replace(/[^\d.]/g,'')),cbl=fl2(cl-parseFloat(String(p.disc).replace(/[^\d.]/g,'')));fees=fl2(lots*cl);cb=fl2(lots*cbl);after=fl2(fees-cb);feeSub=`${esc(p.name)} commission, ${usd(cl)} / lot`;cbLbl=`Cashback, ${usd(cbl)} / lot`;afterLbl='Trading cost after cashback'}
+  if(route==='Brokers'){const lots=lotsNow(),cl=perLot(p.comm),cbl=brkCb(p);fees=fl2(lots*cl);cb=fl2(lots*cbl);after=fl2(fees-cb);feeSub=`${esc(p.name)} commission, ${usd(cl)} / lot`;cbLbl=`Cashback, ${usd(cbl)} / lot`;afterLbl='Trading cost after cashback'}
   else{fees=fl2(HB_VOL*p.taker/100);cb=fl2(fees*p.rate/100);after=fl2(fees-cb);
    feeSub=route==='CEX'?`${esc(p.name)} taker fee, ${pct4(p.taker)}`:`${esc(p.name)}${p.tier?' '+p.tier:''} taker, ${pct4(p.taker)}`;cbLbl=`Cashback, ${p.rate}%`}
   body=`${lineKV('Trading fees',feeSub,usd(fees))}
@@ -5424,7 +5431,7 @@ function calcCard(route,o={}){
  const learn=C.btn('Learn More',{v:'outlined',c:'primary',full:true,go:route==='DEX'?`dex.detail:${p.id}`:route==='CEX'?'cexd:'+p.id:'brkd:'+p.id}).replace('<button ',mo()?'<button style="height:48px" ':'<button ');   // Figma 모바일 영수증 버튼 48
  return receipt(`${rHead('CASHBACK ESTIMATE')}${rule()}${seg(route)}${inputs}${slider}${rule()}<div data-calc-body class="col" style="gap:${mo()?20:24}px">${body}${member}</div>${o.rateFail?'':learn}`)+
   C.note(o.rateFail?'요율 서비스 실패: 숫자 대신 `Estimate unavailable` + `Try again`(G-144 확정 · DEX(revision) 상태 정의 S5_11 29002:128580 전환 「다시 불러오기」). `$0` 표시 금지, 탭은 계속 사용 가능(REQ-296). 영수증·버튼은 H1 계산기 컴포넌트 재사용(실패 화면 프레임 없음). V2.2 `hub/HUB#rateFail`.':
-   `계산식: Trading fees = 월 거래량 × taker fee · Cashback = fees × 캐시백율 · 일 = 월 ÷ 30, 연 = 월 × 12, 2자리 <b>절삭</b>(REQ-293·317 — Figma의 반올림 값 \`Per day $0.19\`·\`$0.83\` 대신 \`$0.18\`·\`$0.82\`). 슬라이더 범위는 Spending Estimate 설정값(Figma: DEX $1K~$250K · CEX $10K~$500K · Brokers $10K~$20M). 계산기 각주 문구 원문 없음(REQ-292).${route==='Brokers'?' Brokers는 lot 기준 수수료(Figma H1-Broker 표본).':''}`)}
+   `계산식: Trading fees = 월 거래량 × taker fee · Cashback = fees × 캐시백율 · 일 = 월 ÷ 30, 연 = 월 × 12, 2자리 <b>절삭</b>(REQ-293·317 — Figma의 반올림 값 \`Per day $0.19\`·\`$0.83\` 대신 \`$0.18\`·\`$0.82\`). 슬라이더 범위는 Spending Estimate 설정값(Figma: DEX $1K~$250K · CEX $10K~$500K). 계산기 각주 문구 원문 없음(REQ-292).${route==='Brokers'?' Brokers는 거래량 = 월 lot 수(사용자 결정 2026-11-29): <code>Monthly lots traded</code> · 기본 2 lots · 범위 1 lot ~ 100 lots(Figma 모바일 H1-Broker 29515:146538), 수수료·캐시백 = lots × $/lot. PC H1-Broker(28960:126950)의 <code>Monthly trading volume</code> · $10K ~ $20M은 Figma 수정 대상. lot 눈금(슬라이더 단위)은 Figma·문서에 없어 1 lot.':''}`)}
 
 // ---------- 잔액 패널 (YOUR CASHBACK) FU-046 ----------
 function panelCard(c){
@@ -5481,17 +5488,18 @@ function hero(right,route){
  const bg='background:radial-gradient(ellipse 60% 55% at 76% 52%,#9ccbf0 0%,rgba(156,203,240,0) 70%),linear-gradient(160deg,#cfe9ff 0%,#bbe2ff 45%,#a9d6f7 100%)';
  const copy=`<div class="col" style="gap:${mo()?12:24}px"><h1 class="h2" style="margin:0;${mo()?'font-size:36px;line-height:1.2':'width:560px'}">Trade, Earn Back. Repeat.</h1><p class="${mo()?'b2':'b1'} c2" style="margin:0;${mo()?'':'width:480px'}">Compare cashback opportunities across exchanges and brokers in one place.</p></div>`;
  if(mo())return `<section style="${bg};padding:32px 16px 40px" class="col g24">${copy}<div class="row center"><img src="${A(badge[route])}" alt="" style="width:200px;height:200px;object-fit:contain"></div><div style="position:relative">${right}</div></section>`;
- // 넓은 화면: 배경은 전체 폭, 헤드라인은 왼쪽 120px 유지, 영수증은 오른쪽 120px(Figma 1440 기준 오른쪽 여백)에 붙이고
- // 3D 배지 묶음은 영수증 왼쪽에 붙어 함께 오른쪽 정렬. 1440보다 좁으면 Figma 1440 배치 그대로(오른쪽이 잘림)
- return `<section data-hub-hero style="position:relative;height:922px;overflow:hidden;${bg}"><div style="position:relative;height:922px">
-  <div style="position:absolute;top:0;bottom:0;width:712px;left:max(0px,calc(100% - 1440px))">
+ // 넓은 화면: 배경만 전체 폭. 내용(제목·리드 · 3D 배지 묶음 · 영수증)은 아래 구역(`Pick where you trade` · 비교표)과 같은 1200 가운데 틀 —
+ // 제목은 틀 왼쪽 끝, 영수증은 틀 오른쪽 끝(= 아래 구역 오른쪽 끝)에 맞추고, 3D 배지 묶음은 영수증 왼쪽에 붙어 함께 움직임(사용자 결정 2026-11-29).
+ // 1440에서 틀 왼쪽 = 120 = Figma 여백(제목 x120 · 영수증 x712 · 배지 묶음 x0). 1440보다 좁으면 틀이 왼쪽 120에 고정(Figma 1440 배치 그대로, 오른쪽이 잘림)
+ return `<section data-hub-hero style="position:relative;height:922px;overflow:hidden;${bg}"><div data-hub-hero-in style="position:absolute;top:0;height:922px;width:1200px;left:max(120px,calc(50% - 600px))">
+  <div style="position:absolute;top:0;bottom:0;width:712px;left:-120px">
   <img src="${A('hub-badge-glow.svg')}" alt="" style="position:absolute;left:96px;top:552px;width:536px;height:186px">
   <img src="${A(badge[order[0]])}" alt="" style="position:absolute;left:-132px;top:432px;width:240px;height:240px;opacity:.45;object-fit:contain">
   <img src="${A('hub-badge-shadow.svg')}" alt="" style="position:absolute;left:111px;top:593px;width:507px;height:288px">
   <img src="${A(badge[order[1]])}" alt="" style="position:absolute;left:124px;top:352px;width:480px;height:480px;object-fit:contain">
   <img src="${A(badge[order[2]])}" alt="" style="position:absolute;left:572px;top:432px;width:240px;height:240px;opacity:.45;object-fit:contain"></div>
-  <div style="position:absolute;left:120px;top:88px">${copy}</div>
-  <div style="position:absolute;left:max(712px,calc(100% - 728px));top:72px">${right}</div>
+  <div style="position:absolute;left:0;top:88px">${copy}</div>
+  <div style="position:absolute;left:592px;top:72px">${right}</div>
  </div></section>`}
 
 // ---------- 라우트 선택 블록 FU-047 ----------
@@ -5524,9 +5532,9 @@ function routes(){
 function compare(chip,c){
  const list=routeList(chip),n=list.length,brk=chip==='Brokers';
  const title=brk?`Compare cashback across ${n} brokers`:mo()&&chip==='DEX'?`Compare cashback across ${n} DEXs`:`Compare cashback across ${n} exchanges`;
- const sub=brk?'Monthly cashback at 2 lots a month, from the calculator above.':`Monthly cashback at ${usd0(HB_VOL)} monthly trading volume, from the calculator above.`;
+ const sub=brk?`Monthly cashback at ${lotTxt(lotsNow())} a month, from the calculator above.`:`Monthly cashback at ${usd0(HB_VOL)} monthly trading volume, from the calculator above.`;
  const ph=chip==='DEX'?'Search for a DEX':brk?'Search for a broker':'Search for a partner';
- const est=p=>brk?p.est:fl2(HB_VOL*p.taker/100*p.rate/100);
+ const est=p=>brk?fl2(lotsNow()*brkCb(p)):fl2(HB_VOL*p.taker/100*p.rate/100);
  const top=list.reduce((m,p)=>m==null||est(p)>est(m)?p:m,null);
  const chips=[['CEX',mo()?'CEX':'Centralised Exchanges','cex'],['DEX',mo()?'DEX':'Decentralised Exchanges','normal'],['Brokers','Brokers','brokers']].map(([k,l,s])=>`<span class="chip" style="border:0;height:auto;padding:${mo()||chip!=='Brokers'?'7px 10px':'4px 10px'};border-radius:100px;line-height:18px;${k===chip?'background:var(--blue);color:#fff':'background:var(--action-selected)'}" data-hub-tab="${k}">${l}</span>`).join('');
  const view=c==='cards'?'card':'table';
@@ -5562,7 +5570,7 @@ function compare(chip,c){
   const TV=!brk;   // CEX·DEX 표 = Figma H1 표(28960:126884): 머리 56 · 행 76 · 열 폭 28/168/140/150/150/188/160(테두리 상자)
   const th=(l,w,al='right',u)=>`<th data-hub-sort style="cursor:pointer;background:#fff;border:0;padding:${TV?'16px 8px 20px':'16px 8px'};${TV?'line-height:20px;box-sizing:border-box;':''}width:${w};text-align:${al};font-weight:400;color:var(--text-secondary);white-space:nowrap">${TV&&HOFF[l]?`<span style="position:relative;left:${HOFF[l]}px">`:''}${u?`<span style="text-decoration:underline dotted">${l}</span>`:l}${sortIc}${TV&&HOFF[l]?'</span>':''}</th>`;
   const cols=brk?[['Cashback','130px',1],['Commission','140px'],['Discounted commission','190px'],['Est. monthly cashback','180px'],['Rating','140px']]:[['Cashback','140px',1],['Final Taker','150px'],['Final Maker','150px'],['Est. monthly cashback','188px'],['Rating','160px']];
-  const cell=(p,i)=>brk?[p.cb,p.comm,p.disc,usd(p.est),'-'][i]:[p.rate+'%',pct4(p.taker*(1-p.rate/100)),pct4(p.maker*(1-p.rate/100)),usd(est(p)),p.rating?stars(p.rating):'-'][i];
+  const cell=(p,i)=>brk?[p.cb,p.comm,p.disc,usd(est(p)),'-'][i]:[p.rate+'%',pct4(p.taker*(1-p.rate/100)),pct4(p.maker*(1-p.rate/100)),usd(est(p)),p.rating?stars(p.rating):'-'][i];
   const tdp=TV?'20px':'16px';
   body=`<div style="${box};padding:0 16px ${TV?20:24}px"><table class="tbl" style="table-layout:fixed"><thead><tr><th style="background:#fff;border:0;width:28px;font-size:10px;color:var(--text-secondary);font-weight:400;padding:${TV?'16px 4px 20px':'16px 4px'};${TV?'line-height:20px;box-sizing:border-box':''}">#</th>${th(chip==='DEX'?'DEX':brk?'Broker':'Exchange',brk?'200px':'168px','left')}${cols.map(([l,w,u])=>th(l,w,'right',u)).join('')}<th style="background:#fff;border:0"></th></tr></thead>
    <tbody>${list.map((p,i)=>`<tr data-hub-row="${esc(p.name)}" data-go="${go(p)}" style="cursor:pointer"><td style="border:0;padding:${tdp} 4px;font-size:12px;text-align:center">${i+1}</td><td style="border:0;padding:${tdp} 8px"><span class="row" style="gap:8px">${plogo(p,24)}<span class="b2 semi">${esc(p.name)}</span>${hp(p)}</span></td>${cols.map((_,k)=>`<td class="r semi tnum" style="border:0;padding:${tdp} 8px${TV?';line-height:20px':''}">${cell(p,k)}</td>`).join('')}<td class="r" style="border:0;padding:${tdp} 8px">${join(p)}</td></tr>`).join('')}</tbody></table></div>`;
@@ -5813,7 +5821,7 @@ function ovCta(){
  const call=`<div class="col" style="gap:28px;max-width:620px"><h2 style="margin:0;font-weight:400;font-size:${mo()?34:60}px;line-height:1.2;color:#fff;${mo()?'':'white-space:nowrap'}">Your keys. Your trades.<br>Your Cashback.</h2><p class="b1" style="margin:0;color:rgba(255,255,255,.7);max-width:446px">Join TetherMax, pick a partner Decentralised Exchange, and the Cashback starts with your next trade.</p><div>${C.btn('Sign Up Now',{go:'auth.signup'}).replace('<button ','<button data-after="dex.overview" ')}</div></div>`;
  const bg='linear-gradient(180deg,#a7aab0,#acb0b6)';
  if(mo())return `<section style="background:${bg}"><div style="height:340px;background:url(${A('dex-ov-keychain.jpg')}) center/cover"></div><div style="padding:24px 16px 48px">${call}</div></section>`;
- return `<section style="position:relative;height:640px;background:${bg};overflow:hidden"><img src="${A('dex-ov-keychain.jpg')}" style="position:absolute;right:0;top:0;width:746px;height:640px;object-fit:cover" alt=""><div style="position:absolute;left:120px;top:175px">${call}</div></section>`;
+ return `<section style="position:relative;height:640px;background:${bg};overflow:hidden"><img src="${A('dex-ov-keychain.jpg')}" style="position:absolute;right:0;top:0;width:746px;height:640px;object-fit:cover" alt=""><div style="position:absolute;left:max(120px,calc(50% - 600px));top:175px">${call}</div></section>`;   // 넓은 화면: 배경·사진은 전체 폭, 문구는 아래·위 구역과 같은 1200 가운데 틀 왼쪽 끝(1440에서 x120 = Figma)
 }
 function ovPage(c){
  const guest=window.SITED&&SITED.guest!=null?SITED.guest:c!=='member';
@@ -6854,11 +6862,15 @@ window.siteCopy = copyText;
 // =====================================================================
 // 캐시백 허브 — 계산기 · 라우트 · 비교표 · 잔액 패널 (FU-045 ~ FU-048)
 // =====================================================================
-const H = { route: 'DEX', pid: { DEX: 'lighter', CEX: 'bybit', Brokers: 'rs' }, vol: { DEX: 100000, CEX: 100000, Brokers: 200000 }, view: 'table', q: '', sort: null, loading: false };
-const RANGE = { DEX: [1000, 250000], CEX: [10000, 500000], Brokers: [10000, 20000000] };
-const STEP = { DEX: 1000, CEX: 5000, Brokers: 10000 };
+const H = { route: 'DEX', pid: { DEX: 'lighter', CEX: 'bybit', Brokers: 'rs' }, vol: { DEX: 100000, CEX: 100000, Brokers: 2 }, view: 'table', q: '', sort: null, loading: false };
+const RANGE = { DEX: [1000, 250000], CEX: [10000, 500000], Brokers: [1, 100] };   // Brokers = 월 lot 수(사용자 결정 2026-11-29) — 기본 2 · 범위 1 lot ~ 100 lots(Figma 모바일 H1-Broker)
+const STEP = { DEX: 1000, CEX: 5000, Brokers: 1 };   // Brokers 눈금 단위는 Figma·문서에 없음 → 1 lot
+const qtyLabel = r => r === 'Brokers' ? 'Monthly lots traded' : 'Monthly trading volume';
+const setQty = r => { if (r !== 'Brokers') HUBX.setVol(H.vol[r]) };   // Brokers lots는 SITEH.lots()로 읽음 — 달러 거래량(HB_VOL)을 lot 수로 덮지 않음
+const qtyText = (r, v) => r === 'Brokers' ? v + (v === 1 ? ' lot' : ' lots') : '$' + v.toLocaleString('en-US');
 window.SITEH = {
   partner(r, list) { return list.find(p => p.id === H.pid[r]) || list[0] },
+  lots() { return H.vol.Brokers },
   sliderPct(r) { const [a, b] = RANGE[r]; return Math.max(0, Math.min(1, (H.vol[r] - a) / (b - a))) },
   panel: null
 };
@@ -6882,7 +6894,7 @@ function hubHTML() {
   H.route = ['CEX', 'DEX', 'Brokers'].includes(route.q.tab) ? route.q.tab : 'DEX';
   H.view = route.q.view === 'cards' ? 'card' : 'table';
   if (route.q.pid && HUBX.routeList(H.route).some(x => x.id === route.q.pid)) H.pid[H.route] = route.q.pid;   // ?pid= — 그 파트너를 고른 채로 연다(목록판 상태 「EdgeX 지갑 연동 (H8)」)
-  HUBX.setVol(H.vol[H.route]);
+  setQty(H.route);
   const guest = !isMember();
   const panelWait = ledgerAccounts().length > 0 && !H.instant; H.instant = false;   // 목록판이 상태로 열 때는 조회 대기(스켈레톤) 없이 — 로딩은 별도 상태(dexLoading)
   const right = rightCard({ loading: panelWait });
@@ -6908,10 +6920,10 @@ function bindRight() {
   if (sl) {   // CEX · DEX · Brokers 세 탭 모두(사용자 확인 2026-11-27)
     const r = H.route, [a, b] = RANGE[r];
     UI.slider(sl, {
-      value: H.vol[r], min: a, max: b, step: STEP[r], label: 'Monthly trading volume', inset: 15, halo: { x: 15, y: 14, size: 20 },
+      value: H.vol[r], min: a, max: b, step: STEP[r], label: qtyLabel(r), inset: 15, halo: { x: 15, y: 14, size: 20 },
       toPct: v => (v - a) / (b - a), fromPct: p => a + (b - a) * p,
       thumbLeft: p => `calc((100% - 30px) * ${p})`, fillWidth: p => `calc((100% - 30px) * ${p} + 15px)`,
-      valueText: v => '$' + v.toLocaleString('en-US'),
+      valueText: v => qtyText(r, v),
       onInput: (v, src) => { H.vol[r] = v; updateCalc({ count: src === 'drag' ? 0 : UI.T.fast }) }
     });
   }
@@ -6924,7 +6936,7 @@ function bindRight() {
 }
 // 거래량이 바뀌면 영수증 본문·슬라이더·비교표 금액만 바꾼다(입력 포커스 유지). 실사이트 계산기처럼 금액은 즉시 바뀐다(카운트업 없음)
 function updateCalc(o = {}) {
-  const r = H.route; HUBX.setVol(H.vol[r]);
+  const r = H.route; setQty(r);
   const box = $('[data-hub-right]'); if (!box) return;
   const tmp = document.createElement('div'); tmp.innerHTML = rightCard();
   const nb = $('[data-calc-body]', tmp), ob = $('[data-calc-body]', box);
@@ -6936,7 +6948,7 @@ function updateCalc(o = {}) {
   const sl = $('[data-hub-slider]', box);
   if (sl && sl._ui && sl._ui.value !== H.vol[r]) sl._ui.set(H.vol[r]);
   const vol = $('[data-hub-vol]', box);
-  if (vol) vol.textContent = '$' + H.vol[r].toLocaleString('en-US');
+  if (vol) vol.textContent = qtyText(r, H.vol[r]);
   // 비교표 Est. monthly cashback · 부제
   const ct = document.createElement('div'); ct.innerHTML = HUBX.compare(r, H.view === 'card' ? 'cards' : 'normal');
   const sub = $('[data-compare-sub]'), nsub = $('[data-compare-sub]', ct); if (sub && nsub) sub.innerHTML = nsub.innerHTML;
@@ -7014,7 +7026,7 @@ function switchTab(k, el) {
   }
   // 금액: 같은 자리(같은 이름의 줄)의 이전 값 → 새 값으로 숫자 보간(300ms)
   const box1 = $('[data-hub-right]');
-  if (box1) leafNums(box1).forEach((e, i) => { const o = olds[i]; if (/^\$[\d.]+[KM]$/.test(e.textContent.trim())) return;   /* 슬라이더 범위 라벨($1K·$250K 등)은 숫자 보간 없이 교체 */ if (o && o.n != null) countUp(e, o.n, UI.T.std) });
+  if (box1) leafNums(box1).forEach((e, i) => { const o = olds[i]; const t1 = e.textContent.trim(), p1 = numParts(t1), p0 = o && numParts(o.t); if (/^\$[\d.]+[KM]$/.test(t1) || /^\d+ lots?$/.test(t1)) return;   /* 슬라이더 범위 라벨($1K·$250K · 1 lot·100 lots 등)은 숫자 보간 없이 교체 */ if (p0 && p1 && (p0.pre !== p1.pre || p0.post !== p1.post)) return;   /* 단위가 바뀐 값($ ↔ lots)은 보간 없이 교체 */ if (o && o.n != null) countUp(e, o.n, UI.T.std) });
   // 비교표: 새 목록이 아래 8px에서 떠오름(300ms)
   UI.swapFx([$('[data-compare-sub]'), $('[data-compare-body]')]);
 }
@@ -7057,7 +7069,7 @@ function partnerMenu(anchor) {
 function numParts(t) { const m = String(t).match(/^(.*?)(\d[\d,]*(?:\.\d+)?)(\D*)$/); if (!m) return null; return { pre: m[1], n: parseFloat(m[2].replace(/,/g, '')), dec: (m[2].split('.')[1] || '').length, post: m[3] } }
 function leafNums(root) { if (!root) return []; return $$('*', root).filter(e => !e.children.length && e.tagName !== 'INPUT' && numParts(e.textContent.trim())) }
 function countUp(el, from, dur = 450) {
-  const fin = el.textContent, p = numParts(fin.trim()); if (!p || from === p.n) return;
+  const fin = el.textContent, p = numParts(fin.trim()); if (!p || from === p.n || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;   // 움직임 줄이기 = 바로 최종 값
   const t0 = performance.now(), f = n => p.pre + n.toLocaleString('en-US', { minimumFractionDigits: p.dec, maximumFractionDigits: p.dec }) + p.post;
   const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); if (k >= 1) { el.textContent = fin; return } el.textContent = f(Math.floor((from + (p.n - from) * e) * 10 ** p.dec) / 10 ** p.dec); requestAnimationFrame(step) };
   requestAnimationFrame(step);
@@ -7379,7 +7391,7 @@ function mount(path, q, auth) {
   ST = auth === 's3' ? Object.assign(DEXSTATE.load(), { accounts: [], transient: true }) : DEXSTATE.load();
   // 목록판 「회원·연동」으로 DEX 상세를 열면 그 DEX가 연동된 상태(상태 linked)로 보인다 — 화면 보기용 임시 계정(저장 안 함)
   const m = /^\/dex\/(\w+)$/.exec(path) || (path === '/hub' && q && q.pid && [0, q.pid]), DXN = { edgex: 'EdgeX', apex: 'ApeX', lighter: 'Lighter', aster: 'Aster' };
-  if (path === '/hub') Object.assign(H, { instant: true, pid: { DEX: 'lighter', CEX: 'bybit', Brokers: 'rs' }, vol: { DEX: 100000, CEX: 100000, Brokers: 200000 }, q: '', sort: null });   // 목록판 상태 = 처음 연 모습
+  if (path === '/hub') Object.assign(H, { instant: true, pid: { DEX: 'lighter', CEX: 'bybit', Brokers: 'rs' }, vol: { DEX: 100000, CEX: 100000, Brokers: 2 }, q: '', sort: null });   // 목록판 상태 = 처음 연 모습
   if (auth === 's4' && m && DXN[m[1]] && !ST.accounts.some(a => a.ex === DXN[m[1]] && a.st === 'ok')) ST = Object.assign({}, ST, { accounts: ST.accounts.concat([{ ex: DXN[m[1]], type: 'DEX', id: '0x5b2E8c1D4f7A9036b1C8e2D5F4a7B9c0E3d6A21f', a: 12, b: 0, st: 'ok', seed: true }]), transient: true });
   L.open = false; layer.className = 'site-layer'; layer.innerHTML = ''; document.documentElement.classList.remove('site-lock');
   route = { path, q: q || {} }; lastVp = vpNow();

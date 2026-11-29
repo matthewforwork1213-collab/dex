@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-27T22:57",
+ "generated": "2026-11-29T11:12",
  "html": "C:\\Users\\oem\\Desktop\\tethermax_project\\DEX\\_프로토타입_전체\\_latest.html",
  "results": [
   {
@@ -100,39 +100,7 @@
    "diff": [],
    "excepted": [],
    "geom": {
-    "issues": [
-     {
-      "type": "안쪽 왼쪽 여백",
-      "label": "per year $#",
-      "figma": [
-       140,
-       1232,
-       103,
-       20
-      ],
-      "proto": [
-       143,
-       1192,
-       99,
-       16
-      ],
-      "d": 3,
-      "fv": 124,
-      "pv": 127,
-      "card": [
-       16,
-       522,
-       343,
-       822
-      ],
-      "pcard": [
-       16,
-       480,
-       343,
-       822
-      ]
-     }
-    ],
+    "issues": [],
     "pairs": 77,
     "cards": 10,
     "fw": 375,
@@ -275,10 +243,14 @@
     "text"
    ],
    "nF": 54,
-   "nP": 55,
-   "matched": 54,
+   "nP": 57,
+   "matched": 53,
    "missing": [],
    "added": [
+    {
+     "t": "1 lot",
+     "kind": "text"
+    },
     {
      "t": "Highest payout",
      "kind": "badge"
@@ -288,7 +260,13 @@
    "frame_cut": 3271,
    "unverifiable": 0,
    "diff": [],
-   "excepted": [],
+   "excepted": [
+    {
+     "type": "diff",
+     "t": "Monthly trading volume ⇄ Monthly lots traded",
+     "rule": "EX-A48"
+    }
+   ],
    "geom": null,
    "scope_overlay": false
   },
@@ -321,18 +299,9 @@
     "text"
    ],
    "nF": 59,
-   "nP": 57,
-   "matched": 56,
-   "missing": [
-    {
-     "t": "Never connect a wallet",
-     "kind": "text"
-    },
-    {
-     "t": "1 lot",
-     "kind": "text"
-    }
-   ],
+   "nP": 59,
+   "matched": 58,
+   "missing": [],
    "added": [
     {
      "t": "Highest payout",
@@ -342,26 +311,24 @@
    "below_frame": 0,
    "frame_cut": null,
    "unverifiable": 0,
-   "diff": [
+   "diff": [],
+   "excepted": [
     {
-     "figma": "Monthly lots traded",
-     "proto": "Monthly trading volume",
-     "ratio": 0.63,
-     "kind": "input"
+     "type": "missing",
+     "t": "Never connect a wallet",
+     "rule": "EX-A49"
     }
    ],
-   "excepted": [],
    "geom": {
     "issues": [],
-    "pairs": 73,
+    "pairs": 77,
     "cards": 8,
     "fw": 375,
     "pw": 375,
     "scope": false,
     "excepted": []
    },
-   "scope_overlay": false,
-   "same_node": []
+   "scope_overlay": false
   },
   {
    "screen": "hub.main",
@@ -425,7 +392,7 @@
       ],
       "proto": [
        712,
-       142,
+       136,
        608,
        820
       ],
@@ -438,7 +405,7 @@
       ],
       "pcard": [
        712,
-       142,
+       136,
        608,
        820
       ],
@@ -510,7 +477,7 @@
       ],
       "proto": [
        16,
-       480,
+       474,
        343,
        898
       ],
@@ -523,7 +490,7 @@
       ],
       "pcard": [
        16,
-       480,
+       474,
        343,
        898
       ],
@@ -540,7 +507,7 @@
       ],
       "proto": [
        36,
-       1058,
+       1052,
        210,
        19
       ],
@@ -555,7 +522,7 @@
       ],
       "pcard": [
        16,
-       480,
+       474,
        343,
        898
       ],
@@ -572,7 +539,7 @@
       ],
       "proto": [
        36,
-       1102,
+       1096,
        222,
        19
       ],
@@ -587,7 +554,7 @@
       ],
       "pcard": [
        16,
-       480,
+       474,
        343,
        898
       ],
@@ -604,8 +571,8 @@
       ],
       "proto": [
        36,
-       1192,
-       90,
+       1186,
+       88,
        16
       ],
       "d": -23,
@@ -619,7 +586,7 @@
       ],
       "pcard": [
        16,
-       480,
+       474,
        343,
        898
       ],
@@ -635,9 +602,9 @@
        20
       ],
       "proto": [
-       142,
-       1192,
-       101,
+       140,
+       1186,
+       103,
        16
       ],
       "d": -23,
@@ -651,7 +618,7 @@
       ],
       "pcard": [
        16,
-       480,
+       474,
        343,
        898
       ],
@@ -668,7 +635,7 @@
       ],
       "proto": [
        36,
-       1306,
+       1300,
        303,
        48
       ],
@@ -683,7 +650,7 @@
       ],
       "pcard": [
        16,
-       480,
+       474,
        343,
        898
       ],
@@ -700,7 +667,7 @@
       ],
       "proto": [
        36,
-       1058,
+       1052,
        210,
        19
       ],
@@ -715,7 +682,7 @@
       ],
       "pcard": [
        16,
-       480,
+       474,
        343,
        898
       ],
@@ -732,7 +699,7 @@
       ],
       "proto": [
        36,
-       1306,
+       1300,
        303,
        48
       ],
@@ -747,7 +714,7 @@
       ],
       "pcard": [
        16,
-       480,
+       474,
        343,
        898
       ],
@@ -2579,21 +2546,5 @@
    "group": "hub"
   }
  ],
- "geom_top": [
-  {
-   "i": 1,
-   "node": "29515:137400",
-   "screen": "hub.main",
-   "state": "normal",
-   "vp": "mo",
-   "type": "안쪽 왼쪽 여백",
-   "label": "per year $#",
-   "crop": [
-    16,
-    522,
-    343,
-    822
-   ]
-  }
- ]
+ "geom_top": []
 }

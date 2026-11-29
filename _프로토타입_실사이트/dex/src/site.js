@@ -202,11 +202,15 @@ window.siteCopy = copyText;
 // =====================================================================
 // 캐시백 허브 — 계산기 · 라우트 · 비교표 · 잔액 패널 (FU-045 ~ FU-048)
 // =====================================================================
-const H = { route: 'DEX', pid: { DEX: 'lighter', CEX: 'bybit', Brokers: 'rs' }, vol: { DEX: 100000, CEX: 100000, Brokers: 200000 }, view: 'table', q: '', sort: null, loading: false };
-const RANGE = { DEX: [1000, 250000], CEX: [10000, 500000], Brokers: [10000, 20000000] };
-const STEP = { DEX: 1000, CEX: 5000, Brokers: 10000 };
+const H = { route: 'DEX', pid: { DEX: 'lighter', CEX: 'bybit', Brokers: 'rs' }, vol: { DEX: 100000, CEX: 100000, Brokers: 2 }, view: 'table', q: '', sort: null, loading: false };
+const RANGE = { DEX: [1000, 250000], CEX: [10000, 500000], Brokers: [1, 100] };   // Brokers = 월 lot 수(사용자 결정 2026-11-29) — 기본 2 · 범위 1 lot ~ 100 lots(Figma 모바일 H1-Broker)
+const STEP = { DEX: 1000, CEX: 5000, Brokers: 1 };   // Brokers 눈금 단위는 Figma·문서에 없음 → 1 lot
+const qtyLabel = r => r === 'Brokers' ? 'Monthly lots traded' : 'Monthly trading volume';
+const setQty = r => { if (r !== 'Brokers') HUBX.setVol(H.vol[r]) };   // Brokers lots는 SITEH.lots()로 읽음 — 달러 거래량(HB_VOL)을 lot 수로 덮지 않음
+const qtyText = (r, v) => r === 'Brokers' ? v + (v === 1 ? ' lot' : ' lots') : '$' + v.toLocaleString('en-US');
 window.SITEH = {
   partner(r, list) { return list.find(p => p.id === H.pid[r]) || list[0] },
+  lots() { return H.vol.Brokers },
   sliderPct(r) { const [a, b] = RANGE[r]; return Math.max(0, Math.min(1, (H.vol[r] - a) / (b - a))) },
   panel: null
 };
@@ -230,7 +234,7 @@ function hubHTML() {
   H.route = ['CEX', 'DEX', 'Brokers'].includes(route.q.tab) ? route.q.tab : 'DEX';
   H.view = route.q.view === 'cards' ? 'card' : 'table';
   if (route.q.pid && HUBX.routeList(H.route).some(x => x.id === route.q.pid)) H.pid[H.route] = route.q.pid;   // ?pid= — 그 파트너를 고른 채로 연다(목록판 상태 「EdgeX 지갑 연동 (H8)」)
-  HUBX.setVol(H.vol[H.route]);
+  setQty(H.route);
   const guest = !isMember();
   const panelWait = ledgerAccounts().length > 0 && !H.instant; H.instant = false;   // 목록판이 상태로 열 때는 조회 대기(스켈레톤) 없이 — 로딩은 별도 상태(dexLoading)
   const right = rightCard({ loading: panelWait });
@@ -256,10 +260,10 @@ function bindRight() {
   if (sl) {   // CEX · DEX · Brokers 세 탭 모두(사용자 확인 2026-11-27)
     const r = H.route, [a, b] = RANGE[r];
     UI.slider(sl, {
-      value: H.vol[r], min: a, max: b, step: STEP[r], label: 'Monthly trading volume', inset: 15, halo: { x: 15, y: 14, size: 20 },
+      value: H.vol[r], min: a, max: b, step: STEP[r], label: qtyLabel(r), inset: 15, halo: { x: 15, y: 14, size: 20 },
       toPct: v => (v - a) / (b - a), fromPct: p => a + (b - a) * p,
       thumbLeft: p => `calc((100% - 30px) * ${p})`, fillWidth: p => `calc((100% - 30px) * ${p} + 15px)`,
-      valueText: v => '$' + v.toLocaleString('en-US'),
+      valueText: v => qtyText(r, v),
       onInput: (v, src) => { H.vol[r] = v; updateCalc({ count: src === 'drag' ? 0 : UI.T.fast }) }
     });
   }
@@ -272,7 +276,7 @@ function bindRight() {
 }
 // 거래량이 바뀌면 영수증 본문·슬라이더·비교표 금액만 바꾼다(입력 포커스 유지). 실사이트 계산기처럼 금액은 즉시 바뀐다(카운트업 없음)
 function updateCalc(o = {}) {
-  const r = H.route; HUBX.setVol(H.vol[r]);
+  const r = H.route; setQty(r);
   const box = $('[data-hub-right]'); if (!box) return;
   const tmp = document.createElement('div'); tmp.innerHTML = rightCard();
   const nb = $('[data-calc-body]', tmp), ob = $('[data-calc-body]', box);
@@ -284,7 +288,7 @@ function updateCalc(o = {}) {
   const sl = $('[data-hub-slider]', box);
   if (sl && sl._ui && sl._ui.value !== H.vol[r]) sl._ui.set(H.vol[r]);
   const vol = $('[data-hub-vol]', box);
-  if (vol) vol.textContent = '$' + H.vol[r].toLocaleString('en-US');
+  if (vol) vol.textContent = qtyText(r, H.vol[r]);
   // 비교표 Est. monthly cashback · 부제
   const ct = document.createElement('div'); ct.innerHTML = HUBX.compare(r, H.view === 'card' ? 'cards' : 'normal');
   const sub = $('[data-compare-sub]'), nsub = $('[data-compare-sub]', ct); if (sub && nsub) sub.innerHTML = nsub.innerHTML;
@@ -362,7 +366,7 @@ function switchTab(k, el) {
   }
   // 금액: 같은 자리(같은 이름의 줄)의 이전 값 → 새 값으로 숫자 보간(300ms)
   const box1 = $('[data-hub-right]');
-  if (box1) leafNums(box1).forEach((e, i) => { const o = olds[i]; if (/^\$[\d.]+[KM]$/.test(e.textContent.trim())) return;   /* 슬라이더 범위 라벨($1K·$250K 등)은 숫자 보간 없이 교체 */ if (o && o.n != null) countUp(e, o.n, UI.T.std) });
+  if (box1) leafNums(box1).forEach((e, i) => { const o = olds[i]; const t1 = e.textContent.trim(), p1 = numParts(t1), p0 = o && numParts(o.t); if (/^\$[\d.]+[KM]$/.test(t1) || /^\d+ lots?$/.test(t1)) return;   /* 슬라이더 범위 라벨($1K·$250K · 1 lot·100 lots 등)은 숫자 보간 없이 교체 */ if (p0 && p1 && (p0.pre !== p1.pre || p0.post !== p1.post)) return;   /* 단위가 바뀐 값($ ↔ lots)은 보간 없이 교체 */ if (o && o.n != null) countUp(e, o.n, UI.T.std) });
   // 비교표: 새 목록이 아래 8px에서 떠오름(300ms)
   UI.swapFx([$('[data-compare-sub]'), $('[data-compare-body]')]);
 }
@@ -405,7 +409,7 @@ function partnerMenu(anchor) {
 function numParts(t) { const m = String(t).match(/^(.*?)(\d[\d,]*(?:\.\d+)?)(\D*)$/); if (!m) return null; return { pre: m[1], n: parseFloat(m[2].replace(/,/g, '')), dec: (m[2].split('.')[1] || '').length, post: m[3] } }
 function leafNums(root) { if (!root) return []; return $$('*', root).filter(e => !e.children.length && e.tagName !== 'INPUT' && numParts(e.textContent.trim())) }
 function countUp(el, from, dur = 450) {
-  const fin = el.textContent, p = numParts(fin.trim()); if (!p || from === p.n) return;
+  const fin = el.textContent, p = numParts(fin.trim()); if (!p || from === p.n || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;   // 움직임 줄이기 = 바로 최종 값
   const t0 = performance.now(), f = n => p.pre + n.toLocaleString('en-US', { minimumFractionDigits: p.dec, maximumFractionDigits: p.dec }) + p.post;
   const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); if (k >= 1) { el.textContent = fin; return } el.textContent = f(Math.floor((from + (p.n - from) * e) * 10 ** p.dec) / 10 ** p.dec); requestAnimationFrame(step) };
   requestAnimationFrame(step);
@@ -727,7 +731,7 @@ function mount(path, q, auth) {
   ST = auth === 's3' ? Object.assign(DEXSTATE.load(), { accounts: [], transient: true }) : DEXSTATE.load();
   // 목록판 「회원·연동」으로 DEX 상세를 열면 그 DEX가 연동된 상태(상태 linked)로 보인다 — 화면 보기용 임시 계정(저장 안 함)
   const m = /^\/dex\/(\w+)$/.exec(path) || (path === '/hub' && q && q.pid && [0, q.pid]), DXN = { edgex: 'EdgeX', apex: 'ApeX', lighter: 'Lighter', aster: 'Aster' };
-  if (path === '/hub') Object.assign(H, { instant: true, pid: { DEX: 'lighter', CEX: 'bybit', Brokers: 'rs' }, vol: { DEX: 100000, CEX: 100000, Brokers: 200000 }, q: '', sort: null });   // 목록판 상태 = 처음 연 모습
+  if (path === '/hub') Object.assign(H, { instant: true, pid: { DEX: 'lighter', CEX: 'bybit', Brokers: 'rs' }, vol: { DEX: 100000, CEX: 100000, Brokers: 2 }, q: '', sort: null });   // 목록판 상태 = 처음 연 모습
   if (auth === 's4' && m && DXN[m[1]] && !ST.accounts.some(a => a.ex === DXN[m[1]] && a.st === 'ok')) ST = Object.assign({}, ST, { accounts: ST.accounts.concat([{ ex: DXN[m[1]], type: 'DEX', id: '0x5b2E8c1D4f7A9036b1C8e2D5F4a7B9c0E3d6A21f', a: 12, b: 0, st: 'ok', seed: true }]), transient: true });
   L.open = false; layer.className = 'site-layer'; layer.innerHTML = ''; document.documentElement.classList.remove('site-lock');
   route = { path, q: q || {} }; lastVp = vpNow();

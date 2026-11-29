@@ -757,7 +757,7 @@ def main():
             """위치·크기 대조용: 뷰포트 폭 = Figma 프레임 폭, 목록판·상단 바 숨김"""
             k = (vp, int(w))
             if k not in geo_pages:
-                gp = b.new_page(viewport={'width': int(w), 'height': 1000})
+                gp = b.new_page(viewport={'width': int(w), 'height': 1000}, reduced_motion='reduce')   # 카운트업 등 진행 중 값으로 재지 않게(움직임 줄이기 = 최종 값)
                 gp.add_init_script("localStorage.setItem('tm-full-proto', JSON.stringify({lang:'en',vp:'%s',auth:'s4',design:true}))" % vp)
                 gp.goto(html_uri + '#landing.main/normal'); gp.wait_for_timeout(1200)
                 gp.add_style_tag(content=':root{--pt-bar-h:0px}#pt{display:block;height:auto}#pt-side,#pt-bar{display:none}#pt-main{height:auto;display:block}'

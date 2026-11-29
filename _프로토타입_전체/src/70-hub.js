@@ -19,10 +19,16 @@ const HB_CEX=[ // Figma H1-CEX 비교표 16행
  cx('bitmex','BitMEX',.05,.02,70),cx('lbank','LBank',.06,.02,65),cx('blockfin','BlockFin',.05,.02,70),{...cx('kucoin','Kucoin',.05,.02,65),lg:'kucoin'},
  cx('zoomex','Zoomex',.05,.02,50),cx('bitunix','Bitunix',.05,.02,85),cx('biofin','BioFin',.05,.02,70),cx('bvox','BVOX',.05,.02,60),
 ];
-const HB_BRK=[ // Figma H1-Broker 비교표 (lot 기준)
- {id:'rs',name:'RS Finance',cb:'$21 / lot',comm:'$30.00 / lot',disc:'$9.00 / lot',est:42,lg:'rs'},
- {id:'infinox',name:'INFINOX',cb:'Up to 84% off',comm:'$7.00 / lot',disc:'$1.40 / lot',est:11.2,lg:'infinox'},
+const HB_BRK=[ // Figma H1-Broker 비교표 (lot 기준) — 월 캐시백 = lots × (Commission − Discounted commission)
+ {id:'rs',name:'RS Finance',cb:'$21 / lot',comm:'$30.00 / lot',disc:'$9.00 / lot',lg:'rs'},
+ {id:'infinox',name:'INFINOX',cb:'Up to 84% off',comm:'$7.00 / lot',disc:'$1.40 / lot',lg:'infinox'},
 ];
+// Brokers 계산기 거래량 = 월 lot 수(사용자 결정 2026-11-29). 기본 2 lots · 범위 1 lot ~ 100 lots = Figma 모바일 H1-Broker(29515:146538) 값
+const HB_LOTS=2,HB_LOT_RANGE=[1,100];
+const lotTxt=n=>`${n} lot${n===1?'':'s'}`;
+const lotsNow=()=>window.SITEH&&SITEH.lots?SITEH.lots():HB_LOTS;   // 실제 동작판: 슬라이더 값
+const perLot=s=>parseFloat(String(s).replace(/[^\d.]/g,''));
+const brkCb=p=>fl2(perLot(p.comm)-perLot(p.disc));   // lot당 캐시백
 const HB_CEX_LOGOS=['binance','okx','bitget','bybit','gate','mexc','woox','bingx','deepcoin','bitmart','kucoin','htx','coincatch','toobit','flipster','lbank']; // 라우트 행 로고(Figma)
 const HB_VOL=100000;
 const fl2=n=>Math.floor((n+1e-9)*100)/100;
@@ -63,16 +69,17 @@ const autoClaim=()=>C.btn('Auto Claim',{full:true,disabled:true});
 // ---------- 계산기 (CASHBACK ESTIMATE) FU-045 ----------
 function calcCard(route,o={}){
  const p=route==='DEX'?HB_DEX.find(x=>x.id===(o.pid||'lighter')):route==='CEX'?HB_CEX.find(x=>x.id==='bybit'):HB_BRK[0];
- const range=route==='DEX'?['$1K','$250K']:route==='CEX'?['$10K','$500K']:['$10K','$20M'];
+ const range=route==='DEX'?['$1K','$250K']:route==='CEX'?['$10K','$500K']:HB_LOT_RANGE.map(lotTxt);
+ const qLbl=route==='Brokers'?'Monthly lots traded':'Monthly trading volume',qVal=route==='Brokers'?lotTxt(lotsNow()):usd0(HB_VOL);
  const slider=`<div class="col" style="gap:0"><div style="position:relative;height:25px"><div style="position:absolute;left:0;right:0;top:11px;height:4px;border-radius:100px;background:var(--blue);opacity:.15"></div><div style="position:absolute;left:0;top:10px;width:44px;height:6px;border-radius:100px;background:var(--blue)"></div><img src="${A('hub-slider-thumb.svg')}" alt="" style="position:absolute;left:33px;top:-1px;width:30px;height:30px"></div>
   <div class="row between cap c2"><span>${range[0]}</span><span>${range[1]}</span></div></div>`;
- const inputs=`<div class="row" style="gap:${mo()?16:24}px;align-items:flex-start;${mo()?'flex-direction:column;align-items:stretch':''}">${partnerSel(p)}<div class="col" style="gap:8px;flex:1"><span class="sub2 c2">Monthly trading volume</span><span class="h5">${usd0(HB_VOL)}</span></div></div>`;
+ const inputs=`<div class="row" style="gap:${mo()?16:24}px;align-items:flex-start;${mo()?'flex-direction:column;align-items:stretch':''}">${partnerSel(p)}<div class="col" style="gap:8px;flex:1"><span class="sub2 c2">${qLbl}</span><span class="h5">${qVal}</span></div></div>`;
  let body;
  if(o.rateFail){
   body=`<div class="col" style="gap:12px;padding:24px 0;align-items:center;text-align:center"><span class="h6">Estimate unavailable</span>${C.btn('Try again',{v:'outlined',c:'primary',size:'md'})}</div>`;
  }else{
   let fees,cb,after,feeSub,cbLbl,afterLbl='Trading fees after cashback';
-  if(route==='Brokers'){const bv=window.SITEH?HB_VOL:200000,lots=bv/100000,cl=parseFloat(String(p.comm).replace(/[^\d.]/g,'')),cbl=fl2(cl-parseFloat(String(p.disc).replace(/[^\d.]/g,'')));fees=fl2(lots*cl);cb=fl2(lots*cbl);after=fl2(fees-cb);feeSub=`${esc(p.name)} commission, ${usd(cl)} / lot`;cbLbl=`Cashback, ${usd(cbl)} / lot`;afterLbl='Trading cost after cashback'}
+  if(route==='Brokers'){const lots=lotsNow(),cl=perLot(p.comm),cbl=brkCb(p);fees=fl2(lots*cl);cb=fl2(lots*cbl);after=fl2(fees-cb);feeSub=`${esc(p.name)} commission, ${usd(cl)} / lot`;cbLbl=`Cashback, ${usd(cbl)} / lot`;afterLbl='Trading cost after cashback'}
   else{fees=fl2(HB_VOL*p.taker/100);cb=fl2(fees*p.rate/100);after=fl2(fees-cb);
    feeSub=route==='CEX'?`${esc(p.name)} taker fee, ${pct4(p.taker)}`:`${esc(p.name)}${p.tier?' '+p.tier:''} taker, ${pct4(p.taker)}`;cbLbl=`Cashback, ${p.rate}%`}
   body=`${lineKV('Trading fees',feeSub,usd(fees))}
@@ -84,7 +91,7 @@ function calcCard(route,o={}){
  const learn=C.btn('Learn More',{v:'outlined',c:'primary',full:true,go:route==='DEX'?`dex.detail:${p.id}`:route==='CEX'?'cexd:'+p.id:'brkd:'+p.id}).replace('<button ',mo()?'<button style="height:48px" ':'<button ');   // Figma 모바일 영수증 버튼 48
  return receipt(`${rHead('CASHBACK ESTIMATE')}${rule()}${seg(route)}${inputs}${slider}${rule()}${body}${member}${o.rateFail?'':learn}`)+
   C.note(o.rateFail?'요율 서비스 실패: 숫자 대신 `Estimate unavailable` + `Try again`(G-144 확정 · DEX(revision) 상태 정의 S5_11 29002:128580 전환 「다시 불러오기」). `$0` 표시 금지, 탭은 계속 사용 가능(REQ-296). 영수증·버튼은 H1 계산기 컴포넌트 재사용(실패 화면 프레임 없음). V2.2 `hub/HUB#rateFail`.':
-   `계산식: Trading fees = 월 거래량 × taker fee · Cashback = fees × 캐시백율 · 일 = 월 ÷ 30, 연 = 월 × 12, 2자리 <b>절삭</b>(REQ-293·317 — Figma의 반올림 값 \`Per day $0.19\`·\`$0.83\` 대신 \`$0.18\`·\`$0.82\`). 슬라이더 범위는 Spending Estimate 설정값(Figma: DEX $1K~$250K · CEX $10K~$500K · Brokers $10K~$20M). 계산기 각주 문구 원문 없음(REQ-292).${route==='Brokers'?' Brokers는 lot 기준 수수료(Figma H1-Broker 표본).':''}`)}
+   `계산식: Trading fees = 월 거래량 × taker fee · Cashback = fees × 캐시백율 · 일 = 월 ÷ 30, 연 = 월 × 12, 2자리 <b>절삭</b>(REQ-293·317 — Figma의 반올림 값 \`Per day $0.19\`·\`$0.83\` 대신 \`$0.18\`·\`$0.82\`). 슬라이더 범위는 Spending Estimate 설정값(Figma: DEX $1K~$250K · CEX $10K~$500K). 계산기 각주 문구 원문 없음(REQ-292).${route==='Brokers'?' Brokers는 거래량 = 월 lot 수(사용자 결정 2026-11-29): <code>Monthly lots traded</code> · 기본 2 lots · 범위 1 lot ~ 100 lots(Figma 모바일 H1-Broker 29515:146538), 수수료·캐시백 = lots × $/lot. PC H1-Broker(28960:126950)의 <code>Monthly trading volume</code> · $10K ~ $20M은 Figma 수정 대상. lot 눈금(슬라이더 단위)은 Figma·문서에 없어 1 lot.':''}`)}
 
 // ---------- 잔액 패널 (YOUR CASHBACK) FU-046 ----------
 function panelCard(c){
@@ -141,17 +148,18 @@ function hero(right,route){
  const bg='background:radial-gradient(ellipse 60% 55% at 76% 52%,#9ccbf0 0%,rgba(156,203,240,0) 70%),linear-gradient(160deg,#cfe9ff 0%,#bbe2ff 45%,#a9d6f7 100%)';
  const copy=`<div class="col" style="gap:${mo()?12:24}px"><h1 class="h2" style="margin:0;${mo()?'font-size:36px;line-height:1.2':'width:560px'}">Trade, Earn Back. Repeat.</h1><p class="${mo()?'b2':'b1'} c2" style="margin:0;${mo()?'':'width:480px'}">Compare cashback opportunities across exchanges and brokers in one place.</p></div>`;
  if(mo())return `<section style="${bg};padding:32px 16px 40px" class="col g24">${copy}<div class="row center"><img src="${A(badge[route])}" alt="" style="width:200px;height:200px;object-fit:contain"></div><div style="position:relative">${right}</div></section>`;
- // 넓은 화면: 배경은 전체 폭, 헤드라인은 왼쪽 120px 유지, 영수증은 오른쪽 120px(Figma 1440 기준 오른쪽 여백)에 붙이고
- // 3D 배지 묶음은 영수증 왼쪽에 붙어 함께 오른쪽 정렬. 1440보다 좁으면 Figma 1440 배치 그대로(오른쪽이 잘림)
- return `<section data-hub-hero style="position:relative;height:922px;overflow:hidden;${bg}"><div style="position:relative;height:922px">
-  <div style="position:absolute;top:0;bottom:0;width:712px;left:max(0px,calc(100% - 1440px))">
+ // 넓은 화면: 배경만 전체 폭. 내용(제목·리드 · 3D 배지 묶음 · 영수증)은 아래 구역(`Pick where you trade` · 비교표)과 같은 1200 가운데 틀 —
+ // 제목은 틀 왼쪽 끝, 영수증은 틀 오른쪽 끝(= 아래 구역 오른쪽 끝)에 맞추고, 3D 배지 묶음은 영수증 왼쪽에 붙어 함께 움직임(사용자 결정 2026-11-29).
+ // 1440에서 틀 왼쪽 = 120 = Figma 여백(제목 x120 · 영수증 x712 · 배지 묶음 x0). 1440보다 좁으면 틀이 왼쪽 120에 고정(Figma 1440 배치 그대로, 오른쪽이 잘림)
+ return `<section data-hub-hero style="position:relative;height:922px;overflow:hidden;${bg}"><div data-hub-hero-in style="position:absolute;top:0;height:922px;width:1200px;left:max(120px,calc(50% - 600px))">
+  <div style="position:absolute;top:0;bottom:0;width:712px;left:-120px">
   <img src="${A('hub-badge-glow.svg')}" alt="" style="position:absolute;left:96px;top:552px;width:536px;height:186px">
   <img src="${A(badge[order[0]])}" alt="" style="position:absolute;left:-132px;top:432px;width:240px;height:240px;opacity:.45;object-fit:contain">
   <img src="${A('hub-badge-shadow.svg')}" alt="" style="position:absolute;left:111px;top:593px;width:507px;height:288px">
   <img src="${A(badge[order[1]])}" alt="" style="position:absolute;left:124px;top:352px;width:480px;height:480px;object-fit:contain">
   <img src="${A(badge[order[2]])}" alt="" style="position:absolute;left:572px;top:432px;width:240px;height:240px;opacity:.45;object-fit:contain"></div>
-  <div style="position:absolute;left:120px;top:88px">${copy}</div>
-  <div style="position:absolute;left:max(712px,calc(100% - 728px));top:72px">${right}</div>
+  <div style="position:absolute;left:0;top:88px">${copy}</div>
+  <div style="position:absolute;left:592px;top:72px">${right}</div>
  </div></section>`}
 
 // ---------- 라우트 선택 블록 FU-047 ----------
@@ -184,9 +192,9 @@ function routes(){
 function compare(chip,c){
  const list=routeList(chip),n=list.length,brk=chip==='Brokers';
  const title=brk?`Compare cashback across ${n} brokers`:mo()&&chip==='DEX'?`Compare cashback across ${n} DEXs`:`Compare cashback across ${n} exchanges`;
- const sub=brk?'Monthly cashback at 2 lots a month, from the calculator above.':`Monthly cashback at ${usd0(HB_VOL)} monthly trading volume, from the calculator above.`;
+ const sub=brk?`Monthly cashback at ${lotTxt(lotsNow())} a month, from the calculator above.`:`Monthly cashback at ${usd0(HB_VOL)} monthly trading volume, from the calculator above.`;
  const ph=chip==='DEX'?'Search for a DEX':brk?'Search for a broker':'Search for a partner';
- const est=p=>brk?p.est:fl2(HB_VOL*p.taker/100*p.rate/100);
+ const est=p=>brk?fl2(lotsNow()*brkCb(p)):fl2(HB_VOL*p.taker/100*p.rate/100);
  const top=list.reduce((m,p)=>m==null||est(p)>est(m)?p:m,null);
  const chips=[['CEX',mo()?'CEX':'Centralised Exchanges','cex'],['DEX',mo()?'DEX':'Decentralised Exchanges','normal'],['Brokers','Brokers','brokers']].map(([k,l,s])=>`<span class="chip" style="border:0;height:auto;padding:${mo()||chip!=='Brokers'?'7px 10px':'4px 10px'};border-radius:100px;line-height:18px;${k===chip?'background:var(--blue);color:#fff':'background:var(--action-selected)'}" data-go="hub.main:${s}">${l}</span>`).join('');
  const view=c==='cards'?'card':'table';
@@ -222,7 +230,7 @@ function compare(chip,c){
   const TV=!brk;   // CEX·DEX 표 = Figma H1 표(28960:126884): 머리 56 · 행 76 · 열 폭 28/168/140/150/150/188/160(테두리 상자)
   const th=(l,w,al='right',u)=>`<th style="background:#fff;border:0;padding:${TV?'16px 8px 20px':'16px 8px'};${TV?'line-height:20px;box-sizing:border-box;':''}width:${w};text-align:${al};font-weight:400;color:var(--text-secondary);white-space:nowrap">${TV&&HOFF[l]?`<span style="position:relative;left:${HOFF[l]}px">`:''}${u?`<span style="text-decoration:underline dotted">${l}</span>`:l}${sortIc}${TV&&HOFF[l]?'</span>':''}</th>`;
   const cols=brk?[['Cashback','130px',1],['Commission','140px'],['Discounted commission','190px'],['Est. monthly cashback','180px'],['Rating','140px']]:[['Cashback','140px',1],['Final Taker','150px'],['Final Maker','150px'],['Est. monthly cashback','188px'],['Rating','160px']];
-  const cell=(p,i)=>brk?[p.cb,p.comm,p.disc,usd(p.est),'-'][i]:[p.rate+'%',pct4(p.taker*(1-p.rate/100)),pct4(p.maker*(1-p.rate/100)),usd(est(p)),p.rating?stars(p.rating):'-'][i];
+  const cell=(p,i)=>brk?[p.cb,p.comm,p.disc,usd(est(p)),'-'][i]:[p.rate+'%',pct4(p.taker*(1-p.rate/100)),pct4(p.maker*(1-p.rate/100)),usd(est(p)),p.rating?stars(p.rating):'-'][i];
   const tdp=TV?'20px':'16px';
   body=`<div style="${box};padding:0 16px ${TV?20:24}px"><table class="tbl" style="table-layout:fixed"><thead><tr><th style="background:#fff;border:0;width:28px;font-size:10px;color:var(--text-secondary);font-weight:400;padding:${TV?'16px 4px 20px':'16px 4px'};${TV?'line-height:20px;box-sizing:border-box':''}">#</th>${th(chip==='DEX'?'DEX':brk?'Broker':'Exchange',brk?'200px':'168px','left')}${cols.map(([l,w,u])=>th(l,w,'right',u)).join('')}<th style="background:#fff;border:0"></th></tr></thead>
    <tbody>${list.map((p,i)=>`<tr data-go="${go(p)}" style="cursor:pointer"><td style="border:0;padding:${tdp} 4px;font-size:12px;text-align:center">${i+1}</td><td style="border:0;padding:${tdp} 8px"><span class="row" style="gap:8px">${plogo(p,24)}<span class="b2 semi">${esc(p.name)}</span>${hp(p)}</span></td>${cols.map((_,k)=>`<td class="r semi tnum" style="border:0;padding:${tdp} 8px${TV?';line-height:20px':''}">${cell(p,k)}</td>`).join('')}<td class="r" style="border:0;padding:${tdp} 8px">${join(p)}</td></tr>`).join('')}</tbody></table></div>`;

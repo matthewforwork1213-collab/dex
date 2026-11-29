@@ -8,10 +8,10 @@
 
 | 구분 | 행 수 | 설명 |
 |---|---|---|
-| 총 행 | **99** | 같은 뜻의 빈칸은 한 행으로 묶음 |
+| 총 행 | **107** | 같은 뜻의 빈칸은 한 행으로 묶음 |
 | 언어팩 재사용 | **10** | 키의 국문·영문을 그대로 씀(`페이백`→`캐시백` 치환만 허용) |
-| 기존 문구 재사용 | **13** | STG · 기존 Figma · 이메일 템플릿 · 확정 정책 원문 · 기존 홈 행 배너·모달(DEX 행은 `UID`→`wallet` ✏️) |
-| 신규 작성 | **62** | 언어팩 키를 UID→Account 등으로 고친 것(출처 칸에 바탕 키 표기)과, 영문은 정책 원문이 있고 국문만 새로 쓴 것(G-367 등) 포함 |
+| 기존 문구 재사용 | **16** | STG · 기존 Figma · 이메일 템플릿 · 확정 정책 원문 · 기존 홈 행 배너·모달(DEX 행은 `UID`→`wallet` ✏️) |
+| 신규 작성 | **67** | 언어팩 키를 UID→Account 등으로 고친 것(출처 칸에 바탕 키 표기)과, 영문은 정책 원문이 있고 국문만 새로 쓴 것(G-367 등) 포함 |
 | 표시 없음(결정) | **9** | 사용자 결정으로 문구·상태를 두지 않음 |
 | 운영 입력값 | **3** | 어드민·레코드가 채우는 값 — 문구표 대상 아님(프로토타입은 표본) |
 | 값 미정 | **2** | G-425(법무 문안) · G-025 · G-036(정산 주기) · G-089(지역 판정) — 4장 |
@@ -74,6 +74,7 @@
 | 53 | 랭킹 목록 아래 | 캡션 | Ranking rewards can’t be claimed on their own. They’re matched 1:1 with the same account’s cashback. | 랭킹 리워드만으로는 출금할 수 없어요. 같은 계정의 캐시백과 1:1로 매칭돼요. | 신규 | balance #36 · 정책 4-1 |
 | 54 | 캐시백 요약 · 연동 전 출금 행 | 유형명 | Claim Amount (before linking) | 연동 전 출금 | 신규(STG 유형값 `Claim Amount` 바탕) | G-426 · G-418 |
 | 96 | 허브 계산기 · DEX 상세 계산기 · 수수료 없는 등급(Lighter Standard · Aster maker) | 수치 자리 안내 | {DEX} charges no fee on this trade type, so there's nothing to return. | {DEX}는 이 거래 유형에 수수료가 없어 돌려드릴 캐시백이 없어요. | EN 정책 권고 원문(EC-CALC-6) · KO 신규 | G-145 · REQ-296 · 결정 11차 |
+| 106 | 게스트 조회 · DEX를 고른 입력칸 `?` 안내 팝업 | 제목 · 본문 | How to find your wallet address · Open {DEX} and copy the wallet address from your account. | 지갑 주소 찾는 방법 · ❓ 사용자 확인 #52 | 기존 연동 화면 안내 문구(EN 본문은 `Paste it above.`만 뺌 — 문구 기준 ③ · KO 제목은 연동 화면 국문) | REQ-175 · 결정 2026-11-29 |
 
 ## 3. 리워드 · 초대 · 쿠폰 · 맥스보드 · 콘텐츠 · 메일
 
@@ -114,8 +115,15 @@
 | 101 | 혜택 상세(맥스보드) · 리워드 영역 | 안내 | Board rewards are paid together with your exchange cashback, so they can't be withdrawn on their own. | 보드 리워드는 거래소 캐시백과 함께 지급돼요. 리워드만 따로 출금할 수는 없어요. | 신규 | G-324 · REQ-645 · 결정 11차 |
 | 102 | Cashback Basics · 소제목 | 소제목 | Claim cashback and rewards | 국문 언어팩 확인 | 기존 아티클 소제목 `Withdraw cashback and rewards`의 동작어를 Claim으로(요청·동작 = Claim) | REQ-714 · 정책 8-24 S-10 · 결정 11차 |
 | 103 | 알림 패널(PC) · 알림 페이지 `/alarm`(모바일) | 제목 | Notifications | 알림 | 언어팩 `alarm title` | REQ-464 · 알림목록_정의 1장 |
-| 104 | 알림 패널 · 알림 0건 / 목록 조회 실패 | 빈 상태 제목 · 설명 | No Notifications · Youre all caught up. Well notify you when there`s an update. | 알림 없음 · 모든 소식을 확인하셨습니다. 업데이트가 있으면 알려드릴게요. | 언어팩 `no Notifications` · `no Notifications desc` (영문 원문 그대로 — 오기 수정 여부 알림목록_정의 N-4) | REQ-464 · REQ-471 |
+| 104 | 알림 패널 · 알림 0건 / 목록 조회 실패 | 빈 상태 제목 · 설명 | No Notifications · You're all caught up. We'll notify you when there's an update. | 알림 없음 · 모든 소식을 확인하셨습니다. 업데이트가 있으면 알려드릴게요. | 언어팩 `no Notifications` · `no Notifications desc` (영문 원문의 아포스트로피 누락 · 백틱을 바로잡음 — 언어팩도 같은 문구로 수정, 알림목록_정의 N-4) | REQ-464 · REQ-471 |
 | 105 | 알림 패널 · 기존 알림 항목(CEX) | 제목 · 본문 | `💡 UID linking failed` / `{exchange} {UID} linking failed. Please try again.` · `🎉 New Event Registered!` / `New {exchange} event you might like has just been added.` · `💡 Withdrawal completed` / `{exchange} {UID} — {amount} USDT has been withdrawn as requested.` · `💡 Withdrawal failed` / `{exchange} {UID} — withdrawal of {amount} USDT failed.` · `⚡ New exchange listed` / `👏👏 {exchange} has just been added to TetherMax.` | 국문 언어팩 확인 | 기존 서비스 문구(dev 실측 · 실서비스 수집본 2026-11-26~27) | REQ-464 · 알림목록_정의 3-1 |
+| 107 | 혜택 상세 MONTHLY CASHBACK · 게스트 / 연동 계정 없음 · 랭킹 칸 | 부제 | Link your account to view your ranking | 랭킹을 보려면 거래 계정을 연동하세요 | 신규(언어팩 `benefit detail exchange no ranking subtitle` UID→account) | B-2 · REQ-400 |
+| 108 | 혜택 상세 MONTHLY CASHBACK · FIRST CASHBACK · 연동 계정 없음 | 버튼 | Link Account | 거래 계정 연동하기 | 기존 확정 문구(G-196 · 정책 D-1 `Link UID` 치환) | B-2 · B-5 · REQ-400 |
+| 109 | 혜택 상세 MONTHLY CASHBACK · 약관 순위 기준 | 약관 | The ranking criteria are based on each account referred to the TetherMax account in exchange. | 국문 언어팩 확인 | 신규(기존 약관 `…each UID referred…`의 UID→account) | B-2 · REQ-400 |
+| 110 | 혜택 상세 MONTHLY CASHBACK · 지난달 입상 안내 모달 · DEX 지갑 입상 | 행 라벨 · 값 | Wallet · {지갑 주소 전체} | 지갑 주소 · {지갑 주소 전체} | 기존 쿠폰함 완료 화면 라벨(정책 8-14 · CEX 행은 `UID` 그대로) | B-3 · REQ-400 |
+| 111 | 혜택 상세 INVITE FRIENDS & EARN · 3단계 | 제목 | Earn rewards when your friends claim their cashback | 친구가 캐시백 받을 때마다 리워드가 적립됩니다 | 신규(언어팩 `benefit detail invitation code step 3 title` — EN은 G-198 구절, KO는 페이백→캐시백) | B-4 · G-198 · REQ-400 |
+| 112 | 혜택 상세 INVITE FRIENDS & EARN · 모바일 표 `Reward payout time` | 값 | When your friends claim their cashback | 국문 언어팩 확인 | 신규(기존 `When friend withdraws` → G-198 구절) | B-4 · G-198 · REQ-400 |
+| 113 | 푸시 · DEX 알림 FCM 100 · 101 · 104 · 105 | 제목 · 본문 | `💡 Wallet linking completed` / `{exchange} {wallet} linking completed.` · `💡 Wallet linking failed` / `{exchange} {wallet} linking failed. Please check the reason.` + 사유(#97~#99) · `💡 Withdrawal completed` / `{exchange} {wallet} — {amount} USDT has been withdrawn.` · `💡 Withdrawal failed` / `{exchange} {wallet} — withdrawal of {amount} USDT failed.` | `💡 지갑 연동완료 알림` / `{거래소} {지갑주소} 연동이 완료되었어요` · `💡 지갑 연동실패 알림` / `{거래소} {지갑주소} 연동에 실패했어요. 사유를 확인해 주세요` · `💡 출금 완료 알림` / `{거래소} {지갑주소}로 {금액} USDT가 출금되었습니다.` · `💡 출금 실패 알림` / `{거래소} {지갑주소} 신청하신 {금액} USDT가 출금 실패되었습니다.` | 신규(EN = 현행 CEX 알림 형식 #105에 지갑 주소만 넣음, `Binding` 쓰지 않음 · KO = 정책 D-5 원문) | 알림목록_정의 N-2 · REQ-661 · 662 · 665 · 666 |
 
 ## 4. 표시 없음(결정) · 운영 입력값 · 값 미정
 

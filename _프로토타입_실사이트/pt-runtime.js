@@ -263,12 +263,8 @@
   function notifyInit() {
     if (PT.auth !== 'member' || !document.querySelector('[class*="__AlarmButton"],[class*="__NotiBell"]')) return;
     var load = function (src, f) { var s = document.createElement('script'); s.src = src; s.onload = f; document.head.appendChild(s) };
-    var go = function (g, x) {
-      var Sx = window.DEXSTATE, st = Sx && Sx.load(), a = st && x && x.acc && st.accounts.filter(function (y) { return y.id === x.acc.id && y.ex === x.acc.ex })[0];
-      if (g === 'wallet' && a && (a.st === 'ok' || a.st === 'zero')) { st.view = { ex: a.ex, type: a.type, id: a.id, a: a.a || 0, b: a.b || null, st: a.st }; st.viewLogo = null; Sx.save(st); return post({ nav: ORIGIN + '/en/account' }) }   // 지갑 상세(홈 행과 같은 경로)
-      post({ nav: ORIGIN + '/en' });
-    };
-    var start = function () { window.NOTIFY && NOTIFY.site({ accounts: function () { return window.DEXSTATE ? DEXSTATE.load().accounts : [] }, go: go }) };
+    // 항목 클릭 = 이동 없음(CEX · DEX 모두, 결정 N-1) — 계정 원천만 넘긴다
+    var start = function () { window.NOTIFY && NOTIFY.site({ accounts: function () { return window.DEXSTATE ? DEXSTATE.load().accounts : [] } }) };
     load('../../_프로토타입_전체/src/135-notify.js', function () { if (window.DEXSTATE) start(); else load('../dex/dex-state.js', start) });
   }
   // 보완표(pt-acts.js): 같은 요소의 다른 뷰포트 수집 결과 · 전 페이지에서 같은 라벨의 이동 대상
