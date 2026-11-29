@@ -1,6 +1,6 @@
 {
  "source": "use_figma",
- "fetched": "2026-11-27T23:05",
+ "fetched": "2026-11-29T11:33",
  "nodes": {
   "22442:219830": {
    "name": "MAX1216 / detail / S6 Empty — 0 reviews / light",
@@ -67575,6 +67575,2181 @@
     },
     {
      "t": "Account linked successfully",
+     "kind": "text"
+    }
+   ]
+  },
+  "29547:136613": {
+   "name": "Web (원본 9814:197465)",
+   "w": 1440,
+   "h": 1824,
+   "hidden": false,
+   "overlay": false,
+   "texts": [
+    {
+     "t": "Monthly Top Trader Rewards",
+     "kind": "text"
+    },
+    {
+     "t": "Top traders each month earn exclusive rewards based on trading activity.",
+     "kind": "text"
+    },
+    {
+     "t": "Up to 100 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Sign Up to Get Started",
+     "kind": "button"
+    },
+    {
+     "t": "1st place Prize",
+     "kind": "text"
+    },
+    {
+     "t": "100 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "2nd place Prize",
+     "kind": "text"
+    },
+    {
+     "t": "50 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "3rd place Prize",
+     "kind": "text"
+    },
+    {
+     "t": "20 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Within top 10 %",
+     "kind": "text"
+    },
+    {
+     "t": "10 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "No Ranking Available",
+     "kind": "text"
+    },
+    {
+     "t": "Link your account to view your ranking",
+     "kind": "text"
+    },
+    {
+     "t": "Reward Details",
+     "kind": "text"
+    },
+    {
+     "t": "Reward amount",
+     "kind": "text"
+    },
+    {
+     "t": "Event Reward",
+     "kind": "text"
+    },
+    {
+     "t": "Issued to",
+     "kind": "text"
+    },
+    {
+     "t": "TetherMax Account",
+     "kind": "text"
+    },
+    {
+     "t": "Participation",
+     "kind": "text"
+    },
+    {
+     "t": "Every Month",
+     "kind": "text"
+    },
+    {
+     "t": "Terms & Conditions",
+     "kind": "text"
+    },
+    {
+     "t": "Applies only to cashback payments made from the 1st place to the last day of each month (UTC).\nEvent rewards are calculated according to the cashback history for the month and are paid within 5 days after the end of the month.\nThis event is eligible to traders who have cashback history in that month.\nSince each exchange processes it individually, you can receive rewards from more than one exchange.\nThe ranking criteria are based on each account referred to the TetherMax account in exchange.\nThis benefit may change at any time depending on our circumstances.",
+     "kind": "text"
+    },
+    {
+     "t": "Exchanges",
+     "kind": "shell"
+    },
+    {
+     "t": "Events",
+     "kind": "shell"
+    },
+    {
+     "t": "Benefits",
+     "kind": "shell"
+    },
+    {
+     "t": "Cashback Preview",
+     "kind": "shell"
+    },
+    {
+     "t": "Point",
+     "kind": "shell"
+    },
+    {
+     "t": "Login",
+     "kind": "shell"
+    },
+    {
+     "t": "Sign Up",
+     "kind": "shell"
+    },
+    {
+     "t": "Live Chat",
+     "kind": "shell"
+    },
+    {
+     "t": "support@tethermax.io",
+     "kind": "shell"
+    },
+    {
+     "t": "Company",
+     "kind": "shell"
+    },
+    {
+     "t": "About TetherMax",
+     "kind": "shell"
+    },
+    {
+     "t": "Notices",
+     "kind": "shell"
+    },
+    {
+     "t": "Affiliate Partner Inquiry",
+     "kind": "shell"
+    },
+    {
+     "t": "Legal",
+     "kind": "shell"
+    },
+    {
+     "t": "Privacy Policy",
+     "kind": "shell"
+    },
+    {
+     "t": "Terms of Service",
+     "kind": "shell"
+    },
+    {
+     "t": "© 2026 TetherMax. All rights reserved.",
+     "kind": "shell"
+    }
+   ]
+  },
+  "29547:137012": {
+   "name": "Web (원본 10976:50393)",
+   "w": 1440,
+   "h": 1811,
+   "hidden": false,
+   "overlay": false,
+   "texts": [
+    {
+     "t": "Monthly Top Trader Rewards",
+     "kind": "text"
+    },
+    {
+     "t": "Top traders each month earn exclusive rewards based on trading activity.",
+     "kind": "text"
+    },
+    {
+     "t": "Up to 100 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Link Account",
+     "kind": "button"
+    },
+    {
+     "t": "1st place Prize",
+     "kind": "text"
+    },
+    {
+     "t": "100 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "2nd place Prize",
+     "kind": "text"
+    },
+    {
+     "t": "50 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "3rd place Prize",
+     "kind": "text"
+    },
+    {
+     "t": "20 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Within top 10 %",
+     "kind": "text"
+    },
+    {
+     "t": "10 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "No Ranking Available",
+     "kind": "text"
+    },
+    {
+     "t": "Link your account to view your ranking",
+     "kind": "text"
+    },
+    {
+     "t": "Reward Details",
+     "kind": "text"
+    },
+    {
+     "t": "Reward amount",
+     "kind": "text"
+    },
+    {
+     "t": "Event Reward",
+     "kind": "text"
+    },
+    {
+     "t": "Issued to",
+     "kind": "text"
+    },
+    {
+     "t": "TetherMax Account",
+     "kind": "text"
+    },
+    {
+     "t": "Participation",
+     "kind": "text"
+    },
+    {
+     "t": "Every Month",
+     "kind": "text"
+    },
+    {
+     "t": "Terms & Conditions",
+     "kind": "text"
+    },
+    {
+     "t": "Applies only to cashback payments made from the 1st place to the last day of each month (UTC).\nEvent rewards are calculated according to the cashback history for the month and are paid within 5 days after the end of the month.\nThis event is eligible to traders who have cashback history in that month.\nSince each exchange processes it individually, you can receive rewards from more than one exchange.\nThe ranking criteria are based on each account referred to the TetherMax account in exchange.\nThis benefit may change at any time depending on our circumstances.",
+     "kind": "text"
+    },
+    {
+     "t": "Exchanges",
+     "kind": "shell"
+    },
+    {
+     "t": "Events",
+     "kind": "shell"
+    },
+    {
+     "t": "Benefits",
+     "kind": "shell"
+    },
+    {
+     "t": "Cashback Preview",
+     "kind": "shell"
+    },
+    {
+     "t": "Point",
+     "kind": "shell"
+    },
+    {
+     "t": "Live Chat",
+     "kind": "shell"
+    },
+    {
+     "t": "support@tethermax.io",
+     "kind": "shell"
+    },
+    {
+     "t": "Company",
+     "kind": "shell"
+    },
+    {
+     "t": "About TetherMax",
+     "kind": "shell"
+    },
+    {
+     "t": "Notices",
+     "kind": "shell"
+    },
+    {
+     "t": "Affiliate Partner Inquiry",
+     "kind": "shell"
+    },
+    {
+     "t": "Legal",
+     "kind": "shell"
+    },
+    {
+     "t": "Privacy Policy",
+     "kind": "shell"
+    },
+    {
+     "t": "Terms of Service",
+     "kind": "shell"
+    },
+    {
+     "t": "© 2026 TetherMax. All rights reserved.",
+     "kind": "shell"
+    }
+   ]
+  },
+  "29547:137411": {
+   "name": "Web (원본 10976:50392)",
+   "w": 1440,
+   "h": 1669,
+   "hidden": false,
+   "overlay": false,
+   "texts": [
+    {
+     "t": "Monthly Top Trader Rewards",
+     "kind": "text"
+    },
+    {
+     "t": "Top traders each month earn exclusive rewards based on trading activity.",
+     "kind": "text"
+    },
+    {
+     "t": "Up to 100 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "1st place Prize",
+     "kind": "text"
+    },
+    {
+     "t": "100 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "2nd place Prize",
+     "kind": "text"
+    },
+    {
+     "t": "50 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "3rd place Prize",
+     "kind": "text"
+    },
+    {
+     "t": "20 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Within top 10 %",
+     "kind": "text"
+    },
+    {
+     "t": "10 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Your May Cashback Ranking",
+     "kind": "text"
+    },
+    {
+     "t": "Rankings are updated daily at 00:01",
+     "kind": "text"
+    },
+    {
+     "t": "Binance",
+     "kind": "text"
+    },
+    {
+     "t": "UID 1222787462",
+     "kind": "text"
+    },
+    {
+     "t": "–",
+     "kind": "text"
+    },
+    {
+     "t": "Reward Details",
+     "kind": "text"
+    },
+    {
+     "t": "Reward amount",
+     "kind": "text"
+    },
+    {
+     "t": "Event Reward",
+     "kind": "text"
+    },
+    {
+     "t": "Issued to",
+     "kind": "text"
+    },
+    {
+     "t": "TetherMax Account",
+     "kind": "text"
+    },
+    {
+     "t": "Participation",
+     "kind": "text"
+    },
+    {
+     "t": "Every Month",
+     "kind": "text"
+    },
+    {
+     "t": "Terms & Conditions",
+     "kind": "text"
+    },
+    {
+     "t": "Applies only to cashback payments made from the 1st place to the last day of each month (UTC).\nEvent rewards are calculated according to the cashback history for the month and are paid within 5 days after the end of the month.\nThis event is eligible to traders who have cashback history in that month.\nSince each exchange processes it individually, you can receive rewards from more than one exchange.\nThe ranking criteria are based on each account referred to the TetherMax account in exchange.\nThis benefit may change at any time depending on our circumstances.",
+     "kind": "text"
+    },
+    {
+     "t": "Exchanges",
+     "kind": "shell"
+    },
+    {
+     "t": "Events",
+     "kind": "shell"
+    },
+    {
+     "t": "Benefits",
+     "kind": "shell"
+    },
+    {
+     "t": "Cashback Preview",
+     "kind": "shell"
+    },
+    {
+     "t": "Point",
+     "kind": "shell"
+    },
+    {
+     "t": "Live Chat",
+     "kind": "shell"
+    },
+    {
+     "t": "support@tethermax.io",
+     "kind": "shell"
+    },
+    {
+     "t": "Company",
+     "kind": "shell"
+    },
+    {
+     "t": "About TetherMax",
+     "kind": "shell"
+    },
+    {
+     "t": "Notices",
+     "kind": "shell"
+    },
+    {
+     "t": "Affiliate Partner Inquiry",
+     "kind": "shell"
+    },
+    {
+     "t": "Legal",
+     "kind": "shell"
+    },
+    {
+     "t": "Privacy Policy",
+     "kind": "shell"
+    },
+    {
+     "t": "Terms of Service",
+     "kind": "shell"
+    },
+    {
+     "t": "© 2026 TetherMax. All rights reserved.",
+     "kind": "shell"
+    }
+   ]
+  },
+  "29547:139506": {
+   "name": "Web (원본 10976:47799)",
+   "w": 1440,
+   "h": 1346,
+   "hidden": false,
+   "overlay": false,
+   "texts": [
+    {
+     "t": "Refer a Friend & Earn",
+     "kind": "text"
+    },
+    {
+     "t": "Earn extra when your friends get cashback. The more they earn, the more you earn.",
+     "kind": "text"
+    },
+    {
+     "t": "Copy Invite",
+     "kind": "button"
+    },
+    {
+     "t": "Invite Friends",
+     "kind": "button"
+    },
+    {
+     "t": "1",
+     "kind": "text"
+    },
+    {
+     "t": "Invite your friends",
+     "kind": "text"
+    },
+    {
+     "t": "INVITE CODE",
+     "kind": "text"
+    },
+    {
+     "t": "654321T",
+     "kind": "text"
+    },
+    {
+     "t": "2",
+     "kind": "text"
+    },
+    {
+     "t": "Share with friends who trade crypto",
+     "kind": "text"
+    },
+    {
+     "t": "They sign up for an exchange via your link",
+     "kind": "text"
+    },
+    {
+     "t": "3",
+     "kind": "text"
+    },
+    {
+     "t": "Earn rewards when your friends claim their cashback",
+     "kind": "text"
+    },
+    {
+     "t": "Your rewards is updated daily",
+     "kind": "text"
+    },
+    {
+     "t": "Reward Details",
+     "kind": "text"
+    },
+    {
+     "t": "Payment method",
+     "kind": "text"
+    },
+    {
+     "t": "Invitation Reward",
+     "kind": "text"
+    },
+    {
+     "t": "Issued to",
+     "kind": "text"
+    },
+    {
+     "t": "TetherMax Account",
+     "kind": "text"
+    },
+    {
+     "t": "Reward Type",
+     "kind": "text"
+    },
+    {
+     "t": "Rewards on friend’s cashback",
+     "kind": "text"
+    },
+    {
+     "t": "Your rewards depends on your friends’ trading activity. The more they trade, the more you earn. No limit on referrals.",
+     "kind": "text"
+    },
+    {
+     "t": "Exchanges",
+     "kind": "shell"
+    },
+    {
+     "t": "Events",
+     "kind": "shell"
+    },
+    {
+     "t": "Benefits",
+     "kind": "shell"
+    },
+    {
+     "t": "Cashback Preview",
+     "kind": "shell"
+    },
+    {
+     "t": "Point",
+     "kind": "shell"
+    },
+    {
+     "t": "Live Chat",
+     "kind": "shell"
+    },
+    {
+     "t": "support@tethermax.io",
+     "kind": "shell"
+    },
+    {
+     "t": "Company",
+     "kind": "shell"
+    },
+    {
+     "t": "About TetherMax",
+     "kind": "shell"
+    },
+    {
+     "t": "Notices",
+     "kind": "shell"
+    },
+    {
+     "t": "Affiliate Partner Inquiry",
+     "kind": "shell"
+    },
+    {
+     "t": "Legal",
+     "kind": "shell"
+    },
+    {
+     "t": "Privacy Policy",
+     "kind": "shell"
+    },
+    {
+     "t": "Terms of Service",
+     "kind": "shell"
+    },
+    {
+     "t": "© 2026 TetherMax. All rights reserved.",
+     "kind": "shell"
+    }
+   ]
+  },
+  "29547:139920": {
+   "name": "Web (원본 9961:167635)",
+   "w": 1440,
+   "h": 1348,
+   "hidden": false,
+   "overlay": false,
+   "texts": [
+    {
+     "t": "Refer a Friend & Earn",
+     "kind": "text"
+    },
+    {
+     "t": "Earn extra when your friends get cashback. The more they earn, the more you earn.",
+     "kind": "text"
+    },
+    {
+     "t": "Sign Up to Invite Friends",
+     "kind": "button"
+    },
+    {
+     "t": "1",
+     "kind": "text"
+    },
+    {
+     "t": "Invite your friends",
+     "kind": "text"
+    },
+    {
+     "t": "INVITE CODE",
+     "kind": "text"
+    },
+    {
+     "t": "TetherMax Referral Code",
+     "kind": "text"
+    },
+    {
+     "t": "2",
+     "kind": "text"
+    },
+    {
+     "t": "Share with friends who trade crypto",
+     "kind": "text"
+    },
+    {
+     "t": "They sign up for an exchange via your link",
+     "kind": "text"
+    },
+    {
+     "t": "3",
+     "kind": "text"
+    },
+    {
+     "t": "Earn rewards when your friends claim their cashback",
+     "kind": "text"
+    },
+    {
+     "t": "Your rewards is updated daily",
+     "kind": "text"
+    },
+    {
+     "t": "Reward Details",
+     "kind": "text"
+    },
+    {
+     "t": "Payment method",
+     "kind": "text"
+    },
+    {
+     "t": "Invitation Reward",
+     "kind": "text"
+    },
+    {
+     "t": "Issued to",
+     "kind": "text"
+    },
+    {
+     "t": "TetherMax Account",
+     "kind": "text"
+    },
+    {
+     "t": "Reward Type",
+     "kind": "text"
+    },
+    {
+     "t": "Rewards on friend’s cashback",
+     "kind": "text"
+    },
+    {
+     "t": "Your rewards depends on your friends’ trading activity. The more they trade, the more you earn. No limit on referrals.",
+     "kind": "text"
+    },
+    {
+     "t": "Exchanges",
+     "kind": "shell"
+    },
+    {
+     "t": "Events",
+     "kind": "shell"
+    },
+    {
+     "t": "Benefits",
+     "kind": "shell"
+    },
+    {
+     "t": "Cashback Preview",
+     "kind": "shell"
+    },
+    {
+     "t": "Point",
+     "kind": "shell"
+    },
+    {
+     "t": "Login",
+     "kind": "shell"
+    },
+    {
+     "t": "Sign Up",
+     "kind": "shell"
+    },
+    {
+     "t": "Live Chat",
+     "kind": "shell"
+    },
+    {
+     "t": "support@tethermax.io",
+     "kind": "shell"
+    },
+    {
+     "t": "Company",
+     "kind": "shell"
+    },
+    {
+     "t": "About TetherMax",
+     "kind": "shell"
+    },
+    {
+     "t": "Notices",
+     "kind": "shell"
+    },
+    {
+     "t": "Affiliate Partner Inquiry",
+     "kind": "shell"
+    },
+    {
+     "t": "Legal",
+     "kind": "shell"
+    },
+    {
+     "t": "Privacy Policy",
+     "kind": "shell"
+    },
+    {
+     "t": "Terms of Service",
+     "kind": "shell"
+    },
+    {
+     "t": "© 2026 TetherMax. All rights reserved.",
+     "kind": "shell"
+    }
+   ]
+  },
+  "29547:140364": {
+   "name": "Web (원본 10976:50390)",
+   "w": 1440,
+   "h": 1346,
+   "hidden": false,
+   "overlay": false,
+   "texts": [
+    {
+     "t": "Refer a Friend & Earn",
+     "kind": "text"
+    },
+    {
+     "t": "Earn extra when your friends get cashback. The more they earn, the more you earn.",
+     "kind": "text"
+    },
+    {
+     "t": "Copy Invite",
+     "kind": "button"
+    },
+    {
+     "t": "Invite Friends",
+     "kind": "button"
+    },
+    {
+     "t": "1",
+     "kind": "text"
+    },
+    {
+     "t": "Invite your friends",
+     "kind": "text"
+    },
+    {
+     "t": "INVITE CODE",
+     "kind": "text"
+    },
+    {
+     "t": "654321T",
+     "kind": "text"
+    },
+    {
+     "t": "2",
+     "kind": "text"
+    },
+    {
+     "t": "Share with friends who trade crypto",
+     "kind": "text"
+    },
+    {
+     "t": "They sign up for an exchange via your link",
+     "kind": "text"
+    },
+    {
+     "t": "3",
+     "kind": "text"
+    },
+    {
+     "t": "Earn rewards when your friends claim their cashback",
+     "kind": "text"
+    },
+    {
+     "t": "Your rewards is updated daily",
+     "kind": "text"
+    },
+    {
+     "t": "Reward Details",
+     "kind": "text"
+    },
+    {
+     "t": "Payment method",
+     "kind": "text"
+    },
+    {
+     "t": "Invitation Reward",
+     "kind": "text"
+    },
+    {
+     "t": "Issued to",
+     "kind": "text"
+    },
+    {
+     "t": "TetherMax Account",
+     "kind": "text"
+    },
+    {
+     "t": "Reward Type",
+     "kind": "text"
+    },
+    {
+     "t": "Rewards on friend’s cashback",
+     "kind": "text"
+    },
+    {
+     "t": "Your rewards depends on your friends’ trading activity. The more they trade, the more you earn. No limit on referrals.",
+     "kind": "text"
+    },
+    {
+     "t": "Exchanges",
+     "kind": "shell"
+    },
+    {
+     "t": "Events",
+     "kind": "shell"
+    },
+    {
+     "t": "Benefits",
+     "kind": "shell"
+    },
+    {
+     "t": "Cashback Preview",
+     "kind": "shell"
+    },
+    {
+     "t": "Point",
+     "kind": "shell"
+    },
+    {
+     "t": "Live Chat",
+     "kind": "shell"
+    },
+    {
+     "t": "support@tethermax.io",
+     "kind": "shell"
+    },
+    {
+     "t": "Company",
+     "kind": "shell"
+    },
+    {
+     "t": "About TetherMax",
+     "kind": "shell"
+    },
+    {
+     "t": "Notices",
+     "kind": "shell"
+    },
+    {
+     "t": "Affiliate Partner Inquiry",
+     "kind": "shell"
+    },
+    {
+     "t": "Legal",
+     "kind": "shell"
+    },
+    {
+     "t": "Privacy Policy",
+     "kind": "shell"
+    },
+    {
+     "t": "Terms of Service",
+     "kind": "shell"
+    },
+    {
+     "t": "© 2026 TetherMax. All rights reserved.",
+     "kind": "shell"
+    },
+    {
+     "t": "Invite code copied",
+     "kind": "text"
+    }
+   ]
+  },
+  "29547:142928": {
+   "name": "CEX · Frame 1984078632 (원본 28972:60379)",
+   "w": 2024,
+   "h": 754,
+   "hidden": false,
+   "overlay": false,
+   "texts": [
+    {
+     "t": "Cashback Ranking Reward",
+     "kind": "text"
+    },
+    {
+     "t": "Check last month’s ranking to claim prize",
+     "kind": "text"
+    },
+    {
+     "t": "Exchange",
+     "kind": "text"
+    },
+    {
+     "t": "Binance",
+     "kind": "text"
+    },
+    {
+     "t": "UID",
+     "kind": "text"
+    },
+    {
+     "t": "1222787462",
+     "kind": "text"
+    },
+    {
+     "t": "Ranking",
+     "kind": "text"
+    },
+    {
+     "t": "1st place",
+     "kind": "text"
+    },
+    {
+     "t": "Close",
+     "kind": "text"
+    },
+    {
+     "t": "Cashback Ranking Reward",
+     "kind": "text"
+    },
+    {
+     "t": "Check last month’s ranking to claim prize",
+     "kind": "text"
+    },
+    {
+     "t": "Exchange",
+     "kind": "text"
+    },
+    {
+     "t": "Binance",
+     "kind": "text"
+    },
+    {
+     "t": "UID",
+     "kind": "text"
+    },
+    {
+     "t": "1222787462",
+     "kind": "text"
+    },
+    {
+     "t": "Ranking",
+     "kind": "text"
+    },
+    {
+     "t": "2nd place",
+     "kind": "text"
+    },
+    {
+     "t": "Close",
+     "kind": "text"
+    },
+    {
+     "t": "Cashback Ranking Reward",
+     "kind": "text"
+    },
+    {
+     "t": "Check last month’s ranking to claim prize",
+     "kind": "text"
+    },
+    {
+     "t": "Exchange",
+     "kind": "text"
+    },
+    {
+     "t": "Binance",
+     "kind": "text"
+    },
+    {
+     "t": "UID",
+     "kind": "text"
+    },
+    {
+     "t": "1222787462",
+     "kind": "text"
+    },
+    {
+     "t": "Ranking",
+     "kind": "text"
+    },
+    {
+     "t": "3rd place",
+     "kind": "text"
+    },
+    {
+     "t": "Close",
+     "kind": "text"
+    },
+    {
+     "t": "Cashback Ranking Reward",
+     "kind": "text"
+    },
+    {
+     "t": "Check last month’s ranking to claim prize",
+     "kind": "text"
+    },
+    {
+     "t": "Exchange",
+     "kind": "text"
+    },
+    {
+     "t": "Binance",
+     "kind": "text"
+    },
+    {
+     "t": "UID",
+     "kind": "text"
+    },
+    {
+     "t": "1222787462",
+     "kind": "text"
+    },
+    {
+     "t": "Ranking",
+     "kind": "text"
+    },
+    {
+     "t": "Top 10%",
+     "kind": "text"
+    },
+    {
+     "t": "Close",
+     "kind": "text"
+    }
+   ]
+  },
+  "29547:143052": {
+   "name": "DEX · Frame 1984078632 (원본 28972:60379)",
+   "w": 2024,
+   "h": 754,
+   "hidden": false,
+   "overlay": false,
+   "texts": [
+    {
+     "t": "Cashback Ranking Reward",
+     "kind": "text"
+    },
+    {
+     "t": "Check last month’s ranking to claim prize",
+     "kind": "text"
+    },
+    {
+     "t": "Exchange",
+     "kind": "text"
+    },
+    {
+     "t": "EdgeX",
+     "kind": "text"
+    },
+    {
+     "t": "Wallet",
+     "kind": "text"
+    },
+    {
+     "t": "0x7a3f9C2B41dE8806f5a1b3C9E4d2f07a6b8C51e9",
+     "kind": "text"
+    },
+    {
+     "t": "Ranking",
+     "kind": "text"
+    },
+    {
+     "t": "1st place",
+     "kind": "text"
+    },
+    {
+     "t": "Close",
+     "kind": "text"
+    },
+    {
+     "t": "Cashback Ranking Reward",
+     "kind": "text"
+    },
+    {
+     "t": "Check last month’s ranking to claim prize",
+     "kind": "text"
+    },
+    {
+     "t": "Exchange",
+     "kind": "text"
+    },
+    {
+     "t": "EdgeX",
+     "kind": "text"
+    },
+    {
+     "t": "Wallet",
+     "kind": "text"
+    },
+    {
+     "t": "0x7a3f9C2B41dE8806f5a1b3C9E4d2f07a6b8C51e9",
+     "kind": "text"
+    },
+    {
+     "t": "Ranking",
+     "kind": "text"
+    },
+    {
+     "t": "2nd place",
+     "kind": "text"
+    },
+    {
+     "t": "Close",
+     "kind": "text"
+    },
+    {
+     "t": "Cashback Ranking Reward",
+     "kind": "text"
+    },
+    {
+     "t": "Check last month’s ranking to claim prize",
+     "kind": "text"
+    },
+    {
+     "t": "Exchange",
+     "kind": "text"
+    },
+    {
+     "t": "EdgeX",
+     "kind": "text"
+    },
+    {
+     "t": "Wallet",
+     "kind": "text"
+    },
+    {
+     "t": "0x7a3f9C2B41dE8806f5a1b3C9E4d2f07a6b8C51e9",
+     "kind": "text"
+    },
+    {
+     "t": "Ranking",
+     "kind": "text"
+    },
+    {
+     "t": "3rd place",
+     "kind": "text"
+    },
+    {
+     "t": "Close",
+     "kind": "text"
+    },
+    {
+     "t": "Cashback Ranking Reward",
+     "kind": "text"
+    },
+    {
+     "t": "Check last month’s ranking to claim prize",
+     "kind": "text"
+    },
+    {
+     "t": "Exchange",
+     "kind": "text"
+    },
+    {
+     "t": "EdgeX",
+     "kind": "text"
+    },
+    {
+     "t": "Wallet",
+     "kind": "text"
+    },
+    {
+     "t": "0x7a3f9C2B41dE8806f5a1b3C9E4d2f07a6b8C51e9",
+     "kind": "text"
+    },
+    {
+     "t": "Ranking",
+     "kind": "text"
+    },
+    {
+     "t": "Top 10%",
+     "kind": "text"
+    },
+    {
+     "t": "Close",
+     "kind": "text"
+    }
+   ]
+  },
+  "29547:137713": {
+   "name": "mWeb/allPartnerExchange (원본 9622:114576)",
+   "w": 375,
+   "h": 1732,
+   "hidden": false,
+   "overlay": false,
+   "texts": [
+    {
+     "t": "Monthly Top Trader Rewards",
+     "kind": "text"
+    },
+    {
+     "t": "Top traders each month earn exclusive rewards based on trading activity.",
+     "kind": "text"
+    },
+    {
+     "t": "Up to 100 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "1st place Prize",
+     "kind": "text"
+    },
+    {
+     "t": "100 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "2nd place Prize",
+     "kind": "text"
+    },
+    {
+     "t": "50 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "3rd place Prize",
+     "kind": "text"
+    },
+    {
+     "t": "20 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Within top 10 %",
+     "kind": "text"
+    },
+    {
+     "t": "10 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "No Ranking Available",
+     "kind": "text"
+    },
+    {
+     "t": "Link your account to view your ranking",
+     "kind": "text"
+    },
+    {
+     "t": "Reward Details",
+     "kind": "text"
+    },
+    {
+     "t": "Payment method",
+     "kind": "text"
+    },
+    {
+     "t": "Event Reward",
+     "kind": "text"
+    },
+    {
+     "t": "Issued to",
+     "kind": "text"
+    },
+    {
+     "t": "My Coupon",
+     "kind": "text"
+    },
+    {
+     "t": "Participation",
+     "kind": "text"
+    },
+    {
+     "t": "Every Month",
+     "kind": "text"
+    },
+    {
+     "t": "Terms & Conditions",
+     "kind": "text"
+    },
+    {
+     "t": "9:41",
+     "kind": "text"
+    },
+    {
+     "t": "Live Chat",
+     "kind": "shell"
+    },
+    {
+     "t": "support@tethermax.io",
+     "kind": "shell"
+    },
+    {
+     "t": "Company",
+     "kind": "shell"
+    },
+    {
+     "t": "About TetherMax",
+     "kind": "shell"
+    },
+    {
+     "t": "Notices",
+     "kind": "shell"
+    },
+    {
+     "t": "Affiliate Partner Inquiry",
+     "kind": "shell"
+    },
+    {
+     "t": "Legal",
+     "kind": "shell"
+    },
+    {
+     "t": "Privacy Policy",
+     "kind": "shell"
+    },
+    {
+     "t": "Terms of Service",
+     "kind": "shell"
+    },
+    {
+     "t": "© 2026 TetherMax. All rights reserved.",
+     "kind": "shell"
+    },
+    {
+     "t": "Sign Up to Get Started",
+     "kind": "shell"
+    },
+    {
+     "t": "https://tethermax.io",
+     "kind": "shell"
+    }
+   ]
+  },
+  "29547:138089": {
+   "name": "mWeb/allPartnerExchange (원본 11731:355965)",
+   "w": 375,
+   "h": 1732,
+   "hidden": false,
+   "overlay": false,
+   "texts": [
+    {
+     "t": "Monthly Top Trader Rewards",
+     "kind": "text"
+    },
+    {
+     "t": "Top traders each month earn exclusive rewards based on trading activity.",
+     "kind": "text"
+    },
+    {
+     "t": "Up to 100 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "1st place Prize",
+     "kind": "text"
+    },
+    {
+     "t": "100 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "2nd place Prize",
+     "kind": "text"
+    },
+    {
+     "t": "50 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "3rd place Prize",
+     "kind": "text"
+    },
+    {
+     "t": "20 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Within top 10 %",
+     "kind": "text"
+    },
+    {
+     "t": "10 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "No Ranking Available",
+     "kind": "text"
+    },
+    {
+     "t": "Link your account to view your ranking",
+     "kind": "text"
+    },
+    {
+     "t": "Reward Details",
+     "kind": "text"
+    },
+    {
+     "t": "Payment method",
+     "kind": "text"
+    },
+    {
+     "t": "Event Reward",
+     "kind": "text"
+    },
+    {
+     "t": "Issued to",
+     "kind": "text"
+    },
+    {
+     "t": "My Coupon",
+     "kind": "text"
+    },
+    {
+     "t": "Participation",
+     "kind": "text"
+    },
+    {
+     "t": "Every Month",
+     "kind": "text"
+    },
+    {
+     "t": "Terms & Conditions",
+     "kind": "text"
+    },
+    {
+     "t": "9:41",
+     "kind": "text"
+    },
+    {
+     "t": "Live Chat",
+     "kind": "shell"
+    },
+    {
+     "t": "support@tethermax.io",
+     "kind": "shell"
+    },
+    {
+     "t": "Company",
+     "kind": "shell"
+    },
+    {
+     "t": "About TetherMax",
+     "kind": "shell"
+    },
+    {
+     "t": "Notices",
+     "kind": "shell"
+    },
+    {
+     "t": "Affiliate Partner Inquiry",
+     "kind": "shell"
+    },
+    {
+     "t": "Legal",
+     "kind": "shell"
+    },
+    {
+     "t": "Privacy Policy",
+     "kind": "shell"
+    },
+    {
+     "t": "Terms of Service",
+     "kind": "shell"
+    },
+    {
+     "t": "© 2026 TetherMax. All rights reserved.",
+     "kind": "shell"
+    },
+    {
+     "t": "Link Account",
+     "kind": "shell"
+    },
+    {
+     "t": "https://tethermax.io",
+     "kind": "shell"
+    }
+   ]
+  },
+  "29547:139027": {
+   "name": "mWeb/allPartnerExchange (원본 11446:138576)",
+   "w": 375,
+   "h": 1384,
+   "hidden": false,
+   "overlay": false,
+   "texts": [
+    {
+     "t": "First Withdrawal Reward",
+     "kind": "text"
+    },
+    {
+     "t": "Withdraw your first cashback to receive a 10 USDT coupon.",
+     "kind": "text"
+    },
+    {
+     "t": "+10 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Reward Details",
+     "kind": "text"
+    },
+    {
+     "t": "Reward amount",
+     "kind": "text"
+    },
+    {
+     "t": "10 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Payment method",
+     "kind": "text"
+    },
+    {
+     "t": "Event Reward",
+     "kind": "text"
+    },
+    {
+     "t": "Issued to",
+     "kind": "text"
+    },
+    {
+     "t": "My Coupon",
+     "kind": "text"
+    },
+    {
+     "t": "This reward can only be claimed once per account.",
+     "kind": "text"
+    },
+    {
+     "t": "Live Chat",
+     "kind": "shell"
+    },
+    {
+     "t": "support@tethermax.io",
+     "kind": "shell"
+    },
+    {
+     "t": "Company",
+     "kind": "shell"
+    },
+    {
+     "t": "About TetherMax",
+     "kind": "shell"
+    },
+    {
+     "t": "Notices",
+     "kind": "shell"
+    },
+    {
+     "t": "Affiliate Partner Inquiry",
+     "kind": "shell"
+    },
+    {
+     "t": "Legal",
+     "kind": "shell"
+    },
+    {
+     "t": "Privacy Policy",
+     "kind": "shell"
+    },
+    {
+     "t": "Terms of Service",
+     "kind": "shell"
+    },
+    {
+     "t": "© 2026 TetherMax. All rights reserved.",
+     "kind": "shell"
+    },
+    {
+     "t": "9:41",
+     "kind": "text"
+    },
+    {
+     "t": "Link Account",
+     "kind": "shell"
+    },
+    {
+     "t": "https://tethermax.io",
+     "kind": "shell"
+    }
+   ]
+  },
+  "29547:140694": {
+   "name": "mWeb/allPartnerExchange (원본 10739:232634)",
+   "w": 375,
+   "h": 1580,
+   "hidden": false,
+   "overlay": false,
+   "texts": [
+    {
+     "t": "Refer a Friend & Earn",
+     "kind": "text"
+    },
+    {
+     "t": "Earn extra when your friends get cashback. The more they earn, the more you earn.",
+     "kind": "text"
+    },
+    {
+     "t": "1",
+     "kind": "text"
+    },
+    {
+     "t": "Invite your friends",
+     "kind": "text"
+    },
+    {
+     "t": "INVITE CODE",
+     "kind": "text"
+    },
+    {
+     "t": "654321T",
+     "kind": "text"
+    },
+    {
+     "t": "2",
+     "kind": "text"
+    },
+    {
+     "t": "Share with friends who trade crypto",
+     "kind": "text"
+    },
+    {
+     "t": "They sign up for an exchange via your link",
+     "kind": "text"
+    },
+    {
+     "t": "3",
+     "kind": "text"
+    },
+    {
+     "t": "Earn rewards when your friends claim their cashback",
+     "kind": "text"
+    },
+    {
+     "t": "Your rewards are updated daily",
+     "kind": "text"
+    },
+    {
+     "t": "Reward Details",
+     "kind": "text"
+    },
+    {
+     "t": "Payment method",
+     "kind": "text"
+    },
+    {
+     "t": "Invitation Reward",
+     "kind": "text"
+    },
+    {
+     "t": "Issued to",
+     "kind": "text"
+    },
+    {
+     "t": "My Coupon",
+     "kind": "text"
+    },
+    {
+     "t": "Reward payout time",
+     "kind": "text"
+    },
+    {
+     "t": "When your friends claim their cashback",
+     "kind": "text"
+    },
+    {
+     "t": "Your rewards depends on your friends’ trading activity. The more they trade, the more you earn. No limit on referrals.",
+     "kind": "text"
+    },
+    {
+     "t": "9:41",
+     "kind": "text"
+    },
+    {
+     "t": "Live Chat",
+     "kind": "shell"
+    },
+    {
+     "t": "support@tethermax.io",
+     "kind": "shell"
+    },
+    {
+     "t": "Company",
+     "kind": "shell"
+    },
+    {
+     "t": "About TetherMax",
+     "kind": "shell"
+    },
+    {
+     "t": "Notices",
+     "kind": "shell"
+    },
+    {
+     "t": "Affiliate Partner Inquiry",
+     "kind": "shell"
+    },
+    {
+     "t": "Legal",
+     "kind": "shell"
+    },
+    {
+     "t": "Privacy Policy",
+     "kind": "shell"
+    },
+    {
+     "t": "Terms of Service",
+     "kind": "shell"
+    },
+    {
+     "t": "© 2026 TetherMax. All rights reserved.",
+     "kind": "shell"
+    },
+    {
+     "t": "Copy Invite",
+     "kind": "shell"
+    },
+    {
+     "t": "Invite Friends",
+     "kind": "shell"
+    },
+    {
+     "t": "https://tethermax.io",
+     "kind": "shell"
+    }
+   ]
+  },
+  "29547:141073": {
+   "name": "mWeb/allPartnerExchange (원본 9622:104684)",
+   "w": 375,
+   "h": 1578,
+   "hidden": false,
+   "overlay": false,
+   "texts": [
+    {
+     "t": "Refer a Friend & Earn",
+     "kind": "text"
+    },
+    {
+     "t": "Earn extra when your friends get cashback. The more they earn, the more you earn.",
+     "kind": "text"
+    },
+    {
+     "t": "1",
+     "kind": "text"
+    },
+    {
+     "t": "Invite your friends",
+     "kind": "text"
+    },
+    {
+     "t": "INVITE CODE",
+     "kind": "text"
+    },
+    {
+     "t": "TetherMax Invitaion Code",
+     "kind": "text"
+    },
+    {
+     "t": "2",
+     "kind": "text"
+    },
+    {
+     "t": "Share with friends who trade crypto",
+     "kind": "text"
+    },
+    {
+     "t": "They sign up for an exchange via your link",
+     "kind": "text"
+    },
+    {
+     "t": "3",
+     "kind": "text"
+    },
+    {
+     "t": "Earn rewards when your friends claim their cashback",
+     "kind": "text"
+    },
+    {
+     "t": "Your rewards is updated daily",
+     "kind": "text"
+    },
+    {
+     "t": "Reward Details",
+     "kind": "text"
+    },
+    {
+     "t": "Payment method",
+     "kind": "text"
+    },
+    {
+     "t": "Invitation Reward",
+     "kind": "text"
+    },
+    {
+     "t": "Issued to",
+     "kind": "text"
+    },
+    {
+     "t": "My Coupon",
+     "kind": "text"
+    },
+    {
+     "t": "Reward Type",
+     "kind": "text"
+    },
+    {
+     "t": "Rewards on friend’s cashback",
+     "kind": "text"
+    },
+    {
+     "t": "Your rewards depends on your friends’ trading activity. The more they trade, the more you earn. No limit on referrals.",
+     "kind": "text"
+    },
+    {
+     "t": "9:41",
+     "kind": "text"
+    },
+    {
+     "t": "Live Chat",
+     "kind": "shell"
+    },
+    {
+     "t": "support@tethermax.io",
+     "kind": "shell"
+    },
+    {
+     "t": "Company",
+     "kind": "shell"
+    },
+    {
+     "t": "About TetherMax",
+     "kind": "shell"
+    },
+    {
+     "t": "Notices",
+     "kind": "shell"
+    },
+    {
+     "t": "Affiliate Partner Inquiry",
+     "kind": "shell"
+    },
+    {
+     "t": "Legal",
+     "kind": "shell"
+    },
+    {
+     "t": "Privacy Policy",
+     "kind": "shell"
+    },
+    {
+     "t": "Terms of Service",
+     "kind": "shell"
+    },
+    {
+     "t": "© 2026 TetherMax. All rights reserved.",
+     "kind": "shell"
+    },
+    {
+     "t": "Sign Up to Invite Friends",
+     "kind": "shell"
+    },
+    {
+     "t": "https://tethermax.io",
+     "kind": "shell"
+    }
+   ]
+  },
+  "29547:141496": {
+   "name": "mWeb/allPartnerExchange (원본 12340:51395)",
+   "w": 375,
+   "h": 1017,
+   "hidden": false,
+   "overlay": false,
+   "texts": [
+    {
+     "t": "Refer a Friend & Earn",
+     "kind": "text"
+    },
+    {
+     "t": "Earn extra when your friends get cashback. The more they earn, the more you earn.",
+     "kind": "text"
+    },
+    {
+     "t": "1",
+     "kind": "text"
+    },
+    {
+     "t": "Invite your friends",
+     "kind": "text"
+    },
+    {
+     "t": "INVITE CODE",
+     "kind": "text"
+    },
+    {
+     "t": "TetherMax Invitaion Code",
+     "kind": "text"
+    },
+    {
+     "t": "2",
+     "kind": "text"
+    },
+    {
+     "t": "Share with friends who trade crypto",
+     "kind": "text"
+    },
+    {
+     "t": "They sign up for an exchange via your link",
+     "kind": "text"
+    },
+    {
+     "t": "3",
+     "kind": "text"
+    },
+    {
+     "t": "Earn rewards when your friends claim their cashback",
+     "kind": "text"
+    },
+    {
+     "t": "Your rewards are updated daily",
+     "kind": "text"
+    },
+    {
+     "t": "Reward Details",
+     "kind": "text"
+    },
+    {
+     "t": "Payment method",
+     "kind": "text"
+    },
+    {
+     "t": "Invitation Reward",
+     "kind": "text"
+    },
+    {
+     "t": "Issued to",
+     "kind": "text"
+    },
+    {
+     "t": "My Coupon",
+     "kind": "text"
+    },
+    {
+     "t": "Reward payout time",
+     "kind": "text"
+    },
+    {
+     "t": "When your friends claim their cashback",
+     "kind": "text"
+    },
+    {
+     "t": "Your rewards depends on your friends’ trading activity. The more they trade, the more you earn. No limit on referrals.",
+     "kind": "text"
+    },
+    {
+     "t": "9:41",
+     "kind": "text"
+    },
+    {
+     "t": "Issue invitation code",
+     "kind": "shell"
+    },
+    {
+     "t": "https://tethermax.io",
+     "kind": "shell"
+    }
+   ]
+  },
+  "29547:141938": {
+   "name": "mWeb/allPartnerExchange (원본 12340:51396)",
+   "w": 375,
+   "h": 812,
+   "hidden": false,
+   "overlay": false,
+   "texts": [
+    {
+     "t": "Refer a Friend & Earn",
+     "kind": "text"
+    },
+    {
+     "t": "Earn extra when your friends get cashback. The more they earn, the more you earn.",
+     "kind": "text"
+    },
+    {
+     "t": "1",
+     "kind": "text"
+    },
+    {
+     "t": "Invite your friends",
+     "kind": "text"
+    },
+    {
+     "t": "INVITE CODE",
+     "kind": "text"
+    },
+    {
+     "t": "654321T",
+     "kind": "text"
+    },
+    {
+     "t": "2",
+     "kind": "text"
+    },
+    {
+     "t": "Share with friends who trade crypto",
+     "kind": "text"
+    },
+    {
+     "t": "They sign up for an exchange via your link",
+     "kind": "text"
+    },
+    {
+     "t": "3",
+     "kind": "text"
+    },
+    {
+     "t": "Earn rewards when your friends claim their cashback",
+     "kind": "text"
+    },
+    {
+     "t": "Your rewards are updated daily",
+     "kind": "text"
+    },
+    {
+     "t": "Reward Details",
+     "kind": "text"
+    },
+    {
+     "t": "Payment method",
+     "kind": "text"
+    },
+    {
+     "t": "Invitation Reward",
+     "kind": "text"
+    },
+    {
+     "t": "Issued to",
+     "kind": "text"
+    },
+    {
+     "t": "My Coupon",
+     "kind": "text"
+    },
+    {
+     "t": "Reward Type",
+     "kind": "text"
+    },
+    {
+     "t": "Rewards on friend’s cashback",
+     "kind": "text"
+    },
+    {
+     "t": "Your rewards depends on your friends’ trading activity. The more they trade, the more you earn. No limit on referrals.",
+     "kind": "text"
+    },
+    {
+     "t": "9:41",
+     "kind": "text"
+    },
+    {
+     "t": "https://tethermax.io",
+     "kind": "text"
+    },
+    {
+     "t": "Copy invite",
+     "kind": "shell"
+    },
+    {
+     "t": "Share Link",
+     "kind": "shell"
+    },
+    {
+     "t": "Invitation code issued",
      "kind": "text"
     }
    ]

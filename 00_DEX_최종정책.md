@@ -658,7 +658,7 @@ API-007 · API-109 · API-115 · JOB-D05 · JOB-D07 · JOB-D10은 이 표를 기
 | 기준 | 커미션 캐시백 금액. 이벤트·초대 리워드 제외 |
 | 하한 | **0.01 USDT 이상이면 참여.** 하한 미만 안내 필요 (`캐시백 0.01 USDT 미만은 순위에 포함되지 않습니다.`) |
 | 리워드 | 이벤트 리워드로 지급 → 매칭 적용, **랭킹 리워드만으로는 출금 불가** 안내 |
-| 문구 | `trading activity` → **`cashback earned`**. `trading volume` 표현 잔존 금지. `Top Trader` 제목도 재검토 |
+| 문구 | `trading activity` → **`cashback earned`**. `trading volume` 표현 잔존 금지. 제목 `Monthly Top Trader Rewards`의 `Top Trader`는 유지(사용자 2026-11-29) |
 | 홈 `Linked Accounts` 카드(`RK-2`) | 랭킹과 별개, DEX 유지 |
 | 제외 대상 | 비회원 · 이슈 계정 · 미연동 · 탈퇴 계정 |
 | 동점 · 고정 · 월중 출금 · 월 경계 | 동점 · 고정 · 월중 출금은 기존 랭킹 로직 그대로 — 기존에 규칙이 없으면 같은 순위 · 먼저 연동한 계정 먼저(G-182), 월 마감 + 48시간까지 재계산 후 고정(G-183), 출금해도 순위 하락 없음(G-184)(개발 확인). 월 경계는 UTC 월(G-185) |
@@ -696,7 +696,7 @@ API-007 · API-109 · API-115 · JOB-D05 · JOB-D07 · JOB-D10은 이 표를 기
 | **UID 연동 3 USDT** (`LINK UID`, Priority 16) | **CEX 전용 (발급)** | 제목·부제를 `CEX UID 연동하고 캐시백 받기` / `Link a CEX UID to Get Cashback`으로 좁힘 · 상세 표에 **`적용 거래소 / Eligible Exchanges`** 행 = `CEX 전용 / CEX only` · 하단에 `DEX 지갑 연동은 이 보상 대상이 아닙니다.` · **완료 판정 로직에 CEX 조건**(지갑 연동으로 완료되면 안 됨) |
 | **첫 출금 10 USDT** | **CEX · DEX 모두** | `적용 거래소 = CEX · DEX 모두` 행 · "계정당 한 번만" 문구 유지(지갑별 1회로 오해 방지) · 용어만 캐시백으로 |
 | 캐시백 챌린지 | **CEX · DEX 모두** | `CEX 전용` 배지·DEX 제외 유의사항 없음. 참여 계정 표현은 `거래 계정` / `Account`(DEX 행은 지갑) (8-17) |
-| 월간 랭킹 (Priority 19) | CEX · DEX | `trading activity` → `cashback earned`. 계정 표현은 거래 계정(`Link your account to view your ranking` · `Link Account` · 약관 `…each account referred…`), 지난달 입상 안내 모달의 DEX 행은 `Wallet` + 지갑 주소 전체(8-14 완료 화면 규칙). 입상 모달을 띄우는 위치는 기존 서비스 동작 그대로(개발 확인) (사용자 2026-11-29) |
+| 월간 랭킹 (Priority 19) | CEX · DEX | `trading activity` → `cashback earned`. 계정 표현은 거래 계정(`Link your account to view your ranking` · `Link Account` · 약관 `…each account referred…`), 지난달 입상 안내 모달의 DEX 행은 `Wallet` + 지갑 주소 전체(8-14 완료 화면 규칙). 입상 모달을 띄우는 위치는 기존 서비스 동작 그대로(개발 확인). 순위 보상 쿠폰은 상세에서 「미수령 / 수령」으로 나누지 않고 수령 여부는 쿠폰함에서 확인 (사용자 2026-11-29) |
 | 그 외 이벤트·초대 리워드 | CEX · DEX | 공통 정책 설명을 혜택 목록 본문에 덧붙이지 않음 |
 
 - 혜택 페이지 상단 `Total Event Rewards`는 CEX·DEX 이벤트 리워드를 합산(기존 계산 로직, MAX-466). DEX 회원도 이벤트 리워드를 받으므로 별도 처리 없음. 게스트는 `0 USDT` + `View History` 버튼 없음(MAX-466).
@@ -1032,7 +1032,7 @@ PRD 숫자 설정: 탭 CEX / DEX · `Default Exchange` · `Select Partner` · Mi
 - **DEX 전용 12행**(FCM 100~106 · EMAIL 28~32)은 **전부 서비스 안내**(`Essential` / 동의 무관 발송). **기존 행을 DEX로 분기하는 경우(26·29·36·97·98 등)는 원래 카테고리(대부분 Marketing) 유지.**
 - **CEX 템플릿은 건드리지 않고 DEX는 별도 템플릿** — 한 메일이 분기하는 게 아니라 두 메일이 각자 나감.
 - 푸시 지갑 주소 = 마스킹, 이메일 = 전체 + `Network` 행.
-- 변수 `{UID}` → `{지갑주소}`. DEX FCM 100~106의 이동 경로는 지갑 상세 라우트 딥링크(FCM 29 포함, G-284). 웹 알림 패널(헤더 벨)에서는 기존 알림·DEX 알림 모두 항목을 눌러도 이동하지 않음(기존 웹 동작, 사용자 2026-11-29).
+- 변수 `{UID}` → `{지갑주소}`. DEX FCM 100~106의 이동 경로는 지갑 상세 라우트 딥링크(FCM 29 포함, G-284). 단 FCM 101(지갑 연동 실패)은 지갑 상세 화면이 없으므로 홈의 연동 계정 목록(`Linked Accounts`)으로 이동(사용자 2026-11-29). 단 FCM 101(지갑 연동 실패)은 지갑 상세 화면이 없으므로 홈의 연동 계정 목록(`Linked Accounts`)으로 이동(사용자 2026-11-29). 웹 알림 패널(헤더 벨)에서는 기존 알림·DEX 알림 모두 항목을 눌러도 이동하지 않음(기존 웹 동작, 사용자 2026-11-29).
 - 시트 언어는 ko·en만 작성 (기존 CEX 행도 tc·ru·vi 비어 있음 — 번역은 별도 공정).
 - 게스트는 알림 없음.
 
@@ -2043,7 +2043,7 @@ Lighter 화면 어디에도 `Withdraw on Lighter`·인티그레이터 승인 상
 | 요소 | 동작 · 조건 · 피드백 | REQ |
 |---|---|---|
 | 푸터 Company `Claim Cashback` | PC·모바일 게스트 푸터 모두에 두고 `/{lang}/search` 비회원 조회로 이동한다 | REQ-175 |
-| 조회 입력칸 `?` 아이콘 | CEX를 고르면 기존 `What is UID?` 안내 팝업을 연다(기존 동작). DEX를 고르면 안내 팝업 `How to find your wallet address` / `Open {DEX} and copy the wallet address from your account.`(연동 화면 안내 문구에서 `Paste it above.`만 뺌. 국문 제목 `지갑 주소 찾는 방법`, 국문 본문 ❓ 사용자 확인 #52 — 문구표 #106) | REQ-175 |
+| 조회 입력칸 `?` 아이콘 | CEX를 고르면 기존 `What is UID?` 안내 팝업을 연다(기존 동작). DEX를 고르면 안내 팝업 `How to find your wallet address` / `Open {DEX} and copy the wallet address from your account.`(연동 화면 안내 문구에서 `Paste it above.`만 뺌. 국문 제목 `지갑 주소 찾는 방법`, 국문 본문 `{DEX}를 열고 계정에서 지갑 주소를 복사하세요.`(사용자 확인 #52, 2026-11-29) — 문구표 #106) | REQ-175 |
 | `No account? Join our partner exchange ⟶` | CEX 거래소 목록 페이지(`/{lang}/affiliated`)로 이동한다(기존 동작) | REQ-175 |
 | 조회 하단 띠 `Email address` 입력 | 입력한 이메일을 가입 화면에 채운다(기존 동작) | REQ-175 |
 | 거래소 선택 닫기 X | 선택 없이 닫는다(기존 동작) | REQ-175 |
@@ -2510,7 +2510,7 @@ Lighter 화면 어디에도 `Withdraw on Lighter`·인티그레이터 승인 상
 | 2 | 라우트 세그먼트 탭 3개 | 아이콘 + 라벨, 활성 탭 흰 채움 | |
 | 3 | 파트너 셀렉트 | `PARTNER` + 로고·이름·chevron | 레코드 |
 | 4 | 거래량 | `Monthly trading volume` + 값(`$100,000`). **Brokers 라우트는 lots 기준** — `Monthly lots traded` + 값 `{n} lot(s)`(1이면 `1 lot`), PC·모바일 같음(사용자 2026-11-29) | Brokers 값은 하드코딩(G-400) |
-| 5 | 슬라이더 | 최소·최대 라벨(`$1K`·`$250K`) | Spending Estimate |
+| 5 | 슬라이더 | 최소·최대 라벨(`$1K`·`$250K`). Brokers 라우트는 1~100 lots, 한 칸 = 1 lot(사용자 2026-11-29) | Spending Estimate(Brokers는 하드코딩, G-400) |
 | 6 | 수수료 | `Trading fees` + 수수료 줄 `{partner} {tier} taker, {fee}%`(예 `Lighter Premium taker, 0.0280%`) + 금액 | 파트너명·등급·요율 변수 조합 |
 | 7 | 캐시백 | `Cashback, {rate}%`(파란색) + `Paid to your TetherMax balance` + 차감 표기 금액(`−$24.75`) | |
 | 8 | 순수수료 | `Trading fees after cashback` + 금액 | |
@@ -2546,8 +2546,8 @@ Per day  = 월 ÷ 30       Per year = 월 × 12      (월 전체 금액에서 �
 | 검증 예 2 | Lighter Premium taker 0.0280%, 20% → `$28.00 / −$5.60 / $22.40 / $5.60` |
 | 환산 예 | 월 $24.75 → `Per day $0.82` · `Per year $297.00` / 월 $42.00 → `$1.40` · `$504.00` (Figma `Per day $0.19`·`$0.83`은 반올림 — 빌드는 절삭 `$0.18`·`$0.82`. Figma 일/연 값은 텍스트에 하드코딩) |
 | 라우트별 기본 파트너 | **운영자가 `Default Exchange`(`SPE-1b`)에 지정한 활성 파트너**(저장은 활성 파트너만). 지정 예정값 CEX = Bybit, DEX = 활성 DEX 중 운영자 지정(Lighter는 온보딩 보류 G-428 — 재개 뒤에도 같은 규칙). Brokers 라우트는 하드코딩(기본 RS Finance, 어드민 관리 없음 — G-400) (EC-CALC-3은 CEX 기본을 Binance로 적음 — CH-5 Bybit와 불일치 ❓) |
-| 슬라이더 범위 | DEX `$1K`~`$250K` · CEX `$10K`~`$500K`(Figma CEX 카드 `$1K`~`$250K`) — 범위는 운영자가 Spending Estimate에서 설정(G-148) |
-| 로드 기본값 | `$100,000` |
+| 슬라이더 범위 | DEX `$1K`~`$250K` · CEX `$10K`~`$500K`(Figma CEX 카드 `$1K`~`$250K`) — 범위는 운영자가 Spending Estimate에서 설정(G-148). Brokers는 1~100 lots, 한 칸 = 1 lot — 하드코딩(G-400, 사용자 2026-11-29) |
+| 로드 기본값 | `$100,000` · Brokers `2 lots`(사용자 2026-11-29) |
 | 클램프 | 탭 변경 시 현재 값을 새 범위로 클램프, 드래그는 경계에서 멈춤. 키보드 입력도 같게 고정 + 스크린리더에 경계 안내(❓ 권고) |
 | 레버리지 | 월 거래량은 레버리지 포함값으로 간주. 카드는 레버리지를 묻지도 곱하지도 않음 |
 | 요율 없는 파트너 | taker fee 또는 캐시백율이 없는 파트너는 셀렉트에 **노출하지 않음**(기본값으로 추정 금지) |
@@ -3138,13 +3138,13 @@ Per day  = 월 ÷ 30       Per year = 월 × 12      (월 전체 금액에서 �
 | 필터 · 하한 · 리워드 안내 | 본문 8-10: 거래소 유형 칩 `전체 / CEX / DEX` · 캐시백 **0.01 USDT 이상**이면 참여 + 안내 `캐시백 0.01 USDT 미만은 순위에 포함되지 않습니다.`(EC-RNK-2 원문은 「0 초과」, Proposed) · **랭킹 리워드만으로는 출금 불가** 안내 |
 | 정렬값 | 표시와 같은 USDT 값(USDC 1:1). 예 Lighter 30.00 USDC > Bitget 25.00 USDT |
 | 제외 | 이벤트 리워드(판정 H-20) · 초대 리워드 · `Pending`·`Withheld`·보류 기록 · **비회원·이슈·미연동·탈퇴 계정**. `연동 완료` 계정만 |
-| 지급 시점 | 지급 시점에 이슈·미연동·탈퇴면 미지급. 순위 보상 쿠폰(10/20/50/100 USDT, 유효기간 30일) — 쿠폰 사용 시 그 계정 이벤트 리워드로 적립 → 매칭(본문 8-10) |
+| 지급 시점 | 지급 시점에 이슈·미연동·탈퇴면 미지급. 순위 보상 쿠폰(10/20/50/100 USDT, 유효기간 30일) — 쿠폰 사용 시 그 계정 이벤트 리워드로 적립 → 매칭(본문 8-10). 혜택 상세에서는 「미수령 / 수령」으로 나누지 않고 수령 여부는 쿠폰함에서 확인(사용자 2026-11-29) |
 | 빈 상태 | `There are currently no eligible accounts for ranking.` 행 렌더 없음 |
 | 동점 | 기존 랭킹 로직 그대로. 기존 규칙이 없으면 같은 순위, 표시 순서는 **먼저 연동한 계정 먼저** (G-182, 개발 확인) |
 | 고정 | 기존 랭킹 로직 그대로. 없으면 늦게 온 데이터로 **월 마감 + 48시간까지 재계산 후 고정** (G-183, 개발 확인) |
 | 월중 출금 | 기존 랭킹 로직 그대로. 없으면 그달 적립 캐시백 기준이라 **출금해도 순위가 내려가지 않음** (G-184, 개발 확인) |
 | 월 경계 | UTC 월 (G-185, B-1-6) |
-| 제목 문구 | `Monthly Top Trader Rewards`의 *"Top traders each month earn exclusive rewards based on trading activity"* → `cashback earned` |
+| 제목 문구 | `Monthly Top Trader Rewards`의 *"Top traders each month earn exclusive rewards based on trading activity"* → `cashback earned`. 제목의 `Top Trader`는 유지(사용자 2026-11-29) |
 
 **화면 요소 동작**
 
@@ -3206,6 +3206,7 @@ Per day  = 월 ÷ 30       Per year = 월 × 12      (월 전체 금액에서 �
 | 〃 | 연동 계정 없음 CTA | `거래 계정 연동하기` | `Link Account` (G-196) |
 | 〃 | 약관 순위 기준 | 국문 언어팩 확인 | `The ranking criteria are based on each account referred to the TetherMax account in exchange.` |
 | 〃 | 지난달 입상 안내 모달 계정 행 | CEX `UID` / DEX `지갑 주소` + 주소 전체 | CEX `UID` / DEX `Wallet` + 주소 전체 (8-14 완료 화면 규칙) |
+| 〃 | 지난달 입상 안내 모달 아래 안내(DEX 지갑 입상) | `초대 보상을 위한 출금 거래소나 지갑을 변경하려면 고객 지원팀에 문의하십시오.` (CEX는 `초대 보상을 위한 출금 거래소나 UID를 변경하려면 고객 지원팀에 문의하십시오.` 그대로) | `To change the withdrawal exchange or wallet for invitation rewards, please contact support.` (CEX는 `UID` 그대로) |
 | 친구 초대 (INVITE FRIENDS & EARN) | 상세 3단계 제목 | `친구가 캐시백 받을 때마다 리워드가 적립됩니다` | `Earn rewards when your friends claim their cashback` (G-198 구절) |
 | 〃 | 모바일 `Reward payout time` 값 | 국문 언어팩 확인 | `When your friends claim their cashback` (G-198 구절) |
 | 캐시백 챌린지 | 배지 · 유의사항 | `CEX 전용` 배지 · DEX 제외 유의사항 없음 (본문 8-17) | |
@@ -5533,7 +5534,7 @@ DEX에는 "캐시백 배치"가 없고 파트너 원장 수신 → 테더맥스 
 |---|---|
 | 카테고리 | **DEX 전용 12행**(FCM 100~106 · EMAIL 28~32)은 FCM `Essential` / EMAIL `- (Sent regardless of consent)`. **기존 행을 DEX로 분기하는 경우는 그 행의 원래 카테고리 그대로** — FCM 26·27·29~32·36·37~41·63·64·66·67·95~99 `Marketing`, FCM 65 `Essential`, EMAIL 16~20·24·25 `Email Marketing Consent (Web)` |
 | 시트에 없는 것 | EMAIL 시트에는 **트랜잭션 메일(로그인 인증코드·UID 연동완료) 행이 원래 없음.** EMAIL 30~32는 비교용으로 시트 형식에 넣은 것이고 **실제 구현 위치는 트랜잭션 템플릿.** EMAIL 시트에는 **본문 컬럼이 없음**(제목만, 본문은 템플릿 위에 별도 작성) |
-| 이동 경로 | 시트 L열 값은 DEX FCM 100~106 **전부 `TetherMax`**(앱 기본 진입). DEX FCM 100~106은 지갑 상세 라우트로 딥링크(G-284) — 앱 푸시 탭 기준이며 웹 알림 패널 항목은 이동 없음(사용자 2026-11-29). 이메일은 행별로 다름(D-5) |
+| 이동 경로 | 시트 L열 값은 DEX FCM 100~106 **전부 `TetherMax`**(앱 기본 진입). DEX FCM 100~106은 지갑 상세 라우트로 딥링크(G-284, FCM 101만 홈의 연동 계정 목록 — 연동 실패 지갑은 지갑 상세 화면이 없음, 사용자 2026-11-29) — 앱 푸시 탭 기준이며 웹 알림 패널 항목은 이동 없음(사용자 2026-11-29). 이메일은 행별로 다름(D-5) |
 | 변수 | `{거래소}` · `{지갑주소}` · `{금액}` · `{기간}`(106, 주차) · `{날짜}`(107·EMAIL 26, 보류). 한 행에서 CEX·DEX를 분기하려면(26·29 등) 변수를 중립어로 바꿔야 함 — CEX·DEX 행을 나눈 이유가 `{UID}`/`{지갑주소}` 차이 |
 | 푸시 마스킹 근거 | 잠금화면 노출 + **길이 제한** — 42자 전체를 넣으면 거래소명·금액이 잘림. 푸시 형식 (G-279 확정: 앞 6 + 뒤 4(`0x5290…9EE7`) — 화면 축약과 같은 형식). 시트 100행 메모의 `앞 6자+뒤 4자`(예 `0x7a3F…51E9`)는 후보이며 확정값이 아님 — 화면 폭 축약 형식(본문 3-3)과는 별개 결정 |
 | Essential 범위(기존 정의) | 출금 결과 · 연동 결과 · 소유권 결과 |
@@ -5567,7 +5568,7 @@ DEX에는 "캐시백 배치"가 없고 파트너 원장 수신 → 테더맥스 
 | Name | `DEX wallet linking failed` |
 | 트리거 | 거래소별 주소 검증 실패, 레퍼럴 귀속 미확인, 이미 연동된 지갑 등으로 연동이 거부된 경우. CEX `UID integration failed`(23행)의 DEX 대응. **Lighter Standard 계정은 실패 사유가 아님 — 시트 트리거에서 삭제**(판정 H-22, 본문 5-9) |
 | 카테고리 · 주기 · 시각 · 요일 · 방식 | `Essential` · immediately · immediately · - · FCM |
-| 이동 경로 | 해당 DEX 지갑 상세 (딥링크, G-284) |
+| 이동 경로 | 홈의 연동 계정 목록(`Linked Accounts`) — 연동 실패 지갑은 지갑 상세 화면이 없음(앱 푸시 탭 기준, 사용자 2026-11-29) |
 | 제목 | `💡 지갑 연동실패 알림` / `💡 Wallet linking failed` |
 | 본문 | `{거래소} {지갑주소} 연동에 실패했어요. 사유를 확인해 주세요` / `{거래소} {지갑주소} linking failed. Please check the reason.` |
 | 메모 | 사유별 분기 필요. 레퍼럴 귀속 미확인은 사용자가 고칠 수 없는 영구 거부이므로 재시도를 권하는 문구를 쓰면 안 된다. 이미 다른 회원이 연동한 지갑은 소유권 인증(본문 5-10) 또는 고객센터로 해결된다 |
@@ -8094,7 +8095,7 @@ PRD 작성자에게 검토 PDF·피드백 문서를 넘길 때 **함께 가면 �
 | G-281 | ~~이메일 언어 범위~~ | 확정: 기존 시스템 메일과 같은 언어 범위 (사용자 2026-11-27) |
 | G-282 | ~~이벤트 메일 언어 정책~~ | 확정: 회원 언어 설정을 따르고, 없으면 한국어 (사용자 2026-11-25) |
 | G-283 | ~~FCM 97 · 98 문구~~ | 확정: 97 `거래 계정만 등록하면 바로 참여할 수 있어요.` / `Register your account to join right away.` · 98 `새 {exchange} 거래 계정으로 맥스보드에 참여해 보세요!` / `Join MAX BOARD with a new {exchange} account!` (사용자 2026-11-27) |
-| G-284 | ~~FCM 100~106 이동 경로~~ | 확정: 지갑 상세 라우트로 딥링크(FCM 29 포함) (사용자 2026-11-27) |
+| G-284 | ~~FCM 100~106 이동 경로~~ | 확정: 지갑 상세 라우트로 딥링크(FCM 29 포함) (사용자 2026-11-27). FCM 101은 홈의 연동 계정 목록 (사용자 2026-11-29) |
 | G-285 | ~~FCM 101 · EMAIL 31 사유별 문구~~ | 확정: 사유표(D-5-2) 3종 — 레퍼럴 아님 `This wallet isn't registered with TetherMax's referral, so it can't earn cashback.` / `테더맥스 레퍼럴로 가입한 지갑이 아니라 캐시백을 받을 수 없어요.` · 이미 사용 중 `This wallet is already linked to another account.` / `다른 계정에 이미 연동된 지갑이에요.` · 확인 불가 `We couldn't verify this wallet. Please contact support.` / `지갑을 확인할 수 없어요. 고객센터로 문의해 주세요.` — 문구표 승인 대상 (사용자 2026-11-27) |
 | G-286 | ~~제출 전 · 게이트 단계 실패의 푸시~~ | 확정: 주소 형식 오류 · 연동 전 잔액 출금 실패 · 한도 초과는 화면 안내만 하고 실패 푸시(FCM 101)는 보내지 않는다 (2026-11-26, 사용자 위임 판단) |
 | G-287 | ~~Lighter 외 확인 중 건 운영자 승인 시 알림~~ | 확정: FCM 100 · EMAIL 30 1회 발송 (`#15` 「확정 시 한 번만」, 본문 5-3, CEX FCM 22행이 수동 승인도 덮는 구조) |

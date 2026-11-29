@@ -8,9 +8,9 @@
 
 | 구분 | 행 수 | 설명 |
 |---|---|---|
-| 총 행 | **107** | 같은 뜻의 빈칸은 한 행으로 묶음 |
+| 총 행 | **108** | 같은 뜻의 빈칸은 한 행으로 묶음 |
 | 언어팩 재사용 | **10** | 키의 국문·영문을 그대로 씀(`페이백`→`캐시백` 치환만 허용) |
-| 기존 문구 재사용 | **16** | STG · 기존 Figma · 이메일 템플릿 · 확정 정책 원문 · 기존 홈 행 배너·모달(DEX 행은 `UID`→`wallet` ✏️) |
+| 기존 문구 재사용 | **17** | STG · 기존 Figma · 이메일 템플릿 · 확정 정책 원문 · 기존 홈 행 배너·모달(DEX 행은 `UID`→`wallet` ✏️) |
 | 신규 작성 | **67** | 언어팩 키를 UID→Account 등으로 고친 것(출처 칸에 바탕 키 표기)과, 영문은 정책 원문이 있고 국문만 새로 쓴 것(G-367 등) 포함 |
 | 표시 없음(결정) | **9** | 사용자 결정으로 문구·상태를 두지 않음 |
 | 운영 입력값 | **3** | 어드민·레코드가 채우는 값 — 문구표 대상 아님(프로토타입은 표본) |
@@ -74,7 +74,7 @@
 | 53 | 랭킹 목록 아래 | 캡션 | Ranking rewards can’t be claimed on their own. They’re matched 1:1 with the same account’s cashback. | 랭킹 리워드만으로는 출금할 수 없어요. 같은 계정의 캐시백과 1:1로 매칭돼요. | 신규 | balance #36 · 정책 4-1 |
 | 54 | 캐시백 요약 · 연동 전 출금 행 | 유형명 | Claim Amount (before linking) | 연동 전 출금 | 신규(STG 유형값 `Claim Amount` 바탕) | G-426 · G-418 |
 | 96 | 허브 계산기 · DEX 상세 계산기 · 수수료 없는 등급(Lighter Standard · Aster maker) | 수치 자리 안내 | {DEX} charges no fee on this trade type, so there's nothing to return. | {DEX}는 이 거래 유형에 수수료가 없어 돌려드릴 캐시백이 없어요. | EN 정책 권고 원문(EC-CALC-6) · KO 신규 | G-145 · REQ-296 · 결정 11차 |
-| 106 | 게스트 조회 · DEX를 고른 입력칸 `?` 안내 팝업 | 제목 · 본문 | How to find your wallet address · Open {DEX} and copy the wallet address from your account. | 지갑 주소 찾는 방법 · ❓ 사용자 확인 #52 | 기존 연동 화면 안내 문구(EN 본문은 `Paste it above.`만 뺌 — 문구 기준 ③ · KO 제목은 연동 화면 국문) | REQ-175 · 결정 2026-11-29 |
+| 106 | 게스트 조회 · DEX를 고른 입력칸 `?` 안내 팝업 | 제목 · 본문 | How to find your wallet address · Open {DEX} and copy the wallet address from your account. | 지갑 주소 찾는 방법 · {DEX}를 열고 계정에서 지갑 주소를 복사하세요. | 기존 연동 화면 안내 문구(EN 본문은 `Paste it above.`만 뺌 — 문구 기준 ③ · KO 제목은 연동 화면 국문 · KO 본문은 연동 화면 국문에서 붙여넣기를 뺀 문장) | REQ-175 · 사용자 확인 #52 · 결정 2026-11-29 |
 
 ## 3. 리워드 · 초대 · 쿠폰 · 맥스보드 · 콘텐츠 · 메일
 
@@ -121,6 +121,7 @@
 | 108 | 혜택 상세 MONTHLY CASHBACK · FIRST CASHBACK · 연동 계정 없음 | 버튼 | Link Account | 거래 계정 연동하기 | 기존 확정 문구(G-196 · 정책 D-1 `Link UID` 치환) | B-2 · B-5 · REQ-400 |
 | 109 | 혜택 상세 MONTHLY CASHBACK · 약관 순위 기준 | 약관 | The ranking criteria are based on each account referred to the TetherMax account in exchange. | 국문 언어팩 확인 | 신규(기존 약관 `…each UID referred…`의 UID→account) | B-2 · REQ-400 |
 | 110 | 혜택 상세 MONTHLY CASHBACK · 지난달 입상 안내 모달 · DEX 지갑 입상 | 행 라벨 · 값 | Wallet · {지갑 주소 전체} | 지갑 주소 · {지갑 주소 전체} | 기존 쿠폰함 완료 화면 라벨(정책 8-14 · CEX 행은 `UID` 그대로) | B-3 · REQ-400 |
+| 114 | 혜택 상세 MONTHLY CASHBACK · 지난달 입상 안내 모달 · 모달 아래 안내 | 안내 | CEX `To change the withdrawal exchange or UID for invitation rewards, please contact support.` / DEX `To change the withdrawal exchange or wallet for invitation rewards, please contact support.` | CEX `초대 보상을 위한 출금 거래소나 UID를 변경하려면 고객 지원팀에 문의하십시오.` / DEX `초대 보상을 위한 출금 거래소나 지갑을 변경하려면 고객 지원팀에 문의하십시오.` | 기존 Figma(28972:60379) · 언어팩 `invite friend withdrawal notice` · DEX 행 ✏️(국문 `UID를` → `지갑을`) | 결정 「행 배너·모달 문구의 계정 표기」 · B-3 · REQ-400 |
 | 111 | 혜택 상세 INVITE FRIENDS & EARN · 3단계 | 제목 | Earn rewards when your friends claim their cashback | 친구가 캐시백 받을 때마다 리워드가 적립됩니다 | 신규(언어팩 `benefit detail invitation code step 3 title` — EN은 G-198 구절, KO는 페이백→캐시백) | B-4 · G-198 · REQ-400 |
 | 112 | 혜택 상세 INVITE FRIENDS & EARN · 모바일 표 `Reward payout time` | 값 | When your friends claim their cashback | 국문 언어팩 확인 | 신규(기존 `When friend withdraws` → G-198 구절) | B-4 · G-198 · REQ-400 |
 | 113 | 푸시 · DEX 알림 FCM 100 · 101 · 104 · 105 | 제목 · 본문 | `💡 Wallet linking completed` / `{exchange} {wallet} linking completed.` · `💡 Wallet linking failed` / `{exchange} {wallet} linking failed. Please check the reason.` + 사유(#97~#99) · `💡 Withdrawal completed` / `{exchange} {wallet} — {amount} USDT has been withdrawn.` · `💡 Withdrawal failed` / `{exchange} {wallet} — withdrawal of {amount} USDT failed.` | `💡 지갑 연동완료 알림` / `{거래소} {지갑주소} 연동이 완료되었어요` · `💡 지갑 연동실패 알림` / `{거래소} {지갑주소} 연동에 실패했어요. 사유를 확인해 주세요` · `💡 출금 완료 알림` / `{거래소} {지갑주소}로 {금액} USDT가 출금되었습니다.` · `💡 출금 실패 알림` / `{거래소} {지갑주소} 신청하신 {금액} USDT가 출금 실패되었습니다.` | 신규(EN = 현행 CEX 알림 형식 #105에 지갑 주소만 넣음, `Binding` 쓰지 않음 · KO = 정책 D-5 원문) | 알림목록_정의 N-2 · REQ-661 · 662 · 665 · 666 |

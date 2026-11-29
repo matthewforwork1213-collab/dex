@@ -4199,9 +4199,9 @@ if(!window.__gsBound&&typeof document!=='undefined'&&document.addEventListener){
  }
  function openHelp(panel,trigger){
   const ex=panel&&panel.dataset.ex;
-  // DEX 지갑 `?` 안내 — 문구표 #106: 제목 `How to find your wallet address`(국문 `지갑 주소 찾는 방법`) · 본문 `Open {DEX} and copy the wallet address from your account.`(국문 ❓ 사용자 확인 #52 — 영문 표시)
+  // DEX 지갑 `?` 안내 — 문구표 #106: 제목 `How to find your wallet address`(국문 `지갑 주소 찾는 방법`) · 본문 `Open {DEX} and copy the wallet address from your account.` / `{DEX}를 열고 계정에서 지갑 주소를 복사하세요.`(사용자 확인 #52 확정)
   const html=ex&&isDexEx(ex)
-   ?gDialog(T('How to find your wallet address','지갑 주소 찾는 방법'),`<p class="b2 c2" style="margin:0">Open ${ex} and copy the wallet address from your account.</p>`,'',{w:480,sheet:1,close:'guest.search:search'})
+   ?gDialog(T('How to find your wallet address','지갑 주소 찾는 방법'),`<p class="b2 c2" style="margin:0">${T(`Open ${ex} and copy the wallet address from your account.`,`${ex}를 열고 계정에서 지갑 주소를 복사하세요.`)}</p>`,'',{w:480,sheet:1,close:'guest.search:search'})
    :gDialog('What is UID?',`<p style="margin:0;font-size:12px;line-height:20px;color:var(--text-primary)">This is a unique number code that can be found in \`My Information\` after signing up for the exchange.</p>`,'',{w:480,sheet:1,close:'guest.search:search'});
   openLayer('help',html,{back:trigger,mid:true});
  }

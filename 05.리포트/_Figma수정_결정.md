@@ -217,7 +217,14 @@
 | 허브 Brokers 거래량 (2026-11-29) | **lots 기준** — 계산기 `Monthly lots traded` + `{n} lot(s)`, 비교표 서브라인 `Monthly cashback at {n} lots a month, from the calculator above.`(비교표 `$ / lot`와 같은 기준, Figma 모바일 · FX 관례). PC · 모바일 통일. 값은 하드코딩(G-400). 근거 정책 B-5-2 · B-5-8 · REQ-292 · REQ-312 |
 | Figma 섹션 겹침 2곳 (2026-11-29) | 모바일 연동 ↔ 모바일 소유권, 게스트 ↔ 이메일 섹션 — **위치만 정리**(내용 변경 없음). 문서 반영 없음 |
 | DEX 개요 배너 모달 위치 (2026-11-29) | 사용자 확인 #51 — `Cashback Products > DEX Landing Page` 화면의 `DEX 개요 배너` 버튼 → 모달. 근거 정책 B-6-4 · C-9-6 · G-156 · REQ-735 · API-138 · `00_DEX_최종정책_사용자확인.md` |
-| 비회원 조회 DEX 지갑 `?` 안내 (2026-11-29) | 거래소를 DEX로 고른 입력칸 `?` → 팝업 제목 `How to find your wallet address` / `지갑 주소 찾는 방법`, 본문 `Open {DEX} and copy the wallet address from your account.`(연동 화면 문구에서 팝업에 맞지 않는 `Paste it above.`만 뺌 — 문구 기준 ③). 국문 본문 ❓ 사용자 확인 #52(연동 화면 국문은 붙여넣기까지 한 문장). CEX는 기존 `What is UID?` 그대로. 근거 정책 A-33 · REQ-175 · 문구표 #106 |
+| 비회원 조회 DEX 지갑 `?` 안내 (2026-11-29) | 거래소를 DEX로 고른 입력칸 `?` → 팝업 제목 `How to find your wallet address` / `지갑 주소 찾는 방법`, 본문 `Open {DEX} and copy the wallet address from your account.`(연동 화면 문구에서 팝업에 맞지 않는 `Paste it above.`만 뺌 — 문구 기준 ③). 국문 본문 `{DEX}를 열고 계정에서 지갑 주소를 복사하세요.`(사용자 확인 #52). CEX는 기존 `What is UID?` 그대로. 근거 정책 A-33 · REQ-175 · 문구표 #106 |
+| 허브 Brokers 계산기 슬라이더 (2026-11-29) | 한 칸 = **1 lot**, 범위 **1~100 lots**, 기본 **2 lots**(PC · 모바일 같음). 값은 하드코딩(G-400). 비교표 서브라인 `Monthly cashback at {n} lots a month, from the calculator above.`의 `{n}`도 이 값. 근거 정책 B-5-2 · B-5-3 · REQ-294 |
+| 사용자 확인 #52 — 비회원 조회 DEX `?` 팝업 국문 (2026-11-29) | 제목 `지갑 주소 찾는 방법` / `How to find your wallet address`, 본문 `{DEX}를 열고 계정에서 지갑 주소를 복사하세요.` / `Open {DEX} and copy the wallet address from your account.` 근거 정책 A-33 · REQ-175 · 문구표 #106 · `00_DEX_최종정책_사용자확인.md` |
+| 혜택 B-8 순위 보상 쿠폰 (2026-11-29) | 혜택 상세(MONTHLY CASHBACK)에서 「미수령 / 수령」으로 나누지 않음. 수령 여부는 쿠폰함에서 확인 — 상세 상태는 수행 전 = `monthly-unranked`, 수행 후 = `monthly-prize`. 근거 `혜택상세_상태정의.md` 2장 · 12장 · 정책 8-13 · B-9 · REQ-400 |
+| 알림 N-6 FCM 101 앱 푸시 탭 (2026-11-29) | 목적지 = **홈의 연동 계정 목록**(`Linked Accounts`) — 연동 실패 지갑은 지갑 상세 화면이 없음. FCM 100 · 102~106은 지갑 상세 딥링크 그대로(G-284), 웹 알림 패널은 이동 없음(N-1). 근거 `알림목록_정의.md` 5장 · 정책 10-1 · D-4 · D-5-2 · G-284 · REQ-660 · REQ-662 |
+| 혜택 월간 랭킹 제목 (2026-11-29) | `Top Trader` **유지**(`Monthly Top Trader Rewards`). 부제 `trading activity` → `cashback earned` 교체만. 근거 정책 8-10 · B-9 · REQ-384 |
+| Figma 혜택 화면 수정 방법 (2026-11-29) | **A — 해당 혜택 화면을 DEX(revision)에 복제해서 고침.** 기존 `[MAX-468] Benefits Page`와 컴포넌트 원본은 그대로 둠. 문서 반영 없음 |
+| 입상 안내 모달 아래 안내 — DEX 지갑 입상 (2026-11-29) | 「행 배너·모달 문구의 계정 표기」 적용: `To change the withdrawal exchange or UID for invitation rewards, please contact support.`의 `UID` → `wallet`(`To change the withdrawal exchange or wallet for invitation rewards, please contact support.`), 국문 `초대 보상을 위한 출금 거래소나 지갑을 변경하려면 고객 지원팀에 문의하십시오.`. CEX 입상은 원문 그대로. 원문 = Figma 28972:60379 · 언어팩 `invite friend withdrawal notice`. 근거 `혜택상세_상태정의.md` 2장 · 문구표 #114 · 정책 B-11 · REQ-400 |
 
 ## 문구 기준 (사용자 2026-11-27)
 
