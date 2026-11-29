@@ -51,13 +51,15 @@
 | 45 | `network` 필드를 파트너 협상에서 어느 강도로 요청합니까? | 높음(정리본) / 참고용(백오피스 설정값이라) | 정정 요청서 내용 | G-397 · E-7-1 |
 | 46 | 8-4의 `Quiz rewards only…` 등 틀린 문구가 지금 Figma에 남아 있습니까? | 없으면 8-4 서술 삭제. Figma를 열지 못해 그대로 둠 | 8-4 서술 정리 | 8-4 |
 | 47 | 랭킹 DEX 행에 금액이 없는 경우 별도 라벨이 필요합니까? | 디자인 확인 | 랭킹 DEX 행 | B-9 |
-| 48 | 빈 홈 카드 문구는 원문 치환 `cashbacks keep coming`입니까, `cashback keeps coming`입니까? | 현재 문서 3곳 `cashbacks` | 문구만 | A-9 · B-3-1 · B-22-2 |
 | 49 | V2 제안서 발송일·수신 확인, EdgeX·Lighter v1.1 사본, ApeX v1.6·Aster v1.3 발송일 기록을 줄 수 있습니까? | 표는 PDF 생성일·파일명 기준. 사본이 없어 EdgeX 요청 세부는 v1.2 초안 기준 | 기록 정확도(구현은 안 막음) | E-0 · E-6-0 |
 
 ## 이미 답이 있어 뺀 것
 
 | 원래 항목 | 근거 |
 |---|---|
+| 알림 N-3 모바일 웹 상단 바 알림 벨(dev 모바일 웹은 벨 있음, Figma 모바일 상단 29102:120647은 벨 없음) | 사용자 2026-11-29 — dev 모바일 웹대로 로고 · 알림 벨(회원) · 계정 · 메뉴. Figma에 벨 추가(B-21-2 · REQ-464) |
+| 알림 N-5 FCM 24 · 25 · 26 · 29 · 36의 DEX 문안 | 사용자 2026-11-29 — `FCM.xlsx` 원문에서 단어 `UID` → `wallet`/`지갑` · `{UID}` → `{지갑주소}`만 바꿈, 제목 `linking` 계열, 국문 `페이백` → `캐시백`, 36 영문 신규 번역(10-4 · 10-5 · D-7-1 · REQ-674 · REQ-675 · REQ-733) |
+| 혜택 B-7 혜택 상세 URL | 사용자 2026-11-29 — 웹 `/{lang}/benefits/{benefitId}` · 앱 `/benefit/:benefit_id`, `benefitId` 값은 개발 구현(8-13 · B-11 · REQ-401) |
 | #52 비회원 조회에서 DEX를 고른 입력칸 `?` 안내 팝업의 국문 본문 | 사용자 2026-11-29 — `{DEX}를 열고 계정에서 지갑 주소를 복사하세요.`(영문 `Open {DEX} and copy the wallet address from your account.`, 제목 `지갑 주소 찾는 방법` / `How to find your wallet address`, A-33 · REQ-175 · 문구표 #106) |
 | #51 DEX 개요 프로모션 배너 전용 어드민 모달 위치 | 사용자 2026-11-29 — `Cashback Products > DEX Landing Page` 화면의 `DEX 개요 배너` 버튼 → 모달(C-9-6 · REQ-735 · API-138) |
 | #50 별도 Exchange Listings Page 없이 허브 CEX 탭이 대신할 때 기존 목록 요소를 옮길지 | 사용자 2026-11-27 — 기존 CEX 거래소 목록 페이지(`/{lang}/affiliated`)를 그대로 유지하므로 목록 요소는 모두 기존 페이지에 있음(B-21-5 · REQ-466 · REQ-475) |
@@ -68,3 +70,4 @@
 | H-17 CEX 변경분을 부록 C에서 뺀 것 (R3) | 지침 H-17(DEX 탭 비활성). 질문이 아니라 범위 안내 |
 | G 근거 칸 `본문 14-2` 처리 (R5) | 실제 서술 위치로 교체 완료 (`Z_처리로그.md`) |
 | 계정별 출금 결과 화면 · 처리 중 화면 | 사용자 10-26 #208 · 10-23 #170 |
+| #48 빈 홈 카드 문구 단수/복수(`cashbacks keep coming` / `cashback keeps coming`) | 문구표 #12 확정 — `Link once and cashback keeps coming`(단수). 정책 A-9 · B-3-1 · B-22-2 · REQ-267 반영 |

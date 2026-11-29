@@ -8,10 +8,10 @@
 
 | 구분 | 행 수 | 설명 |
 |---|---|---|
-| 총 행 | **108** | 같은 뜻의 빈칸은 한 행으로 묶음 |
+| 총 행 | **110** | 같은 뜻의 빈칸은 한 행으로 묶음 |
 | 언어팩 재사용 | **10** | 키의 국문·영문을 그대로 씀(`페이백`→`캐시백` 치환만 허용) |
-| 기존 문구 재사용 | **17** | STG · 기존 Figma · 이메일 템플릿 · 확정 정책 원문 · 기존 홈 행 배너·모달(DEX 행은 `UID`→`wallet` ✏️) |
-| 신규 작성 | **67** | 언어팩 키를 UID→Account 등으로 고친 것(출처 칸에 바탕 키 표기)과, 영문은 정책 원문이 있고 국문만 새로 쓴 것(G-367 등) 포함 |
+| 기존 문구 재사용 | **18** | STG · 기존 Figma · 이메일 템플릿 · 확정 정책 원문 · 기존 홈 행 배너·모달 · 알림 시트 `FCM.xlsx`(DEX 행은 `UID`→`wallet` ✏️) |
+| 신규 작성 | **68** | 언어팩 키를 UID→Account 등으로 고친 것(출처 칸에 바탕 키 표기)과, 영문은 정책 원문이 있고 국문만 새로 쓴 것(G-367 등) · 국문은 정책 원문이 있고 영문만 새로 번역한 것(#116) 포함 |
 | 표시 없음(결정) | **9** | 사용자 결정으로 문구·상태를 두지 않음 |
 | 운영 입력값 | **3** | 어드민·레코드가 채우는 값 — 문구표 대상 아님(프로토타입은 표본) |
 | 값 미정 | **2** | G-425(법무 문안) · G-025 · G-036(정산 주기) · G-089(지역 판정) — 4장 |
@@ -125,6 +125,8 @@
 | 111 | 혜택 상세 INVITE FRIENDS & EARN · 3단계 | 제목 | Earn rewards when your friends claim their cashback | 친구가 캐시백 받을 때마다 리워드가 적립됩니다 | 신규(언어팩 `benefit detail invitation code step 3 title` — EN은 G-198 구절, KO는 페이백→캐시백) | B-4 · G-198 · REQ-400 |
 | 112 | 혜택 상세 INVITE FRIENDS & EARN · 모바일 표 `Reward payout time` | 값 | When your friends claim their cashback | 국문 언어팩 확인 | 신규(기존 `When friend withdraws` → G-198 구절) | B-4 · G-198 · REQ-400 |
 | 113 | 푸시 · DEX 알림 FCM 100 · 101 · 104 · 105 | 제목 · 본문 | `💡 Wallet linking completed` / `{exchange} {wallet} linking completed.` · `💡 Wallet linking failed` / `{exchange} {wallet} linking failed. Please check the reason.` + 사유(#97~#99) · `💡 Withdrawal completed` / `{exchange} {wallet} — {amount} USDT has been withdrawn.` · `💡 Withdrawal failed` / `{exchange} {wallet} — withdrawal of {amount} USDT failed.` | `💡 지갑 연동완료 알림` / `{거래소} {지갑주소} 연동이 완료되었어요` · `💡 지갑 연동실패 알림` / `{거래소} {지갑주소} 연동에 실패했어요. 사유를 확인해 주세요` · `💡 출금 완료 알림` / `{거래소} {지갑주소}로 {금액} USDT가 출금되었습니다.` · `💡 출금 실패 알림` / `{거래소} {지갑주소} 신청하신 {금액} USDT가 출금 실패되었습니다.` | 신규(EN = 현행 CEX 알림 형식 #105에 지갑 주소만 넣음, `Binding` 쓰지 않음 · KO = 정책 D-5 원문) | 알림목록_정의 N-2 · REQ-661 · 662 · 665 · 666 |
+| 115 | 푸시 · DEX 지갑 FCM 24(소유권 이전 연동 해제 → 이전 보유자) · 25(소유권 인정 → 신청자) · 26(출금 가능) · 29(랭킹 리워드 지급) | 제목 · 본문 | 24 `💡 Wallet unlinked` / `Ownership issue raised for {exchange} wallet {wallet}.` · 25 `💡 Wallet ownership confirmed` / `Your ownership of {exchange} wallet {wallet} confirmed.` · 26 `💡 Notification: Ready for withdrawal` / `{exchange} {wallet} cashback withdrawal is available.` · 29 `🏆 Notification: Cashback ranking reward arrived!` / `{amount} USDT arrived` | 24 `💡 지갑 연동해제 알림` / `{거래소} {지갑주소} 다른 누군가가 소유권을 인정받았어요` · 25 `💡 지갑 소유권 인정 알림` / `{거래소} {지갑주소} 을 당신의 소유로 인정합니다! 땅땅!!` · 26 `💡 출금 가능 알림` / `{거래소} {지갑주소} 캐시백 출금이 가능해요.` · 29 `🏆 캐시백 랭킹 이벤트 리워드 지급 알림` / `{지갑주소} {지급된 금액} USDT를 쏘옥 넣어드렸어요` | 기존 문구(`FCM.xlsx` 24 · 25 · 26 · 29행) · DEX 행 ✏️ — 단어 `UID` → `wallet`/`지갑`, `{UID}` → `{지갑주소}`만 바꿈. 제목은 #113과 같이 `linking` 계열 · 문장형 대소문자(24 `Unbound` → `unlinked`: `Binding` 계열 안 씀 · 용어 Unlink / 25 `Ownership Confirmed` → `ownership confirmed`, 본문 중간 `Confirmed` → `confirmed`). 26 국문 본문 · 29 국문 제목 `페이백` → `캐시백`(용어 규칙). CEX 행은 시트 그대로 | 알림목록_정의 N-5 · REQ-733 · REQ-674 · REQ-675 · G-280 · G-284 |
+| 116 | 푸시 · FCM 36 친구 거래 계정 연동(CEX·DEX 한 행, 첫 거래 계정 연동) | 제목 · 본문(같음) | A friend you invited has linked an account!! | 내가 초대한 친구가 거래 계정을 연동했어요!! | KO 확정 정책 원문(G-299 — 시트 `UID를` → `거래 계정을`, 한 행이 CEX·DEX를 같이 덮어 중립어) · EN 신규 번역(영문 원문 없음 — 기존 CEX 알림 영문 문체, `!!`는 시트 7 · 13행 영문과 같은 표기) | 알림목록_정의 N-5 · REQ-675 · G-299 |
 
 ## 4. 표시 없음(결정) · 운영 입력값 · 값 미정
 

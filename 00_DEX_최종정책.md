@@ -77,9 +77,9 @@
 | **P7** | **판정 단위 = 계정** | CEX는 UID, DEX는 **지갑 주소** 단위로 매칭·최소액·자격을 판정합니다. 같은 거래소에 지갑이 2개면 카드 2장, 판정도 따로 |
 | **P8** | **연동이 끝나지 않은 계정은 없는 셈** | 출금·잔액·계정 수·집계 어디에도 들어가지 않습니다. **예외는 연동 한도 하나 — 한도는 소모합니다.** 홈 목록의 행은 **보이되 세지 않습니다** (5-5) |
 | **P9** | **CEX 쪽은 건드리지 않습니다** | DEX 작업이 CEX에 일을 만들지 않습니다 — CEX 배지 추가 없음 · CEX 이메일 템플릿 그대로 · CEX UID 마스킹 그대로 · 기존 CEX 17행 그대로 |
-| **P10** | **시각** | 서버는 UTC. **사용자 화면은 기기 로컬 타임으로 변환하고 타임존 라벨을 붙이지 않습니다**(출금 신청 시각 등). 카운트다운 등 상대시간은 변환 대상 아님. 일별 집계는 **서버가 회원 기기 시간대로 계산**하고 원천 시각(UTC)을 보관(시간 버킷을 내려 클라이언트가 다시 묶는 방식은 쓰지 않음 — 30·45분 시간대에서 날짜가 갈림). 시간당 타임스탬프 없이 오는 원장은 8-9. 어드민 표시 시각 ❓(권고 UTC, 기존 KST 모듈은 보조값) · 랭킹·리그 **월 경계는 UTC 월**(로컬로 재집계하면 순위표가 하나로 성립하지 않음, G-185) (어드민 시각 G-227 확정: UTC 저장·표시, 기존 KST 모듈은 KST 보조값 유지) |
+| **P10** | **시각** | 서버는 UTC. **사용자 화면은 기기 로컬 타임으로 변환하고 타임존 라벨을 붙이지 않습니다**(출금 신청 시각 등). 카운트다운 등 상대시간은 변환 대상 아님. 일별 집계는 **서버가 회원 기기 시간대로 계산**하고 원천 시각(UTC)을 보관(시간 버킷을 내려 클라이언트가 다시 묶는 방식은 쓰지 않음 — 30·45분 시간대에서 날짜가 갈림). 시간당 타임스탬프 없이 오는 원장은 8-9. 어드민 표시 시각은 UTC 저장·표시, 기존 KST 모듈은 KST 보조값 유지(G-227) · 랭킹·리그 **월 경계는 UTC 월**(로컬로 재집계하면 순위표가 하나로 성립하지 않음, G-185) (어드민 시각 G-227 확정: UTC 저장·표시, 기존 KST 모듈은 KST 보조값 유지) |
 | **P11** | **다크·라이트 둘 다 필수** | 모든 화면. 테마 선택값 유지 — 로그인 = 세션 간, 게스트 = 브라우저 세션 동안. 웹·모바일 웹·앱 공통 (부록 F-1-1) |
-| **P12** | **언어** | **하드코딩 문구 = 15개 언어** (`ko en es sc tc ru jp fr id pt mn tr uz ar vi`). 영역별 언어 세트: 사이트 하드코딩 15 · 수동 푸시 6 · SEO 4 · 거래소 가이드 편집기 2 · DEX 콘텐츠 에디터 4(EN·KO 필수 + RU·ID 선택, 9-9, G-261) · 백오피스 라벨 = 백오피스 지원 언어 전부(같은 릴리스). **운영자 입력 콘텐츠 = 어드민이 지원하는 언어만**, 그 외 언어 사용자는 **영어 폴백**(의도된 동작). 하드코딩 키도 키 단위 영어 폴백 (부록 F-1-3). 언어팩 DEX 신규 키 수 ❓ — `101키 × 15 = 1,515건`은 DEX 랜딩·허브 계산기 라벨을 언어팩으로 센 값이라 9-9 운영자 편집 영역과 겹침. 운영자 편집 영역도 고정 폴백 문구로 언어팩에 둘지, 키 수를 다시 셀지 결정 필요(운영자 편집으로 두면 랜딩 번역 범위가 15 → 한/영 + EN 폴백으로 줄어듦) (G-366 확정: 운영자 편집 영역도 고정 폴백 문구로 언어팩에 둔다(키 수 재산정은 언어팩 작업 때)) |
+| **P12** | **언어** | **하드코딩 문구 = 15개 언어** (`ko en es sc tc ru jp fr id pt mn tr uz ar vi`). 영역별 언어 세트: 사이트 하드코딩 15 · 수동 푸시 6 · SEO 4 · 거래소 가이드 편집기 2 · DEX 콘텐츠 에디터 4(EN·KO 필수 + RU·ID 선택, 9-9, G-261) · 백오피스 라벨 = 백오피스 지원 언어 전부(같은 릴리스). **운영자 입력 콘텐츠 = 어드민이 지원하는 언어만**, 그 외 언어 사용자는 **영어 폴백**(의도된 동작). 하드코딩 키도 키 단위 영어 폴백 (부록 F-1-3). 언어팩 DEX 신규 키 수(G-366 확정: 운영자 편집 영역도 고정 폴백 문구로 언어팩에 두고, 키 수는 언어팩 작업 때 재산정) — `101키 × 15 = 1,515건`은 DEX 랜딩·허브 계산기 라벨을 언어팩으로 센 값이라 9-9 운영자 편집 영역과 겹침. 운영자 편집 영역도 고정 폴백 문구로 언어팩에 둘지, 키 수를 다시 셀지 결정 필요(운영자 편집으로 두면 랜딩 번역 범위가 15 → 한/영 + EN 폴백으로 줄어듦) (G-366 확정: 운영자 편집 영역도 고정 폴백 문구로 언어팩에 둔다(키 수 재산정은 언어팩 작업 때)) |
 | **P13** | **홈은 앤드류 기획 우선** | 홈 화면 관련 지적은 참고용. 실제 반영은 홈 담당과 동기화 후 |
 | **P14** | **일정은 고려하지 않습니다** | 6주·10주·11~12월 등 문서 간 일정 차이는 무시 |
 | **P15** | **모름 ≠ 0** | 로드 실패 시 `0.00`을 보여 주지 않습니다. 오류 + `Try again` (부록 F-2) |
@@ -473,7 +473,7 @@ API-007 · API-109 · API-115 · JOB-D05 · JOB-D07 · JOB-D10은 이 표를 기
 | 포인트 (TP) | ✅ | DEX 실적도 적립. **사용자 화면 수정 없음**(거래소 축이 없음). 어드민 포인트 관리에 DEX 포함 |
 | 앱푸시 · 이메일 알림 | ✅ | 10장 |
 | 공지 · 이메일 수신거부 | ✅ | ➖ |
-| 국가별 거래소 노출 제어 | ✅ | **적용 필수** — DEX 레코드의 `제한 지역`. 현행 규칙 그대로(서버 제외 `EX-05` · 로그인 회원만 `TG-01` · 기존 관계 유지 `PR-02` · 0건이면 영역 숨김 `EX-18`). DEX 전부 차단 국가의 화면 상태 ❓ (부록 B-2-1) |
+| 국가별 거래소 노출 제어 | ✅ | **적용 필수** — DEX 레코드의 `제한 지역`. 현행 규칙 그대로(서버 제외 `EX-05` · 로그인 회원만 `TG-01` · 기존 관계 유지 `PR-02` · 0건이면 영역 숨김 `EX-18`). DEX 전부 차단 국가는 영역 숨김(빈 상태 화면 없음, G-160 · 부록 B-2-1) |
 | 캐시백 요약 (히스토리) | ✅ | 8-9 |
 | 누적 캐시백 | ➖ | **이번 범위 제외** — 홈 누적 캐시백 블록(MAXOP-731)을 넣지 않음 |
 | 캐시백 타임라인 | ✅ | **홈** 기능. DEX 전용 단계 없음, 거래 시작 → 마감 → 업데이트 시각이 거래소별로 다름. "최대 1시간 차이" 문구도 DEX 기준으로 재작성 |
@@ -701,6 +701,7 @@ API-007 · API-109 · API-115 · JOB-D05 · JOB-D07 · JOB-D10은 이 표를 기
 
 - 혜택 페이지 상단 `Total Event Rewards`는 CEX·DEX 이벤트 리워드를 합산(기존 계산 로직, MAX-466). DEX 회원도 이벤트 리워드를 받으므로 별도 처리 없음. 게스트는 `0 USDT` + `View History` 버튼 없음(MAX-466).
 - 한국어 화면의 `페이백` → `캐시백` (이 세 상세 화면에서만 8곳).
+- 혜택 상세 URL: 웹 `/{lang}/benefits/{benefitId}`(MAX-466 #14, 게스트 열람 가능) · 앱 기존 라우트 `/benefit/:benefit_id`. `benefitId` 값(슬러그/숫자)은 개발 구현을 따름 (사용자 2026-11-29, B-7).
 
 ## 8-14. 쿠폰함
 
@@ -1032,7 +1033,7 @@ PRD 숫자 설정: 탭 CEX / DEX · `Default Exchange` · `Select Partner` · Mi
 - **DEX 전용 12행**(FCM 100~106 · EMAIL 28~32)은 **전부 서비스 안내**(`Essential` / 동의 무관 발송). **기존 행을 DEX로 분기하는 경우(26·29·36·97·98 등)는 원래 카테고리(대부분 Marketing) 유지.**
 - **CEX 템플릿은 건드리지 않고 DEX는 별도 템플릿** — 한 메일이 분기하는 게 아니라 두 메일이 각자 나감.
 - 푸시 지갑 주소 = 마스킹, 이메일 = 전체 + `Network` 행.
-- 변수 `{UID}` → `{지갑주소}`. DEX FCM 100~106의 이동 경로는 지갑 상세 라우트 딥링크(FCM 29 포함, G-284). 단 FCM 101(지갑 연동 실패)은 지갑 상세 화면이 없으므로 홈의 연동 계정 목록(`Linked Accounts`)으로 이동(사용자 2026-11-29). 단 FCM 101(지갑 연동 실패)은 지갑 상세 화면이 없으므로 홈의 연동 계정 목록(`Linked Accounts`)으로 이동(사용자 2026-11-29). 웹 알림 패널(헤더 벨)에서는 기존 알림·DEX 알림 모두 항목을 눌러도 이동하지 않음(기존 웹 동작, 사용자 2026-11-29).
+- 변수 `{UID}` → `{지갑주소}`. DEX FCM 100~106의 이동 경로는 지갑 상세 라우트 딥링크(FCM 29 포함, G-284). 단 FCM 101(지갑 연동 실패)은 지갑 상세 화면이 없으므로 홈의 연동 계정 목록(`Linked Accounts`)으로 이동(사용자 2026-11-29). 웹 알림 패널(헤더 벨)에서는 기존 알림·DEX 알림 모두 항목을 눌러도 이동하지 않음(기존 웹 동작, 사용자 2026-11-29).
 - 시트 언어는 ko·en만 작성 (기존 CEX 행도 tc·ru·vi 비어 있음 — 번역은 별도 공정).
 - 게스트는 알림 없음.
 
@@ -1070,11 +1071,11 @@ PRD 숫자 설정: 탭 CEX / DEX · `Default Exchange` · `Select Partner` · Mi
 
 | FCM | 처리 |
 |---|---|
-| 26 출금 가능 알림 | `{UID}` → `{지갑주소}`. 🔴 발송 조건이 **커미션 + 이벤트 리워드 단순 합 ≥ 50** → 출금 0인데 "출금 가능해요"가 나감. `A + MIN(B, A)` 기준으로 교정, 임계값 50 유지 (G-280) |
-| 29 랭킹 이벤트 리워드 지급 | `{UID}` → `{지갑주소}` |
+| 26 출금 가능 알림 | `{UID}` → `{지갑주소}` — `💡 출금 가능 알림` / `💡 Notification: Ready for withdrawal` · `{거래소} {지갑주소} 캐시백 출금이 가능해요.` / `{Exchange} {지갑주소} cashback withdrawal is available.`(N-5). 🔴 발송 조건이 **커미션 + 이벤트 리워드 단순 합 ≥ 50** → 출금 0인데 "출금 가능해요"가 나감. `A + MIN(B, A)` 기준으로 교정, 임계값 50 유지 (G-280) |
+| 29 랭킹 이벤트 리워드 지급 | `{UID}` → `{지갑주소}` — `🏆 캐시백 랭킹 이벤트 리워드 지급 알림` / `🏆 Notification: Cashback ranking reward arrived!` · `{지갑주소} {지급된 금액} USDT를 쏘옥 넣어드렸어요` / `{Payment amount} USDT arrived`(N-5) |
 | 31 초대 리워드 지급 | 그대로 |
 | 32 초대 리워드 출금 | 회원·제휴사 경로 모두 DEX 지갑 목적지 포함(G-056 확정: 제휴사(A)도 DEX 지갑을 고정 지급 계정으로 지정할 수 있다 — V2는 테더맥스가 Wallet B로 DEX 지갑에 지급하므로 CEX 전용 제한을 없앤다) |
-| 36 친구가 UID를 연동 | DEX 지갑 연동 포함 → 중립어 `내가 초대한 친구가 거래 계정을 연동했어요!!` (G-299) |
+| 36 친구가 UID를 연동 | DEX 지갑 연동 포함 → 중립어 `내가 초대한 친구가 거래 계정을 연동했어요!!` (G-299) / 영문 `A friend you invited has linked an account!!`(신규 번역 — 시트 영문 공란, 제목·본문 같음, N-5) |
 | 95 · 96 · 99 맥스보드 | DEX 보드에도 발송 (문구 그대로) |
 | 97 · 98 맥스보드 | DEX 보드에 발송. 한 행이 CEX·DEX 보드를 같이 덮으므로 `UID만 등록하면`은 **중립어(거래 계정 / Account)** 로 바꿈(3-1, 알림_DEX_반영 10-27). 문안 97 `거래 계정만 등록하면 바로 참여할 수 있어요.` / `Register your account to join right away.` · 98 `새 {exchange} 거래 계정으로 맥스보드에 참여해 보세요!` / `Join MAX BOARD with a new {exchange} account!` (G-283). Lighter는 보드 단위 발송이라 별도 처리 불필요 |
 | 68~75 VIP | 분기 없음 (범위 밖) |
@@ -1089,7 +1090,7 @@ PRD 숫자 설정: 탭 CEX / DEX · `Default Exchange` · `Select Partner` · Mi
 
 ## 10-5. DEX 해당 없음
 
-- FCM 24 (소유권 이전으로 연동 해제) · FCM 25 (소유권 인정)는 **DEX에도 발송**(5-10) — `{UID}` → `{지갑주소}`.
+- FCM 24 (소유권 이전으로 연동 해제) · FCM 25 (소유권 인정)는 **DEX에도 발송**(5-10) — 단어 `UID` → `wallet`/`지갑`, `{UID}` → `{지갑주소}`. 24 `💡 지갑 연동해제 알림` / `💡 Wallet unlinked` · `{거래소} {지갑주소} 다른 누군가가 소유권을 인정받았어요` / `Ownership issue raised for {거래소} wallet {지갑주소}.` · 25 `💡 지갑 소유권 인정 알림` / `💡 Wallet ownership confirmed` · `{거래소} {지갑주소} 을 당신의 소유로 인정합니다! 땅땅!!` / `Your ownership of {거래소} wallet {지갑주소} confirmed.` 영문 제목은 FCM 100 · 101과 같이 `linking` 계열 · 문장형 대소문자(`Unbound` 안 씀, 사용자 2026-11-29 N-5).
 - **Aster 만료 4건 (FCM 107·108 · EMAIL 26·27)** — 바인딩 연속 유지로 삭제. **Aster 서면 확인 전까지는 지우지 말고 보류.** 백엔드의 파트너 웹훅(R8) 연결과 운영 알림 `MSG-15`(Aster expiry operations alert)도 함께 보류. 복원용 원문(시트 전 컬럼)은 부록 D-8.
 
 ## 10-6. 백엔드 신규 연결 — 5개
@@ -1398,7 +1399,7 @@ PRD 숫자 설정: 탭 CEX / DEX · `Default Exchange` · `Select Partner` · Mi
 | `FAILED_NOT_FOUND_UID` | `Unable to Link UID` / `Only accounts registered with the TetherMax referral code can be linked` / Close·Contact Support | 레퍼럴 아님 다이얼로그(A-15) |
 | `FAILED_ALREADY_INTEGRATION` | `UID Already in Use` / `This UID is already linked to another account. Please use a different UID to continue.` / Primary `Claim ownership` · Secondary `Try a different UID`(입력 비움) · `Need help? Contact Support`(Zendesk) · `×`(입력 유지) (MAX-431 5-1 #1 — MAX-30 QA110·111의 `Ownership Verify`를 대체) | `Account Already in Use` — `Verify Ownership` 포함(본문 5-10, MAXOP-751) |
 | `FAILED_MY_INTEGRATION` | `You've Already Added This UID` / Close | `You've Already Added This Account` |
-| `INTEGRATION_MAX_COUNT_OVER` | `You've reached your UID limit`, 「기존 UID 삭제 후 추가」 + `Manage UIDs` / `Cancel` | 한도 초과 — 삭제 안내·`Manage` CTA 쓰지 않음(셀프 해제 없음). 문구 ❓ |
+| `INTEGRATION_MAX_COUNT_OVER` | `You've reached your UID limit`, 「기존 UID 삭제 후 추가」 + `Manage UIDs` / `Cancel` | 한도 초과 — 삭제 안내·`Manage` CTA 쓰지 않음(셀프 해제 없음). 문구 = `L15`(G-091, A-15) |
 | `FAILED_ISSUE_UID` | `Unable to Link UID` / Contact Support | 이슈 지갑 개념 (G-078 확정: 이슈 지갑을 별도 상태로 둔다(ApeX AID 미반환 · 제한 IP 거래). 맥스보드 REQ-114·115 적용) |
 | `FAILED_RECENT_POSSESSION` | `Verification Limit Reached`(소유권 이력 기반) | DEX 연동 결과는 `Verification Limit Reached`. 소유권 신청 단계는 `Ownership Claim Unavailable`(O2, 본문 5-10). 30일 쿨다운 판정은 동일 |
 | `FAILED_NEED_RECEIVE` | 쓰지 않음 | 연동을 거절하지 않고 연동 전 잔액을 출금한 뒤 연동(본문 5-6). 기준 10 USDT(확정 B-5) — MAX-30 PRD 원문의 `≥ 100 USD`로 구현하지 않음 |
@@ -1483,7 +1484,7 @@ Aster는 회원별 테더맥스 커미션 필드를 요청한 적이 없음(트�
 ### 가스비 세부 (본문 4-5)
 - 신청 시점에 **지급액과 가스를 함께 예약**.
 - 비용 감각: 가스비 건당 2~5 USDT면 10 USDT 출금 1건당 테더맥스 비용 12~15 USDT(추정, 체인 미정).
-- `Network fee` 줄 영문 ❓ 권고 `Network fee: covered by TetherMax` (13.txt GW-3 원문 표기).
+- `Network fee` 줄은 두지 않음 — 회원 출금 화면 삭제(G-448). 가스비는 테더맥스 전액 부담.
 
 근거: 확정 E-1·E-8·Q1, 703-731행(10-22) · 판정 H-26 · 채팅 10-21 #76 · 기준선 314 · 01.txt p3·p15·p19 · 확정 121-125행 · 13.txt GW-3
 
@@ -1501,7 +1502,7 @@ Aster는 회원별 테더맥스 커미션 필드를 요청한 적이 없음(트�
 
 **적립 전 금액은 어디에도 넣지 않음**: ApeX 미반영 시간당 배치·보류(`Withheld`)·검토 보류 행은 `Available Cashback`·`Total Available Cashback`·`Total Cashback Balance`·랭킹·초대 리워드에 미포함. 원장이 오면 적립액으로 교체. 처리 중 송금 금액도 이미 빠져 있어 어느 화면에서도 출금 가능으로 보이지 않음.
 
-**신청 시점 재검사**: 로드 후 신청 전에 출금 가능액이 바뀌면(원장 적립·실패 송금 복원·쿠폰 적용) 서버가 신청 시점에 다시 계산. ❓ 권고 문구 `Your withdrawable amount changed.` + 금액 새로고침. 계정이 10 USDT 미만이 됐으면 요청을 만들지 않음.
+**신청 시점 재검사**: 로드 후 신청 전에 출금 가능액이 바뀌면(원장 적립·실패 송금 복원·쿠폰 적용) 서버가 신청 시점에 다시 계산. 회원 출금 화면이 없어 안내 문구는 없음(G-448). 계정이 10 USDT 미만이 됐으면 요청을 만들지 않음.
 
 **최소액 전달**: 계정별 출금 가능 여부는 잔액 응답에 각자의 최소액(10 USDT)과 함께 반환 → 배포 없이 변경 가능.
 
@@ -1544,7 +1545,7 @@ Aster는 회원별 테더맥스 커미션 필드를 요청한 적이 없음(트�
 | 진입점 (분석 ID) | 플랫폼 | 위치·문구 | 초기 상태 |
 |---|---|---|---|
 | `checklist` | 웹 | 홈 S3 체크리스트 `Unlock Your First Cashback in 3 Steps!`의 3단계 `Link your account with us` | 현행 그대로 — 거래소 목록의 첫 거래소가 기본 선택(G-379) |
-| `empty_state` | 앱·모바일웹 | 연동 계정 없을 때 홈 카드 `Link once and cashbacks keep coming` + `Link Account` | 위와 같음 |
+| `empty_state` | 앱·모바일웹 | 연동 계정 없을 때 홈 카드 `Link once and cashback keeps coming` + `Link Account` | 위와 같음 |
 | `home_link_account` | 웹 | 홈 Linked Accounts 푸터 `Using multiple platforms? Link more accounts` / 홈 `+ Link Account` | 공통 거래소 선택기 `All` 상태로 열림 |
 | (푸터) | 앱·모바일웹 | `Trading on multiple exchanges? Link more` | 위와 같음 |
 | `dex_detail` | 공통 | DEX 거래소 상세의 연동 진입 | 해당 DEX가 이미 선택된 지갑 주소 입력 폼. 거래소 드롭다운을 열면 공통 선택기의 `All` 상태 |
@@ -1582,7 +1583,7 @@ Aster는 회원별 테더맥스 커미션 필드를 요청한 적이 없음(트�
 - **유형을 바꾸면 입력값 초기화**: CEX/DEX를 고르고 값을 입력한 뒤 유형을 바꾸면 입력한 UID·지갑 주소를 지우고 넘기지 않음. 선택지는 레코드의 `Exchange Type`에서 만듦.
 - 파트너 목록 로드 실패: 모달 안에서 오류 + `Retry`, `Popular partners`는 빈 타일 대신 숨김 ( G-097 확정: 캐시된 목록 우선(기존 CEX 동작 유지), 캐시도 없을 때만 오류 + `Retry`, `Popular partners` 숨김). 기존 CEX 규칙은 목록 API 실패 시 **캐시된 거래소 목록**, `update_time` 누락 시 **캐시된 `update_time`** 사용(MAX-30 QA137·138). 같은 선택기를 쓰므로 오류 + `Retry`로 바꾸면 CEX 동작도 바뀜(본문 P9) — 캐시 우선, 캐시도 없을 때만 오류 + `Retry`로 둘지 .
 - 선택 행에 `Premium 계정만`처럼 **연동 제한으로 읽히는 표현 금지**(Lighter Standard도 연동 허용, 본문 5-9).
-- 기존 선택 모달 구조: `Select an exchange` · `Search for an exchange` · `Top Partner Exchanges`(`is_featured=true`, 원형 아이콘) · `All Exchanges (N)`(3열 그리드, 로고/이름/`XX% Total Savings`, 배경 `brand_color_hex`) · 검색 시 Top 숨김 + `Search Results (N)`. DEX 레코드의 `is_featured`·`brand_color_hex`·`total_savings_rate` 값 정의 필요 ❓.
+- 기존 선택 모달 구조: `Select an exchange` · `Search for an exchange` · `Top Partner Exchanges`(`is_featured=true`, 원형 아이콘) · `All Exchanges (N)`(3열 그리드, 로고/이름/`XX% Total Savings`, 배경 `brand_color_hex`) · 검색 시 Top 숨김 + `Search Results (N)`. DEX 레코드의 `is_featured`·`brand_color_hex`·`total_savings_rate` 값 = `total_savings_rate` 그 DEX의 테더맥스 캐시백율 · `brand_color_hex` 운영자 입력 · `is_featured` 운영자 설정(기본 false) (G-096).
 
 근거: 13.txt LW-2 · 10.txt LK-2 · 09.txt EC-LNK-34·35 · 05.txt LNK-10 · 검토결과 136-141 · PRD분석 243-256 · MAX-30 p15 API 표, p31 QA137·138
 
@@ -1653,7 +1654,7 @@ Aster는 회원별 테더맥스 커미션 필드를 요청한 적이 없음(트�
 | 스크립트 로드 실패 | 별도 상태·문구를 두지 않음(G-098). **캡차 없이 절대 제출 안 함** |
 | 시도 한도 | 반복 실패·반복 제출에는 별도 시도 횟수 한도를 두지 않는다(G-063). |
 | 실패 후 | 주소는 유지하고 캡차에 다시 도전할 수 있다. |
-| 기존 CEX | 시도 횟수 제한 없음(캡차만). DEX도 시도 횟수 제한 없음(G-063). 캡차 표시는 백엔드가 판단 — auto-link가 허용되면 캡차 없이 바로 검증(MAX-30 QA75·78·79). DEX에도 같은 판단을 둘지 ❓ (본문 5-1) |
+| 기존 CEX | 시도 횟수 제한 없음(캡차만). DEX도 시도 횟수 제한 없음(G-063). 캡차 표시는 백엔드가 판단 — auto-link가 허용되면 캡차 없이 바로 검증(MAX-30 QA75·78·79). DEX도 같은 판단 — 필요 여부는 백엔드가 판단(auto-link면 생략, G-098) (본문 5-1) |
 
 **화면 요소 동작**
 
@@ -1675,9 +1676,9 @@ Aster는 회원별 테더맥스 커미션 필드를 요청한 적이 없음(트�
 | Lighter | 없음 — 지갑(L1 주소) 단위 | `account_index`는 참고용. 지갑 1개 = 메인 + 모든 하위 계정. 연동은 지갑당 1개, 하위 계정은 공개 `accountsByL1Address`로 읽어 지갑 아래 정보로 나열 가능(별도 행 없음). 캐시백은 메인 계정 기준 |
 | ApeX | `AccountID` | ApeX가 원장·웹훅 페이로드에 `account_id` 포함을 수락(Doris 10-07 「Yes. We can do.」), 10-12 Spec 표에는 아직 없음 — 사양 반영 확인 ⏳. 반영 전까지 미반환이면 연동은 확인 중 |
 | EdgeX | `userId` + `accountId` | `userId` 1개에 `accountId` 여러 개 가능 → 키 `ethAddress + accountId` |
-| Aster | 없음 — 거래소 + 주소 | 하위 계정마다 주소가 따로 → **하위 계정 주소 = 별개 연동 계정**(각각 한도 1칸). 도움말에서 하위 계정마다 연동하라고 안내 (❓ 권고). Aster 내부 `userId`는 돌려줄 때만 저장 |
+| Aster | 없음 — 거래소 + 주소 | 하위 계정마다 주소가 따로 → **하위 계정 주소 = 별개 연동 계정**(각각 한도 1칸). 도움말에서 하위 계정마다 연동하라고 안내 (G-087). Aster 내부 `userId`는 돌려줄 때만 저장 |
 
-- 한 지갑이 DEX 계정 여러 개에 대응(EdgeX `accountId` 여러 개, ApeX `account_id` 2개)하면 DEX가 돌려준 레퍼럴 계정만 연동, 둘 이상이면 확인 중으로 보류 (❓ 권고).
+- 한 지갑이 DEX 계정 여러 개에 대응(EdgeX `accountId` 여러 개, ApeX `account_id` 2개)하면 DEX가 돌려준 레퍼럴 계정만 연동, 둘 이상이면 확인 중으로 보류 (G-073).
 - 연동 성공 응답은 **적립 시작 시점**을 함께 반환.
 
 ### 파트너별 확인 경로
@@ -1687,7 +1688,7 @@ Aster는 회원별 테더맥스 커미션 필드를 요청한 적이 없음(트�
 | Lighter | 다른 DEX와 같은 표준 요건 — 단건·대량 귀속 조회(지갑 비마스킹, G-428). 레퍼럴 코드 `TETHERMAX`, 링크 `https://app.lighter.xyz/?referral=TETHERMAX` | 조회 결과 귀속 = 즉시 완료, 아니면 레퍼럴 아님(다른 DEX와 같음) |
 | Lighter 적격 | **2026-07-28 이후 바인딩(`is_eligible=true`)만.** 그 전 바인딩은 레퍼럴 아님 | 전용 문구 없음 — 「레퍼럴 아님」 문구로 통합 (G-093) |
 | ApeX | 현재 방법 = `POST api/clients`에 `wallet_address`를 넣어 조회(Doris 09-22 「UID·지갑 주소로 조회 가능」). `POST /v2/api/subs/client/check`는 **하위 제휴사 직속 고객**만 확인(`is_sub_affiliate_client`·`sub_affiliate_id`)하고 테더맥스 직속 고객이면 `false` → 테더맥스 직속 귀속 확인에 쓸 수 없음. `is_partner_referral`·`registration_date`·`current_eligibility`는 Integration Spec의 요구 필드(엔드포인트 ⏳) | 받으면 `registration_date`·`current_eligibility` 저장 |
-| EdgeX | 단건 조회 엔드포인트 요청 단계 ⏳. 테더맥스 루트 아래 **레퍼럴 체인 전체**(회원이 초대한 2·3단계 포함) 귀속, 응답 `userId`·`accountId`·가입 시각·`rebateRate`·`level`·`referrerUserId`·`referralCode` | **가입을 끝내지 않은 지갑(접속만)은 귀속 안 됨 → 레퍼럴 아님.** 2·3단계 연동 허용 여부 ❓. `user.rate_changed` 푸시 시 저장 요율만 갱신, 사용자 표시 요율 불변. 트레이더 `rebateRate` 0%는 표시 안 함 |
+| EdgeX | 단건 조회 엔드포인트 요청 단계 ⏳. 테더맥스 루트 아래 **레퍼럴 체인 전체**(회원이 초대한 2·3단계 포함) 귀속, 응답 `userId`·`accountId`·가입 시각·`rebateRate`·`level`·`referrerUserId`·`referralCode` | **가입을 끝내지 않은 지갑(접속만)은 귀속 안 됨 → 레퍼럴 아님.** 2·3단계도 귀속으로 받음(전 레벨 허용, `level` · `referrerUserId` · `referralCode` 저장, G-076). `user.rate_changed` 푸시 시 저장 요율만 갱신, 사용자 표시 요율 불변. 트레이더 `rebateRate` 0%는 표시 안 함 |
 | Aster | 단건 조회 엔드포인트 요청 단계 ⏳ | |
 
 **레퍼럴 아님으로 판정되는 경우**: Lighter 마스킹 일치 없음 또는 07-28 이전 바인딩 · EdgeX 가입 미완료 · 다른 코드에 바인딩된 지갑 · 원장 행에 테더맥스 레퍼럴 코드가 없는 지갑.
@@ -1713,7 +1714,7 @@ Aster는 회원별 테더맥스 커미션 필드를 요청한 적이 없음(트�
 | 처리 중 | `Processing Your Account` | `Your account is being processed. You'll be notified once linking is complete.` | `Back to Home` | |
 | 최근 소유권 인증 | `Verification Limit Reached` | `This account has been ownership verified recently.` | `Close` · `Need help? Contact Support` | `FAILED_RECENT_POSSESSION` · 마지막 소유권 승인 이후 30일 이내 |
 | 연동 전 잔액 출금 대기 | 처리 중(`Processing Your Account`) 재사용, 안내 문구 (G-426 확정: 문구표에서 확정 · 피드에는 미노출 · 요약에는 `연동 전 출금` 행 표시) | (G-426) | `Back to Home` | A-19 |
-| 한도 초과 | ❓ | ❓ (원문 `You've reached the maximum number of linked wallets. Remove an existing one to add a new wallet.` + `Manage Wallets`/`Cancel`은 쓰지 않음) | ❓ | 거래 계정 기준, 숫자만 (본문 5-7) |
+| 한도 초과 | `You've linked the maximum number of accounts ({n}).` / `연동할 수 있는 거래 계정을 모두 사용했어요 ({n}개)` (G-091) | (원문 `You've reached the maximum number of linked wallets. Remove an existing one to add a new wallet.` + `Manage Wallets`/`Cancel`은 쓰지 않음) | `Contact Support`만 (G-091) | 거래 계정 기준, 숫자만 (본문 5-7) |
 
 **버튼 동작**
 - `Close`/`Cancel` → 닫히고 **선택 거래소·입력 주소 유지**.
@@ -1732,13 +1733,13 @@ Aster는 회원별 테더맥스 커미션 필드를 요청한 적이 없음(트�
 | 요소 | 내용 |
 |---|---|
 | 모달 | `Account Link Completed` / `Linked successfully.` + `Back to Home`. 앱·모바일웹은 `Verification Success` 다음에 `Account Link Completed` |
-| 정산 카드 (기존 성공 화면 구성) | 기존 CEX: `✓ UID linking completed` / `{거래소명} / {UID}` / `[Daily settlement]` 배지 / `Next settlement: Thu, Mar 19` / `Settlement time: 21:00 GMT+9` / `[ Home ]`. DEX판: 식별자 = 지갑 주소 전체, 배지 `Daily`/`Weekly`(본문 5-9), 시각은 로컬·라벨 없음(`GMT+9` 제거). DEX판 제목·배지 텍스트 형식 ❓ |
+| 정산 카드 (기존 성공 화면 구성) | 기존 CEX: `✓ UID linking completed` / `{거래소명} / {UID}` / `[Daily settlement]` 배지 / `Next settlement: Thu, Mar 19` / `Settlement time: 21:00 GMT+9` / `[ Home ]`. DEX판: 식별자 = 지갑 주소 전체, 배지 `Daily`/`Weekly`(본문 5-9), 시각은 로컬·라벨 없음(`GMT+9` 제거). DEX판 제목 `거래 계정 연동 완료` / `Account Link Completed` · 식별자 라벨 `Wallet` · 배지 `Daily`(G-099) |
 | 소급 표시 | 연동 전 적립분은 기간 제한 없이 연동 전 잔액 처리(본문 5-6) 대상. 원장 수집 시작 전 기록이 파트너 조회 한도(180일)로 잘리면 `Cashback shown from {date}` |
 | 토스트 | `Account linked successfully` |
 | 홈 반영 | 새 행이 **Linked Accounts 맨 아래**에 DEX 마크·이름·`Wallet`·주소, 상태 `연동 완료`, 금액 = 연동 시 이관된 금액(10 USDT 미만 잔여, 없으면 `0.00 USDT`, 본문 5-6). **페이지 새로고침 없이** |
 | 첫 연동 전환 | `Back to Home` → S4 홈(Total Cashback Balance + Withdraw, Linked Accounts 새 행, 푸터, 토스트). 체크리스트와 Cashback Preview는 더 이상 렌더 안 함. 앱·모바일웹은 잔액 카드 유지 + 체크리스트·Preview 자리를 Linked Accounts로 교체 |
 | S3에서 발생하는 결과 | 캡차 한도 · 기타 실패 · 레퍼럴 아님 · 타인 사용 중 · 확인 중 · 연동 전 잔액 출금 대기(연동 0개라 `Already Added`·한도 초과는 없음) |
-| 확인 중으로 끝난 첫 연동 | 홈을 S3로 둘지 S4로 바꿀지 ❓ (본문 8-1 「미연동 = 연동 계정이 전혀 없을 때」와의 관계) |
+| 확인 중으로 끝난 첫 연동 | S4로 전환하고 행에 확인 중 표시 (G-070) |
 
 **화면 요소 동작**
 
@@ -1757,10 +1758,10 @@ Aster는 회원별 테더맥스 커미션 필드를 요청한 적이 없음(트�
 | 발생 원인 | 본문 5-4 ①~④ 그대로. 세부: ① 중 타임아웃·5xx·429는 거절이 아님(A-14) |
 | 대기 안내 문구 | `지갑 연동을 확인하고 있어요` / `거래소의 귀속 내역 확인 후 연동 결과를 알려드릴게요.` (영문 ❓) |
 | 다른 DEX 확인 중 문구 | 「몇 분 후 확인」류 문구는 쓰지 않음 — 수동 확인이 포함돼 몇 분에 끝나지 않고, 경과 시간 미표시 원칙(본문 5-4)과 충돌 |
-| 중복 판정 | 확인 중 행도 **중복 판정에 포함** (❓ 권고) — 다른 회원이 같은 주소+DEX를 내면 `Account Already in Use` |
+| 중복 판정 | 확인 중 행도 **중복 판정에 포함** (G-071) — 다른 회원이 같은 주소+DEX를 내면 `Account Already in Use` |
 | 자동 재확인 | 15분마다 자동 재확인, 최대 4회(1시간). 4회 뒤에도 미확정이면 기존 운영 Slack 채널로 알림 → 운영자가 승인·거절(자동 만료·회원 알림 없음) (G-068) |
 | Lighter 장기 미등장 | ❓ 권고 설정한 주 수(2주)만큼 CSV에 안 나오면 자동 거절하지 않고 `Needs review` + 운영 알림 |
-| 최대 기간 · 만료 | ❓ 권고 14일(Lighter 주간 원장 2회) 후 행 제거 + 「확인할 수 없었다」 알림 + `Contact Support` — 위 두 권고와 서로 다름 |
+| 최대 기간 · 만료 | 자동 만료 없음 — 자동 재확인 4회 뒤 운영자가 승인·거절, 회원 알림 없음 (G-068) |
 | 해소 | 승인 → `연동 완료` + 알림 1회(본문 5-3) / 거절 → 알림 1회. **거절 사유는 회원에게 보임.** 거절 시 홈 행을 제거할지 `연동 실패`(우선순위 5)로 남길지 ❓ |
 | 첫 연동 쿠폰 | 확인 중으로 접수된 CEX 첫 연동의 쿠폰은 `연동 완료` 시점에 발급, 끝내 거절되면 미발급 (기존 CEX 규칙 그대로, G-197) |
 | 쿠폰·리뷰 | 확인 중 지갑은 리뷰 자격 없음(본문 8-5) |
@@ -1772,8 +1773,8 @@ Aster는 회원별 테더맥스 커미션 필드를 요청한 적이 없음(트�
 ## A-18. 중복 · 동시성 (본문 5-2 · 5-8)
 
 - **판정 범위 = 주소 + DEX.** `Account Already in Use`/`Already Added`는 같은 DEX 안에서만. 같은 회원이 같은 지갑을 다른 DEX에도 연동하는 것은 허용 — DEX별 행 1개, 쌍마다 한도 1칸(A-20).
-- **유일 제약**: 주소 + DEX 유일 제약을 DB에 두고 확인 중 행도 포함 (❓ 권고).
-- **동시 제출**: 두 회원이 같은 지갑을 동시에(또는 한쪽이 확인 중일 때) 내면 먼저 낸 쪽이 점유, 뒤는 `Account Already in Use` (❓ 권고).
+- **유일 제약**: 주소 + DEX 유일 제약을 DB에 두고 확인 중 행도 포함 (G-071 · G-072).
+- **동시 제출**: 두 회원이 같은 지갑을 동시에(또는 한쪽이 확인 중일 때) 내면 먼저 낸 쪽이 점유, 뒤는 `Account Already in Use` (G-072).
 - **멱등**: 더블 클릭·타임아웃 후 재시도에도 연동 1건.
 - **중복 판정의 원본**: 백오피스 계정 리스트가 회원 중복 판정의 유일한 원본.
 - 이미 다른 회원 것인 지갑이 신청되면 운영자에게 알림 (❓ 권고).
@@ -1815,9 +1816,9 @@ Aster는 회원별 테더맥스 커미션 필드를 요청한 적이 없음(트�
 
 ## A-21. 정정 · 해제 · CS (본문 5-8)
 
-- **CS 해제 기준**: 남의 주소를 잘못 붙여넣은 지갑·중복 지갑을 CS가 **요청만으로 해제할지, 어떤 증빙을 받을지** ❓.
-- **해제 후 재연동 이력** (❓ 권고): 해제는 표시만 멈추고 저장 기록은 유지. 같은 회원이 다시 연동하면 이력 복원. 해제 시각 이후 거래일의 레코드는 이전 보유자가 아니라 **미연동 지갑 적립분**이 되고, 다음에 그 지갑을 연동 신청하는 회원(같은 회원이든 다른 회원이든)의 연동 전 잔액 처리 대상(본문 5-6). 이전 보유자에게 이미 적립된 기록은 이전 보유자에게 남음.
-- **해제 시 처리 중 송금** (❓ 권고): 신청 시점에 확인된 주소로 계속 진행.
+- **CS 해제 기준**: 남의 주소를 잘못 붙여넣은 지갑·중복 지갑을 CS는 본인 해제 요청이면 **요청만으로 해제**, 남의 지갑이라는 주장은 **소유권 인증(5-10)** 으로 처리 (G-082).
+- **해제 후 재연동 이력** (G-083): 해제는 표시만 멈추고 저장 기록은 유지. 같은 회원이 다시 연동하면 이력 복원. 해제 시각 이후 거래일의 레코드는 이전 보유자가 아니라 **미연동 지갑 적립분**이 되고, 다음에 그 지갑을 연동 신청하는 회원(같은 회원이든 다른 회원이든)의 연동 전 잔액 처리 대상(본문 5-6). 이전 보유자에게 이미 적립된 기록은 이전 보유자에게 남음.
+- **해제 시 처리 중 송금** (G-083): 신청 시점에 확인된 주소로 계속 진행.
 - 기존 선례: CS 접수 → 개발자 DB 처리. 어드민 해제 화면 여부는 백오피스 부록 소관.
 - **소유권 화면 O0~O16 전부 DEX에 사용**(본문 5-10). `O2 Ownership claim unavailable`은 30일 쿨다운 화면(원문 `OWN-2`), `O0 Home, link another wallet`의 소유권 진입점 유지.
 - **남의 지갑 연동 리스크**: 서명 없이 붙여넣기만으로 연동하므로 남의 지갑을 연동할 수 있음. 캐시백 출금 목적지는 그 지갑 자신이라 돈은 원주인에게 가고, 원주인은 **소유권 인증(본문 5-10)으로 지갑을 되찾을 수 있음.** 되찾기 전까지 연동한 회원 계정(TUID)에 쌓인 TP·랭킹 리워드·초대 실적은 **용인**(G-084). 연동 전에 쌓인 금액은 연동 전 잔액 처리(본문 5-6)로 이 혜택 계산에서 빠짐.
@@ -1876,7 +1877,7 @@ Lighter 화면 어디에도 `Withdraw on Lighter`·인티그레이터 승인 상
 | 상태 칩 | `Available`(매칭 ≥ 10) / `Unavailable`(< 10) | 같음 |
 | 금액 | `Available Cashback` + 내역 `Exchange Cashback`, 이벤트 리워드가 **있을 때만** `Event Reward` 행 | 같음 |
 | 정산 표시 | — | `Cashback updates` 행 + 정보 아이콘 (아래 표) |
-| 적립 전 금액 | — | 별도 줄, 합계 미포함 (Lighter 추정 줄은 두지 않음, G-100 · ApeX 대기 배치 `Pending` 줄은 ApeX가 원장 전 배치를 노출할 때만 ❓) |
+| 적립 전 금액 | — | 별도 줄, 합계 미포함 (Lighter 추정 줄은 두지 않음, G-100 · ApeX 대기 배치 `Pending` 줄은 ApeX가 원장 전 배치를 노출할 때만, G-127) |
 
 - 기존 카드 상태: 매칭 ≥ 10 `Available` 배지(초록) / < 10 `Inactive` 배지(회색) + 카드 dimmed / 전부 Inactive → `Not eligible to withdraw` 배지.
 - 같은 주소의 DEX별 카드는 따로, 10 USDT(매칭) 충족 카드마다 따로 자동 지급, 모두 같은 네트워크.
@@ -1949,9 +1950,9 @@ Lighter 화면 어디에도 `Withdraw on Lighter`·인티그레이터 승인 상
 |---|---|
 | 선차감 시점 | 자동 지급 신청 생성과 함께 포함 카드마다 `Available Cashback`이 그 금액만큼 감소 |
 | 선차감 사유 문구 | 예 `출금 신청한 금액은 결과가 나올 때까지 잔액에서 제외됩니다` (영문 ❓) |
-| 반영 위치 | 홈 `Total Cashback Balance` · 캐시백 요약(출금 행) · 실시간 출금 피드 · 글로벌 리그(회원만) · 잔액/출금에 의존하는 쿠폰. **같은 레코드에서, 같은 새로고침에** 반영. 캐시백 랭킹 반영 여부는 ❓ (본문 8-10, 권고: 반영 안 함 — 랭킹은 적립액 기준) |
+| 반영 위치 | 홈 `Total Cashback Balance` · 캐시백 요약(출금 행) · 실시간 출금 피드 · 글로벌 리그(회원만) · 잔액/출금에 의존하는 쿠폰. **같은 레코드에서, 같은 새로고침에** 반영. 캐시백 랭킹에는 반영하지 않음(그달 적립 캐시백 기준, G-184 · 본문 8-10) |
 | 복원 | 최종 실패한 계정의 금액만 **그 계정의** `Available Cashback`으로 전액 복원(가스 미차감). 같은 신청의 다른 계정은 영향 없음 |
-| 복원 시 표시 | 잔액·요약은 복원액 표시, 캐시백 요약에 복원된 날 `Withdrawal returned` 행(`+` 부호) (❓ 권고), **실시간 출금 피드에는 `Sent` 항목이 생기지 않음** |
+| 복원 시 표시 | 잔액·요약은 복원액 표시, 캐시백 요약에 복원된 날 `Withdrawal returned` 행(`+` 부호) (G-113), **실시간 출금 피드에는 `Sent` 항목이 생기지 않음** |
 | 신청 생성 실패 | **아무것도 차감 안 함.** 다음 주기에 다시 확인 |
 
 근거: 13.txt WD-4·WD-13 · 11.txt CH-13c · 08.txt 1225-1230 · 09.txt EC-WD-13, EC-SUM-6 · 피그마 가이드 B-1
@@ -1981,8 +1982,8 @@ Lighter 화면 어디에도 `Withdraw on Lighter`·인티그레이터 승인 상
 
 | 항목 | 내용 |
 |---|---|
-| 송금 전 대조 | 귀속(레퍼럴) ID · 지갑 주소 · DEX 계정 ID(또는 user ID)가 연동 계정과 일치해야 송금. 하나라도 다르면 **지급 차단, 아무것도 보내지 않음**. 계정 ID가 없는 Lighter·Aster는 지갑 주소로 대조(대조 기준 ❓) |
-| 불일치 시 | ❓ 권고 운영 검토 동안 `처리 중` 유지 → 송금 또는 `Failed` + 잔액 복원 (「운영 보류(held for operations)」 상태를 회원에게 표시) |
+| 송금 전 대조 | 귀속(레퍼럴) ID · 지갑 주소 · DEX 계정 ID(또는 user ID)가 연동 계정과 일치해야 송금. 하나라도 다르면 **지급 차단, 아무것도 보내지 않음**. 계정 ID가 없는 Lighter·Aster는 지갑 + 레퍼럴 코드로 대조(G-122) |
+| 불일치 시 | 운영 검토 동안(G-121) `처리 중` 유지 → 송금 또는 `Failed` + 잔액 복원 (「운영 보류(held for operations)」 상태를 회원에게 표시) |
 | 송금 방식 | 지갑마다 **개별 송금, 병렬 처리**. 계정별 송금 순서는 기존 순서(금액 내림차순 → 거래소 → UID 내림차순, MAX-18 QA53) — CEX + DEX 같은 규칙. 기존 로직이 다르면 기존 로직 (G-124) |
 | 지급 지갑 | **Wallet B만** 회원에게 지급. Wallet A는 회원에게 절대 지급하지 않음. 지급 지갑 키는 클라이언트·페이지에 노출·보관 금지 |
 | 기록 필드 | 금액(USDT) · 가스비 · 대상 DEX · 네트워크 · 트랜잭션 해시 · 상태 |
@@ -1999,13 +2000,13 @@ Lighter 화면 어디에도 `Withdraw on Lighter`·인티그레이터 승인 상
 | 상황 | 상태 | 사용자 문구 |
 |---|---|---|
 | 처리 중 | `Processing` | `Your withdrawal is being processed.` |
-| Wallet B 잔액 부족 | 오류 없이 `Processing` 유지 → **충전 후 자동 송금**(충전 방식은 운영팀 소관, G-407) | 임계값(❓) 넘게 Processing이면 `This is taking longer than usual. Your withdrawal will be sent soon.` |
+| Wallet B 잔액 부족 | 오류 없이 `Processing` 유지 → **충전 후 자동 송금**(충전 방식은 운영팀 소관, G-407) | 임계값(백오피스 설정 필드, G-117) 넘게 Processing이면 `This is taking longer than usual. Your withdrawal will be sent soon.` |
 | 트랜잭션 드롭·리버트 | **자동 재시도**, `Processing` 유지. 재시도 성공 시 **성공한 전송의 해시만** 표시 | — |
 | 재시도 소진 | `Failed`, 그 지갑 금액만 복원(A-27), 통지 | `Your withdrawal couldn't be sent. The amount is back in your balance.` + `Contact Support` |
 | 송금 완료 | `Sent` | `Sent to your {DEX} wallet {address}` + 트랜잭션 해시 + 해당 네트워크 블록 익스플로러 링크 (주소는 전체 노출) |
 
 - **모든 재시도는 같은 신청에 속하며 계정당 최대 1회만 지급.**
-- 재시도 횟수·간격, 지연 임계값, 가스 버퍼, 첫날 상한, 가스비 캐시 값은 미정 ❓ — 백오피스 설정 필드로 둘 것 권고.
+- 재시도 횟수·간격, 지연 임계값, 가스 버퍼, 첫날 상한, 가스비 캐시 값은 백오피스 설정 필드로 둔다(G-117) — 값은 체인 확정 후 산정(⏳ G-044).
 - 실패 유형 보강(본문 6-4 표 외): **잘못된 주소 · 노드 오류 · 가스 부족**. 잘못된 주소 = 재시도 불가(`Failed` + 복원) · 노드 오류 = 자동 재시도 · 가스 부족 = 처리 중 유지, 충전 후 재시도 (G-118).
 - 위 문구는 회원 화면에 표시하지 않음. 메일·푸시 발송은 현행 정책(2026-11-24 운영 중인 동작)을 따름 — DEX 지갑도 같은 동작 (G-405 · G-277).
 - 유형 설명: nonce 충돌 = 같은 지갑에서 동시에 전송할 때 순번이 꼬임 · Wallet B 잔액 부족 = 리밸런싱이 1일 1회라 그 사이 소진(실패가 아니라 지연, FCM 105 트리거 제외) · 가스 급등 = 전송 직전 가스비가 설정 상한을 넘음 · RPC 타임아웃 = 노드 무응답. CEX(거래소 내부 장부 이동)에는 없는 유형.
@@ -2121,7 +2122,7 @@ Lighter 화면 어디에도 `Withdraw on Lighter`·인티그레이터 승인 상
 | G4 | 비활성 컨트롤은 이유를 텍스트로 | 색만으로 표현 금지. 비활성 주요 버튼 옆에 활성 조건을 텍스트로(`Next`가 대표). 항상 비활성인 `Auto Claim`은 예외 — 안내 문구를 두지 않음(본문 6-1). 기존 화면을 그대로 쓰는 `/payback` 계산기 `Next`·`Check Results`와 소유권 인증 `Submit Claim`도 기존 화면처럼 조건 텍스트 없이 비활성(사용자 2026-11-27). 상태 점(dot)은 텍스트 병기 |
 | G5 | 서버가 클라이언트 검증을 반복 | 같은 사유 반환, 실패 시 아무것도 저장하지 않음 |
 | G6 | 입력 보존 | 다이얼로그 닫기·취소·제출 실패·재로그인 후에도 선택값·입력값·퀴즈 답 유지 (연동·퀴즈는 확정 사양, 그 외 기존 폼은 기존 동작 그대로 — G-351) |
-| G7 | 모든 제출은 멱등 | 더블 클릭·타임아웃 재시도 → 연동 1건 · 출금 요청 1건 · 쿠폰 적용 1건 · 퀴즈 완료 1건. 지갑 지급은 요청당 최대 1회(재시도해도). 출금·지급 재시도는 확정, 그 외는 ❓ 권고 |
+| G7 | 모든 제출은 멱등 | 더블 클릭·타임아웃 재시도 → 연동 1건 · 출금 요청 1건 · 쿠폰 적용 1건 · 퀴즈 완료 1건. 지갑 지급은 요청당 최대 1회(재시도해도). 연동 · 쿠폰 · 퀴즈도 서버 처리 1건(`Idempotency-Key`, G-350) |
 | G11 | 번역 누락 | 하드코딩 키도 **키 단위 영어 폴백**(빈 요소 금지). 신규 문구(제안 문구 포함)는 게시 전 로컬라이제이션 세트에 추가 |
 | G12 | 흐름 중 세션 만료 | DEX 연동 폼은 재인증 후 같은 단계로 복귀 + 입력값 유지, 기존 폼은 기존 동작 그대로 (G-351) |
 
@@ -2131,7 +2132,7 @@ Lighter 화면 어디에도 `Withdraw on Lighter`·인티그레이터 승인 상
 
 | 항목 | 규칙 |
 |---|---|
-| 자릿수 | 표시 금액 **소수 2자리 절삭**(반올림 아님 — ❓ 적용 범위, 권고: 전 금액. half-up안과 충돌, G-049). 예 `1.233333 → 1.23` · `1.239 → 1.23` · `0.999 → 0.99` |
+| 자릿수 | 표시 금액 **소수 2자리 절삭**(반올림 아님 — 전 금액, 합계는 절삭 전 값을 더한 뒤 절삭, G-049). 예 `1.233333 → 1.23` · `1.239 → 1.23` · `0.999 → 0.99` |
 | 합계 | **합계 = 행(적립액)의 합.** 예 `1.23 + 2.45 = 3.68`. 캘린더·카드·요약·랭킹이 같은 적립 원장 금액을 씀 |
 | 부호·색 | 적립(입금) `+` + 이익 색, 출금 등 음수 `−` + 손실 색. **색을 빼도 부호로 구분** |
 | 큰 금액 | 캘린더 칸은 K·M 축약 (`+12.10K`, `+150.01M`) |
@@ -2164,7 +2165,7 @@ Lighter 화면 어디에도 `Withdraw on Lighter`·인티그레이터 승인 상
 ### B-1-4 개인정보 (화면에 나오면 안 되는 것)
 
 - **DEX 계정 ID**(ApeX `AccountID`, EdgeX `userId`·`accountId`, Lighter `account_index`)는 회원 화면에 **표시하지 않음.** 지갑 주소 전체 노출(본문 3-3)과 별개.
-- 지갑 주소·UID는 **분석 이벤트 payload·URL 파라미터·클라이언트 로그에 넣지 않음**(확정). 오류/크래시 리포트 제외는 ❓ 권고.
+- 지갑 주소·UID는 **분석 이벤트 payload·URL 파라미터·클라이언트 로그에 넣지 않음**(확정). 오류/크래시 리포트에도 넣지 않음(G-352).
 - 식별자가 쿼리스트링으로 샐 수 있는 곳은 Link Account 플로우와 외부 어트리뷰션 링크 두 곳.
 
 근거: 08.txt NFR 9 (640~692행), 09.txt EC-G10
@@ -2176,7 +2177,7 @@ Lighter 화면 어디에도 `Withdraw on Lighter`·인티그레이터 승인 상
 | Lighter | 「집계 전」 | 주중, 주간 원장 전 | 금액 없이 「집계 전」. 추정치 줄은 두지 않음(G-100, Lighter 온보딩 때 재확인) | 미포함 |
 | Lighter | `Withheld by Lighter after review` | 어뷰징 심사 보류 주차 | 미적립. 초대 리워드도 발생 안 함, 회수(clawback) 없음 | 미포함 |
 | Lighter | `Under the $1 minimum, not credited` | 주 $1 미만 | 미적립. 이월/소멸은 ⏳ (G-016) | 미포함 |
-| ApeX | `Pending` | 일 원장 전 시간당 배치 (ApeX가 원장 전 배치를 노출할 때만, ❓) | USDT 별도 줄 | 미포함 |
+| ApeX | `Pending` | 일 원장 전 시간당 배치 (ApeX가 원장 전 배치를 노출할 때만, G-127) | USDT 별도 줄 | 미포함 |
 | 공통 | (표시 없음) | 원장 미수신 날짜 · 필수 필드 빠진 기록이 있는 날 | 라벨 없음, 그 DEX 0 표시 금지 (사용자 2026-11-27) | — |
 
 - Lighter 주중은 「집계 전」(G-100). 추정 줄은 두지 않으며 Lighter 온보딩(G-428) 때 재확인.
@@ -2191,7 +2192,7 @@ Lighter 화면 어디에도 `Withdraw on Lighter`·인티그레이터 승인 상
 
 | 화면 | 원본 문구 | 처리 |
 |---|---|---|
-| 랭킹 | `Rankings are updated daily at 00:01` | 로컬 변환 (원본 기준 시간대 미기재 ❓) |
+| 랭킹 | `Rankings are updated daily at 00:01` | UTC 00:01로 보고 로컬 변환 (G-186) |
 | 글로벌 리그 | `Next Update: 13:30 UTC` | 로컬, 라벨 제거 |
 | 연동 성공 화면 | `Settlement time: 21:00 GMT+9` | 로컬, 라벨 제거 (부록 A) |
 | DEX 랜딩 Venue 출처 | `Source: DefiLlama, as of 10:42 UTC.` | `as of {local time}` |
@@ -2240,12 +2241,12 @@ Lighter 화면 어디에도 `Withdraw on Lighter`·인티그레이터 승인 상
 
 **DEX 전부 차단 국가** (`EX-18` 적용 결과)
 - 4개 DEX가 모두 차단되면 **DEX 개요 페이지와 허브 히어로 `badge / DEX`, 허브 DEX 라우트 행·계산기 DEX 탭이 통째로 사라짐.** 이 상태 디자인 없음.
-- 본문 8-4의 "노출 DEX 0개" 빈 상태와 같은 상태로 그릴지, 영역 숨김으로 둘지 ❓.
+- 본문 8-4의 "노출 DEX 0개" 빈 상태가 아니라 영역 숨김 (G-160).
 
 **제한 지역 DEX의 화면 동작 (PRD)**
 - `Get Started`·연동 버튼 숨김 + **이유 표시**(문구 미정). 이미 연동된 지갑은 그대로 보이고 적립 캐시백은 잔액에 남아 **그 지갑으로 출금 가능.**
 - 지역 신호는 CEX와 같은 것. 테더맥스 자체 지역 규칙 없음 — DEX 레코드 `제한 지역`만 따름.
-- 현행 `EX-05`(서버 제외)와 PRD "버튼 숨기고 이유 표시"가 어긋남 — 상세 진입을 허용하는 관계(`EC-03`) 안에서만 이유를 보일지 ❓.
+- 현행 `EX-05`(서버 제외)와 PRD "버튼 숨기고 이유 표시"가 어긋남 — 상세 진입을 허용하는 관계(`EC-03`) → 이유 표시 없음, 서버 제외(`EX-05`)로 통일 (G-161).
 
 권고(원본): DEX 차단은 대부분 규제기관 지목 축(A축)이므로 차단마다 **근거일·예외 승인자 저장**. 파트너 질문 2건 — "특정 국가 사용자를 레퍼럴 대상에서 제외해야 할 의무가 있습니까?" · "귀사가 서비스를 제공하지 않는 국가 목록을 주실 수 있습니까?"(블랙리스트 초기값).
 
@@ -2299,13 +2300,13 @@ Lighter 화면 어디에도 `Withdraw on Lighter`·인티그레이터 승인 상
 | 체크리스트 (웹) | `Unlock Your First Cashback in 3 Steps!` — 1 `Create TetherMax account`(완료 ✓) · 2 `Browse partners` · 3 `Link your account with us`(3단계가 Link Account 진입) |
 | 3단계 배지 | `3 USDT` 선물 배지 — DEX 첫 연동 경로에서는 획득 안내 제거(본문 5-9). 원본 디자인 문구 `Link your wallet with us` 옆 배지가 대상 |
 | `Cashback Preview` 카드 | `{n} of our users earn an average of {min} USDT to {max} USDT in cashback per month.` (예 81,836 / 47.00 / 284.00) → `/payback` 진입점 |
-| 앱·모바일 웹 빈 홈 카드 | `Link once and cashbacks keep coming` + `Link Account` |
+| 앱·모바일 웹 빈 홈 카드 | `Link once and cashback keeps coming` + `Link Account` |
 | 메인 열 | `Exclusive For Members` · `Limited Time Offers` · `Top Partner Exchanges` (웹 1440, 사이드바 = 잔액 카드 → `Linked Accounts`). 본문 P13(홈 담당 우선) 참고용 |
 | S3 발생 상태 | 연동 0개라 `Already Added`·한도 초과는 발생하지 않음. 발생 가능 = 캡차 한도 · 기타 실패 · 레퍼럴 아님 · 타인 사용 중 · 확인 중 |
 
 **첫 연동 후 전환**: `Back to Home` → **S4 홈**(잔액 + `Auto Claim`, `Linked Accounts` 새 행, 푸터, 토스트 `Account linked successfully`). **체크리스트와 `Cashback Preview`는 렌더하지 않음.** 새로고침 없이. 앱·모바일 웹은 잔액 카드 유지 + 체크리스트·Preview 자리를 `Linked Accounts`로 교체. 새 행은 `연동 완료`·`0.00 USDT`.
 
-- 첫 연동이 `확인 중`(`manual_link_pending`)이면 S3인지 S4인지 ❓ — 원본 권고는 "S4 레이아웃 + 행을 확인 중으로". 본문 P8(없는 셈, 행은 보임)·8-1 미연동 정의와 함께 결정.
+- 첫 연동이 `확인 중`(`manual_link_pending`)이면 S4로 전환하고 행에 확인 중 표시 (G-070).
 - S2(게스트)는 캐시백을 조회할 수 있다. 지급은 인증 및 같은 계정 연동이 필요하다(6-5).
 
 **화면 요소 동작**
@@ -2368,9 +2369,9 @@ Lighter 화면 어디에도 `Withdraw on Lighter`·인티그레이터 승인 상
 | 메인 열 | 기존 UID 상세 디자인 기준 · 리뷰 유도 `How was {DEX}?` / `Your first review earns you 2 USDT. It takes about a minute.` / `Write a review, get 2 USDT`(이 DEX 리뷰 전일 때, 리뷰 폼 열림) · `Exclusive Benefit` + `See All` · `Top Partner Exchanges`(각 `Up to {rate}% cashback`) |
 | 문구 원칙 | 페이지 모든 문구는 **테더맥스를 지급자로.** DEX가 지급·DEX에서 출금 표현 금지 |
 | 요율 표시 | 이 지갑에 보이는 요율 = 테더맥스가 그 계정에 실제로 주는 요율(디자인 값 Lighter·Aster 최대 20%, EdgeX·ApeX 최대 30% — 사용자 노출 캐시백율이며 실제 값 ⏳). 헤드라인·코드 요율로 과장 금지. **DEX 자체 트레이더 캐시백 0%는 표시하지 않음** |
-| 요율 변경 | 과거 기록은 그때 요율 유지 (❓ 권고) |
+| 요율 변경 | 과거 기록은 그때 요율 유지 (G-051) |
 | ApeX | 일 원장에 들어온 금액만 집계. 상품별 테더맥스 요율 표시, 요율 없는 상품은 미표시. special events 요율은 저장만 하고 `Held`, 회원 미노출 (05.txt:1797-1812 `current_eligibility`) |
-| Lighter | 하위 계정 `account_index`(`accountsByL1Address`)를 지갑 페이지 아래 나열할지 ❓ (행·페이지는 지갑당 1개) |
+| Lighter | 하위 계정 `account_index`(`accountsByL1Address`)를 지갑 페이지 아래 나열하지 않음 (G-178, 행·페이지는 지갑당 1개) |
 | `Total Claimed` | LK-7 디자인에 있음(예 `40.00 USDT`). 유지(G-053) |
 
 **화면 요소 동작**
@@ -2398,12 +2399,12 @@ Lighter 화면 어디에도 `Withdraw on Lighter`·인티그레이터 승인 상
 | `Unavailable`(캐시백 0) | 칩·배너 없이 `0.00 USDT`만(사용자 2026-11-27). 카드 `Exchange Cashback 0.00 USDT` |
 | `Data delayed` | 칩 없음 — 거래소 API 응답을 바로 받음(사용자 2026-11-27) |
 | `Inactive` | DEX 오프보딩 시: 연동 숨김, 기존 행은 이슈 처리(빨간 점, 행 탭 → `There is a problem with this wallet.` 모달) + 이력 유지, 적립 캐시백 잔액 유지·출금 가능, 지갑은 지급 목적지로 계속 선택 가능, **상세 URL은 DEX 랜딩으로 리다이렉트** |
-| `Standard account, no cashback` | 연동 경고 화면 삭제(본문 5-9)에 따라 홈 칩도 없음 — 칩·`Upgrade on Lighter`·카피 3종(`Upgrade to Plus or Premium on Lighter to earn cashback.` · `Switch to Plus or Premium on your Lighter Portfolio page to earn cashback.` · `Switch to Plus or Premium on Lighter to earn cashback.`) 처리를 명시해야 함 ❓ |
+| `Standard account, no cashback` | 연동 경고 화면 삭제(본문 5-9)에 따라 홈 칩도 없음 — 칩·`Upgrade on Lighter`·카피 3종(`Upgrade to Plus or Premium on Lighter to earn cashback.` · `Switch to Plus or Premium on your Lighter Portfolio page to earn cashback.` · `Switch to Plus or Premium on Lighter to earn cashback.`) 모두 없음 (G-176) |
 | 원장 미수신 DEX | 테더맥스가 그 DEX 원장을 받기 전: 잔액 패널 대신 계산기 렌더, 빈 패널 금지 |
-| ApeX `AccountID` 미반환 · 제한 IP 거래(커미션 0) | 고유 칩 없음 — 필요 여부 ❓ |
+| ApeX `AccountID` 미반환 · 제한 IP 거래(커미션 0) | 고유 칩 없음 — 회원에게는 `연동 완료`, `Account ID pending`은 어드민만 (G-177) |
 | 해지 경고 `이 UID와 연동이 해지되었습니다` | 원인이 소유권 이전 → DEX에도 발생(본문 5-10). DEX는 `UID` → `지갑` |
-| 칩 색상 | 기존에 칩 명칭·색상 토큰 체계 없음 → DEX 칩 색상 신규 수립 ❓ |
-| 겹침 | 전역 우선순위 규칙은 기존에도 없음. 선례는 UID 홈 우선순위 1~7(정수 priority) 하나 → 같은 형식으로 확장(❓ 권고). 겹침 대상: 데이터 지연(H6) · 잔액 로드 실패(H7) · 연동 대기 |
+| 칩 색상 | 기존에 칩 명칭·색상 토큰 체계 없음 → 명칭은 REQ-273 라벨 그대로, 색은 의미별 4토큰(완료 · 진행 · 주의 · 실패/해제)으로 디자인 시스템에서 지정 (G-058) |
+| 겹침 | 전역 우선순위 규칙은 기존에도 없음. 선례는 UID 홈 우선순위 1~7(정수 priority) 하나 → 같은 형식으로 확장(데이터 지연·로드 실패를 그 뒤 번호로, G-060). 겹침 대상: 데이터 지연(H6) · 잔액 로드 실패(H7) · 연동 대기 |
 
 **화면 요소 동작**
 
@@ -2443,7 +2444,7 @@ Lighter 화면 어디에도 `Withdraw on Lighter`·인티그레이터 승인 상
 
 ### B-4-2 테더맥스 랜딩 · 서비스 소개 · 프리로그인 랜딩
 
-- **테더맥스 랜딩 페이지와 서비스 소개 페이지에 DEX 항목 추가**(`DX-16`, `DX-17`). 문구·위치는 원본에도 없음 ❓.
+- **테더맥스 랜딩 페이지와 서비스 소개 페이지에 DEX 항목 추가**(`DX-16`, `DX-17`). 서비스 소개 파트너 캐러셀에 DEX 포함(전역 순위), 별도 DEX 문구 없음 (G-190).
 - 프리로그인 랜딩 `Featured Exchanges`(`PLP-1`·`PLP-2`): 순위 자리마다 운영자가 고른 파트너 — **DEX도 고를 수 있고 고른 DEX가 그 순위 자리에 노출.** 모듈 라벨 `Exchange` 유지.
 - 프리로그인 랜딩 `Hero Exchange`(`PLP-3~5`): 히어로가 고른 DEX를 운영자 입력 `Promo Tagline`·`CTA Button Title`(EN·KO)로 표시.
 - 서비스 소개 로고 띠·수수료 비교표는 국가 노출 제어 `EX-11` 대상(B-2-1).
@@ -2545,17 +2546,17 @@ Per day  = 월 ÷ 30       Per year = 월 × 12      (월 전체 금액에서 �
 | 검증 예 1 | Bybit $100,000, taker 0.0550%, 45% → `$55.00 / −$24.75 / $30.25 / $24.75` |
 | 검증 예 2 | Lighter Premium taker 0.0280%, 20% → `$28.00 / −$5.60 / $22.40 / $5.60` |
 | 환산 예 | 월 $24.75 → `Per day $0.82` · `Per year $297.00` / 월 $42.00 → `$1.40` · `$504.00` (Figma `Per day $0.19`·`$0.83`은 반올림 — 빌드는 절삭 `$0.18`·`$0.82`. Figma 일/연 값은 텍스트에 하드코딩) |
-| 라우트별 기본 파트너 | **운영자가 `Default Exchange`(`SPE-1b`)에 지정한 활성 파트너**(저장은 활성 파트너만). 지정 예정값 CEX = Bybit, DEX = 활성 DEX 중 운영자 지정(Lighter는 온보딩 보류 G-428 — 재개 뒤에도 같은 규칙). Brokers 라우트는 하드코딩(기본 RS Finance, 어드민 관리 없음 — G-400) (EC-CALC-3은 CEX 기본을 Binance로 적음 — CH-5 Bybit와 불일치 ❓) |
+| 라우트별 기본 파트너 | **운영자가 `Default Exchange`(`SPE-1b`)에 지정한 활성 파트너**(저장은 활성 파트너만). 지정 예정값 CEX = Bybit, DEX = 활성 DEX 중 운영자 지정(Lighter는 온보딩 보류 G-428 — 재개 뒤에도 같은 규칙). Brokers 라우트는 하드코딩(기본 RS Finance, 어드민 관리 없음 — G-400) (CEX 기본 = Bybit, G-142) |
 | 슬라이더 범위 | DEX `$1K`~`$250K` · CEX `$10K`~`$500K`(Figma CEX 카드 `$1K`~`$250K`) — 범위는 운영자가 Spending Estimate에서 설정(G-148). Brokers는 1~100 lots, 한 칸 = 1 lot — 하드코딩(G-400, 사용자 2026-11-29) |
 | 로드 기본값 | `$100,000` · Brokers `2 lots`(사용자 2026-11-29) |
-| 클램프 | 탭 변경 시 현재 값을 새 범위로 클램프, 드래그는 경계에서 멈춤. 키보드 입력도 같게 고정 + 스크린리더에 경계 안내(❓ 권고) |
+| 클램프 | 탭 변경 시 현재 값을 새 범위로 클램프, 드래그는 경계에서 멈춤. 키보드 입력도 같게 고정 + 스크린리더에 경계 안내(G-147) |
 | 레버리지 | 월 거래량은 레버리지 포함값으로 간주. 카드는 레버리지를 묻지도 곱하지도 않음 |
 | 요율 없는 파트너 | taker fee 또는 캐시백율이 없는 파트너는 셀렉트에 **노출하지 않음**(기본값으로 추정 금지) |
-| 기본 파트너에 요율 없음 | 그 라우트 첫 번째 설정 파트너로 기본값 + 백오피스 경고 (❓ 권고) |
+| 기본 파트너에 요율 없음 | 그 라우트 첫 번째 설정 파트너로 기본값 + 백오피스 경고 (G-142) |
 | 요율 있는 파트너 0 | 그 라우트 계산기 탭 숨김, 빈 선택 금지 (G-143) |
-| 요율 서비스 로드 실패 | 숫자 대신 `Estimate unavailable` + `Try again`, `$0` 금지, 탭은 계속 사용 가능 (문구 ❓ 권고) |
-| 수수료 없는 등급 | Lighter Standard·Aster maker 선택 시 "돌려줄 것이 없음" 안내 — `{DEX} charges no fee on this trade type, so there's nothing to return.` (❓ 권고) |
-| 로그인 기본 선택 | 회원이 라우트 기본 파트너가 아닌 곳에만 연동돼 있으면 **잔액이 가장 큰 연동 파트너를 미리 선택**해 잔액 패널이 보이게 (❓ 권고) |
+| 요율 서비스 로드 실패 | 숫자 대신 `Estimate unavailable` + `Try again`, `$0` 금지, 탭은 계속 사용 가능 (G-144) |
+| 수수료 없는 등급 | Lighter Standard·Aster maker 선택 시 "돌려줄 것이 없음" 안내 — `{DEX} charges no fee on this trade type, so there's nothing to return.` / `{DEX}는 이 거래 유형에 수수료가 없어 돌려드릴 캐시백이 없어요.` (G-145) |
+| 로그인 기본 선택 | 회원이 라우트 기본 파트너가 아닌 곳에만 연동돼 있으면 **잔액이 가장 큰 연동 파트너를 미리 선택**해 잔액 패널이 보이게 (G-146) |
 | 수수료 가정 공개 | 수수료 가정을 적용하면 화면에 공개. 일·월·연 수치는 서로 맞고 저장 요율로 재현 가능. 마크업에서 계산 금지 |
 
 근거: 11.txt CH-5·CH-6·CH-15·CH-17 (p.7~12), 09.txt EC-CALC-1~9, 08.txt:1172~1190
@@ -2591,7 +2592,7 @@ Per day  = 월 ÷ 30       Per year = 월 × 12      (월 전체 금액에서 �
 |---|---|---|
 | 머리 | `YOUR CASHBACK` + `DEXs` 칩(Figma DW0) | |
 | 거래소 캐시백 | `Total exchange cashback` + `Reported by {DEX}` (Aster: `Reported by Aster, USDT value at payout`) | |
-| 이벤트 리워드 | `Total event reward` | **그 DEX에 이벤트 리워드가 있을 때만.** CEX 패널 하위줄 `Events and invites, exchanges only`는 틀림(이벤트 리워드는 DEX에도, 초대 리워드는 별도 잔액) → 새 문구 ❓ |
+| 이벤트 리워드 | `Total event reward` | **그 DEX에 이벤트 리워드가 있을 때만.** CEX 패널 하위줄 `Events and invites, exchanges only`는 틀림(이벤트 리워드는 DEX에도, 초대 리워드는 별도 잔액) → `Events and invites (CEX only)` / `이벤트 · 초대 리워드 (CEX 전용)` (G-140) |
 | 출금 가능액 | `Withdrawable {amount} USDT` (매칭 후) | |
 | 지급처 | `Paid to your TetherMax balance` · `Minimum 10 USDT` | 10은 서버값 |
 | 버튼 | `Auto Claim`(비활성) | |
@@ -2628,7 +2629,7 @@ Per day  = 월 ÷ 30       Per year = 월 × 12      (월 전체 금액에서 �
 | Brokers 행 (RT-5) | `Brokers` / `For forex and CFD traders` / `Forex, commodities and indices` / `UP TO {n}%` + `cashback` (RT-5. Figma 단위 문구 `rebates`·DEX 행 `trading fee rebate`는 PRD 값으로 교체. 브로커는 본문 7장 대상 외, 허브 탭 유지) |
 | 로고 (RT-6) | **정적 그룹**(회전 캐러셀 아님), 이름 없는 작은 원형 마크, 넘치면 **두 번째 줄로 줄바꿈**(가로 스크롤 아님), 마크 접근 이름 = 파트너명, **행 전체가 링크, 마크는 개별 링크 아님** |
 
-- 라우트 순서 불일치: RT-2 `DEX → CEX → Brokers` / GL-2 메뉴·CH-4 탭 `CEX → DEX → Brokers` / Figma `DEX → CEX → Broker`(하드코딩). 의도 확정 ❓.
+- 라우트 순서 불일치: RT-2 `DEX → CEX → Brokers` / GL-2 메뉴·CH-4 탭 `CEX → DEX → Brokers` / Figma `DEX → CEX → Broker`(하드코딩). **CEX → DEX → Brokers 고정**(GL-2 · CH-4, G-138).
 
 근거: 11.txt RT-1~RT-6 (p.27~29), 백오피스관리_vs_하드코딩:134-153
 
@@ -2657,11 +2658,11 @@ Per day  = 월 ÷ 30       Per year = 월 × 12      (월 전체 금액에서 �
 | 정렬 | `#` 제외 전 열 정렬, 같은 헤더 재선택 시 역순 |
 | Rating | `4.2 (23)` 형식. **리뷰 20개 미만 `-`**, 카드 뷰는 평점 생략(0 표시 아님). 거래소 목록(LS-2)과 같은 규칙·같은 값. 현재 값 있는 곳 Bitget `4.2 (23)` · OKX `4.6 (41)` · Gate `3.9 (27)` |
 | 행 끝 | `Join {partner}` → 그 파트너의 테더맥스 상세로 현재 탭 이동(CEX = 거래소 상세, DEX = DEX 상세, Brokers = 브로커 상세 `/{lang}/brokers/{slug}` — 허브 `Join` 전체 규칙, 사용자 2026-11-27) |
-| 배지 | Est. monthly cashback 최고 파트너에 `Highest payout` — 선정 기준(필터별/전체) ❓ |
+| 배지 | Est. monthly cashback 최고 파트너에 `Highest payout` — 현재 필터 결과 중 최고 1개 (G-150) |
 | 재계산 | 계산기 값 변경 시 전 행 재계산 |
 | 모바일 | 행이 카드, 카드 끝 전폭 `Join {partner}`(같은 상세 이동) |
-| 미설계 | 웹 카드 뷰 · **검색 결과 없음 빈 상태** · **기본 행 순서** — Figma에 없음 ❓ |
-| 숨김 요소 | `Live Campaigns` 컬럼(용도 ❓) · `View switch` |
+| Figma 미설계분 | 빈 검색 `No results found for {검색어}`(기존 제품 문구) + 검색어 지우기 · 기본 순서 = 전역 순위 · 웹은 표, 모바일은 카드 (G-151) |
+| 숨김 요소 | `Live Campaigns` 컬럼은 삭제(G-150) · `View switch` |
 | `Final Taker`/`Final Maker` | Figma 전 행 플레이스홀더, 실제 값은 레코드(할인율·자동 계산) |
 
 - Figma 칩 `All`/`Exchanges`/`DEXs`/`Brokers`·제목 `across 23 partners`는 PRD와 다름 — PRD(위 표)가 원본.
@@ -2719,10 +2720,10 @@ Per day  = 월 ÷ 30       Per year = 월 × 12      (월 전체 금액에서 �
 |---|---|
 | 프로토콜 슬러그 | `aster` · `lighter` · `edgex` · `apex-protocol` |
 | TVL | `api.llama.fi/tvl/{slug}` (확정) |
-| 24H 거래량 · 전일 대비 | `api.llama.fi/summary/derivatives/{slug}` (❓ 권고) |
+| 24H 거래량 · 전일 대비 | `api.llama.fi/summary/derivatives/{slug}` (G-349) |
 | 표시 | 24H DEX 거래량 · 전일 대비 증감(`−2%`) · TVL |
 | 호출 | **서버에서 받아 캐시. 페이지가 직접 호출 금지** |
-| 실패·값 없음 | 마지막 캐시값 + 기준 시각을 ❓ 권고 **최대 24시간** 표시, 이후 **0이 아니라 숨김**. 카드 나머지는 정상 렌더 |
+| 실패·값 없음 | 마지막 캐시값 + 기준 시각을 **최대 24시간** 표시(G-349), 이후 **0이 아니라 숨김**. 카드 나머지는 정상 렌더 |
 | 비정상 값 · 슬러그 해석 실패 | 실패로 처리 + 백오피스 경고 (❓ 권고) |
 | 출처 표기 | venue 카드 `Source: DefiLlama, as of {time}.` (로컬 시각) |
 
@@ -2760,7 +2761,7 @@ Per day  = 월 ÷ 30       Per year = 월 × 12      (월 전체 금액에서 �
 | 입금 방식 레코드값 | Lighter Fiat·Crypto · ApeX Fiat·Crypto · EdgeX Crypto · Aster Crypto (EdgeX·Aster·ApeX는 파트너 확인 필요) |
 | Lighter benefit 4줄 | `Trade crypto, RWAs and pre IPO perps onchain` / `Earn Lighter points while you trade` / `Leverage up to 50x on selected markets` / `0% maker and taker fees on Standard accounts` (줄당 50자) |
 
-- 카드 표시 범위 ❓: PRD Notes "입금 칩·혜택 줄은 카드에 없고 상세에만" vs Figma·본문 9-9 `ELC` 4·5번(입금 방식·Bullet 1~4)이 카드 필드.
+- 카드 표시 범위: 입금 칩·혜택 줄은 **상세에만**, 카드는 오퍼 3줄만 (G-157 · G-441). PRD Notes "입금 칩·혜택 줄은 카드에 없고 상세에만" vs Figma·본문 9-9 `ELC` 4·5번(입금 방식·Bullet 1~4)이 카드 필드.
 - 오퍼 줄 글자 수(G-269): Line 1 20자 · Line 2 10자 · Bullet 각 50자. Line 3 30자(디자인 기준 문서). 입금 칩·혜택 줄은 카드가 아니라 상세 히어로(G-157 · G-441).
 
 **화면 요소 동작**
@@ -2830,7 +2831,7 @@ Per day  = 월 ÷ 30       Per year = 월 × 12      (월 전체 금액에서 �
 | 3 | `PAYOUT` | `Paid to your TetherMax balance` | `Your trades are tracked through our referral. TetherMax pays the cashback into your TetherMax balance.` |
 | 4 | `TRADING COSTS` | `Low fees don't always mean low trading costs` | `Compare liquidity, slippage, funding, and gas, not just the advertised fee.` |
 
-- 섹션 제목·리드·CTA 없음. 각 타일 = 말머리·제목·본문·3D 일러스트(타일 2 `DEX / 3D icon` 270×270, 1·3·4는 3D `hidden` → `magnific_*` 이미지 대체, 최종 여부 ❓). 레이아웃 비대칭 2×2(row1 700+476, row2 476+700).
+- 섹션 제목·리드·CTA 없음. 각 타일 = 말머리·제목·본문·3D 일러스트(타일 2 `DEX / 3D icon` 270×270, 1·3·4는 3D `hidden` → `magnific_*`는 시안용, 최종 이미지는 디자인 산출물 — G-159). 레이아웃 비대칭 2×2(row1 700+476, row2 476+700).
 - 현행 Figma 타일 3 제목 `Paid by the DEX, into your account`는 V1 문구 → 위 값.
 - 로그인 페이지도 같은 4장.
 
@@ -2846,7 +2847,7 @@ Per day  = 월 ÷ 30       Per year = 월 × 12      (월 전체 금액에서 �
 | 버튼 | `Start learning` → Learn and Earn **DEX 트랙**(Beginner's Guide 4·5번 모듈, B-17) |
 | 이미지 | 3D `icon11_rocket_4k` 416×416 |
 | 노출 | 게스트·로그인 모두 |
-| 보상 언급 | 언급하면 금액·적립처가 퀴즈 규칙과 일치해야 함. 디자인 문장 `You claim the reward to a linked exchange UID, not a DEX wallet.`은 쓰지 않음. 보상 언급 여부 ❓ |
+| 보상 언급 | 언급하면 금액·적립처가 퀴즈 규칙과 일치해야 함. 디자인 문장 `You claim the reward to a linked exchange UID, not a DEX wallet.`은 쓰지 않음. 보상은 언급 — 퀴즈 보상 규칙(이벤트 리워드 · 매칭)과 같은 표현일 때 (G-158) |
 
 근거: 10.txt DX-13 (p.10), 백오피스관리_vs_하드코딩:353-363
 
@@ -2867,7 +2868,7 @@ Per day  = 월 ÷ 30       Per year = 월 × 12      (월 전체 금액에서 �
 
 | 상태 | 처리 |
 |---|---|
-| 노출 DEX 0개 · 국가 전부 차단 | 본문 8-4 빈 상태 / `EX-18` 영역 숨김 중 택일 ❓ (B-2-1) |
+| 노출 DEX 0개 · 국가 전부 차단 | `EX-18` 영역 숨김(빈 상태 화면 없음, G-160) (B-2-1) |
 | 비노출 DEX | 본문 8-4. 비노출이면 허브·랜딩·연동 선택기에서 빠지고 상세가 열리지 않음 — 새 연동 불가, 이미 연동한 본인 계정은 계속 보임(G-162). 연동만 끄는 설정·점검 상태는 없음(G-460) |
 | DEX 오프보딩 | 상세 URL은 랜딩으로 리다이렉트 |
 | 프로모 슬라이드 0 | 배너 미렌더 (B-6-4) |
@@ -3026,8 +3027,8 @@ Per day  = 월 ÷ 30       Per year = 월 × 12      (월 전체 금액에서 �
 | 리뷰 1건 | 작성자 · `✓ Verified` · 별점·날짜 · 제목 · 본문 + `Read more` · 태그 · `Helpful? Yes {n} No` · `Translated from {language}` + `Show original` / `Show translation` |
 | 검토 중 | 작성자와 함께 남고 제목 `This review is under moderation`, 줄 `It was flagged and is hidden while our team checks it against the review guidelines.` 제목·본문 숨김 |
 | 비로그인 | 모든 리뷰 열람 가능. `Log in or sign up to write a review` + `After signing up, link your {venue} wallet address to post (anyone can read)` |
-| 연동 없는 회원 | 작성 불가 + `Link your {venue} wallet to write a review.` (❓ 권고 문구). 국문 자격 안내 `연동 완료 계정이 있는 회원이 작성할 수 있습니다` |
-| 리뷰 0건 · 서비스 실패 | 요약·히스토그램 숨김 + `No reviews yet` + 가입 또는 연동 유도, 탭 `Reviews (0)` (❓ 권고). 국문 `아직 작성된 리뷰가 없습니다`. 예시 리뷰를 실리뷰처럼 보이게 두지 않음 |
+| 연동 없는 회원 | 작성 불가 + `Link your {venue} wallet to write a review.` (G-170). 국문 자격 안내 `연동 완료 계정이 있는 회원이 작성할 수 있습니다` |
+| 리뷰 0건 · 서비스 실패 | 요약·히스토그램 숨김 + `No reviews yet` + 가입 또는 연동 유도, 탭 `Reviews (0)` (G-169). 국문 `아직 작성된 리뷰가 없습니다`. 예시 리뷰를 실리뷰처럼 보이게 두지 않음 |
 | 일치 | 점수·히스토그램·개수는 게시 리뷰와 일치 |
 
 근거: 10.txt VD-11 (p.25~27), 09.txt EC-PG-11~13, 가이드 S-9
@@ -3063,7 +3064,7 @@ Per day  = 월 ÷ 30       Per year = 월 × 12      (월 전체 금액에서 �
 | 유형 | `모든 캐시백 유형` → `캐시백` / `이벤트 리워드` / `출금 금액` (**체크박스 다중 선택**) | `All Cashback Types` → `All Types` / `Exchange Cashback` / `Event Reward` / `Claim Amount`(STG 현행 출금 유형값 유지, G-418) | `챌린지 리워드`도 CEX·DEX 모두 |
 | 버튼 | `재설정` / `검색` | `Reset` / `Search` | **Search를 눌러야 적용** → 월간 카드·캘린더·일별 목록 함께 갱신. Reset = 전 필터 All |
 
-- 통화 필터 없음. 기존 유형값 `거래 캐시백`(`Trading Cashback`) → `Exchange Cashback` 개명 제안은 본문 8-3 용어 중복 ❓과 함께 결정.
+- 통화 필터 없음. 기존 유형값 `거래 캐시백`(`Trading Cashback`) → `Exchange Cashback` 개명(G-365).
 
 **화면 요소 동작**
 
@@ -3101,7 +3102,7 @@ Per day  = 월 ÷ 30       Per year = 월 × 12      (월 전체 금액에서 �
 | 이벤트 리워드 행 | 유형 자리에 **이벤트 이름** — `BTC Prediction Reward · Lighter {지갑 주소} · +2.00 USDT` · `Cashback Challenge Reward` |
 | 출금 행 | `Claim Amount · {partner} {UID 또는 지갑 주소} · −{amount} USDT` (목적지 표기, 유형명은 G-418에 따라 `Claim Amount`) |
 | 쿠폰 사용 행 | `쿠폰 사용` + 거래소명 + 식별자 + `+5 USDT` — DEX 지갑에 쓴 쿠폰도 같은 형식 |
-| 출금 복원 행 | 지갑 출금이 최종 실패해 복원되면 **복원된 날에 `Withdrawal returned` 행(+ 부호)** (❓ 권고) |
+| 출금 복원 행 | 지갑 출금이 최종 실패해 복원되면 **복원된 날에 `Withdrawal returned` 행(+ 부호)** (G-113) |
 | EdgeX | 지갑당 일당 `Exchange Cashback` 1행 |
 
 ### B-8-5 빈 상태 · 데이터 창 (`CS-5`·`CS-6`)
@@ -3111,7 +3112,7 @@ Per day  = 월 ÷ 30       Per year = 월 × 12      (월 전체 금액에서 �
 | 활동 없는 달 | 월간 카드 `There is no cashback history for this month.` + 일별 목록 `No cashback activity yet.` |
 | 활동 없는 날 선택 | `No cashback activity yet.` |
 | 필터 결과 없음 | `No cashback activity yet.` |
-| 계정 필터 `1개 선택` 빈 상태 | 본문 8-9 "양쪽에 맞게" — 실제 문구 ❓ |
+| 계정 필터 `1개 선택` 빈 상태 | `이 거래 계정에는 아직 캐시백 내역이 없어요.` / `No cashback activity for this account yet.` (G-180) |
 
 | 규칙 | 내용 |
 |---|---|
@@ -3164,7 +3165,7 @@ Per day  = 월 ÷ 30       Per year = 월 × 12      (월 전체 금액에서 �
 | 항목 | 세부 |
 |---|---|
 | 수령(보상) 계정 | **참가 계정과 동일**(G-187) — 별도 선택 화면 없음. DEX 지갑으로 참가하면 그 지갑으로 지급 |
-| 미연동 안내 | `{exchange} UID must be linked to participate` → DEX 리그용 지갑 문구 ❓ |
+| 미연동 안내 | `{exchange} UID must be linked to participate` → DEX 리그 `Link your {exchange} wallet to participate` (G-188) |
 | 갱신 표기 | `Next Update: 13:30 UTC` → 로컬 |
 | 점수 배치 | 매일 13:30 UTC(대시보드 15분). Lighter도 일 1회 원장이라 다른 DEX와 같음(G-428) |
 | 참가 계정 | P1~P3 **변경 불가, 예외 없음.** 소유권 이전 시에도 재지정 불가 — 이전 후에도 원래 계정으로 점수 누적(MAX-8 EC-02, Slack 확정) |
@@ -3215,8 +3216,9 @@ Per day  = 월 ÷ 30       Per year = 월 × 12      (월 전체 금액에서 �
 
 | 항목 | 세부 |
 |---|---|
+| 상세 URL | 웹 `/{lang}/benefits/{benefitId}`(MAX-466 #14) · 앱 `/benefit/:benefit_id`(기존 라우트). `benefitId` 값은 개발 구현을 따름 (사용자 2026-11-29) |
 | 완료 판정 | `MAX-466 OQ-2`(혜택별 완료 기준) — DEX분은 `LINK UID` CEX 조건(본문 8-13) |
-| P15 `Calculate estimated cashback`(2 USDT) | `/payback`에서 DEX를 골라 계산해도 완료로 인정하는지 ❓ |
+| P15 `Calculate estimated cashback`(2 USDT) | `/payback`에서 DEX를 골라 계산해도 완료로 인정 (G-194) |
 | 빈 상태 | 게스트 `Become a member to access completed rewards`(`Sign up`) · 회원 완료 0건 `No Completed Rewards Yet`(`Explore Ongoing Rewards`) |
 | 완료 카드 | 완료 당시 금액 표시 |
 | 받을 수 없는 회원의 상세 | 초대 코드로 가입한 회원의 WELCOME GIFT · 초대 코드 없이 가입한 회원의 INVITATION REWARD 상세는 기존 서비스 동작 그대로(개발 확인) (사용자 2026-11-29) |
@@ -3279,7 +3281,7 @@ Per day  = 월 ÷ 30       Per year = 월 × 12      (월 전체 금액에서 �
 | 비활성 계정 | **Deactivated 계정은 회색·선택 불가** |
 | 이슈 계정 | 목록에 표시조차 안 됨 |
 | 확인 중 지갑 | 목록에서 제외 (본문 P8 · 5-5, G-195) |
-| 중복 확정 | 확인을 두 번 눌러도 한 계정에 1회만 적용 (❓ 권고, EC-CPN-7) |
+| 중복 확정 | 확인을 두 번 눌러도 한 계정에 1회만 적용 (G-350, EC-CPN-7) |
 | 연동 계정 없음 | `Use`를 누르면 먼저 연동 안내 + `Link Account` → 연동 흐름 (❓ 권고) |
 
 ### B-12-3 적용 · 완료
@@ -3356,7 +3358,7 @@ Per day  = 월 ÷ 30       Per year = 월 × 12      (월 전체 금액에서 �
 - 배지 = `No. of Registered Accounts` 합(DEX 포함, 현재값 예 `18`). PRD 예시 `1 + 10 + 10 = 31`은 산술 오류(합 21, 4곳이면 `1+10+10+10`).
 - 친구는 있으나 아무도 연동 안 했으면 빈 상태 대신 **헤더만, 행 없음** (❓ 권고). DEX 거래 제외 캡션 없음.
 - DEX만 거래하는 피초대자도 표에 나타나고 리워드 발생.
-- "아직 0"과 "해당 없음"(`0 USDT` vs `-`) 구분 표기가 없음 — CEX 행도 `0 USDT` ❓.
+- "아직 0"과 "해당 없음"(`0 USDT` vs `-`) 구분 표기가 없음 → `0.00` = 대상이지만 아직 0 · `-` = 해당 없음·데이터 없음 (G-201).
 
 ### B-13-4 초대 리워드 출금 (`IF-6`)
 
@@ -3523,7 +3525,7 @@ Per day  = 월 ÷ 30       Per year = 월 × 12      (월 전체 금액에서 �
 | 이미 완료한 계정으로 로그인 | 중복 없이 기존 `Completed` (❓ 권고) |
 | 제출 실패 | 선택 유지 + 인라인 오류 + `Retry`, 부분 결과 없음 (❓ 권고) |
 | 정답·해설 로드 실패 | `We couldn't check your answers` + `Retry`, 정답 일부도 노출 안 함 (❓ 권고) |
-| 더블 제출 · 두 탭 | 채점·기록 1회 (❓ 권고) |
+| 더블 제출 · 두 탭 | 채점·기록 1회 (G-350) |
 | 중간 이탈 | 선택 보존 안 함, 기록 없음 (❓ 권고) |
 
 **화면 요소 동작**
@@ -3537,7 +3539,7 @@ Per day  = 월 ÷ 30       Per year = 월 × 12      (월 전체 금액에서 �
 
 | 규칙 | 값 |
 |---|---|
-| 보상 경로 | 정답 시 즉시 **퀴즈 쿠폰** 발급 → 쿠폰 **사용** 시 지정 거래소 계정에 이벤트 리워드 적립. 참여·쿠폰 수령은 연동 불필요("회원은 퀴즈 거래소 UID가 연동되지 않아도 퀴즈에 참여하고 쿠폰을 받을 수 있다"), **사용은 지정 거래소 계정 필수** → DEX 퀴즈에 쓰면 그 DEX 지갑 행에서 사용(❓) |
+| 보상 경로 | 정답 시 즉시 **퀴즈 쿠폰** 발급 → 쿠폰 **사용** 시 지정 거래소 계정에 이벤트 리워드 적립. 참여·쿠폰 수령은 연동 불필요("회원은 퀴즈 거래소 UID가 연동되지 않아도 퀴즈에 참여하고 쿠폰을 받을 수 있다"), **사용은 지정 거래소 계정 필수** → DEX 퀴즈에 쓰면 그 DEX 지갑 행에서 사용(현행 퀴즈 쿠폰 경로, G-206) |
 | 오답 재시도 | 기존 CEX 퀴즈는 TUID당 UTC일 10회. DEX 모듈 4·5는 최초 채점 완료 후 재응시할 수 없다(G-205·207) |
 | 쿠폰 유효기간 | 발급 후 30일, 23:59:59 UTC까지 (화면 표기는 로컬) |
 | 운영 | 한 번에 한 거래소만 |
@@ -3670,6 +3672,7 @@ Cashback Landing(허브) → **Centralised Exchanges**(= 기존 CEX 거래소 �
 | `Cashback` 동작 | **`Cashback`·`Rewards Hub`·`Discover` 클릭(라벨·chevron) = 이동 없이 패널 펼침, 펼친 채 유지 — 다시 클릭·바깥 클릭·Esc로 닫힘**(사용자 2026-11-27). `Cashback` 패널은 **2행 `Cashback Hub` · `Cashback Calculator`**(허브가 CEX·DEX·Brokers 포함, 단독 `Calculator` 메뉴 없음), 행 선택 시 닫힘 + 이동 |
 | 터치 | 탭 = 패널 열기(라벨 이동 없음) |
 | 접힘 | 데스크톱 브레이크포인트 아래에서 두 줄로 감싸지 않고 모바일 드로어로 접힘 |
+| 모바일 웹 상단 바 | 로고 · 알림 벨(회원, 안 읽음 빨간 점 → `/{lang}/alarm`) · 계정 · 메뉴(드로어) 순 — dev 모바일 웹 그대로(사용자 2026-11-29, 알림 N-3). 게스트는 벨 없음 |
 | 알림 피드·아바타 로드 실패 | 안 읽음 점 숨김, 벨은 사용 가능, 헤더 막지 않음 (❓ 권고) |
 | 모달 열린 채 테마·언어 변경 | 그 자리에서 교체, 모달 상태·입력값 유지 (❓ 권고) |
 
@@ -3744,7 +3747,7 @@ Cashback Landing(허브) → **Centralised Exchanges**(= 기존 CEX 거래소 �
 
 ### B-21-6 라우팅 · SEO
 
-허브·랜딩·venue 페이지에 실제 라우트 + 작성 메타데이터. venue 페이지 **FAQPage 구조화 데이터**(펼침 여부 무관, 게시 FAQ 전부), 허브 Organization 데이터. 슬러그는 키워드 기반·날짜 없음·첫 게시 후 제목과 분리, 변경 시 자동 리다이렉트(슬러그 고정 `MSG-9`와 어긋남 ❓). DEX 상세 페이지는 동적 sitemap 색인 대상. SEO 페이지 경로 템플릿은 Exchange Type에 따라 분기(DEX는 CEX `exchangeDetail`이 아니라 DEX 상세 경로).
+허브·랜딩·venue 페이지에 실제 라우트 + 작성 메타데이터. venue 페이지 **FAQPage 구조화 데이터**(펼침 여부 무관, 게시 FAQ 전부), 허브 Organization 데이터. 슬러그는 키워드 기반·날짜 없음·첫 게시 후 제목과 분리, 변경 시 자동 리다이렉트(페이지·브레드크럼 슬러그는 이름을 따라감(301), SEO 키워드 슬러그는 등록 때 고정 — G-361). DEX 상세 페이지는 동적 sitemap 색인 대상. SEO 페이지 경로 템플릿은 Exchange Type에 따라 분기(DEX는 CEX `exchangeDetail`이 아니라 DEX 상세 경로).
 
 **화면 요소 동작**
 
@@ -3762,9 +3765,9 @@ Cashback Landing(허브) → **Centralised Exchanges**(= 기존 CEX 거래소 �
 
 | 항목 | 규칙 |
 |---|---|
-| 하단 내비 | 5항목 `Home, Events, Benefits, Exchanges, Point`(08.txt는 `Exchanges` — 표기 통일 ❓). 활성 항목은 **라벨 굵기 + 색 둘 다** |
+| 하단 내비 | 5항목 `Home, Events, Benefits, Exchanges, Point`(라벨 `Exchanges` · `Point`, G-215). 활성 항목은 **라벨 굵기 + 색 둘 다** |
 | Cashback 진입 | **사용자 메뉴에서 진입**(앱의 모든 Cashback 제품 단일 진입점) → 앱에 Brokers·CEX 목록이 처음 노출됨 |
-| 모순 | 분석 `DX-AP-01 dexcashback_navi_app` = "Cashback is selected in the app bottom navigation" ↔ GN-6 사용자 메뉴. 또 GN-6이 단일 진입점이라면서 `Exchange` 탭 유지 — 앱에서 DEX로 가는 경로 미정의 ❓ |
+| 모순 | 분석 `DX-AP-01 dexcashback_navi_app` = "Cashback is selected in the app bottom navigation" ↔ GN-6 사용자 메뉴. 또 GN-6이 단일 진입점이라면서 `Exchange` 탭 유지 — 앱 Cashback 진입은 사용자 메뉴(GN-6, G-214 · REQ-469) |
 | 미지원 페이지 | 앱 빌드가 아직 지원하지 않는 Cashback 페이지는 인앱 브라우저로 웹 경로, 빈 화면 금지 |
 | 외부 링크 | 앱에서 DEX로 나가는 링크(`Join {DEX}` 등)는 외부 브라우저로 열리므로 앱 쪽 실패 다이얼로그가 없음(G-216). **출금은 절대 DEX를 열지 않음** |
 
@@ -3780,7 +3783,7 @@ Cashback Landing(허브) → **Centralised Exchanges**(= 기존 CEX 거래소 �
 | 화면 | 앱·모바일 웹 |
 |---|---|
 | 홈 `Linked Accounts` | 식별자 줄에 `Wallet` 라벨 없이 주소만 · 푸터 `Trading on multiple exchanges? Link more` |
-| 홈 S3 | 체크리스트 대신 카드 `Link once and cashbacks keep coming` + `Link Account` |
+| 홈 S3 | 체크리스트 대신 카드 `Link once and cashback keeps coming` + `Link Account` |
 | 쿠폰 | 계정 선택 제목 `Select an account to apply this coupon` · 수령은 전체 화면 `You've received {n} USDT as a reward!` |
 | `/payback` | 375폭 1열 (PB-9) |
 | Figma 공백 | 앱 홈 · 웹 빈 상태 · 모바일은 허브·개요·상세 3종뿐 |
@@ -3789,7 +3792,7 @@ Cashback Landing(허브) → **Centralised Exchanges**(= 기존 CEX 거래소 �
 
 | ID | 이름 | 유형 | 발화·파라미터 |
 |---|---|---|---|
-| DX-AP-01 | `dexcashback_navi_app` | navigation | 앱 Cashback 진입 (위치 ❓) |
+| DX-AP-01 | `dexcashback_navi_app` | navigation | 앱 Cashback 진입 (위치 = 사용자 메뉴 GN-6, G-214) |
 | DX-AP-02 | `dexlanding_view_app` | page | 앱 DEX 랜딩 조회 |
 | DX-AP-03 | `dexvenue_view_app` | page | 앱 상세 조회, venue |
 | DX-AP-04 | `dexvenue_getstarted_app` | outbound | venue · placement |
@@ -3815,7 +3818,7 @@ Cashback Landing(허브) → **Centralised Exchanges**(= 기존 CEX 거래소 �
 | dexw6 | `webhub_withdraw` | balance / `withdraw_click` | 잔액 패널 Withdraw, route(cex/dex)·활성 여부 |
 | dexw7 | `webhub_compare_join` | navigation / `compare_join_{partner}` | 비교표 Join, 활성 필터·행 위치 |
 | dexw8 | `webhub_route_row` | navigation / `route_row_{route}` | 라우트 행 선택 |
-| dexw10 | `webhub_partner_grid` | navigation / `route_mark_{partner}` | 마크 선택 — RT-6 "마크는 개별 링크 아님"과 충돌 ❓ |
+| dexw10 | `webhub_partner_grid` | navigation / `route_mark_{partner}` | 폐기 — RT-6 마크는 개별 링크 아님 (G-355) |
 | dexw11 | `webhub_reason_card` | navigation / `reason_{card}` | 이유 카드 링크 |
 | dexw12 | `webhub_scroll_depth` | engagement / `scroll_{section}` | 라우트 목록·비교표·이유 카드 진입 |
 | dexw13 | `webdex_view` | page / `dex_landing_view` | DEX 랜딩 조회, guest/로그인 |
@@ -3952,8 +3955,8 @@ Cashback Landing(허브) → **Centralised Exchanges**(= 기존 CEX 거래소 �
 |---|---|
 | `Cashback Products` (신규) | `Cashback` 다음, `Exchange` 앞. 하위 `Spending Estimate` → `DEX Landing Page` 순 (Brokers 없음, 본문 9-9) |
 | `Exchange` | 하위 8개 **이름·순서·개수 변경 없음**: `Exchange List` · `Exchange Referral Management` · `Exchange Event Management` · `TetherMax Event Management` · `Exchange Guide` · `Exchange Join Restriction Management` · `Exchange Campaign Personnel` · `Promotion Visibility` |
-| **`UID` → `Account`** (개명) | 최상위 `UID` → **`Account`**, 첫 하위 `UID 리스트` → **`Account List`** / 국문 `계정 리스트`. 이유: 목록이 CEX UID와 DEX 지갑 주소를 함께 담음. 하위 순서 `Account List` · `Linking Management` · `Manual Linking Application` · `Ownership Verification` · `Ownership Verification Restrictions` · `Boost` · `Bitget Boost` · `UID Exception`. **권한 불변.** 백오피스의 모든 라벨·브레드크럼·도움말이 **지원 언어 전부에서** `Account`/`Account List`로 바뀜. 최상위 국문 라벨 ❓ |
-| 기존 주소 | 기존 페이지 주소(예: `/en/UID/info`)는 **계속 유효** — 북마크가 `Account List`로 열림 ❓ 권고 유지 (P) |
+| **`UID` → `Account`** (개명) | 최상위 `UID` → **`Account`**, 첫 하위 `UID 리스트` → **`Account List`** / 국문 `계정 리스트`. 이유: 목록이 CEX UID와 DEX 지갑 주소를 함께 담음. 하위 순서 `Account List` · `Linking Management` · `Manual Linking Application` · `Ownership Verification` · `Ownership Verification Restrictions` · `Boost` · `Bitget Boost` · `UID Exception`. **권한 불변.** 백오피스의 모든 라벨·브레드크럼·도움말이 **지원 언어 전부에서** `Account`/`Account List`로 바뀜. 최상위 국문 라벨 `계정`(G-235) |
+| 기존 주소 | 기존 페이지 주소(예: `/en/UID/info`)는 **계속 유효** — 북마크가 `Account List`로 열림 (G-236) |
 | 전역 컨트롤 | 검색창 · KO 언어 토글 · Logout **변경 없음.** 신규 화면에서도 기존과 똑같이 동작 |
 | `Member Management` 개념 | 중립어 원칙(본문 3-1)에 따라 DEX를 담는 하위 화면 라벨은 `Account`/`거래 계정` |
 
@@ -3978,7 +3981,7 @@ Cashback Landing(허브) → **Centralised Exchanges**(= 기존 CEX 거래소 �
 |---|---|
 | 화면 안 버튼 | 본문 9-1 규칙(진입 허용 + 버튼 비활성 + 클릭 시 알럿, `/unauthorized` 리다이렉트 금지) |
 | **API 직접 호출** | **서버가 403으로 거부**(사유 포함). UI에서 막힌 행위는 API로도 우회 불가 |
-| URL 직접 접근 | `You don't have access to this page` ❓ 권고 (P) |
+| URL 직접 접근 | `You don't have access to this page` (G-226) |
 | 세션 중 권한 회수 | 다음 저장이 문구와 함께 거부, **폼 상태 유지** (P) |
 | 긴 편집 중 세션 만료 | **폼 상태 유지**, 재인증 후 재제출. 조용히 버리지 않음 (P) |
 
@@ -3992,7 +3995,7 @@ Cashback Landing(허브) → **Centralised Exchanges**(= 기존 CEX 거래소 �
 | Cashback operations lead | Lighter 같은 주 파일 교체 |
 | Marketing operator | 수동 푸시 · 이벤트 안내 이메일 |
 
-`Cashback Products`·`Edit Display Priority` 권한은 모듈별 **View / Edit** + **언어 삭제 권한** + **미디어 업로드 권한** 별도 ❓ 권고 (P). 지갑·회원 식별자가 들어간 내보내기는 **`Exports` 권한**(C-1-5).
+`Cashback Products`·`Edit Display Priority` 권한은 기존 어드민 권한 체계 그대로 — 계정 등급(`OPERATOR` · `CS` 등) 단위, 모듈별 View/Edit · 언어 삭제 · 미디어 업로드 권한을 따로 나누지 않음 (G-225). 지갑·회원 식별자가 들어간 내보내기는 **`Exports` 권한**(C-1-5).
 
 근거: 기준선 68-79·563(A11), 02.txt 129-146, 05.txt ROL-2~5(ROL-4·5 Proposed)·INV-8, 03.txt BEC-G7·BEC-PER-1~5, 판정 H-15
 
@@ -4039,8 +4042,8 @@ Cashback Landing(허브) → **Centralised Exchanges**(= 기존 CEX 거래소 �
 | 범위 | **현재 필터를 적용한 그대로**(조회된 컬럼과 행 그대로 — 별도 설계 없음). 새 컬럼(Exchange Type·지갑·DEX Account ID·통합 신청 ID)도 그대로 따라 나감 |
 | 금액 | 회원에게 보이는 금액·거래소 합계 = **USDT 한 숫자.** 파트너 원장 행은 **정산 통화와 원금액 병기.** |
 | 권한·감사 | 지갑 주소·회원 식별자가 들어간 내보내기는 **`Exports` 권한** 필요, 권한 없으면 **버튼 비활성 + 클릭 시 권한 알럿**(C-1-2), API 직접 호출은 403. 내보낸 행위 자체를 **필터 조건과 함께 감사 로그**에 기록 |
-| 대량 | 10,000행까지 즉시, 초과분은 백그라운드 작업 + 알림 + **7일 후 만료되는 다운로드 링크** ❓ 권고 (P) |
-| 수식 주입 | 셀이 `=` `+` `-` `@`로 시작하면 이스케이프 ❓ 권고 (P) |
+| 대량 | 10,000행까지 즉시, 초과분은 백그라운드 작업 + 알림 + **7일 후 만료되는 다운로드 링크** (G-232) |
+| 수식 주입 | 셀이 `=` `+` `-` `@`로 시작하면 이스케이프 (G-232) |
 | 통화 | 엑셀 다운로드는 **USDT**, 원통화 미노출(감사용 보조 컬럼 제외) |
 
 근거: 05.txt RPT-1, 03.txt BEC-EXP-3~5, 채팅 10-21(A1+ "조회된 컬럼이랑 로우 그대로"), 08_어드민 83-85
@@ -4065,7 +4068,7 @@ Cashback Landing(허브) → **Centralised Exchanges**(= 기존 CEX 거래소 �
 | 불변 | 감사 기록은 **수정·삭제 불가**(API도 거부). 관련 캐시백 레코드가 남아 있는 동안 보관 |
 | 파트너 키 | 키 교체는 **"누가 언제"만** 기록, **키의 어떤 부분도 남기지 않음** |
 | 업로드 | 파일 자체가 아니라 **파일 ID · 이름 · 크기 · 해시** 기록 (P) |
-| History 패널 | 엔티티마다 History 패널(필터·내보내기) ❓ 권고 (P). 거래소 래퍼럴 관리의 `최종 수정자` 컬럼 패턴을 DEX 요율·설정 변경에도 적용 권고 |
+| History 패널 | 엔티티마다 History 패널(필터·내보내기) (G-233). 거래소 래퍼럴 관리의 `최종 수정자` 컬럼 패턴을 DEX 요율·설정 변경에도 적용 권고 |
 | 보존 기간 | 정의 대상: 가져온 파일·거절 리포트 · 웹훅 로그 · Lighter 추정 이력 · 백그라운드 내보내기 · 해제된 미디어. **기간 값 ⏳ 법무 · 개발 확인(G-234).** 삭제 작업 자체도 감사 |
 | 회원 삭제 요청 | 감사 로그 안의 식별자는 **가명 처리**, 항목은 유지 (P) |
 
@@ -4111,7 +4114,7 @@ Cashback Landing(허브) → **Centralised Exchanges**(= 기존 CEX 거래소 �
 
 | 필드 | 타입 · 필수 | 규칙 |
 |---|---|---|
-| **`Exchange Type`** | 단일 선택 · **필수** | 새 레코드 기본값 **`None`**, `None`이면 저장 불가. 값 `CEX` / `DEX`만. **신규 등록 시 이 필드만 먼저 보이고** 고르기 전엔 나머지 필드 숨김(다른 필드를 채우기 전 미선택으로 되돌리면 다시 숨김). 다른 필드를 채운 뒤 유형을 바꾸면 "유형별 필드가 지워진다" 확인 (P). **저장 후 `None` 불가**(컨트롤에 `None` 미제공, API로 써도 거부·기존값 유지). **저장 후 CEX↔DEX 변경 = 기본 잠금**(최초 저장 후 읽기 전용, 바꾸려면 새 레코드) — 허용 여부 ❓, 허용하면 상위 권한만 + 이전 값 감사 |
+| **`Exchange Type`** | 단일 선택 · **필수** | 새 레코드 기본값 **`None`**, `None`이면 저장 불가. 값 `CEX` / `DEX`만. **신규 등록 시 이 필드만 먼저 보이고** 고르기 전엔 나머지 필드 숨김(다른 필드를 채우기 전 미선택으로 되돌리면 다시 숨김). 다른 필드를 채운 뒤 유형을 바꾸면 "유형별 필드가 지워진다" 확인 (P). **저장 후 `None` 불가**(컨트롤에 `None` 미제공, API로 써도 거부·기존값 유지). **저장 후 CEX↔DEX 변경 = 기본 잠금**(최초 저장 후 읽기 전용, 바꾸려면 새 레코드) (G-244) |
 | `캐시백율(%)` | 숫자 | **유저가 낸 수수료 중 유저가 돌려받는 비율. 100이면 수수료 전액 반환.** 마진율은 이 폼이 아니라 래퍼럴 관리(C-2-6). 소수 자릿수 = 구현 확인 ❓ (Lighter 요율·`0.0005` 입력 가능해야 함) |
 | 할인율·지정가/시장가 | 숫자 | 입력: `할인율(%) - 메이커/테이커` · `지정가/시장가 - 거래소(%)`. 자동 계산 4칸: `테더맥스 적용(%)` · `토탈 세이빙(%)` ×4. 메이커·테이커 수수료·마진은 **거래소 레코드에만** — Cashback Products 어디서도 재입력 안 함, `Add DEX` 시 이미 채워짐, 레코드 값이 바뀌면 모든 화면이 따라감 |
 | **정산 통화** | 단일 선택 · **DEX 필수** | 값 `USDT` / `USDC` + 플래그 **`Fee asset paid, recorded as USDT equivalent`**. 현재값 Lighter `USDC` · ApeX `USDT` · EdgeX `USDC` · Aster `USDT`+플래그. 비우면 저장 차단. **변경은 새 레코드에만 적용**(기존 레코드는 기록 당시 통화 유지) + 이전/새 값 감사. 수집·검증·대사·내보내기 모듈은 하드코딩하지 않고 이 값을 읽음. 화면 표시는 전부 USDT라 영향 없음. 거래일 기준으로 그 시점에 유효한 통화로 금액 검증 (P) |
@@ -4128,7 +4131,7 @@ Cashback Landing(허브) → **Centralised Exchanges**(= 기존 CEX 거래소 �
 | 오프보딩 확인 창 | 모달 | **연동 지갑 수 · 확인 중 연동 수 · 미연동 지갑 적립분 레코드 수 · Pending 레코드 수** 표시 (P) |
 | 비활성 후 처리 | — | 수집·대기 연동은 **설정 가능한 종료일(sunset date)**까지 계속, 연동 상태 `Inactive`, 운영 알림에 `Inactive` 태그 · Spending Estimate 제공 중단(설정 보존) · 그 DEX를 노린 예약 푸시는 표시(flag) · **리뷰는 읽기 전용** · 업로드는 경고와 함께 허용 · 재활성 시 DEX Landing Page에 **자동 재등재 안 함**(운영자가 `Add DEX`) — 전부 (P) |
 | 정산 통화·지갑 형식 변경 (연동이 있는 상태) | — | 새 레코드에만 적용 + 감사 + **영향 목록 확인 창** + 해당 DEX 파일 가져오기가 `Preview` 상태면 **변경 차단** |
-| 생성 폼 `Wallet address`(DEX 필수)·`Account ID`(선택) | — | 지갑은 회원 연동의 속성이라 레코드에 둘 이유가 없음 — 삭제 또는 용도 정의 ❓ |
+| 생성 폼 `Wallet address`(DEX 필수)·`Account ID`(선택) | — | 지갑은 회원 연동의 속성이라 레코드에 둘 이유가 없음 — 삭제 (G-247) |
 
 근거: 04.txt EXT-1~16·LST-3, 03.txt BEC-EXT-1~16·BEC-EXT-25·BEC-DEA-1~5·BEC-SPE-8·BEC-PRI-10·BEC-URL-5·Points #6·#9, 06.txt DX-3, 05.txt CSB-15·CSB-24, 확정 E-1·R-25, 채팅 10-20(ApeX 텔레그램 10-19)
 
@@ -4183,8 +4186,8 @@ Cashback Landing(허브) → **Centralised Exchanges**(= 기존 CEX 거래소 �
 | **`Test accounts`** | 목록. 여기 든 지갑은 **수집은 하되 회원 화면·합계·리포트에서 제외**(메인넷 테스트 계정으로 시험하기 때문) |
 | 웹훅 수신 URL · **ApeX IP 화이트리스트** | + `Configured with`(ApeX 담당자명) · `Configured on` · `Where configured`(티켓/채널) — **뒤 두 개가 없으면 저장 차단** |
 | 원장 폴링 | 기본 60분, 15~240 |
-| `Data delayed threshold` | ❓ 권고 **2시간** (P) |
-| `Account key mode` | `Wallet + AccountID` / `Wallet only`(ApeX가 account_id를 주지 않는 동안 — ApeX는 10-07 페이로드에 `account_id` 포함 동의 "Yes. We can do.", 반영 시점 ⏳) — AID를 식별 키에 넣을지 ❓ (본문 1장: 지갑이 유일 식별자) |
+| `Data delayed threshold` | **2시간** (G-348) |
+| `Account key mode` | `Wallet + AccountID` / `Wallet only`(ApeX가 account_id를 주지 않는 동안 — ApeX는 10-07 페이로드에 `account_id` 포함 동의 "Yes. We can do.", 반영 시점 ⏳) — AID는 선택 표시 필드만(식별 키 아님, G-075 — 본문 1장: 지갑이 유일 식별자) |
 | 정산 통화 `USDT` · 형식 `EVM` | 읽기 전용 |
 
 **EdgeX — `EdgeX Partner API` (EXT-20)**
@@ -4193,9 +4196,9 @@ Cashback Landing(허브) → **Centralised Exchanges**(= 기존 CEX 거래소 �
 |---|---|
 | `X-edgeX-Api-Key` + passphrase | write-only · 마스킹 · 교체 · `Test connection`. 테더맥스 팀 계정만 읽음 |
 | 코드별 `registrationRate` | 읽기 전용(등급 없음). `partnerRate`·회원 요율·`registrationRate`는 **EdgeX 콘솔에서만 변경**, 백오피스는 읽기 전용(`user.rate_changed` 수신, 중복 수신은 이력 1행) |
-| **헤드라인 요율 검사** | `Edit Landing Content`/`Edit Detailed Content`에서 EdgeX 헤드라인 오퍼가 **활성 코드의 최고 `registrationRate`를 넘으면 저장 차단 + 최고값 표시** (헤드라인이 자유 텍스트라 비교 방법 ❓) |
+| **헤드라인 요율 검사** | `Edit Landing Content`/`Edit Detailed Content`에서 EdgeX 헤드라인 오퍼가 **활성 코드의 최고 `registrationRate`를 넘으면 저장 차단 + 최고값 표시** (헤드라인 숫자 필드를 분리해 레코드 최고값과 비교, G-165) |
 | 레코드 폴링 | **일 1회 01:00 UTC** 읽기(회원당 하루 1레코드, 부록 E-7-6 · 판정 H-7). PRD `EXT-20`의 매시 재확인을 둘지·실패 시 재시도 간격 ❓ |
-| 데이터 지연 규칙 | 전일 레코드 01:00 UTC 도착 예정 · 알림 시각 ❓ 권고 **03:00 UTC** · 읽기 실패 창 ❓ 권고 **2시간** (P) |
+| 데이터 지연 규칙 | 전일 레코드 01:00 UTC 도착 예정 · 알림 시각 **03:00 UTC** · 읽기 실패 창 **2시간** (G-348) |
 | `TetherMax EdgeX account` | accountId(일 커미션 수신 계정). Wallet A와의 관계 ❓ |
 
 **Aster** — PRD에 전용 섹션 없음. 둘지 ❓. 두면 후보 필드: 레퍼럴 코드·링크(생성 조건 **Aster 계정 잔액 > 0**) · 웹훅 엔드포인트·서명 키(웹훅 연결 자체는 보류, 본문 10-5) · **USDT 가격 출처(mark/index/spot)** ⏳ · Builder 또는 에이전트 키(write-only) · **월 지급 상한 `20,000` USDT**(C-5-12) · `usdtValue` 사용 표시.
@@ -4238,7 +4241,7 @@ Cashback Landing(허브) → **Centralised Exchanges**(= 기존 CEX 거래소 �
 - **마진율 0이면 사용자·파트너 모두 초대 리워드가 생성되지 않음**(CS 규칙). 미설정 = 0(본문 4-3).
 - 초대 리워드 계산에는 **하위 계정의 캐시백(커미션) 출금분만** 쓰고, **이벤트 리워드 출금분은 상위 초대 리워드를 만들지 않음.**
 - 일반 회원 리워드 비율은 계산 컨텍스트에서 10%, 파트너 허브 표시는 `0%`로 정규화(예: 하부 내역 `U 9900734736(0%)`) — **표시값으로 지급 공식을 추론하지 않음.**
-- DEX 캐시백 금액 산정식(커미션 × (1 − 마진율)인지, 수수료 × 캐시백율인지)과 마진율을 어느 경로에 쓰는지 ❓ — C-5 앞머리 참조.
+- DEX 캐시백 금액 산정식(커미션 × (1 − 마진율)인지, 수수료 × 캐시백율인지)과 → 기존 CEX와 같은 `총 커미션 × (1 − 마진율)`, 테더맥스가 원장의 커미션으로 계산 (G-046, C-5 앞머리).
 
 **`Edit Referral Account Margin` 모달**: **읽기 전용 `Account Number` + 필수 `Margin Rate`**, `Edit` / `Cancel`. DEX도 CEX와 같은 동작. 이 마진율은 파트너 커미션 계약값으로 **Spending Estimate 값·메이커/테이커 요율과 별개** — 마진 저장이 계산기 값을 바꾸지 않음.
 
@@ -4269,7 +4272,7 @@ Cashback Landing(허브) → **Centralised Exchanges**(= 기존 CEX 거래소 �
 | 가이드 원본 위치 | 거래소 가이드 메뉴(G-443). 레코드 `가입 가이드(한/영)`는 하이퍼링크(URL) 필드라 가이드 원본이 될 수 없다 — DEX 공식 가입 안내 링크를 넣는다 |
 | 가이드 완성도 표시 | 지갑 주소 찾기 미작성 시 게시가 막히므로 목록에서 **미완성 상태**가 보여야 함 |
 | `UID Ownership Verification` 섹션 | **기존 기능**(실물 거래소 생성 폼의 `UID 소유 확인 유튜브(한글)` 필드가 이 탭을 채움). **DEX에서도 활성** — 기존 `소유 확인 가이드` 단계 편집기(단계마다 모바일·PC 이미지 + 제목·설명·부가 한/영)로 DEX별 3단계 세트 제작, 단계 제목·본문은 운영자 입력(REQ-725 문구가 기본값, G-443). 레코드의 `UID 소유 확인 유튜브(한글)`는 선택. 형식 G-432 확정: 원본 DEX PRD의 DEX별 3단계 이미지 |
-| `DEX 계정 생성 가이드` 섹션 | KYC 섹션 대신 신설(지갑 설치 → 레퍼럴 링크 접속 → 지갑 연결 또는 이메일 가입) ❓ |
+| `DEX 계정 생성 가이드` 섹션 | 신설 안 함 — 지갑 주소 찾기 가이드 + 상세 단계 가이드로 충분 (G-256) |
 | 편집기 언어 | 한/영 2개(영역별 언어 세트, C-9-1) |
 
 근거: 08_어드민 607·623-657·687, 06.txt EDC-25, 03.txt BEC-LNG-24, BO vs HC 7-1·610-651, 확정 R-23 ③(10-22), 판정 H-17
@@ -4282,7 +4285,7 @@ Cashback Landing(허브) → **Centralised Exchanges**(= 기존 CEX 거래소 �
 | `Exchange Join Restriction Management` | Exchange 컬럼에 활성 DEX, DEX `Move` 시 제한 관리 |
 | `Exchange Campaign Personnel` | Exchange 컬럼에 활성 DEX |
 | `Exchange Reviews > Review Moderation` | Exchange 컬럼·`Exchange (All)` 필터에 활성 DEX. DEX 리뷰는 CEX와 같은 방식으로 저장·관리. `Review Tag Pool` · `AI Review Summary`도 DEX 선택 가능 |
-| `Promotion Visibility` · 아웃링크 모달 관리 | DEX 판정 ❓ (화면 미확인). 아웃링크 모달 안내 문구는 제작 대상 콘텐츠 |
+| `Promotion Visibility` · 아웃링크 모달 관리 | 기존 방식 그대로 DEX 포함(화면 미확인 — 개발 확인, G-258). 아웃링크 모달 안내 문구는 제작 대상 콘텐츠 |
 
 근거: 04.txt LST-13a·LST-14·LST-15·LST-18~20, 확정 L-1
 
@@ -4298,8 +4301,8 @@ Cashback Landing(허브) → **Centralised Exchanges**(= 기존 CEX 거래소 �
 | 필터 | 구분 · 국가 코드 · 항목 필터 · 기간 정렬 · **연동계정 Y·N** · 내용 검색 · 기간(캐시백 기간·회원 가입일) |
 | 액션 | 초기화 · 검색 · 엑셀 다운로드 · 캐시백 엑셀 업로드 |
 | **CEX·DEX 합산 컬럼** | `현재 캐시백 잔여액` · `누적 캐시백 잔여액` · `남은 캐시백(기간 적용)` · `누적 캐시백(기간 적용)` (본문 9-3 동일 정의 합산) |
-| `연동계정수` | UID·지갑 분리 표기(`3 / 2` 또는 2컬럼) ❓ — CS가 통합 한도 사용량을 보는 자리 |
-| 연동계정 필터 확장 | `UID만 / 지갑만 / 둘 다` ❓ (DEX만 쓰는 회원 찾기) |
+| `연동계정수` | 분리 표기 `UID {n} · 지갑 {n}` + 필터 `UID만 / 지갑만 / 둘 다` (G-237) — CS가 통합 한도 사용량을 보는 자리 |
+| 연동계정 필터 확장 | `UID만 / 지갑만 / 둘 다` (G-237, DEX만 쓰는 회원 찾기) |
 | 엑셀 다운로드 | 컬럼 변경 반영, USDT |
 | 회원 등급 | **`U` = User(일반 회원)** · **`A` = Affiliate(제휴사 = 파트너)** |
 
@@ -4331,9 +4334,9 @@ Cashback Landing(허브) → **Centralised Exchanges**(= 기존 CEX 거래소 �
 | 제휴사 목록 컬럼 | 리워드 출금 거래소 · 리워드 출금 UID · 초대 코드 · 누적 초대 리워드 · 리워드 비율 · 하부 내역 등. 필터 등록일 · 검색 구분 · 거래소(UID 검색) · 내용 검색 |
 | 제휴사 등록 모달 필드 | 회원번호 · 상위 파트너 타입/이메일(`Affiliate (A)`) · `commissionRate` **필수** · `referralCode` **필수** · 거래소명 드롭다운 · 거래소 UID · 제휴사 별명 · 비고. 드롭다운 = **`Exchange Type = CEX`인 활성 거래소만.** `거래소 UID` 라벨 유지(지갑 분기 없음). 우회 입력 서버 거부 문구 **`Destination must be a linked centralised exchange UID`** 계열 |
 | 하부 내역 DEX 마진 근거 | Lighter는 테더맥스 몫이 메인 계정으로, EdgeX는 `partnerRate` 차액, Aster·ApeX도 각각 커미션 구조 |
-| 마진 미설정으로 0이 보일 때 | 하부 내역 · 출금 트리(C-5-10) · 파트너 허브 하위 계정 모달 세 곳. 0일 때 설명 문구를 둘지 ❓ |
+| 마진 미설정으로 0이 보일 때 | 하부 내역 · 출금 트리(C-5-10) · 파트너 허브 하위 계정 모달 세 곳. 설명 문구 없이 0을 그대로 표시 (G-057) |
 | DEX만 연동한 제휴사 초대자 | DEX 지갑을 고정 지급 계정으로 지정해 지급(G-056 확정: 제휴사(A)도 DEX 지갑을 고정 지급 계정으로 지정할 수 있다 — V2는 테더맥스가 Wallet B로 DEX 지갑에 지급하므로 CEX 전용 제한을 없앤다) |
-| `Affiliate Performance Management` | 컬럼 `TUID · Parent Account · Partner Nickname · Account Type · Invite Code · Reward Rate · Direct Subordinate Count · Actual Received Amount · Potential Received Amount · Received Efficiency(실수령 ÷ 잠재 수령 × 100%)`. DEX 하위 출금이 실적이 되므로 DEX 포함 여부와 "잠재 수령액"의 DEX 정의 ❓ |
+| `Affiliate Performance Management` | 컬럼 `TUID · Parent Account · Partner Nickname · Account Type · Invite Code · Reward Rate · Direct Subordinate Count · Actual Received Amount · Potential Received Amount · Received Efficiency(실수령 ÷ 잠재 수령 × 100%)`. DEX 하위 출금이 실적이 되므로 DEX 포함 — 잠재 수령액은 CEX와 같은 산식에 DEX 커미션 적용 (G-239) |
 
 근거: 08_어드민 93-167, 05.txt MSG-10, 확정 B-2-9·R-21
 
@@ -4367,7 +4370,7 @@ Cashback Landing(허브) → **Centralised Exchanges**(= 기존 CEX 거래소 �
 |---|---|
 | 필터 | `Category` · `Exchange` · `Exchange Type`(`전체 / CEX / DEX`) · `Integration Status Y/N` · `Ownership Y/N`(CEX·DEX 같은 규칙) · `Issue` · `Cashback Period` · `Created Date` · `Sort` |
 | `Category`(구분) | 기존 `TUID / 이메일 / UID` + **`Wallet Address`(지갑 주소) · `Account ID`(DEX 계정 ID).** 둘 중 하나를 고르면 `Exchange (UID Search)` 보조 드롭다운이 **활성 DEX 목록**으로 바뀌고 검색어 칸이 지갑 주소/Account ID를 받음. **카테고리를 바꾸면 검색어 초기화** |
-| 지갑 검색 | **전체 값만**(축약값·부분 검색 불가) · 앞뒤 공백 제거 · C-2-3 형식 검증 · 빈 값/공백만이면 **검색을 돌리지 않고 빈 값 안내, 서버도 거부**(전체 결과 반환 금지) · 형식 오류는 "결과 없음"이 아니라 **검증 오류** · 대소문자 처리 ❓ 권고 무시 |
+| 지갑 검색 | **전체 값만**(축약값·부분 검색 불가) · 앞뒤 공백 제거 · C-2-3 형식 검증 · 빈 값/공백만이면 **검색을 돌리지 않고 빈 값 안내, 서버도 거부**(전체 결과 반환 금지) · 형식 오류는 "결과 없음"이 아니라 **검증 오류** · 대소문자 = EVM으로 확인된 주소는 무시, 대소문자 구분 형식은 원문 비교 (G-062) |
 | Account ID 검색 | 트림 후 **정확 일치.** EdgeX는 `userId`·`accountId` 둘 다 검색 |
 | 결과 헤더 | 검색 결과 건수 + `Accumulated Cashback (Period Applied)` 합계(USDT). 유형 필터를 걸면 그 유형 합계만. 현재 예: `검색 결과: 85087` · `누적 캐시백(기간적용): 55943956.07` |
 | 엑셀 다운로드 | 필터된 행, 금액 USDT, `Exports` 권한 + 감사 |
@@ -4390,7 +4393,7 @@ DEX 수동 연동(본문 9-4)은 **새 메뉴가 아니라 이 기존 화면들�
 | 거절 사유 | **회원에게 보임**(연동 실패 알림에 운영자가 고른 사유, 부록 D) |
 | 자동 재시도 | 파트너 조회 API가 없거나 실패하면 확인 중 + 회원은 `Processing Your Account`. 귀속 확인 대기 연동은 **15분마다 자동 재확인, 최대 4회(1시간). 4회 뒤에도 미확정이면 기존 운영 Slack 채널로 알림 → 운영자가 승인·거절(자동 만료·회원 알림 없음)** (G-068) |
 | 동시 처리 | 같은 대기 건에 두 운영자 → **먼저 한 처리가 이김**, 두 번째는 `Already actioned by {admin}` (P) |
-| 접수 알림 | DEX 수동 연동 접수 시 Slack 알림(CEX와 같은 채널, 분기 없음) 적용 여부 ❓ |
+| 접수 알림 | DEX 수동 연동 접수 시 Slack 알림(CEX와 같은 채널, 분기 없음) 적용 (G-308) |
 | ApeX | `is_partner_referral false` → 연동하지 않음(PRD `LNK-24`). 현재 ApeX 귀속 확인 방법은 `api/clients` 지갑 조회(Doris 09-22) — `POST /v2/api/subs/client/check`는 하위 제휴사 직속 고객만 확인(`is_sub_affiliate_client`·`sub_affiliate_id`)하므로 테더맥스 직속 귀속 확인에 쓸 수 없음 |
 | 권한 | 수동 연동 승인·거절은 `Master`·`Operator`만 실행한다. `PM`·`CS`는 조회만 가능하다(G-223 · G-224) |
 
@@ -4446,7 +4449,7 @@ DEX 수동 연동(본문 9-4)은 **새 메뉴가 아니라 이 기존 화면들�
 | 판정 키 | **지갑 주소 + DEX.** 같은 DEX에서 같은 지갑을 둘 이상의 회원이 보유·신청한 경우만 중복. **같은 지갑을 다른 DEX에 연동하는 것은 중복 아님**(예: ApeX에 A가 연동한 지갑을 B가 Lighter에 붙이면 Lighter 신규 지갑으로 처리) |
 | 같은 회원 · 같은 지갑 · 다른 DEX | 허용, DEX별 행 1개, 한도는 **각각 1칸** |
 | 중복 신청 | 두 번째 회원은 연동 안 됨(`Account Already in Use`, 본문 5-2) + **운영자에게 알림**(조용히 받거나 거부하지 않음) |
-| CS 처리 | 남의 지갑 · 중복 DEX 지갑을 CS가 해제할 때 "요청만으로 해제" vs "증빙 요구" ❓ |
+| CS 처리 | 남의 지갑 · 중복 DEX 지갑을 CS가 해제할 때 본인 해제 요청은 요청만으로, 남의 지갑 주장은 소유권 인증(5-10)으로 (G-082) |
 | 대소문자 | 전체 주소와 DEX로 판정한다. EVM으로 확인된 주소는 비교 시 대소문자를 무시하고, 대소문자 구분 형식은 원문으로 비교한다. 형식이 불명확하면 임의 소문자화하지 않는다. |
 
 근거: 05.txt LNK-6·LNK-17, 03.txt BEC-LNK-5, 화면_수정_필요_목록 682-686, 확정 EC-LNK-26·P-1
@@ -4475,7 +4478,7 @@ DEX 수동 연동(본문 9-4)은 **새 메뉴가 아니라 이 기존 화면들�
 | 등록 규칙 | 등록 후 note만 수정 · 거래소별 unique 1건 · 메모 최대 500자 |
 | 이슈 UID 효과 | 내역 · 랭킹 · 쿠폰 선택 · 초대 출금에서 전부 제외 |
 | DEX 확장 | `Exchange List` 드롭다운에 활성 DEX + DEX 선택 시 **UID 대신 지갑 주소 입력**(PRD). 지갑 단위 수동 등록인지, EdgeX처럼 팀 전체를 `level`과 함께 돌려주는 원장에서 자동 제외인지 ❓ |
-| 이슈 지갑 후보 | ApeX 계정 ID 미반환 · 제한 IP 거래(커미션 0) — `이슈`로 묶으면 랭킹·내역에서 전면 제외되므로 **별도 상태값 분리** 권고 ❓ |
+| 이슈 지갑 후보 | ApeX 계정 ID 미반환 · 제한 IP 거래(커미션 0) — `이슈`로 묶으면 랭킹·내역에서 전면 제외되므로 **별도 상태값 분리** (G-078) |
 
 근거: 채팅 10-21(#58·#77), 기준선 60·129·440-450(A11), 04.txt LST-40a, 08_어드민 260-269
 
@@ -4484,7 +4487,7 @@ DEX 수동 연동(본문 9-4)은 **새 메뉴가 아니라 이 기존 화면들�
 | 화면 | 처리 |
 |---|---|
 | `Ownership Verification` · `Ownership Verification Restrictions` | **CEX · DEX 모두**(본문 9-4 · 5-10). 큐에 `Exchange Type` 필터(`전체 / CEX / DEX`)와 DEX 행(지갑 전체 주소 · DEX), 영상 플레이어 DEX도. 거절 사유 표준값(본문 5-10) |
-| 제한 내역 타입 확장 | 지갑 연동 시도 횟수 초과(회원 계정 기준)를 제한 타입으로 넣을지 ❓ (A-13 시도 한도와 연결) |
+| 제한 내역 타입 확장 | 지갑 연동 시도 횟수 초과(회원 계정 기준)를 제한 타입으로 넣지 않음 — 연동 시도 한도 미도입(G-063, A-13) |
 | `Account > Boost` · `Bitget Boost` | `Account > Boost`에 DEX 행·선택지 추가(본문 8-18). `Bitget Boost`는 Bitget 전용 그대로 |
 
 근거: BO vs HC 1010, 08_어드민 363-366, 04.txt LST-38~40
@@ -4525,9 +4528,9 @@ DEX 수동 연동(본문 9-4)은 **새 메뉴가 아니라 이 기존 화면들�
 | 현재 컬럼 | 테더맥스 UID · 상태(`실패`/`성공`) · 처리 여부(`완료`) · 거래소 목록 · 거래소 UID · 신청 캐시백 금액 · 신청 이벤트 리워드 금액 · 합산 신청 금액 · 신청 시각·출금 시각(`(KST)` 표기 컬럼과 무표기 컬럼 2벌) |
 | 현재 필터 | 내용 검색 · 기간 정렬 · 구분 · 거래소(UID 검색) · 캐시백 금액순 · 방식 구분 · 회원 구분 · 기간 |
 | DEX 행 | `거래소 UID` 컬럼에 지갑 주소, 검색 구분에 지갑 주소·DEX 계정 ID |
-| 추가 컬럼 | **통합 신청 ID**(본문 9-5) · **계정별 결과 상태** · 온체인 증빙(**tx hash**) ❓ |
+| 추가 컬럼 | **통합 신청 ID**(본문 9-5) · **계정별 결과 상태** · 온체인 증빙(**tx hash**) 컬럼 추가 (G-242) |
 | 엑셀 다운로드 | 조회 컬럼·행 그대로(통합 신청 ID 포함) |
-| 어드민 시각 | UTC 주 표기 + 기존에 KST를 보이던 모듈은 KST 보조 유지 ❓ 권고 (P) |
+| 어드민 시각 | UTC 주 표기 + 기존에 KST를 보이던 모듈은 KST 보조 유지 (G-227) |
 
 근거: 08_어드민 375-376, `_프로토타입_검토/검토결과_20261023.md`:189, 03.txt BEC-G10, 채팅 10-21
 
@@ -4545,7 +4548,7 @@ DEX 수동 연동(본문 9-4)은 **새 메뉴가 아니라 이 기존 화면들�
 | `Degraded` | 거래소별 기준 초과(아래) | 운영 알림(부록 D). 회원 화면에는 지연 표시를 두지 않음 — 거래소 API 응답을 바로 받음(사용자 2026-11-27) |
 | `Not integrated` | 파트너 연동 전 | 오류 아님 |
 
-**`Degraded` 기준** — 전부 ❓ 권고 (P)
+**`Degraded` 기준** — 예상 도착 + 2시간 · 공통 24시간 (G-348)
 
 | DEX | 기준 |
 |---|---|
@@ -4664,7 +4667,7 @@ DEX Account ID · `Rebate Coin` 컬럼 없음(항상 USDC). 업로드 값은 **�
 
 확정 효과: 그 주 `Accruing` 추정치는 대체되어 안 보임 · 확인 중 연동 중 CSV에 나온 지갑은 확정 · 내역 현황에 `CSV received`. **한 번 들어간 Paid 줄은 주 교체 외에는 바꿀 수 없음.** 권한 없으면 템플릿 선택지 비활성 + 클릭 시 권한 알럿(C-1-2), API 직접 호출은 403. 공유 폴더에서 자동으로 들어와도 Preview에서 멈추고 운영자 확인을 기다림 (P). 마감 ❓ 권고 월요일 23:59 UTC. 마감 초과 → `Late` + `Degraded`.
 
-**파일 규격** ❓ 권고 (P): UTF-8(BOM 무관) · 쉼표 구분 · 최대 50,000행 · 20 MB · 날짜 ISO 8601 UTC · 금액은 천 단위 구분자 없는 소수 문자열, 소수 최대 6자리. 같은 DEX·기간 동시 가져오기는 잠금 — 두 번째는 `Import in progress by {admin}` (P).
+**파일 규격** (G-338): UTF-8(BOM 무관) · 쉼표 구분 · 최대 50,000행 · 20 MB · 날짜 ISO 8601 UTC · 금액은 천 단위 구분자 없는 소수 문자열, 소수 최대 6자리. 같은 DEX·기간 동시 가져오기는 잠금 — 두 번째는 `Import in progress by {admin}` (P).
 
 근거: 05.txt CSB-19·3499-3728, 03.txt BEC-CSV-1~12·BEC-CSV-24, 04.txt LST-26·LST-27, 판정 H-19
 
@@ -4684,7 +4687,7 @@ DEX Account ID · `Rebate Coin` 컬럼 없음(항상 USDC). 업로드 값은 **�
 | 하한 | 회원·DEX별 **누적 금액은 0 아래로 내려갈 수 없음** |
 | 확정 전 | 운영자도 직접 수정 불가, 정정만 생성 (P) |
 | 정정 취소 | 정정의 정정(연결 레코드), 삭제 없음 (P) |
-| **Lighter** | Lighter 원장은 **수정·삭제 불가**(`BEC-COR-7`) — 잘못된 파일은 주 교체로만. Lighter 건에 정정 레코드 생성까지 막을지 ❓ 권고 차단 (P, `BEC-COR-6`) — Lighter는 회수 수단이 없고 유일한 음수 결과는 `Withheld by Lighter after review` |
+| **Lighter** | Lighter 원장은 **수정·삭제 불가**(`BEC-COR-7`) — 잘못된 파일은 주 교체로만. Lighter 건에 정정 레코드 생성까지 막음 (G-331, `BEC-COR-6`) — Lighter는 회수 수단이 없고 유일한 음수 결과는 `Withheld by Lighter after review` |
 | 파트너 음수 정정 | 회원에게 적립된 금액은 확정 — 나중 음수 정정은 그 계정의 **향후 적립에서 상계**, 이미 출금한 금액에서 회수하지 않음. 2자리 절삭 (P) |
 | 충돌 | 파일 행이 API/웹훅 레코드와 충돌 → 확정 전엔 API가 원본(충돌 로그), 확정 후엔 정정 필요. `Paid → Pending`으로 되돌리는 행은 거절 (P) |
 
@@ -4756,12 +4759,12 @@ DEX Account ID · `Rebate Coin` 컬럼 없음(항상 USDC). 업로드 값은 **�
 | 3 출금 여부 | `[전체] [출금 이력 있음] [출금 이력 없음]` | 〃 |
 | 4 최근 접속일 | — | ➖ |
 | 5 연동한 거래소 | `0 selected` `()AND (●)OR` | 본문 9-6. **`없음` 칩은 CEX·DEX 그룹 밖으로.** `없음` = CEX·DEX 어느 쪽도 연동 안 한 회원 (G-399 확정: `없음` = CEX·DEX 어느 쪽도 연동 안 한 회원) 권고(CEX만 없음으로 두면 DEX 연동자가 오발송 대상에 섞임). CEX 그룹 ↔ DEX 그룹 간 AND/OR(그룹별 연산자) 필요 여부 (현재 OR 기본) |
-| 6 날짜 선택 | `날짜 구분 ▾` | DEX 기준일 필요 여부 · `금액 구분`/`날짜 구분` 선택지 목록 ❓ |
+| 6 날짜 선택 | `날짜 구분 ▾` | DEX 기준일 = 연동일 · `금액 구분`/`날짜 구분` 선택지는 기존 그대로 (G-303) |
 | 하단 | `[검색] [초기화]` · `전송대상: N명` · `[대상 확정]` · 우상단 `[캐시백 엑셀 업로드]` | 엑셀 업로드는 DEX 대상 아님(판정 H-19) |
 
 | 규칙 | 내용 |
 |---|---|
-| 대상 해석 | 연동 거래소 기준 대상은 **`연동 완료`만** 셈(확인 중·실패 제외) ❓ 권고 (P). **발송 전 대상 인원 수 확인** |
+| 대상 해석 | 연동 거래소 기준 대상은 **`연동 완료`만** 셈(확인 중·실패 제외, G-304). **발송 전 대상 인원 수 확인** |
 | 중복 발송 | 30분 중복 발송 경고는 만들지 않음 — 현행 화면에 없음 (G-304) |
 | 언어 | **6개 언어**(ko · en · zh(번체) · ru · vi · id), 언어마다 제목·본문 필수. DEX 대상 푸시도 같음 |
 | 템플릿 언어 누락 | 저장 차단 + 언어 명시. 발송 시 템플릿 없는 언어 회원은 **영어 발송 + 폴백 로그** |
@@ -4805,7 +4808,7 @@ DEX Account ID · `Rebate Coin` 컬럼 없음(항상 USDC). 업로드 값은 **�
 | `Manual Coupon Send` 대상 5단계 | **`Linked Exchanges` 체크박스 그룹**(전 거래소 + **`Not Linked`**)에 DEX 추가, 선택 시 그 DEX 연동 회원으로 해석 |
 | 쿠폰 종류 제한 | `LINK UID` CEX 전용은 **발급(발송) 대상** 검증. **사용** 검증은 `LINK UID`도 DEX 허용(`#11`) |
 | 친구 초대 쿠폰 | 피초대자 Friend Invitation 쿠폰(**최대 15 USDT**)은 CEX·DEX 어디서 거래하든 지금과 똑같이 지급 — 쿠폰 규칙은 Exchange Type을 읽지 않음 |
-| 빌더 공유 | 쿠폰·뉴스레터·친구 초대가 수동 푸시와 같은 조건 빌더를 쓰는지 개발 확인 ❓ |
+| 빌더 공유 | 쿠폰·뉴스레터·친구 초대가 수동 푸시와 같은 빌더로 공용화하지 않음 — 각 모듈 기존 조건 빌더 유지(구현 가능 여부는 개발 확인, G-307) |
 | `First Link Coupon` 목록 | **두지 않음**(G-219) — DEX 지갑 연동은 첫 연동 쿠폰을 발급하지 않음 |
 
 근거: 04.txt LST-17, 05.txt INV-7·LNK-30, 피드백 C-20, 확정 O-4
@@ -4862,11 +4865,11 @@ DEX Account ID · `Rebate Coin` 컬럼 없음(항상 USDC). 업로드 값은 **�
 | 항목 | 내용 |
 |---|---|
 | 메뉴 | `리그/보드 > 맥스보드 목록`(기존 `리그` → `리그/보드`, 글로벌 리그 목록·팀 목록 다음). 권한 마스터·오퍼레이터·PM 전체 / CS 조회만 |
-| 목록 필터 | `상태 · 거래소 · 랭킹 · 이름 검색` — 거래소 필터에 DEX(그룹 드롭다운 적용 여부 ❓) |
+| 목록 필터 | `상태 · 거래소 · 랭킹 · 이름 검색` — 거래소 필터에 DEX(그룹 드롭다운 P3 적용, G-319) |
 | 라벨 | 목록 `참여 UID` · 현황 탭 `참여 UID`·`연속 칸 활성화 수` · 배치 탭 `반영 UID 수` · 참여자 목록 `참여 UID(전체)` · 검색 `TUID, UID` → **DEX 보드는 `지갑`.** 상태 라벨 `초기화(소유권 이전)`·`초기화(이슈 UID)`·`소멸(소유권 이전)`·`소멸(이슈 UID)` 4종 모두 DEX 보드에도 뜸(본문 5-10). 리더보드 `총 캐시백` · 배치 탭 `반영 캐시백` |
 | 거래소 선택 목록 API | `GET /api/admin/maxboard/exchanges`에 DEX 추가. Lighter는 온보딩 보류(G-428) 동안 목록에서 뺄지 / 서버 `INVALID_EXCHANGE`로 막을지 (G-317 확정: ① 목록에서 뺌(Lighter 보류 중)). DEX 거래소 코드값(`exchange.code`) ❓ |
 | 운영 가이드 | 1인 최대 리워드(6줄 + 완성)가 그 사용자가 보드를 완성하며 만든 테더맥스 몫을 넘지 않게 설정(강제 제한 없음) — DEX 요율 ⏳로 계산 근거 없음 |
-| 1차 DEX 보드 | 칸 구성·리워드 금액 ❓ |
+| 1차 DEX 보드 | 칸 구성·리워드 금액 = 운영 입력(보드 등록 시 운영팀이 정함, G-325) |
 | 복구 | `batchDate` 재반영은 캐시백 DB를 다시 읽음 → DEX는 **파트너 원장을 다시 받아 DB를 채우는 경로**가 전제(원천 없으면 `BATCH_SOURCE_NOT_FOUND`). DEX 보드 문구: 복구 팝업 `테더맥스 캐시백 원장(파트너 원장 수신분)` · 원천 없음 안내 `파트너 원장을 다시 받아 채운 뒤 재시도` |
 | 배치 탭 (DEX 보드) | 빙고 Batch가 정상 완료돼도 그 DEX·날짜 원장이 미완료라 판정을 넘긴 날은 결과가 `NORMAL`로만 보임 → API-110 행에 원장 상태(넘긴 반영일 등) 표시 여부 (G-389 확정: 표시 — 원장 상태 · 넘긴 반영일). 마지막 날 분이 밀려 CS 처리 대상이 된 경우도 이 표에서 찾을 수 있어야 함 |
 | 연속 칸 N 상한 (DEX 보드) | 서버 검증은 원본대로 N ≤ 참여 기간 일수(`STREAK_DAYS_EXCEED_PERIOD`). DEX 원장 반영일이 거래일 + 1이면 참여 첫날·마지막 날 분이 기간 밖으로 밀려 실제로 채울 수 있는 연속 일수가 1~2일 짧아질 수 있음 → 운영 가이드 `N ≤ 참여 기간 일수 − 1`(반영일 정의 D-1-2 확정 후 재산정), DEX별 시스템 검증 변경 여부 (G-391 확정: 서버 검증 원본 유지(N ≤ 기간 일수) + 운영 가이드 N ≤ 기간 − 1) |
@@ -4944,7 +4947,7 @@ DEX Account ID · `Rebate Coin` 컬럼 없음(항상 USDC). 업로드 값은 **�
 |---|---|
 | 표 `DEX Landing Page Listings` | 컬럼 **`Priority` · `DEX` · `Manage`.** 행 동작 `Edit Landing Content` · `Edit Detailed Content` · `Remove`. 상단 `Add New` |
 | 페이지 | **페이지당 20개**, 초과 시 페이지네이션 |
-| `Priority` | 전역 순위 값(C-2-5)을 읽음. 이 목록에서 드래그로 바꾸는 경우의 저장 모델 ❓ — ① 마우스를 놓으면 자동 저장 + `Saved` 확인 + 10초 Undo, 다른 페이지로 옮길 때 `Move to position N` (P) ② `Edit`/`Save`/`Cancel`(순위 모달과 같은 모델). 저장 실패 시 **이전 순서로 복귀 + 실패 표시.** 키보드 대안 필수 |
+| `Priority` | 전역 순위 값(C-2-5)을 읽음. 이 목록에서 드래그로 바꾸는 경우의 저장 모델 = ①(G-266) — ① 마우스를 놓으면 자동 저장 + `Saved` 확인 + 10초 Undo, 다른 페이지로 옮길 때 `Move to position N` (P) ② `Edit`/`Save`/`Cancel`(순위 모달과 같은 모델). 저장 실패 시 **이전 순서로 복귀 + 실패 표시.** 키보드 대안 필수 |
 | `Remove` | 운영자 **확인 후** 제거 · 나머지 행 번호 연속 재부여 · 거래소 레코드·작성 콘텐츠·회원 연동 **보존**(다시 추가 가능) · 상세 URL은 계속 열림 (P) |
 | **`Add DEX` 모달** | **활성이면서 아직 랜딩에 없는 DEX만**(Exchange List 기준). 추가 시 **목록 맨 뒤.** 메이커·테이커·마진 등은 이미 채워짐. `Save` / `Cancel`. **레퍼럴 링크(EXT-10) 또는 정산 통화(EXT-9)가 없는 DEX는 목록에 안 나오고 모달이 이유 표시.** 활성 DEX가 전부 이미 있으면 빈 드롭다운이 아니라 **"추가할 DEX 없음" 문구** |
 | 추가 조건 | 랜딩에 추가하려는 거래소는 Exchange List에 **이미 있고 활성**이어야 함. 재활성된 파트너는 자동 재등재 안 됨 |
@@ -4967,7 +4970,7 @@ DEX Account ID · `Rebate Coin` 컬럼 없음(항상 USDC). 업로드 값은 **�
 | 8 | `TVL API Endpoint` (`ELC-12`) | URL | DefiLlama `api.llama.fi/tvl/{slug}`. https 아님 · 오류 · 값 없음 → 프론트는 **0이 아니라 TVL 표시 숨김** + 실패 로그. 저장 후 **`Test`** 동작으로 현재 반환값 표시 |
 | 9 | `24H DEX Volume API Endpoint` (`ELC-13`) | URL | DefiLlama `api.llama.fi/summary/derivatives/{slug}`. 같은 소스가 **전일 대비 변화율**도 공급(예 `24H Vol $6.8M, −2%`). 실패·값 없음 → 거래량·변화율 숨김. `Test` + **마지막 성공 시각** (P) |
 
-- 시장 데이터는 **서버에서 받아 캐시**(❓ 권고 24시간), 페이지가 직접 호출 금지. 실패 시 마지막 캐시값 + 기준 시각을 최대 24시간 (P), 이후 숨김 + 백오피스 경고.
+- 시장 데이터는 **서버에서 받아 캐시**(24시간, G-349), 페이지가 직접 호출 금지. 실패 시 마지막 캐시값 + 기준 시각을 최대 24시간 (P), 이후 숨김 + 백오피스 경고.
 - 카드 아래 출처 `Source: DefiLlama, as of {time}.`(시각은 로컬 변환, 본문 P10).
 - 결번 `ELC-5` · `ELC-7~11` (G-276 확정: 결번 확정(문서 정리만)).
 
@@ -5014,7 +5017,7 @@ DEX Account ID · `Rebate Coin` 컬럼 없음(항상 USDC). 업로드 값은 **�
 | `Min. spend` (`SPE-3`) | 숫자 · 필수 | 고정 `$` 접두, **정수 · 음수/소수/0 불가**, 최대값보다 작아야 함, 비면 저장 차단 |
 | `Max spend` (`SPE-4`) | 숫자 · 필수 | 고정 `$`, 정수 · 음수/소수 불가, 최소값보다 커야 함, **최대 1조** |
 | 슬라이더 눈금 · 기본 선택 거래량 | 숫자 | 범위를 벗어나면 저장 차단(본문 9-9) |
-| 요율 | — | 레코드 참조(입력칸 없음). 두 요율(테더맥스 미적용 · 적용)을 레코드의 어느 필드(캐시백율 · 할인율 · 자동 계산 칸)에서 읽는지 ❓ |
+| 요율 | — | 레코드 참조(입력칸 없음). 두 요율(테더맥스 미적용 · 적용)을 레코드의 필드 — 미적용 = 레코드 거래소 수수료, 적용 = 레코드 테더맥스 적용 요율 (G-275) |
 
 **계산식**
 ```
@@ -5023,7 +5026,7 @@ DEX Account ID · `Rebate Coin` 컬럼 없음(항상 USDC). 업로드 값은 **�
     (수수료 $50 지불, $10 환급, 실질 $40 = 0.04%)
 ```
 - 두 요율이 같으면 오류가 아니라 **0.**
-- 레코드에서 읽은 요율이 "적용 후 > 적용 전"(음수 절감)이면 그 파트너를 계산기에 내보내지 않음 ❓ (원본은 입력 검증).
+- 레코드에서 읽은 요율이 "적용 후 > 적용 전"(음수 절감)이면 그 파트너를 계산기에 내보내지 않음 (G-275, 원본은 입력 검증).
 - 입력 거래액은 **레버리지 포함 명목가** — 레버리지를 따로 묻지 않고 추가 배수 없음.
 
 | 동작 | 규칙 |
@@ -5074,7 +5077,7 @@ DEX 랜딩 glance 아래 전폭 캐러셀. 슬라이드 = DEX 개요 배너 항�
 | 페이지 경로 템플릿 | **Exchange Type에 따라 분기** — DEX는 CEX `exchangeDetail` 경로가 아니라 DEX 상세 경로로 |
 | 키워드 슬러그 | **거래소 등록 시 고정**, SEO 모듈에서 편집 불가. KO는 자체 슬러그, EN·ID·RU는 EN 슬러그 공유. 언어 접두사는 페이지 경로에 자동, 키워드가 바뀌면 갱신. SEO 화면에서 키워드·페이지 경로는 **읽기 전용** |
 | 슬러그 원칙 | 키워드 기반 · 날짜 없음 · 첫 게시 후 제목과 분리 · 슬러그가 바뀌면 자동 리다이렉트 |
-| 브레드크럼 슬러그와 관계 | 프론트 브레드크럼 슬러그는 거래소 이름을 따라감(C-2-2 이름 변경 301). 공개 URL이 키워드 슬러그인지 브레드크럼 슬러그인지 ❓ |
+| 브레드크럼 슬러그와 관계 | 프론트 브레드크럼 슬러그는 거래소 이름을 따라감(C-2-2 이름 변경 301). 페이지·브레드크럼 슬러그는 이름을 따라가고(301), SEO 키워드 슬러그는 등록 때 고정 (G-361) |
 
 근거: 05.txt MSG-8·MSG-9·5083-5173, 02.txt 448-469, 03.txt BEC-EXT-25·Points #6, 08.txt 1491-1505(A3)
 
@@ -5095,7 +5098,7 @@ DEX 랜딩 glance 아래 전폭 캐러셀. 슬라이드 = DEX 개요 배너 항�
 
 **원칙**: 모든 사용자 노출 텍스트는 번역 키(하드코딩 금지, `NFR 7`) · 요율·파트너 수·단위·입금 수단·혜택 문구는 전 화면 일치, **어긋나면 게시 차단**, 파트너 수는 게시 레코드에서 계산(`NFR 11`) · 요율 페이지 하드코딩 금지(`CH-16`). 언어 규칙(`C-1`): 어드민이 15개 언어를 지원하지 않는 영역 → 언어팩 15개 / 어드민이 한/영만 지원하는 영역 → 한/영 입력 + EN 폴백. 운영자 관리 BO 항목은 기존 패턴 상속(별도 조사 불필요, `Q5`).
 
-**랜딩·허브 문구의 분류**: DEX 랜딩 히어로·비교 행·3단계·벤토·Learn & Earn·최종 CTA와 허브 계산기 라벨은 **BO(본문 9-9 운영자 편집)**. 이 영역을 언어팩에도 고정 폴백 문구로 두는지, 언어팩 키 수(101)를 다시 셀지 ❓ (판정 H-18). 한/영 입력이면 이 문구는 15개 언어 중 13개가 영어 폴백이 됨.
+**랜딩·허브 문구의 분류**: DEX 랜딩 히어로·비교 행·3단계·벤토·Learn & Earn·최종 CTA와 허브 계산기 라벨은 **BO(본문 9-9 운영자 편집)**. 이 영역도 언어팩에 고정 폴백 문구로 두고, 키 수는 언어팩 작업 때 재산정 (G-366, 판정 H-18). 한/영 입력이면 이 문구는 15개 언어 중 13개가 영어 폴백이 됨.
 
 ### C-12-1. 영역별 집계 (원본④ 집계, LANG 기준)
 
@@ -5142,7 +5145,7 @@ DEX 랜딩 glance 아래 전폭 캐러셀. 슬라이드 = DEX 개요 배너 항�
 | 일/연 환산 | `Per day $0.19` · `Per year $67.20` | HC → CALC (`Per day {value}`) | — |
 | 각주 | `footnote` (hidden) | BO | Spending Estimate 각주 |
 | 라우트 제목·설명 | `Pick where you trade` · `Every route pays back a share of your tr...` | LANG | 언어팩 |
-| **라우트 행 순서** | `DEX → CEX → Broker` (PRD `GL-2`·`CH-4` `CEX → DEX → 브로커`, `RT-2` `DEX → CEX → 브로커`) | **HC** → BO 또는 의도 확정 ❓ | — |
+| **라우트 행 순서** | `DEX → CEX → Broker` (PRD `GL-2`·`CH-4` `CEX → DEX → 브로커`, `RT-2` `DEX → CEX → 브로커`) | **HC** — `CEX → DEX → Brokers` 고정 (G-138) | — |
 | 라우트 3D 아이콘 | `Swap` · `Stack` · `Chart` | ASSET | 빌드 |
 | 라우트 행 이름·보조 문구 | `Decentralised exchanges` / `For traders who keep their own keys` · `Centralised exchanges` / `For futures traders on exchanges` · `Brokers` / `For forex and CFD traders` / `Forex, commodities and indices` | LANG | 언어팩 |
 | DEX 보조 문구 | 디자인 `Paste your wallet, never connect` → CEX와 같은 지급 조건 문구(`Paid … withdraw from {min} USDT`, 부록 B-5-6) | LANG + 변수(서버값) | — |
@@ -5154,13 +5157,13 @@ DEX 랜딩 glance 아래 전폭 캐러셀. 슬라이드 = DEX 개요 배너 항�
 | 검색 placeholder · 필터 칩 `All`·`Exchanges`·`DEXs`·`Brokers` · 컬럼 헤더 7개(`#`, `Exchange`, `Cashback`, `Final Taker`, `Final Maker`, `Monthly cashback`, `Rating`) | — | LANG | 언어팩 |
 | 행 번호 1~N | — | CALC | — |
 | 거래소 로고·이름 · `Cashback` 값 | 더미 `50%`… | BO | 레코드 |
-| `Final Taker` / `Final Maker` | 전 행 플레이스홀더 | BO | 레코드(할인율·자동 계산). 실제 값 ❓ |
+| `Final Taker` / `Final Maker` | 전 행 플레이스홀더 | BO | 레코드 수수료 × (1 − 캐시백율) 계산값 (G-150) |
 | `Monthly cashback` | `$30.00`… | CALC | 계산기 거래량 기준 |
 | `Rating` | Bitget `4.2 (23)` · OKX `4.6 (41)` · Gate `3.9 (27)`, 나머지 `rating not applicable` | LIVE | 리뷰 |
-| `tag / highest payout` | Bitunix 85% | CALC | 선정 기준(필터별/전체) ❓ |
+| `tag / highest payout` | Bitunix 85% | CALC | 현재 필터 결과 중 최고 1개 (G-150) |
 | `Join` 버튼 | — | LANG | 언어팩 |
 | 레퍼럴 링크 | — | BO | 레코드 `EXT-10` |
-| `Live Campaigns` 컬럼 · `View switch` | hidden | — | 용도 ❓ |
+| `Live Campaigns` 컬럼 · `View switch` | hidden | — | `Live Campaigns` 컬럼 삭제 (G-150) |
 | 게스트 카드 제목·카드 3장 문구·CTA | `Why sign up with TetherMax?` · `Support in 2 minutes` / `Speak to us →` · `More cashback from events` / `See Benefits →` · `Invite friends, earn more` / `Find out more →` | LANG (7) | 언어팩 |
 | 게스트 카드 아이콘 3 | `magnific_*` | ASSET | 빌드 |
 
@@ -5196,7 +5199,7 @@ DEX 랜딩 glance 아래 전폭 캐러셀. 슬라이드 = DEX 개요 배너 항�
 | 3단계 제목·STEP × (제목·설명·소요 시간)·하단 버튼 | `A simple 3 step path` · STEP 1 `Create a Web 3 Wallet` / `Install a self-custody wallet, or sign u...` / `About 2 minutes` · STEP 2 `Join the DEX through our link` / `Deposit funds and connect your wallet on...` / `About 3 minutes` · STEP 3 `Trade & get rewarded` / (테더맥스 잔액 지급 문구) / `From your next trade` · `join button` | BO | 3단계 경로(2~5) |
 | 3단계 진행선 | `progress line (fills as you scroll)` + 노드 3 + `step 2 shown active` | — | 컴포넌트 동작 |
 | 3단계 3D 에셋 | `206:52394` · `206:52389` · `206:52383` | BO 이미지 | 3단계 이미지 |
-| Learn and Earn 말머리·제목·본문·버튼 | `LEARN AND EARN` / `Learn DEX trading in short lessons.` / `Short lessons on decentralised perps, th...` / `join button` | BO | Learn & Earn. 퀴즈 보상(이벤트 리워드) 언급 여부 ❓ |
+| Learn and Earn 말머리·제목·본문·버튼 | `LEARN AND EARN` / `Learn DEX trading in short lessons.` / `Short lessons on decentralised perps, th...` / `join button` | BO | Learn & Earn. 퀴즈 보상(이벤트 리워드) 언급 — 퀴즈 보상 규칙과 같은 표현일 때 (G-158) |
 | Learn and Earn 이미지 | `Image / icon11_rocket_4k` 416×416 | ASSET | 빌드 |
 | 최종 CTA 제목·본문·버튼 | `Your keys. Your trades.\nOur cashback.` / `Join TetherMax, pick a partner DEX, and ...` | BO | 마지막 CTA 띠 |
 | 최종 CTA 배경 | `TetherMax_keychain_loop_1080`, `seamless-transition` · **테마와 무관하게 항상 다크**(`always dark, the last hook`, 다크·라이트 필수 원칙의 예외) | ASSET | 빌드 |
@@ -5213,7 +5216,7 @@ DEX 랜딩 glance 아래 전폭 캐러셀. 슬라이드 = DEX 개요 배너 항�
 | 5 | 거래량 기본값 | `$100,000` | Spending Estimate |
 | 6 | 슬라이더 범위 | `$1K`~`$250K` | Spending Estimate |
 | 7 | 비교표 제목 | `across 23 partners` | CALC |
-| 8 | 라우트 행 순서 | `DEX → CEX → Broker` | BO 또는 의도 확정 ❓ |
+| 8 | 라우트 행 순서 | `DEX → CEX → Broker` | `CEX → DEX → Brokers` 고정 (G-138) |
 | 9 | at a glance 순서 | Lighter, Aster, EdgeX, ApeX | `At a Glance Priority` |
 | 10 | Venue 카드 순서 | Lighter, ApeX, EdgeX, Aster | 전역 순위 |
 
@@ -5222,8 +5225,8 @@ DEX 랜딩 glance 아래 전폭 캐러셀. 슬라이드 = DEX 개요 배너 항�
 | 구분 | 항목 |
 |---|---|
 | 디자인 보완 | **비교표 DEX 행 디자인 없음**(16행 전부 CEX, `DEXs` 필터 칩만 있음 — DEX 행 `Cashback`·`Final Taker/Maker`·`Monthly cashback`·`Rating`(초기 `rating not applicable`) 정의 필요) · 로고 그리드·비교표 목록 불일치(로고에만 WOO X Pro·Bitmart·HTX·CoinCatch·Toobit·Flipster / 표에만 BitMEX·BlockFin·Zoomex·Bitunix·BioFin·BVOX / 공통 10. 로고16·표16·제목23·PRD17·실물 계산기12 — 23 = CEX 17 + DEX 4 + 브로커 2, 레코드 자동 생성으로 해소) · 계산기 각주 hidden · at a glance 더미(컴포넌트 override 미적용으로 이름 레이어 4장 `Lighter`) · 허브 히어로 배경 플레이스홀더 |
-| 미정의 ❓ | `Final Taker`/`Final Maker` 실제 값 · `tag / highest payout` 기준 · `Live Campaigns` 컬럼 용도 |
-| PRD-디자인 불일치 | at a glance 서브라인(PRD `TVL and 24H volume…` vs 디자인 `Volume and open interest on our partner ...`) · 비교 섹션 제목(PRD `Who holds your money changes. Your DEX cashback does not.` vs 디자인 `Who holds your money changes.\nYour cashb...` — `DEX` 누락 가능성, 어느 쪽 채택인지 ❓) |
+| 미정의 → 확정 | `Final Taker`/`Final Maker` = 레코드 수수료 × (1 − 캐시백율) · `tag / highest payout` = 현재 필터 결과 중 최고 1개 · `Live Campaigns` 컬럼 삭제 (G-150) |
+| PRD-디자인 불일치 | at a glance 서브라인(PRD `TVL and 24H volume…` vs 디자인 `Volume and open interest on our partner ...`) · 비교 섹션 제목(PRD `Who holds your money changes. Your DEX cashback does not.` vs 디자인 `Who holds your money changes.\nYour cashb...` — PRD `Your DEX cashback does not.` 채택, G-401) |
 
 ### C-12-6. 거래소 레코드 필드 → 영향 요소
 
@@ -5260,7 +5263,7 @@ DEX 랜딩 glance 아래 전폭 캐러셀. 슬라이드 = DEX 개요 배너 항�
 | REQ | 기존 규칙 (원문 요지) | DEX 보드 |
 |---|---|---|
 | REQ-022 | 자격은 TUID가 아니라 UID 기준. TUID 가입 시점은 판정에 쓰지 않음 | **지갑 주소 기준** |
-| REQ-023 | 참여 시작일 30일 전부터 테더맥스 DB에 등록된 UID만. 참여 기간 중 새로 등록된 UID도 가능. UTC 날짜. 기준일 = **테더맥스 DB 최초 등록일**(재연동해도 불변) | 지갑의 "최초 등록일" 정의 ❓ (D-1-5) |
+| REQ-023 | 참여 시작일 30일 전부터 테더맥스 DB에 등록된 UID만. 참여 기간 중 새로 등록된 UID도 가능. UTC 날짜. 기준일 = **테더맥스 DB 최초 등록일**(재연동해도 불변) | 지갑의 "최초 등록일" = 연동 시점 (G-314, D-1-5) |
 | REQ-024 | 같은 빙고판에 참여 기록이 한 번이라도 있는 UID는 재참여 불가(소유권 이전·원 TUID 복귀·이슈 지정 해제 모두 불가, 진행 복원 없음). 다른 빙고판은 무관 | 동일 (DEX도 소유권 이전 경로 있음, 본문 5-10) |
 | REQ-025 | 참여 기록은 사용자가 참여 UID를 **등록(선택)한 시점**에 생김. 게이지 자동 적립만으로는 생기지 않음 | 동일 |
 | REQ-026 | 빙고판 대상 거래소 UID만 등록 가능, 다른 거래소 UID는 선택 목록에 안 나옴 | 그 DEX 지갑만. **같은 주소를 다른 DEX에 연동한 것은 별개 계정**이므로 목록에 안 나옴 |
@@ -5271,7 +5274,7 @@ DEX 랜딩 glance 아래 전폭 캐러셀. 슬라이드 = DEX 개요 배너 항�
 | REQ-031 | 집계 시작 이후~지급(적립) 전에 잃으면 소멸 `FORFEITED`(새 UID 불가, 리워드 없음, 완성자면 랭킹 자리 비움). 참여 기간 중이면 초기화 `RESET`. 지급 후면 회수 없음·이력만 | 동일(사유 `ISSUE_UID`만) |
 | REQ-032 | 소유권 이전돼도 참여는 새 TUID로 넘어가지 않음 | 동일 — DEX 지갑도 적용(본문 5-10) |
 | REQ-033 | 참여 기간 중 언제든(마지막 날 포함) 참여 | 동일 |
-| REQ-034 | 게이지는 **거래로 인한 캐시백만**(이벤트 리워드 등 제외) | 동일. `trade_type` spot 포함 여부 ❓ (D-1-5) |
+| REQ-034 | 게이지는 **거래로 인한 캐시백만**(이벤트 리워드 등 제외) | 동일. 선물만 — spot 커미션은 적립하지 않음 (G-048, D-1-5) |
 | REQ-035 | 참여 기간 시작 시 자격 UID 게이지 자동 적립, **비회원 UID도 기록** → 등록 시 소급 | 연동 전 원장에 나타난 비회원 지갑도 기록 (최초 등록일 정의에 종속, D-1-5) |
 | REQ-036 | 게이지 = 참여 기간 안에 실행된 빙고 Batch가 가져온 캐시백만 | D-1-3 |
 | REQ-037 | 채운 게이지 회수 없음 | 동일 |
@@ -5365,14 +5368,14 @@ DEX에는 "캐시백 배치"가 없고 파트너 원장 수신 → 테더맥스 
 |---|---|---|
 | 1 | 요청 TUID에 **현재 연동된** UID | **`연동 완료` 지갑만.** 확인 중(`manual_link_pending`) 지갑은 연동 미완료 = 없는 셈(본문 P8)이므로 `eligibleUids`에 나오지 않음. REQ-124로 연동하고 돌아왔는데 확인 중이면 `NO_ELIGIBLE_UID` 화면 유지 |
 | 2 | 빙고판 대상 거래소의 UID | 빙고판 DEX의 지갑 |
-| 3 | 테더맥스 DB 최초 등록일(UTC) ≥ 참여 시작일 − 30일 (참여 기간 중 등록 포함, 재연동돼도 최초 등록일) | ❓ 아래 |
+| 3 | 테더맥스 DB 최초 등록일(UTC) ≥ 참여 시작일 − 30일 (참여 기간 중 등록 포함, 재연동돼도 최초 등록일) | 최초 등록일 = 연동 시점 (G-314) |
 | 4 | 이 빙고판 참여 기록 없음 | 동일 |
 | 5 | 이슈 UID 아님 | 이슈 지갑 개념 (G-078 확정: 이슈 지갑을 별도 상태로 둔다(ApeX AID 미반환 · 제한 IP 거래). 맥스보드 REQ-114·115 적용) |
 
 **게이지 적립 대상(JOB-01)은 연동 여부와 무관합니다** — "빙고판 거래소 UID 중 최초 등록일 ≥ 참여 시작일 − 30일인 **모든 UID**(비회원·이미 참여 중인 UID 포함)". 따라서 확인 중 지갑도 게이지는 쌓이고(소급), 참여 등록만 연동 완료 뒤에 가능합니다.
 
 - (G-314 확정: ② 연동 시점(G-436 「연동 후」와 같은 기준)) **비회원(·미연동) DEX 지갑의 "테더맥스 DB 최초 등록일"**: CEX UID는 파트너 API로 레퍼럴 하위 UID가 DB에 들어와 비회원 상태로도 존재합니다. DEX 지갑은 게스트 경로가 없으므로 연동 전에 DB에 들어오는 경로가 파트너 원장(과 파트너가 제공할 경우 바인딩 조회)뿐이고, 원장에 나타난 연동 전 지갑은 미연동 지갑 적립분으로 보관되어 연동 시 연동 전 잔액 처리(본문 5-6)를 거칩니다(부록 C-5-5 · A-22, EdgeX는 거래한 회원만). 선택지: ① 원장 최초 수신일 ② 연동 시점 ③ DEX 바인딩 시각(파트너 제공 시). ②면 연동 전 기간이 없어 DEX에는 비회원 기간 소급이 생기지 않고, ①·③이면 소급이 유지됩니다. 이 값이 정해지지 않으면 30일 조건·소급 범위가 정해지지 않습니다.
-- ❓ **게이지 반영 `trade_type` 범위**: 게이지는 "거래로 인한 캐시백만". 파트너 원장 `trade_type`(spot/perp) 중 spot 캐시백도 게이지에 넣는지. Lighter는 스팟 포함(R5), 제외 가능 여부는 답하지 않음 ⏳(E-6-1).
+- **게이지 반영 `trade_type` 범위** (G-048 — 선물만, 맥스보드 게이지도 선물만): 게이지는 "거래로 인한 캐시백만". 파트너 원장 `trade_type`(spot/perp) 중 spot 캐시백도 게이지에 넣는지. Lighter는 스팟 포함(R5), 제외 가능 여부는 답하지 않음 ⏳(E-6-1).
 - (G-388) **운영자 해제로 참여 지갑이 끊길 때**(본문 5-8 CS 경로·부록 C-4-6 `Unlink`): 원본 F-016은 참여 UID를 잃는 원인을 소유권 이전·이슈 지정 2가지로만 둠 → 운영자 해제는 세 번째 원인. `ISSUE_UID`와 같은 처리(참여 기간 `RESET`·집계 후 `FORFEITED`·지급 후 이력만) + `resetReason` 새 값 추가. DEX 서비스 종료(EMAIL 29) 시 진행 중 보드도 같은 처리.
 - (G-390) **원장 정정·회수가 이미 게이지에 들어간 날짜에 생길 때**(E-7-4 정정, 음수 정정의 향후 적립 상계): 게이지 그대로(정정은 캐시백 원장만, 원본 JOB-01 「게이지 차감·회수 없음」). 연속 판정은 상계 전 총액 기준.
 - 초기화·소멸 사유: DEX 지갑도 CEX와 같이 `OWNERSHIP_TRANSFER`(소유권 이전, 본문 5-10) · `ISSUE_UID`. `RESET`·`FORFEITED`·`UID_LOST_AFTER_PAYOUT`·`RESELECT_REQUIRED`는 소유권 이전으로 DEX 보드에도 발생하며, 이슈 계열은 이슈 지갑 개념(G-078 확정: 이슈 지갑을 별도 상태로 둔다(ApeX AID 미반환 · 제한 IP 거래). 맥스보드 REQ-114·115 적용)이 정해진 뒤에 발생합니다.
@@ -5393,7 +5396,7 @@ DEX에는 "캐시백 배치"가 없고 파트너 원장 수신 → 테더맥스 
 | REQ-030 | 재선택 버튼 | `[새 UID 선택하기]` / `[Select New UID]` | `[새 거래 계정 선택하기]` / `[Select New Account]` |
 | REQ-030 | 자격 없음 (끊김 후) | `참여할 수 있는 {거래소} UID가 없어요. 새 UID를 연동하면 다시 참여할 수 있어요.` / `You have no eligible {exchange} UID. Link a new UID to participate again.` [EN draft] + `[UID 연동하기]` / `[Link UID]` | `참여할 수 있는 {거래소} 거래 계정이 없어요. 새 거래 계정을 연동하면 다시 참여할 수 있어요.` / `You have no eligible {exchange} account. Link a new account to participate again.` + `[거래 계정 연동하기]` / `[Link Account]` |
 | REQ-077 | 자격 없음 제목 | `참여할 수 있는 {거래소} UID가 없어요` / `You have no eligible {exchange} UID` [EN draft] (`{거래소}` = `exchange.name`, 하드코딩 금지) | `참여할 수 있는 {거래소} 거래 계정이 없어요` / `You have no eligible {exchange} account` |
-| REQ-077 · F-003 | 자격 없음 둘째 문장 | `○월 ○일 ○○:○○ 이후 테더맥스에 등록된 {거래소} UID만 참여할 수 있어요. {거래소} 신규 UID를 연동하면 참여할 수 있어요.` / `Only {exchange} UIDs registered with TetherMax after ○○ ○, ○○:○○ can participate. Link a new {exchange} UID to participate.` [EN draft] | `○월 ○일 ○○:○○ 이후 테더맥스에 등록된 {거래소} 거래 계정만 참여할 수 있어요. {거래소} 거래 계정을 새로 연동하면 참여할 수 있어요.` / `Only {exchange} accounts registered with TetherMax after ○○ ○, ○○:○○ can participate. Link a new {exchange} account to participate.` (기준 일시 = 최초 등록일 정의 ❓, D-1-5) |
+| REQ-077 · F-003 | 자격 없음 둘째 문장 | `○월 ○일 ○○:○○ 이후 테더맥스에 등록된 {거래소} UID만 참여할 수 있어요. {거래소} 신규 UID를 연동하면 참여할 수 있어요.` / `Only {exchange} UIDs registered with TetherMax after ○○ ○, ○○:○○ can participate. Link a new {exchange} UID to participate.` [EN draft] | `○월 ○일 ○○:○○ 이후 테더맥스에 등록된 {거래소} 거래 계정만 참여할 수 있어요. {거래소} 거래 계정을 새로 연동하면 참여할 수 있어요.` / `Only {exchange} accounts registered with TetherMax after ○○ ○, ○○:○○ can participate. Link a new {exchange} account to participate.` (기준 일시 = 최초 등록일 = 연동 시점, G-314 · D-1-5) |
 | F-004 | 등록 실패 토스트 | `이 UID로는 참여할 수 없어요` / `You can't participate with this UID.` [EN draft] | `이 거래 계정으로는 참여할 수 없어요` / `You can't participate with this account.` |
 | REQ-072·111 | 지급일 안내 | `○월 ○일 ○○:○○부터 참여 UID로 이벤트 리워드가 지급돼요.` / `Event Rewards will be paid to your participating UID from ○○ ○, ○○:○○.` [EN draft] | `○월 ○일 ○○:○○부터 참여 거래 계정으로 이벤트 리워드가 지급돼요.` / `Event Rewards will be paid to your participating account from ○○ ○, ○○:○○.` |
 | REQ-077 | 사전공개 자격 안내 | `참여할 수 있는 UID가 있어요` / `없어요` | `참여할 수 있는 거래 계정이 있어요` / `없어요` |
@@ -5432,7 +5435,7 @@ DEX에는 "캐시백 배치"가 없고 파트너 원장 수신 → 테더맥스 
 
 ### D-1-9 보드 리워드 = 이벤트 리워드 → 매칭
 
-- 맥스보드 리워드(빙고·완성·랭킹)는 **참여 지갑의 이벤트 리워드**로 적립되고 출금은 `A + MIN(B, A)`(본문 4-1)를 따릅니다. **보드 리워드만으로는 출금할 수 없다는 안내가 필요**합니다(본문 8-10 랭킹·8-20 퀴즈와 같은 성격). 문구·위치 ❓ — 후보: 혜택 상세 내 리워드 영역 / 공통 유의사항(REQ-108, CEX도 같은 매칭이라 공통 문구로 가능).
+- 맥스보드 리워드(빙고·완성·랭킹)는 **참여 지갑의 이벤트 리워드**로 적립되고 출금은 `A + MIN(B, A)`(본문 4-1)를 따릅니다. **보드 리워드만으로는 출금할 수 없다는 안내가 필요**합니다(본문 8-10 랭킹·8-20 퀴즈와 같은 성격). 위치 = 혜택 상세 리워드 영역, 문구 `Board rewards are paid together with your exchange cashback, so they can't be withdrawn on their own.` / `보드 리워드는 거래소 캐시백과 함께 지급돼요. 리워드만 따로 출금할 수는 없어요.` (G-324).
 - 내 리워드는 줄·완성 리워드와 합계만, 랭킹 리워드는 리더보드 `내 순위` 행에만(REQ-131).
 - 지급 실패 처리는 백엔드 담당(어드민 화면·API 없음, REQ-073). 지급 기간 중 강제 종료 시 미처리 지급 중단, 기지급 회수 없음.
 
@@ -5447,14 +5450,14 @@ DEX에는 "캐시백 배치"가 없고 파트너 원장 수신 → 테더맥스 
 | 필드 | API | CEX 값 예 | DEX 값 |
 |---|---|---|---|
 | `eligibleUids[].uid` | API-003 | `"48201937"` | 지갑 주소 전체 |
-| `uidRegisteredOnOrAfter` (`eligibilityRule.uidRegisteredOnOrAfter`) | API-003 | `"2026-09-08"` (참여 시작일 − 30일) | 같은 의미의 날짜(최초 등록일 정의 ❓) |
+| `uidRegisteredOnOrAfter` (`eligibilityRule.uidRegisteredOnOrAfter`) | API-003 | `"2026-09-08"` (참여 시작일 − 30일) | 같은 의미의 날짜(최초 등록일 = 연동 시점, G-314) |
 | `resetUid` · `resetAt` · `resetReason` | API-003 (`RESELECT_REQUIRED`일 때만) | `"48201937"` · DB 이력 시각 · `OWNERSHIP_TRANSFER`/`ISSUE_UID` | 지갑 주소 · 이슈 지정 시각 · `ISSUE_UID`만 |
 | body `uid` | API-004 | `{ "uid": "48377210", "confirmed": true }` | 지갑 주소 (`eligibleUids` 중 1개) |
 | `participation.uid` | API-005 | `"48377210"` | 지갑 주소 |
 | `exchange.code` / `exchange.name` | API-002·003 (항상 포함) | `BITGET` / `Bitget` | DEX 코드 ❓ / DEX 이름 |
 
-- ❓ 필드 이름: `uid` 그대로 두고 값만 지갑 주소로 담을지, 중립 이름(예: `account`)으로 바꿀지.
-- 값 규칙: 주소는 **입력·저장된 그대로**(대소문자 보존, 판정 H-1). API-004의 `uid`는 `eligibleUids` 값과 문자열이 같아야 함. 대소문자만 다른 요청을 같은 지갑으로 볼지 ❓(E-2-2 중복 판정과 같은 결정).
+- 필드 이름: `uid` 그대로 두고 값만 지갑 주소로 담음(하위 호환, G-315).
+- 값 규칙: 주소는 **입력·저장된 그대로**(대소문자 보존, 판정 H-1). API-004의 `uid`는 `eligibleUids` 값과 문자열이 같아야 함. 대소문자만 다른 요청은 EVM으로 확인된 주소면 같은 지갑, 대소문자 구분 형식은 원문 비교(G-062, E-2-2 중복 판정과 같음).
 - 사용자 노출 문구는 `code` 기준 i18n이므로 DEX 보드용 문구 분기는 프론트 리소스에서(1.3 응답 포맷 원문).
 
 ### D-2-2 에러 코드
@@ -5463,13 +5466,13 @@ DEX에는 "캐시백 배치"가 없고 파트너 원장 수신 → 테더맥스 
 |---|---|---|---|
 | 422 | `UID_NOT_LINKED` | 요청 UID가 요청 TUID에 연동되어 있지 않음 | 지갑 미연동 **또는 확인 중** |
 | 422 | `UID_EXCHANGE_MISMATCH` | 빙고판 대상 거래소 UID 아님 | 다른 DEX에 연동된 같은 주소 포함 |
-| 422 | `UID_REGISTERED_TOO_EARLY` | 최초 등록일 < 참여 시작일 − 30일 | 최초 등록일 정의 ❓ |
+| 422 | `UID_REGISTERED_TOO_EARLY` | 최초 등록일 < 참여 시작일 − 30일 | 최초 등록일 = 연동 시점 (G-314) |
 | 422 | `UID_ALREADY_PARTICIPATED` | 이 빙고판 참여 기록이 있음(초기화·제외·탈퇴·소멸 포함) | 동일 |
-| 422 | `UID_ISSUE_DESIGNATED` | 이슈 UID 지정 | 이슈 지갑 개념 ❓ |
+| 422 | `UID_ISSUE_DESIGNATED` | 이슈 UID 지정 | 이슈 지갑 = 별도 상태 (G-078) |
 | 409 | `PARTICIPATION_RESET` | 초기화·소멸됨 → 프론트는 상세 새로고침 → `RESELECT_REQUIRED` | 동일 |
 | 409 | `ALREADY_PARTICIPATING` · `PHASE_NOT_PARTICIPATION` · `CONCURRENT_REQUEST` 외 | — | 변경 없음 |
 
-- ❓ 코드 이름을 DEX에서도 `UID_*` 그대로 재사용할지. 재사용하면 프론트가 보드 거래소 타입으로 문구를 분기.
+- 코드 이름은 DEX에서도 `UID_*` 그대로 재사용(G-316) — 프론트가 보드 거래소 타입으로 문구를 분기.
 
 ### D-2-3 상태값 · 이력 유형
 
@@ -5477,8 +5480,8 @@ DEX에는 "캐시백 배치"가 없고 파트너 원장 수신 → 테더맥스 
 |---|---|---|
 | `ResetReason` | `OWNERSHIP_TRANSFER` / `ISSUE_UID` | `ISSUE_UID`만 |
 | `ParticipantStatus` | `PARTICIPATING` / `RESET` / `EXCLUDED` / `WITHDRAWN` / `FORFEITED` | `RESET`·`FORFEITED`는 이슈 지정으로만 |
-| `EligibilityState` | `GUEST` / `NO_ELIGIBLE_UID` / `NOT_REGISTERED` / `PARTICIPATING` / `RESELECT_REQUIRED` | 이름 유지 여부 ❓(D-2-1과 같은 결정) |
-| 이력(API-109) | `UID_REGISTERED` · `BATCH_APPLIED` · `CELL_CHECKED` · `LINE_COMPLETED` · `BOARD_COMPLETED` · `STREAK_CELL_ACTIVATED` · `RESET` · `FORFEITED` · `UID_LOST_AFTER_PAYOUT` · `RECALCULATED` · `SOURCE_CORRECTED` | `UID_REGISTERED`·`UID_LOST_AFTER_PAYOUT` 이름 ❓. `RESET`·`FORFEITED`·`UID_LOST_AFTER_PAYOUT`의 `at` = 이슈 지정 시각 |
+| `EligibilityState` | `GUEST` / `NO_ELIGIBLE_UID` / `NOT_REGISTERED` / `PARTICIPATING` / `RESELECT_REQUIRED` | 이름 유지 (G-315, D-2-1과 같은 결정) |
+| 이력(API-109) | `UID_REGISTERED` · `BATCH_APPLIED` · `CELL_CHECKED` · `LINE_COMPLETED` · `BOARD_COMPLETED` · `STREAK_CELL_ACTIVATED` · `RESET` · `FORFEITED` · `UID_LOST_AFTER_PAYOUT` · `RECALCULATED` · `SOURCE_CORRECTED` | `UID_REGISTERED`·`UID_LOST_AFTER_PAYOUT` 이름 유지(G-315). `RESET`·`FORFEITED`·`UID_LOST_AFTER_PAYOUT`의 `at` = 이슈 지정 시각 |
 
 ### D-2-4 백오피스 API — 지갑이 들어가는 자리
 
@@ -5501,7 +5504,7 @@ DEX에는 "캐시백 배치"가 없고 파트너 원장 수신 → 테더맥스 
 | 항목 | 내용 |
 |---|---|
 | 추가 | ApeX · EdgeX · Aster |
-| Lighter | ❓ ① 목록에서 뺌 ② 목록에 두고 서버가 `400 INVALID_EXCHANGE`로 거부 ③ 목록에 두고 운영 판단(본문 8-12 "정책이 바뀌면 백오피스 설정만으로 가능"과의 관계) |
+| Lighter | G-317 확정 = ① — ① 목록에서 뺌 ② 목록에 두고 서버가 `400 INVALID_EXCHANGE`로 거부 ③ 목록에 두고 운영 판단(본문 8-12 "정책이 바뀌면 백오피스 설정만으로 가능"과의 관계) |
 | DEX `exchange.code` | ❓ 값 미정(기존 예시 `BITGET`·`OKX`) |
 | 로고 | 사용자 화면 거래소 로고는 `exchange.code`로 **프론트 기존 로고 리소스**를 씀 → DEX 4곳 로고가 그 리소스에 있어야 함 |
 | 생성 검증 | `exchangeCode` 1곳만(배열이면 `MULTIPLE_EXCHANGES_NOT_ALLOWED`), 지원하지 않는 코드면 `INVALID_EXCHANGE` |
@@ -5516,13 +5519,13 @@ DEX에는 "캐시백 배치"가 없고 파트너 원장 수신 → 테더맥스 
 |---|---|
 | 메뉴 | `리그/보드 > 맥스보드 목록` (기존 "리그" → "리그/보드" 개명, 글로벌 리그 목록 · 글로벌 리그 팀 목록 다음) |
 | 권한 | 마스터·오퍼레이터·PM 전체 / CS 조회만(생성·수정·어뷰징 제외·배치 복구·강제 종료·CSV 비활성) |
-| 목록 필터 | 상태 · 거래소 · 랭킹 · 이름 검색. 거래소 필터에 DEX 포함 — P3 그룹 드롭다운 적용 여부 ❓ |
-| 라벨 | 목록 `참여 UID` · 현황 탭 `참여 UID`·`연속 칸 활성화 수` · 배치 탭 `반영 UID 수` · 참여자 목록 `참여 UID(전체)`·검색 `TUID, UID` → DEX 보드 표기(`지갑` / 중립어) ❓ |
+| 목록 필터 | 상태 · 거래소 · 랭킹 · 이름 검색. 거래소 필터에 DEX 포함 — P3 그룹 드롭다운 적용 (G-319) |
+| 라벨 | 목록 `참여 UID` · 현황 탭 `참여 UID`·`연속 칸 활성화 수` · 배치 탭 `반영 UID 수` · 참여자 목록 `참여 UID(전체)`·검색 `TUID, UID` → DEX 보드 표기 `지갑` (G-320) |
 | 상태 라벨 | `초기화(소유권 이전)` · `초기화(이슈 UID)` · `소멸(소유권 이전)` · `소멸(이슈 UID)` 4종 모두 DEX 보드에도(본문 5-10). 배치 복구 팝업 문구 `테더맥스 페이백 DB` → DEX 보드는 `테더맥스 캐시백 원장(파트너 원장 수신분)`, `BATCH_SOURCE_NOT_FOUND` 안내는 `파트너 원장을 다시 받아 채운 뒤 재시도` |
 | 배치 탭 (DEX 보드) | 빙고 Batch가 정상 완료돼도 그 DEX·날짜 원장이 미완료라 판정을 넘긴 날(D-1-3)은 결과 `NORMAL`로만 보여 어드민이 알 수 없음 → API-110 행에 원장 상태(넘긴 반영일 등)를 표시할지 (G-389 확정: 표시 — 원장 상태 · 넘긴 반영일). 마지막 날 분이 밀려 CS 처리 대상이 된 경우도 이 표에서 찾을 수 있어야 함 |
 | 연속 칸 N 상한 (DEX 보드) | 서버 검증은 원본대로 N ≤ 참여 기간 일수(`STREAK_DAYS_EXCEED_PERIOD`). DEX 원장 반영일이 거래일 + 1이면(EdgeX 00:00 UTC 정산 · Aster 공개 ⏳ · ApeX 롤업 ⏳) 첫날·마지막 날 분이 기간 밖으로 밀려 실제로 채울 수 있는 연속 일수가 1~2일 짧아질 수 있음 → DEX 보드 운영 가이드(`N ≤ 참여 기간 일수 − 1` 등)나 DEX별 검증을 둘지 (G-391 확정: 서버 검증 원본 유지(N ≤ 기간 일수) + 운영 가이드 N ≤ 기간 − 1, 반영일 정의 D-1-2 확정 후 재산정) |
 | 운영 가이드 (REQ-007) | 1인 최대 리워드(6줄 + 완성)가 **그 사용자가 보드를 완성하며 만든 테더맥스 몫을 넘지 않게**(강제 제한 없음). DEX는 요율 ⏳(`결정 D-1`)이라 계산 근거가 아직 없음 |
-| 1차 DEX 보드 | 칸 구성·리워드 금액 ❓ (리워드 설계 원칙은 서비스기획서 §6.2) |
+| 1차 DEX 보드 | 칸 구성·리워드 금액 = 운영 입력(보드 등록 시 운영팀이 정함, G-325 · 리워드 설계 원칙은 서비스기획서 §6.2) |
 
 근거: 백오피스 요구사항정의서 REQ-007·012·013·015·019~021·058, 백오피스 기능명세_프론트 F-024·F-025·F-027, 백오피스 API스펙 API-102·110·111, 맥스보드_DEX_반영사항 7·9장
 
@@ -5580,7 +5583,7 @@ DEX에는 "캐시백 배치"가 없고 파트너 원장 수신 → 테더맥스 
 |---|---|---|---|
 | 레퍼럴 귀속 불일치 | 영구 거부 | 재시도 권유 금지. 가입 경로 확인 + 고객센터 | 본문 5-2, 시트 M |
 | `Account Already in Use` (같은 DEX에서 다른 회원이 사용) | CS로만 해결 | `[다른 지갑으로 시도]` `[고객센터 문의]`. 같은 주소를 **다른 DEX**에 연동하는 것은 중복 아님 | 본문 5-2, BEC-LNK-5 |
-| 확인 중 → 운영자 거절 | 운영자 사유 | 거절 사유 코드(제안, Lighter 확인 대기 큐 LNK-23 기준) `Not a TetherMax referral` · `Bound before program start` · `Ambiguous match not confirmed` · `Other`(자유 입력) ❓. Lighter 외 DEX의 확인 중 거절 사유 목록은 원본에 없음 ❓. 거절 후 같은 지갑으로 다시 연동하면 검사를 처음부터 | BEC-LNK-26, LNK-23 |
+| 확인 중 → 운영자 거절 | 운영자 사유 | 거절 사유 코드(제안, Lighter 확인 대기 큐 LNK-23 기준) `Not a TetherMax referral` · `Bound before program start` · `Ambiguous match not confirmed` · `Other`(자유 입력) (G-074). Lighter 외 DEX도 같은 목록(`Bound before program start`는 Lighter만, G-074). 거절 후 같은 지갑으로 다시 연동하면 검사를 처음부터 | BEC-LNK-26, LNK-23 |
 | 파트너 조회 실패·지연 | 실패 아님 | 확인 중(`manual_link_pending`) — 접수 단계 알림 없음 | 본문 5-3·5-4 |
 | Lighter Standard | 실패 아님 | 연동 허용 | 본문 5-9 |
 | 주소 형식·체크섬 오류 | 제출 전 입력 검증 | 푸시 발송 대상인지 ❓ (화면 입력 단계에서 바로 보이는 결과) | 시트 F |
@@ -5750,7 +5753,7 @@ DEX에는 "캐시백 배치"가 없고 파트너 원장 수신 → 테더맥스 
 | `캐시백 출금 실패` | **`중요 참고 사항`(피싱 경고) 블록이 추가로 들어가는 것은 이 출금 실패 메일** |
 | `구글 OTP 연동 해제 인증번호` | 무관 |
 
-각 템플릿이 5개 언어(ko·en·tc·ru·vi)로 그려져 있음 → 시트(ko·en 2개)와 템플릿(5개) 중 어느 쪽에 맞출지 ❓ — 신규 문구 8개 vs 20개(본문 10-3).
+각 템플릿이 5개 언어(ko·en·tc·ru·vi)로 그려져 있음 → 시트(ko·en 2개)와 템플릿(5개) 중 어느 쪽에 맞출지는 기존 시스템 메일과 같은 언어 범위로 (G-281) — 신규 문구 8개 vs 20개(본문 10-3).
 
 작업 파일이 `UIUX Design 2.0`으로 옮겨져 위 6종이 그대로 있는지 재확인 필요 ❓ (본문 10-3).
 
@@ -5777,7 +5780,7 @@ CEX 실물(ko):
       추가 지원이 필요한 경우 테더맥스 고객센터를 통해 문의하시기 바랍니다.
 ```
 
-DEX(ko): 메일 제목은 `[TetherMax] 지갑 연동이 완료됐어요`(EMAIL 30). 원본은 "`UID` 자리가 `지갑 주소`가 된다"고만 적었으므로 **H2 · 본문 · 라벨 · Network 라벨 ko는 ❓** — 치환안: H2 `지갑 연동 완료` · 본문 `지갑이 테더맥스에 연동되었습니다. 자세한 내용은 다음과 같습니다.` · 라벨 `거래소` / `지갑 주소` / `네트워크`(권고, 확정 아님). 실패·자동 거절·확정(EMAIL 31·32) 메일 본문은 ko/en 모두 ❓.
+DEX(ko): 메일 제목은 `[TetherMax] 지갑 연동이 완료됐어요`(EMAIL 30). 원본은 "`UID` 자리가 `지갑 주소`가 된다"고만 적었으므로 **H2 · 본문 · 라벨 · Network 라벨 ko**(G-295): H2 `지갑 연동 완료` · 본문 `지갑이 테더맥스에 연동되었습니다. 자세한 내용은 다음과 같습니다.` · 라벨 `거래소` / `지갑 주소` / `네트워크`. 실패·자동 거절(EMAIL 31) 메일 본문은 기존 UID 메일 문안을 지갑 표현으로 치환, 자동 거절 변형은 고객센터 경로 안내(G-296).
 
 ### D-6-4 값 블록
 
@@ -5805,20 +5808,20 @@ DEX(ko): 메일 제목은 `[TetherMax] 지갑 연동이 완료됐어요`(EMAIL 3
 
 | 행 | 이름 (B) | 카테고리 · 시각(UTC) | 원문 (제목 / 본문, ko · en) | DEX 처리 |
 |---|---|---|---|---|
-| 3~12 | Activation — `Accounts that have not linked their UID after registration - Accounts without a completed UID linking entry` (3~7 캐시백 테스트 완료자 / 8~12 미완료자, 주 1회 로테이션) | Marketing · 매주 금 08:00 | 4 `UID 연결만 하면 끝!🎉` / `Bind UID and that's all you need!🎉🎉` · 5 `지금 UID 연결하면 USDT 쿠폰을 받을 수 있어요.💌` / `Bind your UID now to receive a USDT coupon.💌` · 6 `UID만 입력하면 저희가 책임질게요.✨` / `Just enter your UID and we will take care of it.✨` · 8~12 수수료·쿠폰 유도(식별자 없음) | **대상 정의를 "모든 거래소(CEX·DEX)에 연동 계정이 없는 회원"으로** — DEX 지갑만 연동한 회원이 미연동으로 잡혀 이 푸시를 받으면 안 됨(본문 8-1·9-6 미연동 정의). 5행 쿠폰 문구는 `LINK UID` 발급이 CEX 첫 연동만이라 CEX 기준으로는 참. 4~6행 `UID` 표현을 유지할지(미연동 회원에게 DEX 지갑 연동도 유도할지) ❓ |
+| 3~12 | Activation — `Accounts that have not linked their UID after registration - Accounts without a completed UID linking entry` (3~7 캐시백 테스트 완료자 / 8~12 미완료자, 주 1회 로테이션) | Marketing · 매주 금 08:00 | 4 `UID 연결만 하면 끝!🎉` / `Bind UID and that's all you need!🎉🎉` · 5 `지금 UID 연결하면 USDT 쿠폰을 받을 수 있어요.💌` / `Bind your UID now to receive a USDT coupon.💌` · 6 `UID만 입력하면 저희가 책임질게요.✨` / `Just enter your UID and we will take care of it.✨` · 8~12 수수료·쿠폰 유도(식별자 없음) | **대상 정의를 "모든 거래소(CEX·DEX)에 연동 계정이 없는 회원"으로** — DEX 지갑만 연동한 회원이 미연동으로 잡혀 이 푸시를 받으면 안 됨(본문 8-1·9-6 미연동 정의). 5행 쿠폰 문구는 `LINK UID` 발급이 CEX 첫 연동만이라 CEX 기준으로는 참. 4~6행 `UID`는 `거래 계정`으로 (G-298) |
 | 13~19 | 시크릿 쿠폰 · 쿠폰 소멸 예정 | Marketing | 식별자 없음 | ➖ (DEX에서 쓸 수 있는 쿠폰도 그대로 포함) |
 | 20·21 | CEX 출금 성공·실패 | Essential · 즉시 | D-5-5·D-5-6 원형 | CEX 그대로. DEX = 104·105 |
 | 22·23 | CEX UID 연동 완료·실패 | Essential · 즉시 | `💡 UID 연동완료 알림` 등 | CEX 그대로. DEX = 100·101 |
-| 24·25 | UID 연동해제(소유권 이전) · 소유권 인정 | Essential | `{거래소} {UID} 다른 누군가가 소유권을 인정받았어요` · `{거래소} {UID} 을 당신의 소유로 인정합니다! 땅땅!!` | ✅ DEX에도 발송(본문 5-10) — `{UID}` → `{지갑주소}`, 이동 = 그 지갑 행. 반려 알림은 시트에 별도 행이 없음 |
-| 26 | 출금 가능 알림 — `Accounts with a UID in a fully linked state holding 50 USDT or more - Sent per UID` | **Marketing** · 즉시 | `💡 출금 가능 알림` / `💡 Notification: Ready for withdrawal` · `{거래소} {UID} 캐시백 출금이 가능해요.` / `{Exchange} {UID} cashback withdrawal is available.` | 트리거 `When the linked/owned UID reaches 50 or more due to commission updates and event reward payments`. 메모 `0 → 49.9 → Not dispatched / 89 → 101 → Not dispatched / 49.9 → 50.1 → Dispatched` — **임계를 넘는 순간에만** 발송. DEX: `{UID}` → `{지갑주소}`(마스킹). 조건은 `A + MIN(B, A)`로 교정, 임계값 50 유지(G-280). 오발송 실사례: 운영 캡처 `D-1a` `거래소 캐시백 0.00 / 이벤트 리워드 992.44 / 출금 가능 0.00`. DEX 발화원 = 원장 반영(연결 #4)·이벤트 리워드 지급. Lighter는 주 1회 한꺼번에 들어와 49→120처럼 건너뛰므로 "넘는 순간" 판정이 배치 데이터로 되는지 확인 |
+| 24·25 | UID 연동해제(소유권 이전) · 소유권 인정 | Essential | `{거래소} {UID} 다른 누군가가 소유권을 인정받았어요` · `{거래소} {UID} 을 당신의 소유로 인정합니다! 땅땅!!` | ✅ DEX에도 발송(본문 5-10) — `{UID}` → `{지갑주소}`, 이동 = 그 지갑 행. DEX 문안은 본문 10-5(24 `💡 Wallet unlinked` · 25 `💡 Wallet ownership confirmed`). 반려 알림은 시트에 별도 행이 없음 |
+| 26 | 출금 가능 알림 — `Accounts with a UID in a fully linked state holding 50 USDT or more - Sent per UID` | **Marketing** · 즉시 | `💡 출금 가능 알림` / `💡 Notification: Ready for withdrawal` · `{거래소} {UID} 캐시백 출금이 가능해요.` / `{Exchange} {UID} cashback withdrawal is available.` | 트리거 `When the linked/owned UID reaches 50 or more due to commission updates and event reward payments`. 메모 `0 → 49.9 → Not dispatched / 89 → 101 → Not dispatched / 49.9 → 50.1 → Dispatched` — **임계를 넘는 순간에만** 발송. DEX: `{UID}` → `{지갑주소}`(마스킹) — `{거래소} {지갑주소} 캐시백 출금이 가능해요.` / `{Exchange} {지갑주소} cashback withdrawal is available.`(본문 10-4). 조건은 `A + MIN(B, A)`로 교정, 임계값 50 유지(G-280). 오발송 실사례: 운영 캡처 `D-1a` `거래소 캐시백 0.00 / 이벤트 리워드 992.44 / 출금 가능 0.00`. DEX 발화원 = 원장 반영(연결 #4)·이벤트 리워드 지급. Lighter는 주 1회 한꺼번에 들어와 49→120처럼 건너뛰므로 "넘는 순간" 판정이 배치 데이터로 되는지 확인 |
 | 27 | 신규 이벤트 등록(with 타입) | Marketing · 즉시 · 이동 `Benefits → Event Page` | `🎉 신규 이벤트 등록 알림` / `🎉 Notification: New event arrived!` · `트레이더님이 관심 가질만한 {영문 거래소명} 이벤트가 등록됐어요` / `An event of {Exchange} that you may be interested in has been uploaded.` | 트리거 `When the tethering is complete and the TetherMax limited-time event is registered`. **DEX 이벤트 등록 시에도 발화**(본문 8-19), `{영문 거래소명}` = DEX 이름 |
 | 28 | 테더맥스 타입 이벤트 등록 | Marketing | 거래소 없음 | ➖ |
-| 29 | 캐시백 랭킹 이벤트 리워드 지급 — `Individual push notifications sent for each award-winning UID` | Marketing · 매월 1일 이벤트 리워드 지급 직후 · 이동 `The 'UID Linking Details' page for the UID entered in the notification` | `🏆 캐시백 랭킹 이벤트 리워드 지급 알림` / `🏆 Notification: Cashback ranking reward arrived!` · `{UID} {지급된 금액} USDT를 쏘옥 넣어드렸어요` / `{Payment amount} USDT arrived` | `{UID}` → `{지갑주소}`(본문 10-4). 이동 경로 = **수상 지갑의 상세** — 지갑 상세 라우트 ❓ |
-| 30 | 신규 거래소 등록 — `All accounts` | Marketing · 즉시 · 이동 `List of Partner Exchanges Page` | `⚡ 신규 거래소 등록 알림` / `⚡ Notification: New Exchange uploaded!` · `👏👏{exchange name} 거래소가 신규로 테더맥스에 등록됐어요` / `👏👏{exchange name} has been newly registered on TetherMax.` | 트리거: 어드민 거래소가 `Exposure status: Yes` + `Registration status: Yes` 둘 다 충족 시, 메모 `When exposure Y changes to available for subscription, send automatically`. **DEX 4곳 레코드를 켜는 순간 자동 발송** — 의도한 발송인지·4건 동시 발송 순서·간격 ❓ |
+| 29 | 캐시백 랭킹 이벤트 리워드 지급 — `Individual push notifications sent for each award-winning UID` | Marketing · 매월 1일 이벤트 리워드 지급 직후 · 이동 `The 'UID Linking Details' page for the UID entered in the notification` | `🏆 캐시백 랭킹 이벤트 리워드 지급 알림` / `🏆 Notification: Cashback ranking reward arrived!` · `{UID} {지급된 금액} USDT를 쏘옥 넣어드렸어요` / `{Payment amount} USDT arrived` | `{UID}` → `{지갑주소}` — `{지갑주소} {지급된 금액} USDT를 쏘옥 넣어드렸어요`, 영문 제목·본문 그대로(본문 10-4). 이동 경로 = **수상 지갑의 상세**(지갑 상세 딥링크, G-284) |
+| 30 | 신규 거래소 등록 — `All accounts` | Marketing · 즉시 · 이동 `List of Partner Exchanges Page` | `⚡ 신규 거래소 등록 알림` / `⚡ Notification: New Exchange uploaded!` · `👏👏{exchange name} 거래소가 신규로 테더맥스에 등록됐어요` / `👏👏{exchange name} has been newly registered on TetherMax.` | 트리거: 어드민 거래소가 `Exposure status: Yes` + `Registration status: Yes` 둘 다 충족 시, 메모 `When exposure Y changes to available for subscription, send automatically`. **DEX 레코드의 노출을 켜면 자동 발송** — 의도된 발송. 4곳은 운영에서 하루 1곳씩 노출을 켜서 순차 발송 (G-297) |
 | 31 | 초대 리워드 지급 | Marketing · 최초 지급 직후 | `💌 초대 리워드 지급 알림` · `초대 리워드가 들어왔어요! 얼마인지 확인해볼까요?` (en 공란) | 그대로 (본문 10-4) |
 | 32 | 초대 리워드 출금 | Marketing | `💌 초대 리워드 출금 알림` · `초대 리워드 출금이 완료됐어요!` (en 공란) | 경로 분기 (본문 10-4) |
 | 33·34·35 | 추가 뽑기권 · BTC 가격 맞추기 당첨 · 친구 가입 | Marketing | 거래소·UID 없음 | ➖ |
-| 36 | 친구 UID 연동 — `When a TetherMax account registered using your friend's invitation code first links a UID (Notification sent only to the account directly above)` | Marketing · 즉시 · 이동 `Friend Invitation Section - General Users: Invitation Rewards Tab (2nd tab) - Affiliate Partner Friend Invitation Page` | `내가 초대한 친구가 UID를 연동했어요!!` (제목·본문 같음, en 공란) | **트리거를 "첫 거래 계정(UID 또는 지갑) 연동"으로** — 친구가 DEX 지갑을 처음 연동해도 발화, 이후 다른 유형을 연동해도 재발송 없음. 문구 = 중립어(거래 계정) 확정(본문 3-1), 문안만 ❓ (권고 `내가 초대한 친구가 거래 계정을 연동했어요!!`) |
+| 36 | 친구 UID 연동 — `When a TetherMax account registered using your friend's invitation code first links a UID (Notification sent only to the account directly above)` | Marketing · 즉시 · 이동 `Friend Invitation Section - General Users: Invitation Rewards Tab (2nd tab) - Affiliate Partner Friend Invitation Page` | `내가 초대한 친구가 UID를 연동했어요!!` (제목·본문 같음, en 공란) | **트리거를 "첫 거래 계정(UID 또는 지갑) 연동"으로** — 친구가 DEX 지갑을 처음 연동해도 발화, 이후 다른 유형을 연동해도 재발송 없음. 문구 = 중립어(거래 계정) `내가 초대한 친구가 거래 계정을 연동했어요!!` / `A friend you invited has linked an account!!`(G-299 · 영문 신규 번역, 본문 10-4) |
 | 37·38 | 퀴즈 시작 (단일·시리즈) | Marketing · 03:00 · 이동 `Quiz intro entry` | `오늘부터 {진행 거래소명}거래소 퀴즈 이벤트가 시작돼요!` · `지금 참여해볼까요?` (en 공란) | **DEX 퀴즈에도 발화**(본문 8-20). `{진행 거래소명}` = DEX 이름 |
 | 39 | 퀴즈 종료일 | Marketing · 03:00 | `오늘 {거래소명} 퀴즈 이벤트가 끝나요!` · `서둘러 참여해볼까요?` | 같음 |
 | 40 | 퀴즈 시작 D-n | Marketing · 03:00 | `퀴즈 이벤트 시작 까지 D-{남은 일수}` · `놓치지 않고 참여해요!` (남은 일수: 24h 미만 0 / 24~48h 1 …) | 같음 |
@@ -5835,7 +5838,7 @@ DEX(ko): 메일 제목은 `[TetherMax] 지갑 연동이 완료됐어요`(EMAIL 3
 | 76~81 | 파트너 응원 메시지 (파트너가 친구 초대 페이지에서 수신자 선택) | Marketing · 즉시 | `{nickname}님이 응원합니다` / `{nickname} is cheering you on` 등 | ➖ (식별자 없음. 수신자 목록에 DEX 하위 회원이 들어가는지는 파트너 허브 하위 계정 목록을 따름 — 본문 8-16) |
 | 82 | 파트너 승급 완료 | `Regardless of notification conditions` | `🎊 파트너 승급이 완료되었습니다!` | ➖ |
 | 83~91 | WOO X PRO 이벤트 | Marketing | WOO X PRO 전용 | ➖ |
-| 92~94 | Beginner's Guide(Learn and Earn) 신기능 · 남은 퀴즈 독려 · 미청구 상금 리마인드 (`When users have any amount of USDT except 0, and have not claimed for more than 30 days`) | Marketing · 이동 `Beginner's Guide listings page` | en만: `Learn and earn with our new Beginner's Guide 📚🎧☕` · `Keep going to earn more USDT 💵` · `Claim your quiz winnings 💰` / `our USDT reward from the quiz is still available. Claim it now in a few taps.` | 거래소·UID 없음 → DEX 퀴즈에도 그대로. 94의 "claim"이 퀴즈 보상 경로(퀴즈 쿠폰 → 지정 거래소 계정에서 사용)와 맞는지 ❓ |
+| 92~94 | Beginner's Guide(Learn and Earn) 신기능 · 남은 퀴즈 독려 · 미청구 상금 리마인드 (`When users have any amount of USDT except 0, and have not claimed for more than 30 days`) | Marketing · 이동 `Beginner's Guide listings page` | en만: `Learn and earn with our new Beginner's Guide 📚🎧☕` · `Keep going to earn more USDT 💵` · `Claim your quiz winnings 💰` / `our USDT reward from the quiz is still available. Claim it now in a few taps.` | 거래소·UID 없음 → DEX 퀴즈에도 그대로. 94의 "claim"이 퀴즈 보상 경로는 현행 Beginner's Guide 방식(퀴즈 쿠폰 → 지정 거래소 계정에서 사용) 그대로 (G-206) |
 | 95 | 맥스보드 오픈 예고 — 마케팅 ON 전체, 발송 시점 동의 재확인 | Marketing · 보드당 1회 · 사전공개 시작일 02:10 · 이동 `Benefits Details (MAX BOARD Page)` | `(광고) {exchange} 맥스보드가 곧 시작돼요!` / `(AD) {exchange} MAX BOARD is coming soon!` · `캐시백으로 빙고 칸을 채워보세요. 가로·세로 한 줄을 완성할 때마다 USDT 리워드를 받을 수 있어요!` / `Fill your bingo squares with cashback. Earn USDT rewards every time you complete a row or column!` | **DEX 보드에도 그대로**(식별자 없음). `{exchange}` = 보드 거래소 |
 | 96 | 맥스보드 오픈 | Marketing · 참여 시작일 02:20 | `(광고) {exchange} 맥스보드가 오늘 시작돼요!` / `(AD) {exchange} MAX BOARD starts today!` · `오늘부터 캐시백으로 빙고 칸을 채울 수 있어요. 지금 맥스보드를 확인해보세요!` / `Starting today, use your cashback to fill bingo squares. Check your MAX BOARD now!` | 같음 |
 | 97 | 참여 독려(자격 UID 보유) — `TUIDs … that have NOT registered a participating UID on the board, and hold at least one eligible UID of the board's exchange (registered in the TetherMax DB from 30 days before the Participation start date, including during the Participation phase, with no participation record on this board)` | Marketing · 보드당 2회(D-7·D-3) · 02:30 | `(광고) {exchange} 맥스보드 참여 마감 D-{D}!` / `(AD) Only {D} days left to join {exchange} MAX BOARD!` · `UID만 등록하면 바로 참여할 수 있어요. 캐시백으로 빙고 칸을 채워보세요!` / `Register your UID to join right away. Fill your bingo squares with cashback!` | 자격 판정은 D-1-5(확인 중 지갑은 "보유"로 안 셈). 본문 `UID` → 중립어(아래) |
@@ -5844,7 +5847,7 @@ DEX(ko): 메일 제목은 `[TetherMax] 지갑 연동이 완료됐어요`(EMAIL 3
 
 **맥스보드 푸시 공통 규칙 (95~99, REQ-094)**: 발송일이 참여 기간 밖이거나 오픈 푸시(96)와 같은 날이면 그 회차 미발송(예: 참여 기간이 7일보다 짧으면 D-7 미발송) · 완성자 제외 · 발송 시점 마케팅 동의 재확인 · **보드별 발송, 같은 날 여러 보드면 등록 순으로 5분씩 순연**, 순연이 다음 종류와 겹치면 뒤 종류도 밀어 5분 간격 유지 · 03:00 UTC 기존 푸시(퀴즈·포인트)와 5분 간격을 지킬 수 없으면(02:55 초과~03:05 미만) 03:05 이후로 · 강제 종료 보드는 예정 푸시·이메일 모두 취소. DEX 보드가 늘면 동시 보드 수가 늘어 순연이 길어집니다. 변수: `{D}` = 참여 기간 남은 일수(7 또는 3), `{n}` = 남은 미체크 칸, `{m}` = 다음 가로·세로 완성까지 최소 칸.
 
-**97·98 문구** — 시트 한 행이 CEX·DEX 보드를 같이 덮으므로 **중립어(거래 계정 / Account)**(본문 3-1, 알림_DEX_반영 2-2). 정확한 문안만 ❓ — 권고 97 `거래 계정만 등록하면 바로 참여할 수 있어요.` / `Register your account to join right away.`, 98 `새 {exchange} 거래 계정으로 맥스보드에 참여해 보세요!` / `Join MAX BOARD with a new {exchange} account!`. Lighter는 보드가 없으므로 별도 제외 처리가 필요 없음(보드 단위 발송).
+**97·98 문구** — 시트 한 행이 CEX·DEX 보드를 같이 덮으므로 **중립어(거래 계정 / Account)**(본문 3-1, 알림_DEX_반영 2-2). 문안(G-283): 97 `거래 계정만 등록하면 바로 참여할 수 있어요.` / `Register your account to join right away.`, 98 `새 {exchange} 거래 계정으로 맥스보드에 참여해 보세요!` / `Join MAX BOARD with a new {exchange} account!`. Lighter는 보드가 없으므로 별도 제외 처리가 필요 없음(보드 단위 발송).
 
 ### D-7-2 EMAIL
 
@@ -5860,7 +5863,7 @@ DEX(ko): 메일 제목은 `[TetherMax] 지갑 연동이 완료됐어요`(EMAIL 3
 | 20 | 리그 어뷰징 제외 안내 (`TUID excluded from abuse regardless of league type`) | 07:25 · Sub Domain · 이동 `The relevant league page` | 제목 공란 | 같음 |
 | 21·22 | VIP 리포트 · 분기 VIP 선정 | Sand Grid | `{month}월 VIP 리포트가 도착했어요` 등 | 범위 밖 |
 | 23 | BVOX 종료 | 동의 무관 | `BVOX 거래소 서비스 지원 종료 안내` | EMAIL 29의 원형(D-5-9) |
-| 24 | 맥스보드 리워드 확정 — 빙고·완성 리워드 대상 TUID만(어뷰징 제외·탈퇴·소멸 리워드는 미발송), 보드별, 랭킹 수상 메일과 별개(둘 다 대상이면 둘 다), 강제 종료 시 취소 | Email Marketing Consent · 06:00 · 랭킹 ON = 결과 발표 시작일 / OFF = 지급 기간 시작일 · Sub Domain · 이동 `Benefits Details (MAX BOARD Page)` | `{exchange} 맥스보드 리워드가 확정됐어요` / `Your {exchange} MAX BOARD rewards are confirmed` | **DEX 보드에도 발송.** 본문에 달성 리워드 목록(가로/세로/완성)과 지급일. 지급일 표기는 원본이 **UTC 날짜**(`2026-10-31 (UTC)`, 이메일은 기기 시간을 모름) — 본문 P10과의 관계 ❓ |
+| 24 | 맥스보드 리워드 확정 — 빙고·완성 리워드 대상 TUID만(어뷰징 제외·탈퇴·소멸 리워드는 미발송), 보드별, 랭킹 수상 메일과 별개(둘 다 대상이면 둘 다), 강제 종료 시 취소 | Email Marketing Consent · 06:00 · 랭킹 ON = 결과 발표 시작일 / OFF = 지급 기간 시작일 · Sub Domain · 이동 `Benefits Details (MAX BOARD Page)` | `{exchange} 맥스보드 리워드가 확정됐어요` / `Your {exchange} MAX BOARD rewards are confirmed` | **DEX 보드에도 발송.** 본문에 달성 리워드 목록(가로/세로/완성)과 지급일. 지급일 표기는 원본이 **UTC 날짜**(`2026-10-31 (UTC)`, 이메일은 기기 시간을 모름) — 메일만 `(UTC)` 표기 유지, 화면 라벨 없음 원칙(P10)의 예외 (G-328) |
 | 25 | 맥스보드 랭킹 수상 — 랭킹 리워드 대상 TUID만(어뷰징 제외·탈퇴 미발송), 랭킹 ON 보드만 | Email Marketing Consent · 06:10 · 결과 발표 시작일 · Sub Domain | `{exchange} 맥스보드 랭킹 {rank}위 수상을 축하해요!` / `Congratulations on ranking #{rank} on {exchange} MAX BOARD!` | 같음. 본문에 순위·랭킹 리워드 금액·지급일 |
 | 26·27 | Aster 만료 예정 · 만료 | 동의 무관 | D-8 | 보류 |
 | 28~32 | DEX 전용 | — | D-5 | — |
@@ -5879,7 +5882,7 @@ DEX(ko): 메일 제목은 `[TetherMax] 지갑 연동이 완료됐어요`(EMAIL 3
 - **이벤트 안내 메일(수동 발송)**: 대상 이벤트 타입 `with` · `tethermax` · `exchange` — DEX 이벤트는 `exchange` 타입에 포함. 권한 Master·Operator. 발송 이력 컬럼 `No. · Status · Send Date · Recipient's Linked Exchanges · Event List · Admin` — DEX 대상 발송도 같은 이력, 수신자 연동 거래소 칸에 DEX 이름. "개별 거래소 오픈 안내 메일" 패턴을 DEX 온보딩 안내에 재사용 가능.
 - **거래소 이벤트 등록 모달의 `푸시 발송 여부` 기본값 = Y**, 이벤트 타입 `WITH`(테더맥스 전용) / `EXCHANGE`(거래소 이벤트) 둘 다 있음 — DEX 이벤트도 이 기본값 → FCM 27이 DEX 이벤트 등록과 함께 나감.
 - **수동 푸시 딥링크 목적지**: 기존 `Service Intro · Main Page · Event List Page · Benefits Detail Page · Exchange Detail Page · Cashback Preview Page · Benefits List Page · Exchange List Page · Beginner's Guide (Quiz) · WOOX invite Event · WOOX Volume Event`에 **`Cashback Landing page` · `DEX List page` · `DEX Detail page`** 추가. `DEX Detail page`는 거래소 선택 필수. 기존 `Exchange Detail page` → `CEX Detail page`, `Exchange List page` → `CEX List page`(지원 언어 전부, 두 목록은 별개 목적지).
-- **리그 미연동 안내** `{exchange} UID must be linked to participate` → DEX 리그는 지갑 문구 ❓.
+- **리그 미연동 안내** `{exchange} UID must be linked to participate` → DEX 리그는 `Link your {exchange} wallet to participate` (G-188).
 - 이메일 수신거부는 서명 토큰(`user_id + email + exp + purpose`)으로만 식별 — 거래소·UID 개념 없음, DEX 그대로.
 
 근거: FCM.xlsx 3~99행, EMAIL.xlsx 3~25행, 알림_DEX_반영_국문.md 2~3장, 부가서비스_DEX연동_가능여부_국문.md 2-8·4-2, 백오피스 PRD MSG-2·3·7, 채팅 10-21 E-3, 맥스보드 REQ-094~097
@@ -5953,7 +5956,7 @@ Aster 연속 유지가 서면으로 뒤집히면 아래를 그대로 되살립�
 | 1 | 파트너 귀속 확인은 **동기 응답.** 거부 사유를 **영구 거부 / 재시도 가능**으로 나눠 넘겨야 101·31 문구가 갈림 |
 | 4 | 원장 반영 시 FCM 103 외에 **FCM 26(임계 통과) 판정**도 이 연결에서 발화. ApeX는 원장이 시간당이어도 103은 일 1회 집계 발송. 맥스보드가 쓰는 **(거래소, 날짜) 원장 완료 상태**(D-1-3)도 이 파이프라인이 만듦 |
 | 5 | RPC 타임아웃은 104도 105도 아닌 상태로 두고, 기존 요청의 결과 확인 후 104 또는 105로 확정 |
-| 공통 | 회원 알림 발송이 실패해도 판정은 유지, 실패 로그. 제안: 24시간 동안 백오프 재시도, 회원 레코드에 `Sent`/`Failed`/`Retried` ❓ · 상태 알림은 **이벤트·회원당 1회**, 수동 재발송은 실패 건만 + 감사 · 템플릿이 어떤 언어에 없으면 저장 차단·언어 명시, 발송 시 템플릿 없는 언어 회원은 영어 발송 + 폴백 로그 |
+| 공통 | 회원 알림 발송이 실패해도 판정은 유지, 실패 로그. 24시간 동안 백오프 재시도, 회원 레코드에 `Sent`/`Failed`/`Retried` (G-312) · 상태 알림은 **이벤트·회원당 1회**, 수동 재발송은 실패 건만 + 감사 · 템플릿이 어떤 언어에 없으면 저장 차단·언어 명시, 발송 시 템플릿 없는 언어 회원은 영어 발송 + 폴백 로그 |
 
 근거: 알림_DEX_반영_국문.md 5-1·5-2, 백오피스 PRD MSG-11·12, BEC-MSG-1~3
 
@@ -5970,7 +5973,7 @@ Aster 연속 유지가 서면으로 뒤집히면 아래를 그대로 되살립�
 | 발송 | 조건이 맞으면 **1건 발송**, 해소될 때까지 **최대 24시간에 1번 반복**, 조건이 풀리면 **자동 종료** |
 | 내용 | **지갑 주소·회원 식별자·DEX 계정 ID를 넣지 않음.** DEX · 기간(주차) · 건수 · 백오피스 링크만 |
 | 링크 | 각 알림은 그 문제를 해결하는 백오피스 화면으로 연결 |
-| 채널 장애 | 알림을 큐잉 + 백오피스 배너로 열린 알림 목록 표시 (제안, BEC-MSG-9) ❓ |
+| 채널 장애 | 알림을 큐잉 + 백오피스 배너로 열린 알림 목록 표시 + 복구 후 재발송 (G-311, BEC-MSG-9) |
 | 오프보딩 DEX | 오프보딩 DEX에 데이터가 계속 들어오면 설정 종료일(sunset date)까지 수집·대기 연동 계속, 알림에 `Inactive` 태그 (제안) |
 
 ### D-10-2 공통 항목 (MSG-13)
@@ -6010,7 +6013,7 @@ Aster 연속 유지가 서면으로 뒤집히면 아래를 그대로 되살립�
 | 알림 | 조건 | 상태 |
 |---|---|---|
 | 중복 지갑 신청 | 같은 DEX에서 이미 다른 회원 것인 지갑이 신청됨 → 조용히 받거나 거부하지 않고 운영자에게 알림 (두 번째 회원은 연동 안 됨, `Verify Ownership` 제공 — 본문 5-10) | 백오피스 PRD LNK-6 · BEC-LNK-5 |
-| DEX 수동 연동(확인 중) 접수 | CEX 수동 신청은 Slack 알림이 연동돼 있고 사용자는 "DEX도 같은 채널, 분기 없음"이라 답함 — 단 그 답은 소유 확인 신청 문맥 | ❓ DEX 확인 중 건에도 적용할지 |
+| DEX 수동 연동(확인 중) 접수 | CEX 수동 신청은 Slack 알림이 연동돼 있고 사용자는 "DEX도 같은 채널, 분기 없음"이라 답함 — 단 그 답은 소유 확인 신청 문맥 | DEX 확인 중 건에도 같은 Slack 채널 적용 (G-308) |
 | 맥스보드 집계 시작 | 집계 기간 시작 시 빙고판별 1회 (빙고판명·거래소·내용) | REQ-088 |
 | 맥스보드 빙고 Batch 이상 | 단위 = Batch 실행 1회(모든 보드 공통). 지연 진입(예정 + 3시간 미완료) 1회 · 누락 확정(다음 날 00:00 UTC 미완료, 실행 중단) 1회 · 실행 오류 즉시. 내용: 배치 반영일, 예정·실행 시각, 이상 종류, 영향 빙고판 목록. 강제 종료 보드는 알림 없음. DEX 보드도 같은 Batch라 DEX 원인 이상도 이 채널 | REQ-089 · JOB-09 |
 | 원장 D+1 미도착 | 정해진 D+1 시각까지 원장 미도착·API 타임아웃 → 백오프 재시도, 기준 초과 시 운영 알림 (회원 화면은 마지막 숫자 유지 · 지연 표시 없음, 0으로 만들지 않음) | 사용자 PRD EC-DAT-1 (제안) |
@@ -6137,7 +6140,7 @@ Aster 연속 유지가 서면으로 뒤집히면 아래를 그대로 되살립�
 | EdgeX | `EdgeX + ethAddress + accountId` | ✔ `userId` 1개가 `accountId` 여러 개 | `accountId`(리베이트 받는 계정) 단위 |
 | Aster | `Aster + address` | 없음(내부 `userId`는 돌려줄 때만 저장) | **sub-account마다 주소가 따로 → 각각 별개 연동 계정**(각각 한도 1칸). 메인 주소만 붙이고 sub로 거래하면 적립 안 됨 → 도움말 안내 |
 
-- DEX 계정 ID를 키에 넣을지, CS 교차확인용 선택 필드로만 둘지 ❓ (본문 12장 `UID/AID` = 선택). 키에 넣지 않으면 ApeX `Account key mode`(Wallet only ↔ Wallet + AccountID)·`Re-key` 기능은 필요 없음.
+- DEX 계정 ID는 키에 넣지 않고 CS 교차확인용 선택 필드로만 둔다 (G-075, 본문 12장 `UID/AID` = 선택). 그래서 ApeX `Account key mode`(Wallet only ↔ Wallet + AccountID)·`Re-key` 기능은 필요 없음.
 - 저장 시 DEX 계정 ID는 **문자열**(긴 ID 정밀도 손실 방지 — ApeX `user_id`도 정밀도 때문에 문자열로 내려옴). CEX 행은 0이 아니라 빈칸.
 - **노출 금지**: 지갑 주소·DEX 계정 ID·회원 식별자는 사용자에게 보이는 URL 쿼리, 분석 이벤트 payload, 외부에 보이는 로그·클라이언트 오류/크래시 리포트, 운영 알림에 넣지 않음. **DEX 계정 ID는 회원 화면에 절대 표시하지 않음.** 지급 분석 이벤트에는 금액·tx 해시도 넣지 않음.
 
@@ -6197,7 +6200,7 @@ V2(트레이더 0%, 커미션 100% → 테더맥스)에서는 **테더맥스가 
 
 - 결정 E-8 관계로 보면 `commission = fee_paid × 커미션율`, `캐시백율 = 커미션율 × (1 − 마진율)`이므로 `fee_paid × 캐시백율`과 같은 값입니다.
 - DEX별로 `commission`에 해당하는 원장 필드: 4곳 모두 표준 요건의 원장 `commission` 필드(표준 요건 수락 전제 — G-001 · G-021 · G-373 · G-428).
-- 적립 대상: `trade_type` = `spot`·`perp` 둘 다 받는데, 기존 CEX는 USDT 선물 페어만 적립. **스팟 커미션도 캐시백으로 적립하는지 ❓** (Lighter는 스팟 포함(R5). 10-14 스팟 제외 문의에 "already included"로만 답했고 제외 가능 여부는 답하지 않음 ⏳). 적립한다면 캐시백 요약 `선물 거래 캐시백` 라벨이 DEX 스팟 행에 틀림.
+- 적립 대상: `trade_type` = `spot`·`perp` 둘 다 받는데, 기존 CEX는 USDT 선물 페어만 적립. **스팟 커미션은 적립하지 않음 — 선물만**(G-048) (Lighter는 스팟 포함(R5). 10-14 스팟 제외 문의에 "already included"로만 답했고 제외 가능 여부는 답하지 않음 ⏳). 적립한다면 캐시백 요약 `선물 거래 캐시백` 라벨이 DEX 스팟 행에 틀림.
 
 근거: 기준선:314·427 · 확정 기록 722~760행 · Alignment D4 · apex_affdoc p4 · Lighter_v2 p3
 
@@ -6231,14 +6234,14 @@ V2(트레이더 0%, 커미션 100% → 테더맥스)에서는 **테더맥스가 
 |---|---|
 | 신청 | 요청은 **멱등** — 더블 클릭·타임아웃 후 재시도·두 번 제출해도 **지급 1회·차감 1회.** 신청 시점에 서버가 계정별 출금 가능액·10 USDT 최소액을 재검사(로드 시점과 달라졌으면 요청 생성 안 함, 문구 (P) `Your withdrawable amount changed.`) |
 | 예약 | 신청 시점에 **지급액과 가스를 함께 예약** ("The amount and the gas are held together at request time") — 본문 6-1 선차감과 같은 시점 |
-| 지급 전 대조 | 송금 직전 **귀속(레퍼럴) 코드 · 지갑 주소 · DEX 계정 ID가 연동 계정과 일치**해야 송금. 하나라도 다르면 **송금하지 않고 운영 보류**(회원에게는 처리 중) → 송금 또는 `Failed` + 잔액 복원. DEX 계정 ID가 없는 DEX(Lighter·Aster, 또는 받지 못한 ApeX)의 대조 기준 ❓ (권고: 그 DEX는 지갑 + 레퍼럴 코드) |
+| 지급 전 대조 | 송금 직전 **귀속(레퍼럴) 코드 · 지갑 주소 · DEX 계정 ID가 연동 계정과 일치**해야 송금. 하나라도 다르면 **송금하지 않고 운영 보류**(회원에게는 처리 중) → 송금 또는 `Failed` + 잔액 복원. DEX 계정 ID가 없는 DEX(Lighter·Aster, 또는 받지 못한 ApeX)는 지갑 + 레퍼럴 코드로 대조 (G-122) |
 | 목적지 | **연동 계정의 지갑만.** 출금 시 새 주소 입력 불가 |
 | 송금 단위 | **지갑(계정)마다 별도 1건, 병렬.** 한 지갑 실패가 다른 지갑에 영향 없음. 같은 주소를 여러 DEX에 연동했으면 DEX별 카드·DEX별 송금 |
 | 자산·네트워크 | **USDT**, **전 DEX 공통 네트워크 1개 — 백오피스 설정값, 원장에서 받지 않음.** 미설정이면 지갑 목적지 비활성, 추측한 네트워크로 보내지 않음. 체인 ⏳ `결정 D-2` |
 | 금액 | 요청액 = 도착액, 가스 미차감 (본문 4-5) |
 | 기록 | 지급마다 **금액 · 가스비 · 대상 DEX · 네트워크 · 트랜잭션 해시** 기록. **확정(confirmation) 시 tx 해시 저장** |
 | 결과 기록 | 지급 건별 상태와 tx 해시를 서버에 기록하고 어드민(본문 9-5)에서 조회. 상태 `Processing` → `Sent`(tx 해시 + 해당 네트워크 블록 익스플로러 링크) / `Failed`. **사용자 화면에 계정별 결과 확인 화면 없음**(본문 6-1, PRD `WD-8` 채택 안 함), 처리 중 상태 화면도 없음(파트너 API 보고 필요 시 추가, 부록 A-26) — 결과는 이메일·푸시(현행 정책, G-405)·잔액 복원·캐시백 요약으로 전달. tx 해시는 회원 화면에 보이지 않음(G-101) |
-| 반영 | 잔액 변화는 홈 총액·캐시백 요약(출금 행)·실시간 출금 피드·글로벌 리그(회원)·잔액 의존 쿠폰에(랭킹 반영 여부는 ❓ 본문 8-10, 권고: 반영 안 함) **같은 레코드에서, 같은 새로고침에** 반영. 실패하면 복원액 표시, **피드에는 `Sent` 건 없음** |
+| 반영 | 잔액 변화는 홈 총액·캐시백 요약(출금 행)·실시간 출금 피드·글로벌 리그(회원)·잔액 의존 쿠폰에(랭킹에는 반영하지 않음 — G-184 · 본문 8-10) **같은 레코드에서, 같은 새로고침에** 반영. 실패하면 복원액 표시, **피드에는 `Sent` 건 없음** |
 
 근거: 01.txt p3·p15·p19·p20 · 08.txt NFR 13·p23~24 · 13.txt WD-8·WD-9·WD-13 · 09.txt EC-G7·EC-BAL-10·EC-WD-15
 
@@ -6255,7 +6258,7 @@ V2(트레이더 0%, 커미션 100% → 테더맥스)에서는 **테더맥스가 
 | 잘못된 주소 | 연동 고정 지갑이라 형식상 드묾 | `Failed` + 그 지갑 금액 복원 | 불가 (G-118) |
 | 재시도 전부 실패 | — | 상태 `Failed`, **그 지갑 금액만** 그 지갑 잔액으로 복원(가스 미회수, 본문 4-5), 회원 통지, 같은 신청의 다른 지갑 영향 없음. 행 문구 `Your withdrawal couldn't be sent. The amount is back in your balance.` + `Contact Support`. 캐시백 요약에 `Withdrawal returned` 행(+ 부호) | — |
 
-- 재시도 **횟수·간격**, 자동/운영자 수동 여부, 지연 임계값 ❓ (원본 "Proposed – to confirm").
+- 재시도 **횟수·간격**, 자동/운영자 수동 여부, 지연 임계값은 백오피스 설정 필드(G-117) — 값은 체인 확정 후 산정(⏳ G-044).
 - 출금 상태값: 기존 출금 상태 7종 중 **5종은 DEX에 그대로**, `withdrawal_refunded`는 부분 적용(복원액 전액, 쓴 가스는 테더맥스 손실), `withdrawal_non_member_no_otp_email`은 발생 안 함(게스트 직접 출금 폐지, 본문 6-5). `withdrawal_captcha_required` · `withdrawal_member_otp_default`는 자동 지급에 쓰지 않음(본문 6-1). 키: `cashback_matched_available`(≥10) · `cashback_matched_inactive`(<10) · `withdrawal_captcha_required` · `withdrawal_member_otp_default` · `withdrawal_pre_deducted` · `withdrawal_refunded` · `withdrawal_non_member_no_otp_email`. 내부 처리 단계 `REQUEST → WAIT → PROCESSING → REVIEW`(사용자에게는 하나 = 처리 중), REQUEST 즉시 선차감, API 실패 시 자동 환원.
 - 다중 계정 출금의 **송금 순서** = 기존 순서(금액 내림차순 → 거래소 → UID 내림차순, MAX-18 QA53), 기존 로직이 다르면 기존 로직 (G-124).
 - 위 행 문구(지연·실패)는 회원 화면에 보이지 않음(G-101) — 계정별 결과 화면은 없음(E-5-1). 메일·푸시에서 쓸지는 현행 정책(G-405).
@@ -6404,7 +6407,7 @@ V2(트레이더 0%, 커미션 100% → 테더맥스)에서는 **테더맥스가 
 | 4 System Restrictions & Token | GET | — | `geo_restrictions` Array, `other_restrictions` Object(이벤트·trade-to-earn 기간 임시 수수료율 변경), `batch_token_lookup` Object(토큰 소수 자릿수·환산율) |
 | 5 Webhook | push | 수신 URL·화이트리스트는 어카운트 매니저 통해 설정 | 이벤트·payload "개발 완료 후" |
 
-- 테더맥스 처리(원본 제안): 귀속 API엔 **지갑 주소만** 보내고 `registration_date`·`current_eligibility` 저장, 필드명 `is_partner_referral`은 매핑·업로드·로그에서 그대로. 상품별 요율(perpetuals · prediction markets · special events) 중 **special events는 저장만 하고 `Held`, 회원 노출 안 함.** Restrictions API **하루 1회** 읽기 → `geo_restrictions`는 ApeX 레코드 `제한 지역`에 자동 반영(바뀌면 감사, 운영자는 추가만), `other_restrictions`는 ApeX 레코드에 공지, `batch_token_lookup`은 저장만. **Test accounts 목록**의 지갑 레코드는 회원 화면·합계·리포트에서 제외. 원장 조회 주기 `❓ 권고 1시간`, 데이터 지연 임계 `❓ 권고 2시간`.
+- 테더맥스 처리(원본 제안): 귀속 API엔 **지갑 주소만** 보내고 `registration_date`·`current_eligibility` 저장, 필드명 `is_partner_referral`은 매핑·업로드·로그에서 그대로. 상품별 요율(perpetuals · prediction markets · special events) 중 **special events는 저장만 하고 `Held`, 회원 노출 안 함.** Restrictions API **하루 1회** 읽기 → `geo_restrictions`는 ApeX 레코드 `제한 지역`에 자동 반영(바뀌면 감사, 운영자는 추가만), `other_restrictions`는 ApeX 레코드에 공지, `batch_token_lookup`은 저장만. **Test accounts 목록**의 지갑 레코드는 회원 화면·합계·리포트에서 제외. 원장 조회 주기 1시간(G-336), 데이터 지연 임계 2시간(G-348).
 - [확인필요] 구 API `api/clients`에 사용자별 `commissions`가 있는데 10-19 John은 "commission API에 커미션 금액·요율·user ID 없음"이라고 함 — 신규 API 3을 말한 것인지 정리 필요. 🔴 출시 차단 범위가 달라짐.
 
 **➜ 우리 요청**
@@ -6437,7 +6440,7 @@ V2(트레이더 0%, 커미션 100% → 테더맥스)에서는 **테더맥스가 
 - 테더맥스 해석(John 10-19, EdgeX 미확인): 일별 레코드엔 그날 거래한 회원만 있음. EdgeX 원문은 "one record per member per day"뿐.
 - V2 귀결(EdgeX 확인 필요): 테더맥스가 하위 전원 요율을 0%로 두면 D1·D2 규칙(상위 요율 초과 불가)상 `selfRebateAmount`·`downlineRewardAmount`가 0이 되고 `partnerRate` 전부가 `partnerCommissionAmount`. D4·D5 표시 질문은 V2에서 의미가 줄어듦 — 단 회원 화면에 "Paid to your EdgeX account"·"On the way"는 쓰지 않음.
 
-**EdgeX 2·3단계 팀 귀속 처리 ❓**
+**EdgeX 2·3단계 팀 귀속 = 전 레벨 허용(G-076)**
 - 2·3단계 사용자는 테더맥스 코드가 아니라 회원 코드로 가입 → `referral_code` 검증에서 걸림.
 - 선택지: (a) 레벨 1만 귀속 인정 (b) 전 레벨 연동 허용 + `level`·`referrerUserId`·`referralCode` 저장(원본 proposed) (c) 전체 받고 `UID 예외 처리`(하위의 하위 지급 제외, 기존 CEX 기능)를 지갑에 적용.
 - 2·3단계를 테더맥스 초대자(초대 리워드)에 어떻게 매핑할지도 ❓.
@@ -6460,7 +6463,7 @@ V2(트레이더 0%, 커미션 100% → 테더맥스)에서는 **테더맥스가 
 - V1 기술 세부: 인증 **`X-edgeX-Api-Key` · `X-edgeX-Passphrase` · `X-edgeX-Timestamp` · HMAC-SHA256 `X-edgeX-Signature`**, 테더맥스 귀속 계정만 읽는 파트너 키, IP 허용 목록 · 금액 소수 문자열, **타임스탬프 밀리초 문자열** · 리스트 **`dataList` + `nextPageOffsetData`**, 필터 `filterStartCreatedTimeInclusive`·`filterEndCreatedTimeExclusive`, `size` · 모든 레코드에 `ethAddress`·`userId`·`accountId` · 웹훅 2종(E-7-5) · 정정은 원본 `id` 참조 새 레코드 · `geoRestrictions`·`otherRestrictions`.
 - **벌크 레퍼럴 목록 API** (10-19 John 채팅 요청 — 필드 지정 없음): 일별 레코드엔 거래한 회원만 있어 "연동됐지만 적립 0"과 "우리 팀 아님"을 구분할 수 없음. ➜(미발송, 06d 초안): 거래 여부 무관 전체 귀속 회원, 페이지네이션, 최소 필드 `ethAddress`·`userId`·`accountId`·가입 시각·`rebateRate`·`level`·`referrerUserId`·`referralCode`.
 - 벌크 API 미제공 시 대비책: 귀속 단건 조회를 **연동 시점에만** 호출하고 결과를 테더맥스 DB에 보관해 귀속 명단을 자체 유지. 한계 — EdgeX 쪽 귀속 해제를 감지할 수 없음, 거래 없는 연동 계정은 "연동됐지만 적립 0"으로만 표시. 파트너 허브 하위 회원 활동 상태(Active/Idle/Inactive)는 적립 기준이라 영향 없음.
-- ➜(미발송) 대조 검사(06d 초안): `selfRebateAmount = feeBasis × rebateRate` · `rebateAmount = selfRebateAmount + downlineRewardAmount` · `payoutId` 공유 레코드 합 = 이체 · `totalPaidAmount` = Paid 합 · 일별 `partnerCommissionAmount` 합 = 그날 커미션 레코드 · 월 통화별 합 = 명세서. (트레이더 리베이트 검사는 V2 0%에서 필요 여부 ❓)
+- ➜(미발송) 대조 검사(06d 초안): `selfRebateAmount = feeBasis × rebateRate` · `rebateAmount = selfRebateAmount + downlineRewardAmount` · `payoutId` 공유 레코드 합 = 이체 · `totalPaidAmount` = Paid 합 · 일별 `partnerCommissionAmount` 합 = 그날 커미션 레코드 · 월 통화별 합 = 명세서. (트레이더 리베이트 검사는 두지 않음 — G-342)
 - ➜(미발송, 06d 초안) 테스트 계획(EdgeX용 6단계): 귀속 → 일별 레코드 01:00 UTC·레코드 `id` 멱등 → Pending→Paid와 `payoutId`·`transferId`·`collateralTransactionId` → 0.01 USDC 미만 이월 → `user.rate_changed` → 기간 합계 일치.
 
 **⏳ EdgeX 쪽 미회신**: 벌크 레퍼럴 목록 API · 실제 API 사양(엔드포인트·인증·파라미터) · V2 전체 · `partnerRate` 값 · 신규 귀속·Pending→Paid 웹훅 · 정정 표현 · 제한 지역(이 셋은 "Everything else … works"로 원칙 수락, 상세 사양 미수신).
@@ -6569,7 +6572,7 @@ EdgeX는 "확인을 받으면 엔드포인트·인증·서명·푸시 포맷·�
 - `timestamp_utc` 예: UTC 2026-10-19 23:30 거래 → 한국(UTC+9) 10월 20일 / 미국 동부(UTC−5) 10월 19일.
 - `update_time` = 각 거래소 정산 주기 + **고정 시각(UTC)** = 어드민 `Exchange Management > 업데이트(UTC)`와 **같은 값**. 표기: Lighter `Daily` + 시각 · ApeX `Daily`(롤업 합의 시) + 시각 · EdgeX `Daily` + 시각 · Aster `Daily` + **09:00**(요청안, 주기 ⏳ 판정 H-6·G-036).
 - 선택 `UID/AID` 거래소별 값: Lighter·Aster = 지갑 주소 · ApeX = ApeX 내부 ID(대조 키 합의 대상) · EdgeX = `user_id`(단 `accountId` 단위가 따로). 협상 강도(정리본 10-21): `UID/AID` 보통 · `account_tier` 선택 · `network` = **참고용** — 지급 네트워크는 원장이 아니라 백오피스 설정값(E-5-1). 정리본의 `network` "높음(Wallet B 지급 네트워크 결정용)"은 E-5-1과 맞지 않음 ❓ (G-397). 발송본도 `network`를 "Needed for payouts"로 적음.
-- 시간당 타임스탬프는 **아직 파트너에게 요청하지 않음** — 발송본 협상 5번은 거래량 제공 여부. 재발송 후 **제공 거부 DEX는 UTC 일 단위로만 집계하는 대안** 필요 ❓ (판정 H-5). EdgeX는 이미 회원당 하루 1건, Lighter는 주간.
+- 시간당 타임스탬프는 **아직 파트너에게 요청하지 않음** — 발송본 협상 5번은 거래량 제공 여부. 재발송 후 **제공 거부 DEX는 UTC 일 단위로만 집계** — 하루 1건 원장은 레코드 날짜(UTC 거래일) 칸에 그대로 (G-329, 판정 H-5). EdgeX는 이미 회원당 하루 1건, Lighter는 주간.
 
 ### E-7-2. 원장 레코드 공통 스키마 (테더맥스 내부)
 
@@ -6618,10 +6621,10 @@ EdgeX는 "확인을 받으면 엔드포인트·인증·서명·푸시 포맷·�
 | 웹훅 서명 오류·IP 화이트리스트 밖 | 거부·기록, 레코드 안 씀 |
 | 웹훅을 놓침 | 다음 원장 조회가 **최대 180일 lookback**으로 다시 읽어 복구. **웹훅은 원장 조회로 확인할 수 없는 레코드를 만들지 않음** (테더맥스에 없는 `record_id` → `Unknown record`, 다음 조회에 맡김) |
 | 테스트 계정 지갑(ApeX) | 회원 화면·합계·리포트 제외 |
-| `UID 예외 처리` 등록 계정 | 파트너 API에 잡혀도 그 계정 지급액 제외(거래 커미션 쪽 규칙, 초대 리워드 하위 제외와 별개). DEX 지갑 적용 방식 ❓ |
+| `UID 예외 처리` 등록 계정 | 파트너 API에 잡혀도 그 계정 지급액 제외(거래 커미션 쪽 규칙, 초대 리워드 하위 제외와 별개). DEX 지갑은 이슈 지갑 별도 상태로 (G-078) |
 | Lighter 2026-07-28 이전 바인딩 | `Not eligible` — 보관, 회원에게 안 보임, 끝까지 매칭 안 함 |
 
-- 데이터 지연(`Degraded`) 판정 기준 ❓ 권고: 공통 `Live`인데 24시간 데이터 없음 · **ApeX** 원장 조회 성공이 2시간 넘게 없을 때(웹훅이 멈춰도 시간당 조회가 성공하면 아님) · **EdgeX** 전일 레코드가 03:00 UTC까지 안 오거나 조회 실패 2시간 초과 · **Aster** 11:00 UTC(09:00 공개 + 2시간) · **Lighter** 원장 수신 시각(⏳) + 2시간. `Degraded`가 회원 화면 데이터 지연 + `Last updated {time}`을 켜고, 피드가 다시 들어오면 다음 조회에서 해제.
+- 데이터 지연(`Degraded`) 판정 기준(G-348): 공통 `Live`인데 24시간 데이터 없음 · **ApeX** 원장 조회 성공이 2시간 넘게 없을 때(웹훅이 멈춰도 시간당 조회가 성공하면 아님) · **EdgeX** 전일 레코드가 03:00 UTC까지 안 오거나 조회 실패 2시간 초과 · **Aster** 11:00 UTC(09:00 공개 + 2시간) · **Lighter** 원장 수신 시각(⏳) + 2시간. `Degraded`가 회원 화면 데이터 지연 + `Last updated {time}`을 켜고, 피드가 다시 들어오면 다음 조회에서 해제.
 - 수집 상태 값: `Live` / `Degraded` / `Manual` / `Not integrated`(오류 아님).
 
 근거: 08.txt p21~22 · 09.txt EC-DAT-1~8·EC-BAL-3 · 05.txt CSB-5·CSB-6·CSB-9·CSB-14·CSB-25 · 03.txt BEC-CSV-15~21·BEC-REC-7 · 기준선:428 · 10-21T05:02 #58
@@ -6668,7 +6671,7 @@ EdgeX는 "확인을 받으면 엔드포인트·인증·서명·푸시 포맷·�
 | DEX | 주기 | 근거 |
 |---|---|---|
 | Lighter | 다른 DEX와 같은 표준 요건 — 단건·대량 귀속 조회 + T-1 일일 원장 조회(G-428) | G-428 |
-| ApeX | 시간당 정산 + 웹훅. 원장 조회 `❓ 권고 1시간`, Restrictions API 하루 1회 | apex_spec · 05.txt CSB-24 |
+| ApeX | 시간당 정산 + 웹훅. 원장 조회 1시간(G-336), Restrictions API 하루 1회 | apex_spec · 05.txt CSB-24 |
 | EdgeX | 실제: 회원당 하루 1건, 01:00 UTC까지 조회 가능 → 일 1회. **30초 폴링은 V2 제안서 `/v1/trade/fees` 읽기에만** 있음 + 웹훅 대체 로드맵(Phase 1, 30일 내) | Alignment D8 · 01.txt p23 |
 | Aster | 일 단위면 **09:00 UTC 공개 후 1일 1회.** 1시간 원장이면 단축 — ⏳ (재질문 F1은 06b 미발송) | 06b F1 · Aster PM 10-01 |
 
@@ -6757,7 +6760,7 @@ EdgeX는 "확인을 받으면 엔드포인트·인증·서명·푸시 포맷·�
 | API 키 취급 | **write-only** — 저장 후 마지막 4자리만 표시, API로 반환하지 않음, 수정이 아니라 **교체만**, 어떤 화면·로그·내보내기에도 전체가 보이면 안 됨. 키를 바꾸면 감사에는 누가·언제만(키의 어떤 부분도 안 남김). Backoffice administrator만 설정. `Test connection` — 실패 시 파트너 사유 표시 + 이전 키 유지 |
 | Lighter | 다른 DEX와 같은 표준 설정(G-428). Lighter 전용 설정(요율표 · 폴링 · 주간 CSV) 없음 |
 | ApeX | 레퍼럴 코드·링크 + `Validate` · 자격증명(write-only) + `Test connection` · base URL(메인넷 전용) · 테스트 계정 목록(집계 제외) · 웹훅 수신 URL·IP 허용 목록 · 원장 폴링 주기 · 지연 임계 · 계정 키 모드(지갑 + AccountID / 지갑 단독, E-2-3 결정에 따름) |
-| EdgeX | API 키·passphrase(write-only) · 코드별 `registrationRate`(읽기전용) · 폴링 주기 · 지연 규칙(알림 시각 `❓ 권고 03:00 UTC`, 조회 실패 허용 `❓ 권고 2시간`) · 테더맥스 EdgeX `accountId` |
+| EdgeX | API 키·passphrase(write-only) · 코드별 `registrationRate`(읽기전용) · 폴링 주기 · 지연 규칙(알림 시각 03:00 UTC, 조회 실패 허용 2시간 — G-348) · 테더맥스 EdgeX `accountId` |
 | Aster | 레퍼럴 코드·링크(생성 조건 잔액 > 0) · 웹훅 엔드포인트·서명 키 · USDT 가격 출처(⏳) · Builder 또는 에이전트 키(write-only) · 월 지급 상한 20,000 USDT · 소진율 |
 
 근거: 08_어드민:452-495 · 05.txt EXT-9·EXT-12·EXT-13·EXT-18~20·CSB-15·NFR-15 · 02 매트릭스 공백 5
@@ -6772,10 +6775,10 @@ EdgeX는 "확인을 받으면 엔드포인트·인증·서명·푸시 포맷·�
 | 잔액 서비스 | 계정별 잔액 + **원장 일자(ledger date)**(지연 판정) + **각 계정의 10 USDT 최소액 대비 출금 가능 여부**(최소액은 응답에 포함 — 배포 없이 변경). 미연동 파트너는 잔액 미반환(→ 계산기 폴백). 원장 소비자: 잔액 서비스 · 캐시백 요약 · 랭킹 · 글로벌 리그 · 맥스보드 · 실시간 출금 피드 · 파트너 허브 |
 | 출금(Withdrawal) 서비스 | 요청 멱등(E-5-1) · **10분 주기 자동 지급이 같은 신청 API를 호출**(본문 6-1) · 회원 보안 제한 72h/24h를 자동 지급 호출에는 적용하지 않음 · 다중 신청은 신청번호 아래 계정별 결과 기록 · 보상 종류별 수령 계정을 **API에서 검증** |
 | 자동 지급 서비스 (Wallet B) | E-5. 지급 건별 상태·tx 해시 기록(사용자 결과 화면 없음, E-5-1) |
-| 완료 출금 통합 피드 | 홈·서비스 소개 공통. 필요 데이터: 거래소 식별자·유형, 식별자, 금액·자산, 완료 시각, 처리 결과. **성공 확정된 계정별 지급만** 노출(신청 접수·처리 중·실패·결과 불명 제외 — 본문 8-2 상태 컬럼과의 관계 ❓). 원본 시각 UTC. 로딩·빈 목록·오류·다시 불러오기 상태. 실시간 방식(폴링/SSE) 미정, 공개 피드 tx 해시 노출 미정. (DEX 지갑은 서버가 마스킹한 끝 4자리만 표시 — 본문 3-3) |
+| 완료 출금 통합 피드 | 홈·서비스 소개 공통. 필요 데이터: 거래소 식별자·유형, 식별자, 금액·자산, 완료 시각, 처리 결과. **성공 확정된 계정별 지급만** 노출(신청 접수·처리 중·실패·결과 불명 제외 — 완료 건만, 실패 사유 미표시, G-137). 원본 시각 UTC. 로딩·빈 목록·오류·다시 불러오기 상태. 실시간 방식(폴링/SSE) 미정, 공개 피드 tx 해시 노출 미정. (DEX 지갑은 서버가 마스킹한 끝 4자리만 표시 — 본문 3-3) |
 | 파트너 레코드 서비스 | CEX·DEX 한 레코드 모양, 게시 여부 플래그(미게시는 그리드·개수·내비에서 빠짐), 모든 레코드에 as-at 날짜. **읽기는 캐시, 페이지가 런타임에 직접 fetch 금지.** 계산기 값 캐시는 시간 만료가 아니라 **저장할 때 무효화**(옛 요율이 공개 수치로 남지 않게, 거래소 요율 변경에도 같은 규칙). DefiLlama 값 24시간 캐시 |
 | 귀속(Attribution) 서비스 | 모든 외부 가입 링크를 한 서비스로 해석, 파트너별 레퍼럴 링크·코드 보관, 페이지·배치 위치 캠페인 파라미터 부착. **경로 미설정 파트너는 외부 버튼 자체를 렌더하지 않음**, 사용자 식별자를 목적지 URL에 절대 붙이지 않음 |
-| DefiLlama (외부) | TVL `api.llama.fi/tvl/{slug}`(확보), 24H 거래량 `/summary/derivatives/{slug}`(제안 단계, 확정 필요), slug `aster`·`lighter`·`edgex`·`apex-protocol`. 서버 캐시, 실패 시 24시간은 마지막 값, 그 뒤 숨김. 단일 출처 여부 ❓ |
+| DefiLlama (외부) | TVL `api.llama.fi/tvl/{slug}`(확보), 24H 거래량 `/summary/derivatives/{slug}`(제안 단계, 확정 필요), slug `aster`·`lighter`·`edgex`·`apex-protocol`. 서버 캐시, 실패 시 24시간은 마지막 값, 그 뒤 숨김. 단일 출처 = DefiLlama(G-349) |
 | 연동 가이드 반환 | DEX는 지갑 변형 안내 블록만, UID 변형 반환 금지 |
 | 오류 응답 | 서버가 클라이언트 검증을 전부 반복하고 같은 사유 반환, 실패 시 저장 없음. 권한 없는 API 직접 호출은 403 거부 (판정 H-15) |
 
@@ -6815,7 +6818,7 @@ EdgeX는 "확인을 받으면 엔드포인트·인증·서명·푸시 포맷·�
 | 10 | 콘텐츠 최신성 | 모든 파트너 레코드에 **as-at 날짜.** 화면의 모든 수치는 마크업이 아니라 날짜 있는 레코드로 추적 가능. **as-at이 90일 넘은 레코드는 백오피스 진입 시 경고** — 그 레코드와 위험 필드(요율 · 레버리지 수치 · 마켓 수 · 수수료 위치)를 나열 | 유지 (레코드 필드 = `EXT-15`) |
 | 11 | 화면 간 일치 | 파트너의 요율 · 파트너 수 · 단위 · 입금 방식 · 혜택 줄은 나오는 모든 곳에서 일치. 헤드라인 오퍼·카테고리 요율·혜택 줄·차이 비교·FAQ가 안 맞을 때, 파트너 수 줄 ≠ 그 카테고리 게시 레코드 수일 때, venue 본문이 다른 venue 이름을 언급할 때 **게시 차단 + 실패 필드 명시.** 파트너 수는 게시 레코드에서 계산(입력 금지) | 유지 (본문 P6의 근거. 게시 차단은 ❓ — F-1-3) |
 | 12 | 지갑 주소 검증 | F-2-3 | 수정 — 저장 형식 (F-2-3) |
-| 13 | 지급 무결성 | DEX 지갑 지급은 **요청 계정에 연동된 지갑 주소로만**, 출금 때 입력한 주소로는 절대 보내지 않음. 신청 1건이 포함 계정 잔액을 **각 1회 차감**, 포함 지갑마다 **송금 1건.** 지급 지갑 키는 클라이언트·페이지에 노출·보관 금지. 송금 직전 **귀속(레퍼럴) ID · 지갑 주소 · DEX 계정 ID가 연동 계정과 일치**해야 하고 하나라도 다르면 송금 차단. 모든 지급은 USDT로 보내고 **금액 · 가스비 · 대상 DEX · 네트워크 · 트랜잭션 해시**를 기록. 해시는 저장 후 회원에게 표시. 지급 이벤트에 지갑 주소·UID·금액 없음. **Wallet B만 회원에게 지급, Wallet A는 회원에게 절대 지급 안 함** | 유지 (DEX 계정 ID 대조는 ❓ — 본문 12장에서 `UID/AID`가 선택 필드) |
+| 13 | 지급 무결성 | DEX 지갑 지급은 **요청 계정에 연동된 지갑 주소로만**, 출금 때 입력한 주소로는 절대 보내지 않음. 신청 1건이 포함 계정 잔액을 **각 1회 차감**, 포함 지갑마다 **송금 1건.** 지급 지갑 키는 클라이언트·페이지에 노출·보관 금지. 송금 직전 **귀속(레퍼럴) ID · 지갑 주소 · DEX 계정 ID가 연동 계정과 일치**해야 하고 하나라도 다르면 송금 차단. 모든 지급은 USDT로 보내고 **금액 · 가스비 · 대상 DEX · 네트워크 · 트랜잭션 해시**를 기록. 해시는 저장 후 회원에게 표시. 지급 이벤트에 지갑 주소·UID·금액 없음. **Wallet B만 회원에게 지급, Wallet A는 회원에게 절대 지급 안 함** | 유지 (계정 ID가 없는 DEX는 지갑 + 레퍼럴 코드로 대조 — G-122, 본문 12장에서 `UID/AID`가 선택 필드) |
 
 근거: 08.txt 288~1101행(NFR 1~13)
 
@@ -6852,7 +6855,7 @@ EdgeX는 "확인을 받으면 엔드포인트·인증·서명·푸시 포맷·�
 
 | NFR | 항목 | 요구 (수용 기준) | 처리 |
 |---|---|---|---|
-| NFR-1 | 마이그레이션 안전 | `Exchange Type` 백필은 **한 번** 실행 · **멱등**(두 번 돌려도 변화 없음) · **롤백 가능.** 기존 레코드 전부(활성·비활성)에 `CEX`를 쓰고 **다른 필드는 건드리지 않음.** 완료 후 유형이 None인 레코드 0건. **운영 DB 복사본에서 리허설 후** 운영 반영 | 유지. 기존 브로커 레코드 처리 ❓ (본문 9-1에서 Broker 값 제거) |
+| NFR-1 | 마이그레이션 안전 | `Exchange Type` 백필은 **한 번** 실행 · **멱등**(두 번 돌려도 변화 없음) · **롤백 가능.** 기존 레코드 전부(활성·비활성)에 `CEX`를 쓰고 **다른 필드는 건드리지 않음.** 완료 후 유형이 None인 레코드 0건. **운영 DB 복사본에서 리허설 후** 운영 반영 | 유지. 기존 브로커 레코드 2건 · `test` 행은 `CEX`로 백필하고 비활성 유지 (G-246, 본문 9-1에서 Broker 값 제거) |
 | NFR-2 | 회귀 금지 | 이 릴리스 전부터 있던 페이지·모듈·리포트는 4장에 명시된 변경 외에는 **표시 내용이 바뀌면 안 됨.** CEX 거래소 목록 페이지 · 프리로그인 랜딩 · 모든 캐시백 리포트가 배포 전과 같아야 하고, **차이는 "허용된 부작용"이 아니라 결함** | 유지 (본문 P9와 같은 원칙) |
 | NFR-3 | 목록 성능 | 거래소 목록 · 계정(UID) 리스트 · 연동 관리 목록은 **유형 필터를 걸어도 2초 안에** 응답. 현재 규모 UID 약 85,000행 · 연동 약 700행. 유형 컬럼은 읽을 때 계산하지 말고 **인덱스.** 필터를 안 걸었을 때도 컬럼 추가 전보다 느려지면 안 됨 | 유지 |
 | NFR-4 | 콘텐츠·설정 저장 감사 | 순위 수정 · DEX Landing Page · 콘텐츠 에디터 · Spending Estimate 저장마다 **운영자 · 시각 · 편집 언어 · 이전 값 · 새 값.** 기록 없는 변경 불허 | 수정 — 원문 대상의 `Brokers`·`Edit Compare Brokers Content`는 폐기(브로커 어드민 없음, `C-5`) |
@@ -6861,7 +6864,7 @@ EdgeX는 "확인을 받으면 엔드포인트·인증·서명·푸시 포맷·�
 | NFR-8 | 정렬 컨트롤 접근성 | 드래그 앤 드롭 정렬(거래소 순위 모달 포함)마다 **키보드로 같은 결과를 내는 대안.** 보조기술에 행의 현재 위치 낭독 | 유지 |
 | NFR-10 | 제거 ≠ 삭제 | 페이지에서 파트너를 빼거나 거래소 레코드를 비활성화해도 **언어별 콘텐츠 · 업로드 미디어 · 연동 이력 보존.** 다시 넣으면 예전 콘텐츠 그대로, 빠진 거래소에 연동했던 회원의 연동·캐시백 이력도 남음 | 유지 |
 | NFR-11 | 미디어 저장·전달 | 이미지·영상은 한 번 저장하고 CDN에서 **안정된 식별자**로 제공 → 파일을 바꿔도 참조 페이지를 다시 저장할 필요 없음. 영상은 **포스터 프레임**과 함께 제공해 재생 전에 스텝 가이드가 렌더 | 유지 (미디어 슬롯 구성 자체는 본문 14-3 보류) |
-| NFR-12 | 슬러그 안정성 | 파트너 이름 = 상세 페이지 브레드크럼·URL 슬러그 접미사 → 이름 변경 시 **옛 URL을 새 URL로 영구 리다이렉트**, 확인 전에 "공개 URL이 바뀝니다" 안내 | ❓ — `MSG-9` "슬러그는 등록 때 고정"과 어긋남 (F-4) |
+| NFR-12 | 슬러그 안정성 | 파트너 이름 = 상세 페이지 브레드크럼·URL 슬러그 접미사 → 이름 변경 시 **옛 URL을 새 URL로 영구 리다이렉트**, 확인 전에 "공개 URL이 바뀝니다" 안내 | 페이지·브레드크럼 슬러그는 이름을 따라감(301), SEO 키워드 슬러그(`MSG-9`)는 등록 때 고정 (G-361, F-4) |
 | NFR-13 | 연동·정산·파트너 설정 감사 | 감사 대상 ① 거래소 레코드의 DEX 필드 변경 전부(정산 통화 · 레퍼럴 링크 · 파트너 API 설정) ② CSV 업로드 전부 ③ 정정 레코드 전부 ④ 연동 감사 로그 대상 행위 전부(`LNK-19`). 값 = **행위자 · 시각 · 이전 값 · 새 값 · 사유.** 감사 기록은 **수정·삭제 불가(API에서 거부)**, **관련 캐시백 레코드가 남아 있는 동안 보관** | 유지 — 소유권 심사 행위(승인·거절·사유)도 감사 대상(본문 5-10) |
 | NFR-14 | 수집 무결성 | API · 웹훅 · CSV로 들어오는 DEX 레코드는 **DEX 레코드 ID 기준 멱등**, 확정 레코드(원문 "Paid 후 48시간")는 수정 불가, 금액은 **파트너 통화 그대로** 저장. 회원·어드민 합계는 USDT 하나(USDC 1:1, Aster `usdtValue`), **대사는 파트너 통화로** | 유지 (확정 시점 48h vs 24h revoke ❓ — 판정 H-21) |
 | NFR-15 | 식별자·키 보호 | 지갑 주소 · DEX 계정 ID · 회원 식별자는 **권한 있는 백오피스 화면 · 연동 감사 로그 · 권한 있는 내보내기에서만.** **분석 이벤트 · URL · 운영 알림에는 절대 넣지 않음.** 파트너 API 키는 **write-only** — 어떤 화면·로그·내보내기에도 전체가 보이지 않음 | 유지 — 소유권 녹화 파일은 바이러스 검사·비공개 저장·백오피스 안 스트리밍(기존 CEX 녹화 처리, 본문 5-10) |
@@ -6878,8 +6881,8 @@ EdgeX는 "확인을 받으면 엔드포인트·인증·서명·푸시 포맷·�
 | 감사 기록(콘텐츠·연동·정산·설정) | **관련 캐시백 레코드가 남아 있는 동안** 이상 | 확정 (NFR-13) |
 | 제거·비활성화된 거래소의 콘텐츠·미디어·연동 이력 | 삭제하지 않음 | 확정 (NFR-10) |
 | 가져온 파일·거절 리포트 / 웹훅 로그 / Lighter 추정 이력 / 백그라운드 내보내기 / 해제된 미디어 | **항목마다 보존 기간을 정의.** 삭제 작업 자체도 감사 | ❓ 값 없음 (`BEC-AUD-4`) |
-| 백그라운드 내보내기 다운로드 링크 | ❓ 권고 7일 후 만료 | `BEC-EXP-4` |
-| 회원 삭제 요청 시 감사 로그 | 항목은 유지하고 **식별자만 가명 처리** | ❓ 권고 (`BEC-AUD-5`) |
+| 백그라운드 내보내기 다운로드 링크 | 7일 후 만료 (G-232) | `BEC-EXP-4` |
+| 회원 삭제 요청 시 감사 로그 | 항목은 유지하고 **식별자만 가명 처리** | G-233 (`BEC-AUD-5`) |
 
 근거: 02.txt NFR-10·13, 03.txt BEC-AUD-4·5, BEC-EXP-4
 
@@ -6890,7 +6893,7 @@ EdgeX는 "확인을 받으면 엔드포인트·인증·서명·푸시 포맷·�
 | 분석 이벤트 payload | ✕ | ✕ | ✕ | 지급·출금·초대 이벤트 ✕ | 지급 이벤트 ✕ | NFR 9·13, dexw52·53·81·82 |
 | URL 파라미터 · 외부 귀속 링크 쿼리스트링 | ✕ | ✕ | ✕ | — | — | NFR 9, AT-1 |
 | 클라이언트 로그 · 오류 리포트 | ✕ | ✕ | ✕ | — | — | EC-G10 |
-| 크래시 리포트 | ✕ (❓ 권고) | ✕ (❓ 권고) | — | — | — | EC-G10 (Proposed) |
+| 크래시 리포트 | ✕ (G-352) | ✕ (G-352) | — | — | — | EC-G10 (Proposed) |
 | 운영 알림(내부 채널) | ✕ | ✕ | ✕ | — | — | NFR-15, BEC-MSG-9 — DEX · 기간 · 건수 · 백오피스 링크만 |
 | 파트너 키 | 화면·로그·내보내기·감사 어디에도 전체 미노출 | | | | | NFR-15, EXT-12 |
 | 보이는 곳 | 사용자 화면(본문 3-3) · 권한 있는 백오피스 화면 · 연동 감사 로그 · 권한 있는 내보내기 | | | | | NFR-15 |
@@ -6908,16 +6911,16 @@ EdgeX는 "확인을 받으면 엔드포인트·인증·서명·푸시 포맷·�
 
 | 제출 | 더블 클릭 · 타임아웃 후 재시도 결과 | 상태 | 근거 |
 |---|---|---|---|
-| 연동(UID·지갑) | 연동 **1건** | ❓ 권고 | EC-G7 |
+| 연동(UID·지갑) | 연동 **1건** | G-350 | EC-G7 |
 | 출금 신청 | 신청 **1건**, 포함 계정 잔액 **각 1회 차감** | 확정 | EC-G7·EC-WD-8, NFR 13, WD-4 |
 | 지갑 송금 | 재시도 횟수와 무관하게 **신청당 최대 1회 지급.** RPC 타임아웃은 재전송하지 않고 기존 요청 결과 확인(본문 6-4) | 확정 | EC-G7, WD-9 |
-| 쿠폰 적용(계정 선택 다이얼로그 `Confirm` 두 번) | 쿠폰 1회, 계정 1곳에만 | ❓ 권고 | EC-CPN-7 |
-| 퀴즈 완료 | 완료 1건 | ❓ 권고 | EC-G7 |
+| 쿠폰 적용(계정 선택 다이얼로그 `Confirm` 두 번) | 쿠폰 1회, 계정 1곳에만 | G-350 | EC-CPN-7 |
+| 퀴즈 완료 | 완료 1건 | G-350 | EC-G7 |
 | 원장 수집(API·웹훅·CSV·명세서) | 같은 레코드 1건. 확정 레코드 수정 불가 | 확정 | NFR-14, BEC-G9 |
 | 백오피스 저장 | 같은 엔터티 버전 충돌은 F-2-7 | ❓ 권고 | BEC-G8 |
 
 - **자동 지급 주기 중복**: 주기가 겹치거나 재시도해도 같은 잔액에 신청 1건 · 차감 1회 · 지급 1회(본문 6-1, 부록 A-26). 회원 화면 문구 없음.
-- **로드 시점과 신청 시점 사이에 출금 가능액이 바뀌면**(원장 적립 · 실패 송금 복원 · 쿠폰 적용) 서버가 신청 시점에 재검사. ❓ 권고 문구 `Your withdrawable amount changed.` + 금액 새로고침. 계정이 10 USDT(매칭 기준) 미만이 됐으면 그 계정은 신청에 넣지 않음.
+- **로드 시점과 신청 시점 사이에 출금 가능액이 바뀌면**(원장 적립 · 실패 송금 복원 · 쿠폰 적용) 서버가 신청 시점에 재검사. 회원 출금 화면이 없어 안내 문구는 없음(G-448). 계정이 10 USDT(매칭 기준) 미만이 됐으면 그 계정은 신청에 넣지 않음.
 
 근거: 09.txt EC-G7, EC-BAL-10·11, EC-WD-8, EC-CPN-7, 08.txt NFR 13
 
@@ -6948,7 +6951,7 @@ EdgeX는 "확인을 받으면 엔드포인트·인증·서명·푸시 포맷·�
 | 8 | 클라이언트는 입력을 안내하고 서버가 최종 판정한다. 무효 주소는 저장하지 않는다. | — |
 
 - 연동 입력란에서는 붙여넣은 주소를 **한 줄로** 렌더(값 표시 영역의 `break-all`과 별개).
-- 주소 외 입력 공통: 서버가 클라이언트 검사를 전부 반복하고 **같은 사유**를 반환, 실패 시 아무것도 저장하지 않음(EC-G5 · BEC-G1 · BO NFR-6). 백오피스 글자 수는 **사용자가 보는 글자 단위**(한글 음절·이모지 = 1), 클라이언트 카운터와 서버가 같은 규칙, 한도 초과 붙여넣기는 한도까지 잘라 인라인 안내, **공백만 있는 값 = 빈 값** (❓ 권고, BEC-G12). 검증 메시지는 **언어 먼저, 그다음 필드**, 실패한 언어 전부 나열 (BEC-G4).
+- 주소 외 입력 공통: 서버가 클라이언트 검사를 전부 반복하고 **같은 사유**를 반환, 실패 시 아무것도 저장하지 않음(EC-G5 · BEC-G1 · BO NFR-6). 백오피스 글자 수는 **사용자가 보는 글자 단위**(한글 음절·이모지 = 1), 클라이언트 카운터와 서버가 같은 규칙, 한도 초과 붙여넣기는 한도까지 잘라 인라인 안내, **공백만 있는 값 = 빈 값** (G-230, BEC-G12). 검증 메시지는 **언어 먼저, 그다음 필드**, 실패한 언어 전부 나열 (BEC-G4).
 
 근거: 08.txt 765~1054행(NFR 12), 10.txt LK-3·LK-4, 13.txt LW-3, 03.txt BEC-G1·G4·G12, 판정 H-1
 
@@ -6961,7 +6964,7 @@ EdgeX는 "확인을 받으면 엔드포인트·인증·서명·푸시 포맷·�
 | 오류 — 허브 잔액 | 허브 잔액 로드 실패 | `Cashback could not load` / `We could not load your cashback. Please try again.` | `Try again` (이벤트 `dexw79`) | CH-10 |
 | 오류 — 테더맥스 잔액 | 홈 `Total Cashback Balance` 로드 실패 | `We can't load your balance right now.` | `Try again`. 0 표시 금지 | EC-BAL-2 |
 | 오류 — DEX 하나 | 한 DEX의 원장만 읽기 실패 | 그 DEX 카드에 `We can't load your latest {DEX} cashback right now.` | `Try again`. 다른 카드 정상 렌더, 이미 적립된 캐시백은 `Available Cashback`에 그대로, 자격 계정은 자동 지급 대상 유지 | EC-BAL-2 |
-| 오류 — 계산기 요율 | 요율 서비스 로드 실패 | 수치를 `Estimate unavailable`로 대체 (❓ 문구 권고). `$0` 금지, 탭은 계속 사용 가능 | `Try again` | EC-CALC-5 |
+| 오류 — 계산기 요율 | 요율 서비스 로드 실패 | 수치를 `Estimate unavailable`로 대체 (G-144). `$0` 금지, 탭은 계속 사용 가능 | `Try again` | EC-CALC-5 |
 | 오류 — 연동 셀렉터 목록 | Link Account 거래소 목록 로드 실패 | 모달 안 오류 + Retry. 인기 파트너는 빈 타일 대신 **숨김** | Retry | EC-LNK-34 |
 | 오류 — 신청 생성 실패 | 자동 지급 신청이 만들어지지 않음 | 회원 화면 문구 없음 | **아무것도 차감하지 않음**, 다음 주기에 다시 확인 | 13.txt 1663행 (WD-4) |
 | 지연 | DEX 원장이 예정 시각 + 임계값까지 미도착 | 마지막 적립 금액만(반영 지연 표시 없음). 홈 총액은 모든 적립액 합 하나 | 확정 잔액 출금 가능 | EC-BAL-3·4 |
@@ -6994,7 +6997,7 @@ EdgeX는 "확인을 받으면 엔드포인트·인증·서명·푸시 포맷·�
 | 경로 없음 | 경로 미설정 파트너는 죽은 버튼 대신 **외부 버튼 자체를 렌더하지 않음.** 레퍼럴 링크가 비어 있는 DEX는 DEX Landing Page에 추가 불가 (BEC-EXT-7) |
 | 이벤트 | 해석할 때마다 이벤트 기록: **파트너 · 배치 위치 · 경로 유형 · 최종 목적지 호스트** (이벤트 ID 미부여 ❓) |
 | 코드 사전 입력 (`AT-2`) | 외부 가입 목적지에 귀속 코드가 **미리 채워진 채** 도착하고 사용자가 도착 후 직접 확인할 수 있어야 함. 단계 가이드에 **DEX Referral 화면에서 코드 확인** 지시 필수(파트너가 가입 흐름을 바꿔도 살아남는 유일한 확인) |
-| 앱 링크 실패 | 앱에서 DEX로 나가는 링크(`Join {DEX}` 등)가 실패하거나 외부 브라우저가 없으면 다이얼로그·카드를 열어 둔 채 **링크 복사 + `Open {DEX}`** 제공(웹과 동일) (❓ 권고, EC-NAV-7) |
+| 앱 링크 실패 | 앱에서 DEX로 나가는 링크(`Join {DEX}` 등)가 실패하거나 외부 브라우저가 없으면 외부 링크는 외부 브라우저로 열고 앱 쪽 실패 다이얼로그는 두지 않음 (G-216, EC-NAV-7) |
 | 출금 | **출금은 어떤 경우에도 DEX 페이지·새 탭·딥링크를 열지 않음** (본문 6-1, EC-WD-9) |
 
 근거: 10.txt AT-1·AT-2 (p.53~54), 08.txt 1144~1170행, 03.txt BEC-EXT-7, 09.txt EC-NAV-7
@@ -7008,16 +7011,16 @@ EdgeX는 "확인을 받으면 엔드포인트·인증·서명·푸시 포맷·�
 | 오래된 드래그 순서 저장(거래소 순위 모달 등) | 거부하고 목록 재로딩 | ❓ 권고 (BEC-PER-6) |
 | 웹훅과 원장 조회로 같은 레코드가 두 번 | 1건 (F-2-1) | 확정 (NFR-14) |
 | 감사 기록 없는 업무 작업 | 커밋하지 않음 | 불변성 확정, 커밋 규칙 ❓ 권고 (BEC-G6) |
-| 처리 중 송금이 있는 상태에서 CS가 지갑 해제 | 송금은 **신청 시점에 확인된 주소로 계속 진행** | ❓ 권고 (EC-WD-6의 V2 해당 부분) |
+| 처리 중 송금이 있는 상태에서 CS가 지갑 해제 | 송금은 **신청 시점에 확인된 주소로 계속 진행** | G-083 (EC-WD-6의 V2 해당 부분) |
 
 ### F-2-8 지역 차단 · DEX 오프보딩
 
 | 상황 | 신규 연동 | 기존 연동 행 | 적립 캐시백 | 출금 목적지 | 페이지 |
 |---|---|---|---|---|---|
-| **회원 지역에서 쓸 수 없는 DEX** (DEX 레코드 `제한 지역`, `EXT-14`) | `Get Started`·연동 버튼 **숨김 + 이유 표시**(문구 ❓) | 그대로 보임 | 잔액에 남음 | 그 지갑으로 출금 가능 | — |
+| **회원 지역에서 쓸 수 없는 DEX** (DEX 레코드 `제한 지역`, `EXT-14`) | 서버 제외(`EX-05`)로 노출하지 않음 — 이유 표시 없음 (G-161) | 그대로 보임 | 잔액에 남음 | 그 지갑으로 출금 가능 | — |
 | **DEX 오프보딩**(비노출, `EXT-16`) 후 연동자 있음 | 연동 숨김 | **이슈로 표시(빨간 점, 행 탭 → `There is a problem with this wallet.` 모달, 사용자 2026-11-27)하고 이력 유지** | 잔액에 남음, 출금 가능 | 지급 목적지로 계속 선택 가능(DEX 지급 네트워크) — ❓ 권고 | **상세 URL은 DEX 랜딩으로 리다이렉트** |
 
-- 지역 신호는 **CEX 상품과 같은 신호**를 씀(❓ 권고). 테더맥스 자체 지역 규칙은 없고 **DEX 레코드의 지역 목록만** 따름 (EC-ACC-4). ApeX는 `geo_restrictions`로 받음.
+- 지역 신호는 **CEX 상품과 같은 신호**를 씀(G-089). 테더맥스 자체 지역 규칙은 없고 **DEX 레코드의 지역 목록만** 따름 (EC-ACC-4). ApeX는 `geo_restrictions`로 받음.
 - 비활성화로 연동 한도 산식(본문 5-7, G-479)이 이미 연동한 개수보다 작아지면 **기존 연동은 유지하고, 한도 아래로 내려갈 때까지 신규 연동 불가.**
 - 비활성화·제거는 데이터를 지우지 않음 (F-1-4 NFR-10).
 - 노출 DEX 0개 · 특정 DEX 일시 연동 불가 상태는 본문 8-4(점검 상태 없음, G-460). 노출 플래그 조회 실패 시 기본 숨김(G-163).
@@ -7031,17 +7034,17 @@ EdgeX는 "확인을 받으면 엔드포인트·인증·서명·푸시 포맷·�
 | 대상 | DEX 캐시백 레코드 · 연동 감사 로그 — **현재 필터를 적용한 그대로** CSV | 확정 (`RPT-1`) |
 | 금액 | 회원에게 보이는 금액·거래소 합계는 USDT 하나(USDC 1:1, Aster `usdtValue`). 파트너 원장 행은 **정산 통화와 원금액**도 함께 | 확정 |
 | 권한·감사 | 지갑 주소·회원 식별자가 들어간 내보내기는 **`Exports` 권한** 필요 + **필터 포함 감사 로그.** 권한 없으면 내보내기 버튼 없음. 계정(Account) 리스트 엑셀 다운로드 포함 | `RPT-1` 확정, Account List ❓ 권고 |
-| 대량 | 10,000행까지 즉시, 초과분은 백그라운드 작업 + 알림 + 7일 후 만료되는 링크 | ❓ 권고 (BEC-EXP-4) |
-| 수식 주입 | 셀이 `=` `+` `-` `@`로 시작하면 이스케이프 | ❓ 권고 (BEC-EXP-5) |
+| 대량 | 10,000행까지 즉시, 초과분은 백그라운드 작업 + 알림 + 7일 후 만료되는 링크 | G-232 (BEC-EXP-4) |
+| 수식 주입 | 셀이 `=` `+` `-` `@`로 시작하면 이스케이프 | G-232 (BEC-EXP-5) |
 
 근거: 05.txt 5717~5752행 (RPT-1), 03.txt BEC-EXP-3~5
 
 ### F-2-10 감사 대상 (백오피스 공통)
 
-- 콘텐츠 저장(NFR-4)·연동 행위(`LNK-19`)·정산(NFR-13)에 더해: 랜딩 목록 추가/제거 · 언어 추가/제거 · 업로드 교체/해제 · Featured/Hero 변경 · 푸시 발송 · SEO 변경 · 생성 시 `Exchange Type` 지정 · as-at 재확인 · 지역 추가 · 엔드포인트 테스트 · 내보내기 (❓ 권고, BEC-AUD-1).
-- 업로드 감사는 파일이 아니라 **파일 ID · 이름 · 크기 · 해시** (❓ 권고, BEC-AUD-2).
-- 엔터티마다 **History 패널**(필터·내보내기) (❓ 권고, BEC-AUD-3). 기존 기준선에는 정식 감사 체계가 없음.
-- 권한 없을 때: 본문 9-1 UI 규칙 그대로 + **API 직접 호출은 서버가 403으로 거부**(사유 포함). 권한 없이 URL 직접 접근 시 문구 `You don't have access to this page` (❓ 권고, BEC-PER-3). 판정 H-15.
+- 콘텐츠 저장(NFR-4)·연동 행위(`LNK-19`)·정산(NFR-13)에 더해: 랜딩 목록 추가/제거 · 언어 추가/제거 · 업로드 교체/해제 · Featured/Hero 변경 · 푸시 발송 · SEO 변경 · 생성 시 `Exchange Type` 지정 · as-at 재확인 · 지역 추가 · 엔드포인트 테스트 · 내보내기 (G-233, BEC-AUD-1).
+- 업로드 감사는 파일이 아니라 **파일 ID · 이름 · 크기 · 해시** (G-233, BEC-AUD-2).
+- 엔터티마다 **History 패널**(필터·내보내기) (G-233, BEC-AUD-3). 기존 기준선에는 정식 감사 체계가 없음.
+- 권한 없을 때: 본문 9-1 UI 규칙 그대로 + **API 직접 호출은 서버가 403으로 거부**(사유 포함). 권한 없이 URL 직접 접근 시 문구 `You don't have access to this page` (G-226, BEC-PER-3). 판정 H-15.
 - `Cashback Products` 모듈·`Edit Display Priority` 권한: 모듈별 **View / Edit** + **언어 삭제 권한 · 미디어 업로드 권한** 별도 ( BEC-PER-2. 역할 매핑은 PRD에 FR ID 없음 — 02 3장 역할 4종, G-223 확정: Master · Operator 전체 / PM = 콘텐츠 편집 · 조회 · 식별자 없는 내보내기 / CS = 조회만. 돈이 나가거나 귀속을 바꾸는 행위는 Master · Operator).
 
 ### F-2-11 운영 알림 공통 규칙 (내부 채널)
@@ -7050,7 +7053,7 @@ EdgeX는 "확인을 받으면 엔드포인트·인증·서명·푸시 포맷·�
 |---|---|---|
 | 발송 | 조건이 맞으면 **1건**, 해소될 때까지 **최대 24시간에 1번 반복**, 조건이 풀리면 **자동 종료** | 확정 (`MSG-13`) |
 | 내용 | 지갑 주소·회원 식별자·계정 ID **없음.** DEX · 기간 · 건수 · 해결할 백오피스 화면 링크만 | 확정 |
-| 채널 장애 | 알림을 큐에 쌓고 백오피스 배너로 열린 알림 목록 표시 | ❓ 권고 (BEC-MSG-9) |
+| 채널 장애 | 알림을 큐에 쌓고 백오피스 배너로 열린 알림 목록 표시, 복구 후 재발송 | G-311 (BEC-MSG-9) |
 
 개별 알림 항목(확인 중 자동 재확인 4회 초과 · 연동 `Degraded` · 수집 실패 · Lighter/ApeX/EdgeX별)은 정산·알림 소관입니다.
 
@@ -7130,8 +7133,8 @@ EdgeX는 "확인을 받으면 엔드포인트·인증·서명·푸시 포맷·�
 | dexw62 | `weblink_filter_chip` | linking | `link_filter_{chip}` | 셀렉터의 All / CEX / DEX 칩. chip = all / cex / dex | 유지 |
 | dexw63 | `weblink_submit` | linking | `link_submit_{type}` | 유효 입력으로 `Link UID` / `Link wallet address` 선택, **캡차 전.** type = uid / wallet. 파트너 | 유지 |
 | dexw64 | `weblink_captcha` | linking | `link_captcha_{outcome}` | GEETEST 캡차 완료. outcome = passed / failed. type | 유지 |
-| dexw65 | `weblink_failure` | linking | `link_failure_{reason}` | Link Account 실패 다이얼로그(LW-8). reason = `verification_limit` / `unable_to_link` / `not_referral` / `already_in_use` / `already_added` / `wallet_limit`. 파트너 · type, UID·지갑 없음 | **수정** — `wallet_limit`은 **CEX·DEX 통합 연동 한도 초과**(본문 5-7)를 뜻하도록 재정의(값 이름 ❓). **연동 전 잔액 출금 실패(본문 5-6) 사유값 추가**(값 이름 ❓) |
-| dexw66 | `weblink_processing` | linking | `link_processing_{venue}` | `Processing Your Account` 표시(LW-8). 원인 = `check_unavailable` / `manual_confirmation` / `masked_match` | 유지 (본문 5-4 원인 ①=`check_unavailable`, ②=`masked_match`. `manual_confirmation` 발생 경로 ❓) |
+| dexw65 | `weblink_failure` | linking | `link_failure_{reason}` | Link Account 실패 다이얼로그(LW-8). reason = `verification_limit` / `unable_to_link` / `not_referral` / `already_in_use` / `already_added` / `wallet_limit`. 파트너 · type, UID·지갑 없음 | **수정** — `wallet_limit`은 **CEX·DEX 통합 연동 한도 초과**(본문 5-7)를 뜻하도록 재정의(G-358). **연동 전 잔액 출금 실패(본문 5-6) 사유값 `prelink_payout_failed` 추가**(G-358) |
+| dexw66 | `weblink_processing` | linking | `link_processing_{venue}` | `Processing Your Account` 표시(LW-8). 원인 = `check_unavailable` / `manual_confirmation` / `masked_match` | 수정 — `manual_confirmation` 삭제, 확인 중 원인 ①=`check_unavailable` · ②=`masked_match`로 대체 (G-359) |
 | dexw68 | `webguest_claim_submit` | linking | `guest_claim_submit_{type}` | 게스트 페이지에서 유효 입력으로 `Claim cashback`, 캡차 전(LW-19, LW-20). type · 파트너. UID·지갑 없음 | **폐기** — 기존 게스트 직접 출금 흐름 기준. 현행 읽기 전용 조회는 6-5 적용 |
 | dexw69 | `webguest_claim_result` | linking | `guest_claim_result_{reason}` | 게스트 조회 결과(LW-21~23). reason = `claimed` / `captcha_failed` / `not_referral` / `member_wallet` / `verification_limit` / `confirming` / `error`. 파트너 · type. confirming이면 Lighter 주간 문구 노출 여부 | **폐기** — 기존 게스트 직접 출금 흐름 기준. 현행 읽기 전용 조회는 6-5 적용 |
 | dexw70 | `webguest_join_click` | outbound | `guest_join_{partner}` | 게스트 페이지 `No account? Join {DEX} through TetherMax` · `No account? Join our partner exchange` · `Unable to Claim Cashback` 안 `Join {DEX}`. type · placement(`claim_card` / `dialog`) | **폐기** — 기존 게스트 직접 출금 흐름 기준. 현행 읽기 전용 조회는 6-5 적용 |
@@ -7163,7 +7166,7 @@ EdgeX는 "확인을 받으면 엔드포인트·인증·서명·푸시 포맷·�
 | dexw96 | `webvenue_guide_support` | engagement | `guide_support_{venue}` | 스텝 가이드 `Chat with support`(VD-7). 보이던 스텝 | 유지 |
 
 - **결번**: dexw5 · 9 · 23 · 25 · 36 · 37 · 42 · 43 · 44 · 57 · 58 · 59 · 60 · 67. 폐기 후 결번이 되는 것: dexw55 · 56.
-- 이벤트가 정의되지 않은 DEX 반영 화면: 퀴즈 본문·제출(LE) · 캐시백 요약 · 랭킹 · 글로벌 리그 · 맥스보드 · 쿠폰 계정 선택 · 파트너 허브. 기존 CEX 이벤트 체계를 따르는지 ❓.
+- 이벤트가 정의되지 않은 DEX 반영 화면: 퀴즈 본문·제출(LE) · 캐시백 요약 · 랭킹 · 글로벌 리그 · 맥스보드 · 쿠폰 계정 선택 · 파트너 허브. 기존 CEX 이벤트 체계를 따르고 `partner` 파라미터로 DEX 구분 (G-360).
 
 근거: 08.txt 1669~2533행
 
@@ -7260,7 +7263,7 @@ PRD 작성자가 Confluence 원문을 고칠 때 쓰는 표입니다. **유지**
 
 | 지적 | PDF | 고칠 FR ID · 위치 | 처리 | 본문 |
 |---|---|---|---|---|
-| S-1 구조 · BO PRD 3종이 V1 전제 | BO 개요 p3 | 02 1.1·2.2 Out of Scope(*"no DEX payout approval, omni account, payout file, layer two internal transfer"*) · BO 3종 전체 | 수정 — V2로 재작성. 지급 운영 화면 유무는 ❓ (판정 H-32) | 1장 · 9장 |
+| S-1 구조 · BO PRD 3종이 V1 전제 | BO 개요 p3 | 02 1.1·2.2 Out of Scope(*"no DEX payout approval, omni account, payout file, layer two internal transfer"*) · BO 3종 전체 | 수정 — V2로 재작성. 지급 운영 화면은 만들지 않음 (G-218, 판정 H-32) | 1장 · 9장 |
 | S-1 (이어서) · `LST-21` | BO Part 1 p43 | `LST-21` Event Reward Payment · `LST-46` | 수정 — CEX 전용 제한 삭제, DEX를 필터·대상·지급 내역에 포함 | 7장 · 9-5 |
 | S-1 (이어서) · `CSB-11` | BO Part 2 p44 | `CSB-11` *"No TetherMax payout for DEX traders"* | 폐기 후 V2 서술로 재작성. 지급 운영 어드민 화면은 두지 않음 | 1장 · 6장 · G-218 |
 | F-1 · 그림 없는 화면 21곳 | Service Flows p24 | `WD-7` · `WD-10`~`WD-12` · `PB-8` · `CS1` · `PB-2` · 리밸런싱 | 유지(목업 후 명시). `CS1` 일 합계 불일치·`PB-2` 브로커 리드 문구는 작성자가 먼저 정리 | 15-3 |
@@ -7292,7 +7295,7 @@ PRD 작성자가 Confluence 원문을 고칠 때 쓰는 표입니다. **유지**
 | M-1 · 72h/24h | Service Flows p2 | `WD-4` | 수정 — 자동 지급에는 적용하지 않음, 게스트 기능 없음 | 6-1 · 6-5 |
 | M-2 · 0.01 하한 | Hub p22 | `MC-6` | 유지 + **전 거래소 공통 지급 하한 0.01 USDT 명시** | 3-4 |
 | M-3 · 시간당 타임스탬프 | API p4 | 01 p4 | 수정 — 레코드마다 `timestamp_utc`, 협상 항목 5번(`volume` 대체) | 12장 · P10 |
-| M-4 · Aster 월 상한 | API p10 | 01 p10 | 수정 — 20,000 USDT/월 + 회신 4분기. 어드민 상한 설정·소진율 조회 자리 ❓ | 11-5 |
+| M-4 · Aster 월 상한 | API p10 | 01 p10 | 수정 — 20,000 USDT/월 + 회신 4분기. 어드민 상한 설정·소진율 = 월 상한 소진율 리포트(소진율 자동/수동은 G-039 회신 후, G-344) | 11-5 |
 | M-5 · 출금 이메일 | Service Flows p2 | Service Flows p2 | 수정 — 접수·결과 메일은 현행 정책(2026-11-24)을 따름 (G-405), 비회원 없음 | 6-3 |
 | M-6 · `✓ Verified` | DEX Pages p26 | `VD-11`(리뷰) | 수정 — 연동 완료면 표시 | 8-5 |
 | M-7 · 챌린지 모듈 빈칸 | BO Part 2 p40 | `CSB-4` | 수정 — 챌린지 모듈에 DEX 포함 | 8-17 |
@@ -7360,10 +7363,10 @@ PRD 작성자가 Confluence 원문을 고칠 때 쓰는 표입니다. **유지**
 | Points to resolve #1 언어 목록 통일 | 수정 — 영역별 세트 | M-26 |
 | #3 DEX 순서 소유자(DX-1 단일 원천 권고) | 수정 — **거래소 순위 모달의 전역 1..N 하나**를 모든 목록이 읽음 | 판정 H-16 |
 | #4 저장 모델 · #5 미디어 교체 | 보류 · ❓ | 본문 14-3 |
-| #6 슬러그 | ❓ | F-4-3 |
+| #6 슬러그 | G-361 확정 | F-4-3 |
 | #10 지갑 표시 형식(앞 4 + 뒤 4) | 수정 — 기본은 전체 표시, 폭이 좁은 자리만 레이아웃 축약(본문 3-3 형식, 누르면 전체) | 본문 3-3 |
-| #11 브로커 백필 | ❓ — 브로커 어드민 제외로 `Exchange Type`에 Broker 없음 | C-5 |
-| #12 `UID` → `Account` 명칭 | ❓ | — |
+| #11 브로커 백필 | 브로커 2건 · `test` 행은 `CEX`로 백필, 비활성 유지 (G-246) — 브로커 어드민 제외로 `Exchange Type`에 Broker 없음 | C-5 |
+| #12 `UID` → `Account` 명칭 | G-235 확정(국문 `계정`) | — |
 | #15 소유권 이전 시 쿠폰 | 유지 — 쿠폰은 이전 안 됨(기존 CEX) | C-3 |
 | #2 · #7 · #8 · #9 · #13 · #14 · #16 | ❓ (작성자 미결 그대로) | — |
 
@@ -7373,7 +7376,7 @@ PRD 작성자가 Confluence 원문을 고칠 때 쓰는 표입니다. **유지**
 |---|---|---|
 | `NAV-1` Cashback Products | 수정 — 하위 `Spending Estimate` · `DEX Landing Page`만(Brokers 제외) | 본문 9-9 |
 | `NAV-2`~`NAV-4` | 유지 (`NAV-4` 검색·KO 토글·Logout 변경 없음) | — |
-| `NAV-5` Account 메뉴명 | ❓ | — |
+| `NAV-5` Account 메뉴명 | G-235 확정(국문 `계정`) | — |
 | `EXT-1`~`EXT-5` Exchange Type 필수·게이트·None 불가·변경 불가·백필 | 유지 | F-1-4 NFR-1 |
 | `EXT-6` Brokers 값 | 폐기 | C-5 |
 | `EXT-7`~`EXT-10`, `EXT-12`~`EXT-16` | 유지 (`EXT-12` 키 write-only, `EXT-14` 제한 지역, `EXT-15` as-at, `EXT-16` 비활성화) | — |
@@ -7381,7 +7384,7 @@ PRD 작성자가 Confluence 원문을 고칠 때 쓰는 표입니다. **유지**
 | `EXT-17` 지갑 한도 | 폐기 | C-2 |
 | `EXT-18`~`EXT-20` 거래소별 연동 설정 | 유지 — Lighter tier 폴링 부분만 선택으로 | C-12 |
 | `LST-1`~`LST-15` 거래소 하위 모듈 DEX 포함 | 유지 | 본문 9-2 |
-| `LST-3` DEX 레코드 지갑 필드 | ❓ (Points #9) | — |
+| `LST-3` DEX 레코드 지갑 필드 | 삭제 (G-247, Points #9) | — |
 | `LST-17` 수동 쿠폰·푸시 대상 | 수정 — 범위 선택·미연동 정의 | M-23 |
 | `LST-21` Event Reward Payment | 수정 | S-1 |
 | `LST-26`·`LST-27` 엑셀 업로드·이력 DEX 템플릿 | 폐기 — DEX는 엑셀 업로드 대상 아님(API 연동 전제) | 판정 H-19 |
@@ -7432,7 +7435,7 @@ PRD 작성자가 Confluence 원문을 고칠 때 쓰는 표입니다. **유지**
 | `MSG-3`·`MSG-4` | 유지 | — |
 | `MSG-7` 이벤트 메일 | 수정 | O-4 |
 | `MSG-8`·`MSG-9` SEO | 유지 | F-4 |
-| `MSG-10` Affiliate Performance | ❓ DEX 포함 여부 | — |
+| `MSG-10` Affiliate Performance | DEX 포함 (G-239) | — |
 | `MSG-11` 소유권 결과 알림 | 유지 — FCM 24·25 DEX 발송 | C-3 |
 | `MSG-12` 연동 결과 알림 | 유지 — 확정 시 1회 | 본문 5-3 |
 | `MSG-13` 운영 알림 | 유지 — 소유권 30분 알림은 기존 CEX 10분 자동 실패로 대체, 녹화 보관은 기존 CEX 규칙 | F-2-11 |
@@ -7441,7 +7444,7 @@ PRD 작성자가 Confluence 원문을 고칠 때 쓰는 표입니다. **유지**
 | `ROL-2`~`ROL-5` | 유지 — 역할 매핑은 | G-223 확정: Master · Operator 전체 / PM = 콘텐츠 편집 · 조회 · 식별자 없는 내보내기 / CS = 조회만. 돈이 나가거나 귀속을 바꾸는 행위는 Master · Operator |
 | `RPT-1` 내보내기 | 유지 — Ownership claims 내보내기는 기존 CEX 소유 확인 내보내기에 DEX 포함 | F-2-9 |
 | `RPT-2` | 수정 — 메뉴 경로 작성자 | M-17 |
-| `RPT-3` Aster 바인딩 리포트 | ❓ 대체(월 상한 소진율 리포트 권고) | 판정 H-12 |
+| `RPT-3` Aster 바인딩 리포트 | 삭제 → 월 상한 소진율 리포트로 대체 (G-344) | 판정 H-12 |
 | `RPT-4`·`RPT-5` | 유지 | — |
 | `INV-1`·`INV-2` | 수정 | R-3 |
 | `INV-3`~`INV-8` | 수정 — CEX 전용 서술·문구 삭제 | R-3, 본문 8-15 |
@@ -7453,7 +7456,7 @@ PRD 작성자가 Confluence 원문을 고칠 때 쓰는 표입니다. **유지**
 | `DX-1` DEX Landing Page Listings · `DX-1b` At a Glance 순서 | 수정 — 목록 추가/제거는 유지, **순서는 전역 1..N 값을 읽음** | 판정 H-16 |
 | `DX-2` Add DEX 모달 | 유지 | — |
 | `DX-3` 오프보딩 DEX | 수정 — 상세 URL → DEX 랜딩 리다이렉트는 유지, "Withdraw on {DEX} stays available" 폐기 | C-21, F-2-8 |
-| `ELC-1`~`ELC-13` (`ELC-5`·`7`~`11` 결번) | 유지 — 언어 G-261 · `ELC-4` 글자 수 G-269(Line 3만 ❓) | 본문 9-9 |
+| `ELC-1`~`ELC-13` (`ELC-5`·`7`~`11` 결번) | 유지 — 언어 G-261 · `ELC-4` 글자 수 G-269(Line 3 30자) | 본문 9-9 |
 | `EDC-1`~`EDC-25` (`EDC-7`·`8`·`13`·`18` 결번) | 유지 — 가이드 G-270 · G-437 · FAQ G-272 · 태그 G-273 | 본문 9-9 |
 | `EDC-26` 소유권 녹화 가이드 | 유지 — 형식 G-432 확정: 원본 DEX PRD의 DEX별 3단계 이미지 | C-3 |
 | `SPE-1`~`SPE-4`, `SPE-7`, `SPE-10`~`SPE-13` | 유지 (`SPE-7` 예시 `0.0005`가 입력 가능해야 함) | 본문 9-2 |
@@ -7521,7 +7524,7 @@ PRD 작성자가 Confluence 원문을 고칠 때 쓰는 표입니다. **유지**
 | `LK-3`·`LK-4` | 수정 — Standard 경고 폐기, 저장 형식은 판정 H-1. `LK-4`: `Account Already in Use`의 MAXOP-751 원문·`Verify Ownership` 적용(G-090), 한도 문구의 "Remove an existing one"·`Manage Wallets` 삭제(C-10), "3 per active DEX"는 통합 한도로(C-2), 주소 축약 폐기(`#37`) | C-12 · C-3 · C-10 · C-2 |
 | `LK-5` · `LK-7` | 수정 — 매칭, 지갑 기본 축약 폐기, 탭 서술 폐기 | C-1 · `#37` · C-14 |
 | `LK-8` Aster 만료 | 폐기 | 연속 유지 |
-| `LK-9` Lighter 카드 | 수정 — Standard 칩·`Upgrade on Lighter` 폐기. 주중 추정 줄 ❓(판정 H-4) | C-12 |
+| `LK-9` Lighter 카드 | 수정 — Standard 칩·`Upgrade on Lighter` 폐기. 주중 추정 줄 없음(G-100 — Lighter도 일 1회 원장, 판정 H-4) | C-12 |
 | `AT-1`·`AT-2` | 유지 | F-2-6 |
 
 #### 11 Hub and Navigation
@@ -7530,9 +7533,9 @@ PRD 작성자가 Confluence 원문을 고칠 때 쓰는 표입니다. **유지**
 |---|---|---|
 | `GL-1`·`GL-2` · `GN-6` | 유지 (앱 Cashback 진입 위치 ↔ DX-AP-01 ❓) | F-3-3 |
 | `CH-2`~`CH-9`, `CH-12`~`CH-15`, `CH-17`·`CH-18` | 유지 | — |
-| `CH-10`·`CH-11`·`CH-11a` | 수정 — 단순 합 → 매칭. Lighter 추정 줄 ❓ | C-1, 판정 H-4 |
+| `CH-10`·`CH-11`·`CH-11a` | 수정 — 단순 합 → 매칭. Lighter 추정 줄 없음(G-100) | C-1, 판정 H-4 |
 | `CH-13b` "자격 있는 지갑만 포함" | 수정 — 한 목록, 가능 위·불가 아래 | C-14 |
-| `CH-13c` · `CH-13d` | 유지 — 재시도 횟수·간격 ❓ | — |
+| `CH-13c` · `CH-13d` | 유지 — 재시도 횟수·간격은 백오피스 설정 필드(G-117) | — |
 | `CH-16` 요율 입력 | 수정 — 거래소 레코드 | C-18 |
 | `CH-19` DEX 데이터 지연 | 사용자 화면 표시 없음 — 지연 감지는 운영 알림(G-348) | F-2-4 |
 | `RT-1`~`RT-8` | 유지 (`RT-6` 라우트 행 마크는 정적, 자동 캐러셀은 서비스 소개) | M-22 |
@@ -7584,7 +7587,7 @@ PRD 작성자가 Confluence 원문을 고칠 때 쓰는 표입니다. **유지**
 | DEX 전용 연동 한도 `3 × 활성 DEX 수` | `EXT-17` · `BEC-EXT-16` · `EC-LNK-16` | 통합 한도 |
 | DEX별 최소 출금액 | `BEC-EXT-8a` | 전 거래소 10 USDT |
 | 셀프 지갑 제거 | `Remove Wallet` · `EC-LNK-28` · `EC-WD-6`·`19` 셀프 부분 | CS 경로만 |
-| Aster 365일 바인딩 만료·갱신 | `LK-8` · `LW-11` · `CSB-16` · `CSB-17`·`18`의 Held 부분 · `EC-DEX-1`~`3` · `BEC-LNK-23` · `BEC-CSV-22`·`23` · `BEC-REC-2` | 바인딩 연속 유지 — dexw55·56 · `LNK-20`·`21` · `MSG-14`·`15`는 Aster 서면 확인 전까지 보류(G-040). `RPT-3`은 대체 여부 ❓(판정 H-12) |
+| Aster 365일 바인딩 만료·갱신 | `LK-8` · `LW-11` · `CSB-16` · `CSB-17`·`18`의 Held 부분 · `EC-DEX-1`~`3` · `BEC-LNK-23` · `BEC-CSV-22`·`23` · `BEC-REC-2` | 바인딩 연속 유지 — dexw55·56 · `LNK-20`·`21` · `MSG-14`·`15`는 Aster 서면 확인 전까지 보류(G-040). `RPT-3`은 월 상한 소진율 리포트로 대체(G-344, 판정 H-12) |
 | Lighter Standard 경고·차단·칩 | `EC-LNK-21` · `LW-12` · `EC-DEX-5` · `BEC-LNK-25` | 경고·차단 없음, 문구만 |
 | 출금 CEX/DEX 탭 분리 · 단일 UID 선택 출금 | `WD-1`·`3`·`5` 일부 · `CH-13b` 일부 · `EC-WD-1`·`3`·`23` · 01 p8 `Agreed` | 한 목록·한 번 신청 |
 | 처리 중 재신청 차단 `Pending` 버튼 | `EC-WD-24` · `WD-4`·`WD-8` 해당 규칙 · `EC-WD-9` 버튼 | 동시 출금 제한 없음 |
@@ -7615,9 +7618,9 @@ PRD 작성자에게 검토 PDF·피드백 문서를 넘길 때 **함께 가면 �
 | 주석 | 위치 | 낡은 지시 | 지금 기준 |
 |---|---|---|---|
 | M-22 | Hub p29 | 확정 정책 서두 "완료 출금 피드는 … 기존 **뒤 4자리 마스킹**을 적용" | 공개 피드는 DEX·CEX 모두 끝 4자리만 표시 (본문 3-3·8-2, `#37`) |
-| S-1 (이어서) `CSB-11` | BO Part 2 p44 | 확정 박스 "**지급 승인·실행·실패 처리 화면을 신규로 설계**해야 합니다" | 화면을 만들지 수동/스크립트로 할지 ❓ (판정 H-32). 본문 1장은 리밸런싱 외 자동 |
-| S-1 | BO 개요 p3 | "백오피스에 다음이 전부 비어 있습니다 — 리밸런싱 운영 화면 · DEX 출금 승인·실행·실패 처리 · 가스비 예치·소진 관리" | 같은 페이지 F-2 주석이 정정: "먼저 정해야 할 것은 「화면을 만들 것인가」" ❓ |
-| M-17 | BO Part 2 p86 | "Aster 바인딩 리포트는 특히 필요합니다 — **365일 만료**가 최대 리스크" | Aster 바인딩 연속 유지 → `RPT-3`는 대체 여부 ❓ (판정 H-12) |
+| S-1 (이어서) `CSB-11` | BO Part 2 p44 | 확정 박스 "**지급 승인·실행·실패 처리 화면을 신규로 설계**해야 합니다" | 화면을 만들지 않음 — 리밸런싱·Wallet B 잔액·가스 관리는 운영팀이 직접 온체인, 회원 자동 지급 송금은 시스템 (G-218, 판정 H-32). 본문 1장은 리밸런싱 외 자동 |
+| S-1 | BO 개요 p3 | "백오피스에 다음이 전부 비어 있습니다 — 리밸런싱 운영 화면 · DEX 출금 승인·실행·실패 처리 · 가스비 예치·소진 관리" | 같은 페이지 F-2 주석이 정정: "먼저 정해야 할 것은 「화면을 만들 것인가」" → 만들지 않음 (G-218) |
+| M-17 | BO Part 2 p86 | "Aster 바인딩 리포트는 특히 필요합니다 — **365일 만료**가 최대 리스크" | Aster 바인딩 연속 유지 → `RPT-3`는 월 상한 소진율 리포트로 대체 (G-344, 판정 H-12) |
 | C-6 | BO Part 2 p35 | 본문 앞부분 "확정 사항: … **CEX 전용이며 DEX는 제외**" · "**PRD 쪽이 더 나은 설계일 수 있습니다**(`Awaiting UID`)" | 같은 주석 아래 확정 박스만 유효 — 발급은 CEX 첫 연동만, 사용은 DEX 포함, `Awaiting UID` 없음 (`#11`) |
 | C-20 | BO Part 2 p35 | 본문 "확정 정책(`P-2`)은 `LINK UID` 쿠폰은 **DEX 제외**" · "`Awaiting UID` 절충안이 더 나을 수 있습니다" | 위와 같음 |
 | F-1 | Service Flows p24 | 디자인 공백 목록의 "DEX 카드의 … **만료 라인**" · "**Aster 갱신 단계**" | 해당 없음 (연속 유지) |
@@ -7625,7 +7628,7 @@ PRD 작성자에게 검토 PDF·피드백 문서를 넘길 때 **함께 가면 �
 | M-5 | Service Flows p2 | "EMAIL.xlsx 에 트랜잭션 메일 자체가 누락돼 있어 **30~32행을 신설**" · "이메일이 몇 통 나가는지가 CEX와 다릅니다" | EMAIL 30·31·32는 지갑 연동 완료·실패·확정 메일 행(본문 10-2)이고 출금 이메일 행이 아님 · 메일 정책은 CEX·DEX 동일(신청당 접수 1회 + 계정별 성공·실패, 게스트 미발송, 본문 6-3) |
 | M-9 | API p4 | 기존 규칙 인용 "'한국어 뷰는 KST, 그 외 언어 뷰는 UTC'" | 사용자 화면은 기기 로컬 변환·라벨 없음 (본문 P10) |
 | C-18 | BO Part 3 p17 | "`SPE-6` 은 소수 4자리를 거부" · "소수 자릿수는 여기서 새로 정하지 않습니다" | 본문 9-2는 "소수 4자리 허용"으로 적음 — 구현 확인 사항 ❓ (판정 H-11) |
-| M-26 | BO Edge p28 | "DEX 콘텐츠 에디터 4" 언어 세트 | 콘텐츠 에디터 언어 수 ❓ (판정 H-2) |
+| M-26 | BO Edge p28 | "DEX 콘텐츠 에디터 4" 언어 세트 | 콘텐츠 에디터 4언어 — EN · KO 필수, RU · ID 선택 (G-261, 판정 H-2) |
 | M-4 | API p10 | "어느 쪽이든 어드민에 상한 설정값과 소진율 조회가 필요" | 상한 설정·소진율 자리는 필요(본문 11-5 · 부록 C-5-12). 화면 형태는 판정 H-12 · G-344 확정: Lighter 주간 요약 · ApeX/EdgeX 요약 유지, Aster 바인딩 리포트 삭제 → 월 상한 소진율 리포트로 대체(소진율 자동/수동은 G-039 회신 후) |
 | C-5 | BO Part 4 p1 | 확인 요청만 있고 확정 박스 없음 | 브로커 어드민 없음 확정 — Part 4 전체 폐기 (본문 9-1) |
 | 전 주석 공통 | — | 주석 본문의 금액 용어가 공식 용어와 다름 | `캐시백`/`cashback`으로 읽을 것 |
@@ -7636,9 +7639,9 @@ PRD 작성자에게 검토 PDF·피드백 문서를 넘길 때 **함께 가면 �
 |---|---|---|---|
 | C-7 | BO Part 1 p19 | "✅ Confirmed (2026-10-23) Leave **only the last four characters** visible. Do not expose the first four." | **폐기된 지적** — 사용자 화면 전체 노출, 어드민 전체 표시 (본문 3-3). 국문 PDF에서는 이미 뺐음 |
 | S-1 | BO 개요 p3 | "C-2 …, C-5 …, C-6 … and **C-7 (address masking)** all originate in these three documents" | C-7 철회 (국문은 C-11로 고침) |
-| F-2 | BO 개요 p3 | "These three areas **need new designs** when S-1 is addressed." | 화면 여부부터 결정 ❓, 수기·스크립트 운영도 선택지 |
+| F-2 | BO 개요 p3 | "These three areas **need new designs** when S-1 is addressed." | 화면을 만들지 않음 — 운영팀이 직접 온체인 처리 (G-218) |
 | M-22 | Hub p29 | "using the existing **last-four-character masking**" | 공개 피드는 DEX 주소 끝 4자리만 표시 |
-| S-1 (continued) `CSB-11` | BO Part 2 p44 | "payout approval, execution and failure-handling **screens need new designs**" | ❓ (판정 H-32) |
+| S-1 (continued) `CSB-11` | BO Part 2 p44 | "payout approval, execution and failure-handling **screens need new designs**" | 화면을 만들지 않음 (G-218, 판정 H-32) |
 | M-17 | BO Part 2 p86 | "The **365-day expiry** is the biggest risk" | 연속 유지 |
 | C-6 · C-20 | BO Part 2 p35 | 본문 앞부분 "CEX-only; DEX is excluded" · "`Awaiting UID` … may be preferable" | 확정 박스만 유효 |
 | F-1 · C-3 · M-5 · M-9 · C-18 · M-26 · M-4 | 각 국문과 같은 쪽 | F-6-1과 같은 문구(영문: "expiry lines" · "Aster renewal steps" · "that risk must be addressed another way" · "rows 30-32 were added" · "'KST for Korean views, UTC for other languages'" · "`SPE-6` rejects a fourth decimal place" · "4 for the DEX content editor" · "the backoffice needs the cap setting and a way to view utilization") | F-6-1의 '지금 기준'과 같음 |
@@ -7664,7 +7667,7 @@ PRD 작성자에게 검토 PDF·피드백 문서를 넘길 때 **함께 가면 �
 | 문서 | 위치 | 낡은 서술 | 지금 기준 |
 |---|---|---|---|
 | `00_검토결과_요약.md` | M-22 (1001행) | 출금 피드 "기존 뒤 4자리 마스킹" | 끝 4자리만 표시 |
-| `00_검토결과_요약.md` | S-1 (이어서) `CSB-11` (102행) | "지급 승인·실행·실패 처리 화면을 신규로 설계" | ❓ (같은 문서 F-2·「채워야 할 것」 표가 정정) |
+| `00_검토결과_요약.md` | S-1 (이어서) `CSB-11` (102행) | "지급 승인·실행·실패 처리 화면을 신규로 설계" | 화면을 만들지 않음 (G-218 — 같은 문서 F-2·「채워야 할 것」 표가 정정) |
 | `00_검토결과_요약.md` | M-17 (951행) | "365일 만료가 최대 리스크" | 연속 유지 |
 | `01_피드백_누락_재점검.md` | A-03 (42행~) | "퀴즈·선정산은 현재 없는 기능" | 퀴즈 지원, 선정산만 ⛔ |
 | `01_피드백_누락_재점검.md` | A-08 (98행) | "공개 피드는 기존 뒤 4자리 마스킹" | 끝 4자리만 표시 |
@@ -7672,7 +7675,7 @@ PRD 작성자에게 검토 PDF·피드백 문서를 넘길 때 **함께 가면 �
 | `01_피드백_누락_재점검.md` | B-02 (130~135행) | "UID 연동 3 USDT는 DEX 제외", DEX 지갑 적용을 지적 | 발급은 CEX 첫 연동만, 사용은 DEX 포함 (`#11`, C-6) |
 | `01_피드백_누락_재점검.md` | 3장 (173행) | "Aster 갱신 … 협의 대기" | 바인딩 연속 유지 — 갱신 없음(서면 확인만 대기, G-040) |
 | `feedback_comments_EN.md` | C-7 (305~325행) | "Leave only the last four characters visible" | 철회 |
-| `feedback_comments_EN.md` | F-2 (171~173행) | "These three areas need new designs" | ❓ |
+| `feedback_comments_EN.md` | F-2 (171~173행) | "These three areas need new designs" | 화면을 만들지 않음 (G-218) |
 | `feedback_comments_EN.md` | M-22 (774행) | "existing last-four-character masking" | 전체 노출 |
 | `feedback_comments_EN.md` | — | 국문의 `F-3` 절 없음 | 국문 기준 |
 
@@ -8293,8 +8296,8 @@ PRD 작성자에게 검토 PDF·피드백 문서를 넘길 때 **함께 가면 �
 | H-9 | CS 접수 중복 지갑 대기 상태 | `manual_link_pending` 재사용(빠진화면 설계서 N-6, 10-27, "신규 상태 만들지 않음"과 일치). `duplicate_uid_pending_merge` 표기 삭제 |
 | H-10 | Aster `bindExpireTime` | 조회 요청은 **삭제가 아니라 우선순위 하향**(#43). 화면·알림은 없음 |
 | H-11 | 요율 소수 자릿수 | ❓ 구현 확인 사항 (거래소 레코드 `캐시백율(%)` 자릿수. 4자리는 확정 아님. Lighter 요율·SPE-7 `0.0005` 입력 가능해야 한다는 요구만 확정. Lighter 요율표 4자리는 `EXT-18` Specified로 별개) |
-| H-12 | DEX 리포팅 3종 | Lighter 주간 요약 · ApeX/EdgeX 요약은 유지. **Aster 바인딩(만료) 리포트는 연속 유지 결정으로 의미 없음 → 대체(월 상한 소진율 리포트 권고) 여부 ❓** |
-| H-13 | ELC 파트너 카드 줄 글자 수 | ❓ — PRD `ELC-4`: Line 1 최대 20자, Line 2 최대 10자 / 현 문서 "마지막 줄 30자"는 근거 미확인 |
+| H-12 | DEX 리포팅 3종 | Lighter 주간 요약 · ApeX/EdgeX 요약은 유지. **Aster 바인딩(만료) 리포트는 삭제 → 월 상한 소진율 리포트로 대체**(G-344) |
+| H-13 | ELC 파트너 카드 줄 글자 수 | G-269 확정: PRD — Line 1 20자 · Line 2 10자 · Line 3 30자 · Bullet 각 50자 |
 | H-14 | EDC 가이드·FAQ·태그·Key Features 구조 | PRD 구조를 따른다. 가이드: Guide Title 100자 · 단계 1~5 · `Step N Title` 80(왼쪽 목록 = 오른쪽 패널 제목) · `Step N Description` 500(경고·안전 메시지 포함, 별도 경고 박스 없음) · 데스크톱 2:1 + 모바일 1:1 `.mp4` 필수(G-270 · G-437). FAQ: 섹션 1~7, 섹션마다 `Section Name` 40자 + 질문·답변 쌍 1개 이상(섹션 합계 2,000자)(G-272 · G-439 · G-265). 태그: `Perpetuals` 필수 다중 선택 6고정값, 목록 정의 순서로 렌더(G-273). Key Features 4개 고정·모두 필수(G-265) |
 | H-15 | 권한 없을 때 | 현 문서 유지(진입 허용 + 버튼 비활성 + 클릭 시 알럿, `/unauthorized` 금지) **+ API 직접 호출은 서버가 403 거부** 추가 |
 | H-16 | 노출 순서 | 전역 1..N 하나(10-22). `Select Platform` 페이지별 순서는 만들지 않음. **연동 플로우 순서(`LNK-11`)·DEX 랜딩 리스트도 이 값을 읽는다**고 명시 |
@@ -8313,6 +8316,6 @@ PRD 작성자에게 검토 PDF·피드백 문서를 넘길 때 **함께 가면 �
 | H-29 | 시간대 표기 | 원본의 `(UTC)`·`GMT+9`·`Daily, 00:00 UTC` 고정 표기는 전부 로컬 변환·라벨 없음으로 (P10). 쿠폰 만료 일시 포함 |
 | H-30 | 리뷰 보상 쿠폰 DEX 사용 | **사용 가능** (V2 재판정 10-21 3장 #4 · `#11` 쿠폰 사용은 DEX 포함, 예외는 `LINK UID` 발급뿐) |
 | H-31 | 게스트 출금 플로우 | 없음 — 게스트 직접 출금 폐지(본문 6-5, 사용자 2026-11-16) |
-| H-32 | 지급 운영 어드민 화면 (리밸런싱·출금 승인/실패 처리·가스 관리·지급 모니터링) | ❓ 화면을 만들지, 수동/스크립트로 할지 |
+| H-32 | 지급 운영 어드민 화면 (리밸런싱·출금 승인/실패 처리·가스 관리·지급 모니터링) | G-218 확정: 만들지 않음 — 리밸런싱·Wallet B 잔액·가스 관리는 운영팀이 직접 온체인, 회원 자동 지급 송금은 시스템 |
 | H-33 | 출금 요청 취소 이메일 | **넣지 않음** (사용자 철회) |
 | H-34 | 비회원 DEX 조회 | 2026-11-25 개정: 비회원 CEX·DEX 조회 가능. 직접 출금은 차단 (6-5) |
