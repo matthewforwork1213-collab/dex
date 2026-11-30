@@ -14,8 +14,6 @@ const card=(inner,st='')=>`<div style="background:#fff;border:1px solid #f2f2f5;
 const img=(f,st='')=>`<img src="${A(f)}" alt="" style="${st}">`;
 const logo=(n,size=32)=>{const f={Bitget:'lnd-bitget.png',BingX:'lnd-bingx.png',Gate:'lnd-gate.png',Bitunix:'lnd-bitunix.png',OKX:'lnd-okx.png',MEXC:'lnd-mexc.png',Bybit:'guest-bybit.png'}[n];
  return f?`<img src="${A(f)}" alt="${n}" style="width:${size}px;height:${size}px;border-radius:50%;object-fit:cover;flex:none">`:C.dex(n,size)};
-const DEXN=['Lighter','ApeX','EdgeX','Aster'];
-const dexBadge=n=>DEXN.includes(n)?C.badge('DEX','dex'):'';
 
 // ---------- 실시간 출금 피드 FU-042 (REQ-285 · 286) ----------
 // Figma 표 = 랜딩 28960:128525 · 서비스 소개 28960:129611. 공개 피드는 서버 마스킹 값만(DEX 지갑 고정 마스크 + 끝 4자리, CEX UID 끝 4자리)
@@ -27,7 +25,7 @@ function feedTable(st,w=1080){
  if(st==='loading')rows=Array.from({length:5},()=>`<div class="row" style="gap:0">${[0,1,2,3,4].map(i=>cell(C.skel(i===1?'28px':'60%',i===1?28:14),i)).join('')}</div>`).join('');
  else if(st==='empty')rows=`<div class="empty" style="padding:40px 16px">${T('No cashback activity yet.','아직 캐시백 내역이 없습니다.')}</div>`;
  else if(st==='error')rows=`<div class="empty" style="padding:40px 16px">${T('No cashback activity yet.','아직 캐시백 내역이 없습니다.')}</div>`;
- else rows=FEED.map(([acc,p,amt])=>`<div class="row" style="gap:0">${cell(`<span class="b2 med">${acc}</span>`,0)}${cell(logo(p,28)+dexBadge(p),1)}${cell(`<span class="b2 med">${amt} USDT</span>`,2)}${cell(`<span class="cap c2" style="line-height:12px">07/24/2026, 18:18</span>`,3)}${cell(`<span class="row" style="gap:4px"><i style="width:6px;height:6px;border-radius:50%;background:var(--blue);display:inline-block"></i><span class="cap cb" style="line-height:12px">${T('Completed','완료')}</span></span>`,4)}</div>`).join('');
+ else rows=FEED.map(([acc,p,amt])=>`<div class="row" style="gap:0">${cell(`<span class="b2 med">${acc}</span>`,0)}${cell(logo(p,28),1)}${cell(`<span class="b2 med">${amt} USDT</span>`,2)}${cell(`<span class="cap c2" style="line-height:12px">07/24/2026, 18:18</span>`,3)}${cell(`<span class="row" style="gap:4px"><i style="width:6px;height:6px;border-radius:50%;background:var(--blue);display:inline-block"></i><span class="cap cb" style="line-height:12px">${T('Completed','완료')}</span></span>`,4)}</div>`).join('');
  const tbl=`<div style="min-width:${mo()?640:0}px;background:#fff;border:1px solid #f2f2f5;border-radius:12px;overflow:hidden"><div class="row" style="gap:0;background:#f2f2f5">${th.map((t,i)=>cell(`<span class="b2 med c2">${t}</span>`,i,'height:44px')).join('')}</div>${rows}</div>`;
  return `<div style="${W(w)};${mo()?'overflow-x:auto':''}">${tbl}</div>`;
 }

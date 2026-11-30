@@ -63,14 +63,25 @@
   }
   function show(id) {
     closeLayers(true);
-    var p = frags[id];
+    var p = frags[id], quiet = termsQuiet === id; termsQuiet = null;
     var st = document.createElement('style'); st.setAttribute('data-pt-layer', id); st.textContent = p.css; document.head.appendChild(st);
-    var box = document.createElement('div'); box.className = 'pt-layer'; box.setAttribute('data-pt-layer', id); box.innerHTML = p.html;
+    var box = document.createElement('div'); box.className = 'pt-layer'; box.setAttribute('data-pt-layer', id);
+    box.innerHTML = TERMS_FRAG.test(id) ? p.html.replace('SignUp-view-module-scss-module__hphe6W__OverLay', 'TermsModal-module-scss-module__CEHkuG__OverLay') : p.html;   // 약관 모달 = 실서비스 TermsModal 배경(같은 값, css/118l7ywoqi8m_.css — 전 페이지 공통)
+    if (TERMS_FRAG.test(id)) box.style.cssText = 'position:relative;z-index:10050';   // 실서비스 TermsModal z-index 10050 — 헤더·상담 버튼 위(레이어 등장 애니메이션이 쌓임 맥락을 만들어도 위에 오게)
     document.body.appendChild(box);
     layerIn(box);
     scrollLock(true);
-    post({ layer: id });
+    if (!quiet) post({ layer: id });   // 푸터·드로어에서 연 약관 모달은 주소(화면 상태)를 바꾸지 않는다
   }
+  // ---- 약관 모달(사용자 결정 2026-11-30): 푸터 Legal 등 /en/terms/* 링크 = 페이지 이동 대신 지금 화면 위 모달
+  // 모양·본문 = 가입 화면에서 수집한 실서비스 약관 모달 조각(Terms of Use 2f4da091 · Privacy Policy 8712b61f, 게스트 수집본 — 회원 화면도 같은 조각)
+  var TERMS_FRAG = /__en__signup\.(pc|mo)\.(2f4da091|8712b61f)$/, termsQuiet = null;
+  function termsKind(h) { var m = /\/en\/terms\/(use|privacy)(?:[?#/]|$)/.exec(h || ''); return m ? m[1] : null }
+  function termsOpen(kind) {
+    var id = 'guest__en__signup.' + (PT.vp === 'mo' ? 'mo' : 'pc') + '.' + (kind === 'privacy' ? '8712b61f' : '2f4da091');
+    termsQuiet = id; openFrag(id);
+  }
+  window.PT_TERMS = termsOpen;
   function layerIn(box) {
     var side = box.querySelector('[class*="SideMenu"]');
     if (side) return anim(side, [{ transform: 'translateX(100%)' }, { transform: 'none' }], MT.drawer);
@@ -98,6 +109,7 @@
     var a = t.closest('a[href]');
     var b = t.closest('button,[role=button],[role=menuitem],[role=option],li[tabindex]');
     e.preventDefault(); e.stopPropagation();
+    if (a && termsKind(a.getAttribute('data-orig-href') || a.getAttribute('href'))) return termsOpen(termsKind(a.getAttribute('data-orig-href') || a.getAttribute('href')));   // 레이어 안 약관 링크 → 약관 모달로 바꿔 띄움
     if (a) { closeLayers(); return nav(a.getAttribute('data-orig-href') || a.href) }
     if (b) {
       var l = label(b);
@@ -180,6 +192,8 @@
     if (dis) { e.preventDefault(); e.stopPropagation(); return generic(dis) }
     var layer = t.closest && t.closest('.pt-layer');
     if (layer) return onLayerClick(e, layer);
+    var ta = t.closest && t.closest('a[href]'), tk = ta && termsKind(ta.getAttribute('data-orig-href') || ta.getAttribute('href'));
+    if (tk) { e.preventDefault(); e.stopPropagation(); return termsOpen(tk) }   // 푸터 Legal(Privacy Policy · Terms of Service) → 지금 화면 위 약관 모달(화면 이동 없음)
     var se = t.closest && t.closest('button[type=submit]');
     if (se && se.form && se.form.querySelector('input[name="signup-email-input"]')) { e.preventDefault(); e.stopPropagation(); return emailGo(se.form) }
     if (t.closest('[class*="__LinkedFooter"]')) { e.preventDefault(); e.stopPropagation(); return dexLink() }   // DEX 연결
@@ -838,6 +852,7 @@
       + btns.map(function (b, i) { return '<button class="' + V + (i === 0 ? 'AlreadySupportBtn' : 'AlreadyCloseBtn') + '" data-pt-act="' + b[1] + '">' + b[0] + '</button>' }).join('')
       + '</div><button class="CenterPopup-module-scss-module__-JaXgW__CloseButton" aria-label="close"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M20.094 5.72a1.282 1.282 0 1 0-1.813-1.814L12 10.187l-6.28-6.28a1.282 1.282 0 1 0-1.814 1.812L10.187 12l-6.28 6.28a1.282 1.282 0 0 0 1.812 1.814L12 13.813l6.28 6.28a1.282 1.282 0 0 0 1.814-1.812L13.813 12l6.28-6.28Z" fill="var(--action-active, rgba(0, 0, 0, 0.56))"></path></svg></button></div></div></div>';
     frags['pt-row-popup'] = { html: html, css: '' }; show('pt-row-popup');
+    var lay = document.querySelector('.pt-layer[data-pt-layer="pt-row-popup"]'); if (lay) lay.style.cssText = 'position:relative;z-index:1300';   // 홈 이벤트 카드(swiper) 위에 뜨게 — 열림 애니메이션이 쌓임 맥락을 만들어 카드 아래로 깔렸음
   }
   var popAcc = null;
   function rowAct(act) {

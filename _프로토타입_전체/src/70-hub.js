@@ -131,7 +131,7 @@ function panelCard(c){
   :`${paid}${autoClaim()}${dest}`;
  const notes={
   dexPartial:'A=3 · B=8 → 3 + MIN(8, 3) = 6.00. 패널은 H5(28960:126908) 구성, 매칭 설명 3줄은 DEX(revision) 지갑 잔액 카드 「부분 매칭 · 최소액 미만」(29026:97704) 문구·스타일 그대로(<code>Matched … in event rewards</code> · <code>Claimable … · Minimum 10 USDT</code> · <code>Additional exchange cashback needed</code>). Total event reward 줄 = 매칭된 금액 min(A,B). V2.2 `hub/HUB#dexPartial`(V2.2 안내 문장 대신 Figma 문구).',
-  dexBelowMin:'H4(28960:126902) — 웹 SCREEN-LABEL `DEX & CEX balance under 10 USDT`(28960:126903)라 DEX에도 이 프레임. 프레임은 CEX 탭이라 DEX 탭 · H5 줄 구성으로 그림. 넛지 = G-139 확정 문구(DEX(revision) 지갑 카드의 `Additional exchange cashback needed: {n} USDT`와 다름 — 결정대로), 금액은 매칭 기준 부족분(A=4 · B=3 → 3.00) + `Minimum 10 USDT` + 각주(REQ-301). 버튼은 숨기지 않고 비활성.',
+  dexBelowMin:'H4-DEX(29327:390594, DEX 탭) — 모바일은 H4-DEX 프레임이 없어 H4(CEX 탭) 프레임. DEX 탭 · H5 줄 구성으로 그림. 넛지 = G-139 확정 문구(DEX(revision) 지갑 카드의 `Additional exchange cashback needed: {n} USDT`와 다름 — 결정대로), 금액은 매칭 기준 부족분(A=4 · B=3 → 3.00) + `Minimum 10 USDT` + 각주(REQ-301). 버튼은 숨기지 않고 비활성.',
   dexMulti:'파트너 선택 `EdgeX   +1` 표기 = DEX(revision) 상태 정의 S4_18 `EdgeX   +1`(29002:128037, 전환 「선택한 패널 유지」). 같은 DEX 지갑 2개(12 · 4) → 12 USDT 지갑만 다음 10분 주기 자동 지급, 4 USDT 지갑 제외(REQ-302). 패널은 H5 구성 재사용(전용 프레임 없음). V2.2 `hub/HUB#dexMulti`.',
   aster:'Aster: `Reported by Aster, USDT value at payout`(REQ-300). H9·H10(귀속 만료)은 범위 밖 폐기안. 패널은 H5(28960:126908) 구성 재사용 — 이벤트 리워드 0이면 Total event reward 줄 숨김(DEX(revision) 상태 정의 S4_22 「이벤트 행 숨김」 29002:128137). `USDT value at payout` 줄 디자인은 어디에도 없음. V2.2 `hub/HUB#aster`.',
   totalClaimed:'`Total claimed` 유지(G-053 확정) — 테더맥스를 통해 지급한 누계, `Sent` 시 증가(REQ-307). H5 패널 줄(Figma 29352:145077, 기본 0.00 USDT) — 이 상태는 누계가 있는 표본(240.00). V2.2 `hub/HUB#totalClaimed`.',
@@ -261,7 +261,7 @@ R.screen({id:'hub.main',group:'hub',title:'캐시백 허브',route:'/cashback-hu
   {id:'cexBelowMin',label:'CEX 잔액 10 USDT 미만 (H4)',figma:{pc:'28960:126902',mo:'29515:140513'},note:'Figma에만 있는 상태 — 정책 B-5-4 유효 · 넛지 문구는 G-139'},
   {id:'dexPanel',label:'DEX 잔액 패널 — EdgeX 지갑 연동 (H8)',figma:{pc:'29354:139273',mo:'29515:144188'},note:'V2.2 hub/HUB#dexPanel'},
   {id:'dexPartial',label:'A=3 · B=8 — 일부만 출금',note:'V2.2 hub/HUB#dexPartial · 재사용: H5 패널 + 지갑 잔액 카드 「부분 매칭 · 최소액 미만」(29026:97704)'},
-  {id:'dexBelowMin',label:'최소액 미만 — 넛지 (H4 · DEX & CEX)',figma:{pc:'28960:126902',mo:'29515:140513'},note:'V2.2 hub/HUB#dexBelowMin · H4 웹 라벨 `DEX & CEX balance under 10 USDT`(28960:126903)'},
+  {id:'dexBelowMin',label:'최소액 미만 — 넛지 (H4-DEX)',figma:{pc:'29327:390594',mo:'29515:140513'},note:'V2.2 hub/HUB#dexBelowMin · PC = Figma `Hub H4-DEX DEX balance under 10 USDT`(29327:390594, DEX 탭). 모바일 H4-DEX 프레임은 없어 H4(CEX 탭) 프레임으로 대조 — 탭 칩 색은 예외 EX-COL-H4'},
     {id:'dexLoading',label:'패널 로딩',note:'V2.2 hub/HUB#dexLoading · 재사용: H5 패널 + 코어 스켈레톤(지갑 카드 메모 29026:97581 「조회 중에는 스켈레톤」)'},
   {id:'dexError',label:'잔액 로드 실패 → 기본 카드 + 오류 토스트',figma:{pc:'28960:126920',mo:'29515:142500'},note:'V2.2 hub/HUB#dexError · 사용자 결정 2026-11-30: 실패 전용 카드·`Try again` 없음 → 기본 계산기(`CASHBACK ESTIMATE`) + 공통 오류 토스트 `Something went wrong`(Figma Error 6042:46857 · 29571:250601). H7 = Figma 17차(같은 ID, 토스트 PC 29574:143494 · 모바일 29574:143468 — 헤더 아래 16 가운데)'},
   {id:'dexMulti',label:'같은 DEX 복수 지갑 +N',note:'V2.2 hub/HUB#dexMulti · 재사용: H5 패널 · `EdgeX +1` 표기는 상태 정의 S4_18(29002:128037)'},
@@ -275,7 +275,7 @@ R.screen({id:'hub.main',group:'hub',title:'캐시백 허브',route:'/cashback-hu
  ],
  render(st){
   const guest=GUEST.includes(st);
-  const route=st==='cex'||st==='cexPanel'||st==='cexBelowMin'?'CEX':st==='brokers'?'Brokers':'DEX';
+  const route=st==='cex'||st==='cexPanel'||st==='cexBelowMin'||st==='dexError'?'CEX':st==='brokers'?'Brokers':'DEX';
   const right=PANEL.includes(st)?panelCard(st):calcCard(route,{member:!guest,rateFail:st==='rateFail',pid:'lighter'});
   const extra=st==='noLedger'?C.note('원장 미수신 DEX(Lighter 연동, 데이터 미수신) → 잔액 패널 대신 계산기. 빈 패널·0 표시 금지(REQ-299). 잔액 서비스는 미연동·미수신 파트너 잔액을 반환하지 않음 → 계산기 폴백.'):
    st==='dexError'?`<span data-m-toast="Something went wrong" data-m-toast-err hidden></span>`+C.note('H7 잔액 로드 실패 → 실패 전용 카드 없이 기본 계산기(`CASHBACK ESTIMATE`)를 보이고 공통 오류 토스트(Figma Error 6042:46857 — 어두운 바탕 · 빨간 X · `Something went wrong`)를 띄움. 다시 시도 버튼 없음, 0 표시 금지(사용자 결정 2026-11-30).'):

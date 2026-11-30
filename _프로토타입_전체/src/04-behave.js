@@ -1,7 +1,8 @@
 // ===== 04-behave.js — 화면요소 공통 동작(결정 12차 5항 · 05.리포트/화면요소_정의_전수점검.md) =====
 // 목록판(full.html)과 동작판(dex/app.html) 모두에 들어간다. 한 요소의 목적지는 한 곳에서만 정한다.
 //  · 고객지원(Live Chat · Contact Support · Chat with support · Speak to us · Report it · 헤드셋) = Zendesk 상담 위젯 자리
-//  · 제휴 문의(Affiliate Partner Inquiry · Contact for Partnership) = Tally 폼 새 탭
+//  · 제휴 문의(드로어 Affiliate Partner Inquiry · 서비스 소개 Contact for Partnership) = Tally 폼 새 탭. 푸터에는 없음(실서비스 푸터, 결정 2026-11-30)
+//  · 약관(Terms of Use · Terms of Service · Privacy Policy — 푸터 Legal · 드로어 · 가입 동의 링크) = 지금 화면 위 약관 모달, 화면 이동·기록 없음(결정 2026-11-30)
 //  · Notices = Zendesk Help Center 공지 새 탭(🔴 #2 · #3 권장 (a))
 //  · 푸터 소셜 = 기존 실사이트 링크 새 탭 · 지원 메일 = 복사
 //  · 목록판 전용: 복사 아이콘 · 칩 묶음 단일 선택 · ＋/− 접기 · 라디오 · 체크박스 · 점(캐러셀) · 정렬 머리
@@ -80,6 +81,59 @@ function refSignup(ex) {
   toast((ex ? ex + ' ' : '') + '레퍼럴 가입 페이지가 새 탭으로 열려요 — 주소는 어드민 거래소 값 (프로토타입)');
 }
 window.ptRefSignup = refSignup;
+
+// ---- 약관 모달(실서비스 TermsModal — 수집본 frags/guest__en__signup.*.2f4da091 · 8712b61f) ----
+// 지금 화면 위에 연다(화면 이동·주소 해시·브라우저 기록 변화 없음). 닫기 = X · Close · 배경 · Esc. 전환 = 팝업 토큰(--m-modal · --e-io, 열림 아래→제자리 · 닫힘 위로 30px)
+// 목록판 화면 상태(terms.*:normal, .tm-terms.static)는 닫으면 배경 화면(data-terms-bg)으로
+let termsBack = null;
+function termsOpen(kind) {
+  if (!window.TERMS_MODAL) return;
+  termsClose(true);
+  tipOff(); if (document.getElementById('bh-chat')) closeSupport();
+  const fr = document.getElementById('pt-frame'), host = document.createElement('div');
+  host.innerHTML = TERMS_MODAL(kind === 'privacy' ? 'privacy' : 'use');
+  const el = host.firstElementChild;
+  if (fr) { el.classList.add('in-pt'); el.classList.toggle('mo', document.body.classList.contains('pt-mo')) }
+  else el.classList.toggle('mo', isMo());
+  termsBack = document.activeElement;
+  el.classList.add('enter'); document.body.appendChild(el);
+  document.documentElement.classList.add('tm-lock');
+  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('enter')));
+  const x = el.querySelector('.tx'); if (x) try { x.focus({ preventScroll: true }) } catch (e) { }
+  window.PT_LAST_TERMS = kind;
+}
+function termsClose(now) {
+  const st = document.querySelector('.tm-terms.static:not(.leave)');
+  if (st && !now && !document.querySelector('.tm-terms:not(.static)')) { const bg = st.dataset.termsBg; if (bg && window.go) window.go(bg); return }
+  document.querySelectorAll('.tm-terms:not(.static)').forEach(el => {
+    if (now) return el.remove();
+    if (el.classList.contains('leave')) return;
+    el.classList.add('leave');
+    const ms = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--m-modal')) || .22) * 1000;
+    setTimeout(() => el.remove(), ms + 20);
+  });
+  document.documentElement.classList.remove('tm-lock');
+  if (!now && termsBack && termsBack.focus) try { termsBack.focus({ preventScroll: true }) } catch (e) { }
+  termsBack = null;
+}
+const termsOn = () => !!document.querySelector('.tm-terms:not(.leave)');
+window.ptTerms = termsOpen; window.ptTermsClose = termsClose;
+const TERMS_RE = /^(Terms of Use|Terms of Service|Privacy Policy)$/i;
+window.addEventListener('click', e => {
+  const t = e.target; if (!t || !t.closest) return;
+  const m = t.closest('.tm-terms');
+  if (m) {
+    if (t.closest('[data-terms-close]') || !t.closest('.tw')) { e.preventDefault(); e.stopImmediatePropagation(); return termsClose() }
+    e.stopImmediatePropagation(); return;   // 모달 안 다른 곳(본문 스크롤 등)은 아래 화면 동작으로 넘기지 않는다
+  }
+  if (t.closest('#pt-bar,#pt-side')) return;
+  const g = t.closest('[data-go]'), go = g && g.dataset.go;
+  if (go === 'terms.use' || go === 'terms.privacy' || (t.closest('a,button,u,[role="link"]') && !go && TERMS_RE.test(txt(t.closest('a,button,u,[role="link"]'))) && t.closest('footer,.ftA,.ftm'))) {
+    e.preventDefault(); e.stopImmediatePropagation();
+    return termsOpen(go ? go.slice(6) : /privacy/i.test(txt(t)) ? 'privacy' : 'use');
+  }
+}, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && termsOn()) { e.preventDefault(); e.stopImmediatePropagation(); termsClose() } }, true);
 
 // ---- 공통 목적지: 캡처 단계에서 먼저 처리(두 판의 다른 클릭 처리보다 앞) ----
 window.addEventListener('click', e => {

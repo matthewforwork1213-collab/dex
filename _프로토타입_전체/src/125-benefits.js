@@ -80,7 +80,7 @@ function boostPage(st){const mo=MO();
  return html+(st==='boost-share'?toast('Link copied'):'')}
 
 // 2. MONTHLY CASHBACK — [MAX-468] 「Claim cashback monthly Get up to 100 USDT」(PC 10976:50393 · 50392 · 50391 / 게스트 9814:197465) + MAXOP-805 랭킹 카드(26651:60616 · 25849:1340946) + 지난달 입상 모달(28972:60379)
-const MB_PRIZE=[['1st place Prize','100 USDT','rw-bd-medal1.png','#fff8e1','#f9a825'],['2nd place Prize','50 USDT','rw-bd-medal2.png','#f1f5f9','#5d6067'],['3rd place Prize','20 USDT','rw-bd-medal3.png','#fbf3ec','#a1683a']];
+const MB_PRIZE=[['1st place Prize','100 USDT','rw-bd-medal1.png','#fff8e1','#f9a825','#fdcb3f'],['2nd place Prize','50 USDT','rw-bd-medal2.png','#f1f5f9','#5d6067','#bbced2'],['3rd place Prize','20 USDT','rw-bd-medal3.png','#fbf3ec','#a78c63','#d8be97']];
 // 행 = CEX UID · DEX 지갑을 한 카드에(본문 8-10 「한 순위표」 · REQ-379). DEX 행은 `Wallet` + 축약 주소(랭킹 패널과 같은 표기)
 const MB_ROWS={ranked:[{p:'Bitget',id:'UID 1210910640',rank:'2nd place',msg:'win'},{p:'EdgeX',w:W_EDGEX,rank:'Top 100%',msg:'more'},{p:'OKX',id:'UID 617755618866586639',rank:'-'}],
  unranked:[{p:'Bitget',id:'UID 1210910640',rank:'-'},{p:'EdgeX',w:W_EDGEX,rank:'-'}]};
@@ -102,7 +102,7 @@ function prizeModal(dex){const mo=MO();
   <div class="col g8">${dex?row('Exchange','EdgeX')+row(T('Wallet','지갑 주소'),`<span style="word-break:break-all;text-align:right">${W_EDGEX}</span>`):row('Exchange','Binance')+row('UID','1222787462')}${row('Ranking','1st place')}</div>
   ${btnP('Close',G('monthly-ranked'),{full:true})}</div>`}
 function monthlyPage(st){const mo=MO(),member=st!=='monthly-guest';
- const prize=MB_PRIZE.map(([l,v,ico,bg,c])=>`<div class="row between" style="background:linear-gradient(90deg,${bg},#fff);border:1px solid ${bg==='#fff8e1'?'#ffe082':'var(--divider)'};border-radius:4px;height:48px;padding:0 16px 0 0"><span class="row" style="gap:8px"><img src="${A(ico)}" style="width:50px;height:46px" alt=""><span class="b2 semi" style="color:${c}">${l}</span></span><span style="font-size:12px;font-weight:600">${v.replace(' USDT','')} <span style="font-size:9px">USDT</span></span></div>`).join('')
+ const prize=MB_PRIZE.map(([l,v,ico,bg,c,bd])=>`<div class="row between" style="background:linear-gradient(90deg,${bg},#fff);border:1px solid ${bd};border-radius:4px;height:48px;padding:0 16px 0 0"><span class="row" style="gap:8px"><img src="${A(ico)}" style="width:50px;height:46px" alt=""><span class="b2 semi" style="color:${c}">${l}</span></span><span style="font-size:12px;font-weight:600">${v.replace(' USDT','')} <span style="font-size:9px">USDT</span></span></div>`).join('')
   +`<div class="row between" style="background:#fff;border:1px solid var(--divider);border-radius:4px;height:36px;padding:0 16px;font-size:12px"><span>Within top 10 %</span><span>10 USDT</span></div>`;
  const cta=st==='monthly-guest'?btnP('Sign Up to Get Started','auth.signup',{w:300}):st==='monthly-noacct'?btnP(T('Link Account','거래 계정 연동'),'link.select',{w:300}):'';
  const moCta=st==='monthly-guest'?C.btn('Sign Up to Get Started',{full:true,go:'auth.signup'}):st==='monthly-noacct'?C.btn(T('Link Account','거래 계정 연동'),{full:true,go:'link.select'}):'';

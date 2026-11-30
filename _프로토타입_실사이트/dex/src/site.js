@@ -56,7 +56,7 @@ function navReal(path) {
 const REAL = {
   'home.main': '/en', 'landing.main': '/en', 'auth.login': '/en/login', 'auth.signup': '/en/signup',
   'events.list': '/en/events', 'benefits.list': '/en/benefits', 'quiz.list': '/en/beginner-guide', 'quiz.basics': '/en/beginner-guide/cashback-basics',
-  'about.intro': '/en/service-intro-new', 'calc.p1': '/en/payback', 'notice.list': '/en/notice', 'terms.use': '/en/terms/use', 'terms.privacy': '/en/terms/privacy',
+  'about.intro': '/en/service-intro-new', 'calc.p1': '/en/payback', 'notice.list': '/en/notice',
   'summary.main': '/en/rewardHistory', 'guest.search': '/en/search', 'coupon.box': '/en/coupon',
   'brokers.list': '/en/brokers'   // 허브 라우트 Brokers 행 → Brokers 페이지(정책 B-5 RT-2)
 };
@@ -138,6 +138,7 @@ function siteGo(key) {
   if (id === 'cmn.header') return toast('알림 (프로토타입)');
   if (id === 'partner.apply') return window.open('https://tally.so/r/obEp4N', '_blank', 'noopener');
   if (id === 'cmn.drawer') return openDrawer();
+  if ((id === 'terms.use' || id === 'terms.privacy') && window.ptTerms) return ptTerms(id.slice(6));   // 약관 = 지금 화면 위 모달(04-behave.js, 결정 2026-11-30)
   if (REAL[id]) { closeLayer(true); return navReal(REAL[id]) }
   if (NEXT[id]) return toast(NEXT[id] + ' — 다음 회차에 연결');
   toast('준비 중인 화면: ' + id);

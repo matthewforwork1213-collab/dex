@@ -72809,6 +72809,371 @@
      "kind": "shell"
     }
    ]
+  },
+  "29327:390594": {
+   "name": "DEX / Web / Hub H4-DEX DEX balance under 10 USDT (S4) / Light",
+   "w": 1440,
+   "h": 2933,
+   "hidden": false,
+   "overlay": false,
+   "texts": [
+    {
+     "t": "Trade, Earn Back. Repeat.",
+     "kind": "tab"
+    },
+    {
+     "t": "Compare cashback opportunities across exchanges and brokers in one place.",
+     "kind": "tab"
+    },
+    {
+     "t": "YOUR CASHBACK",
+     "kind": "tab"
+    },
+    {
+     "t": "Centralised Exchanges",
+     "kind": "tab"
+    },
+    {
+     "t": "Decentralised Exchanges",
+     "kind": "tab"
+    },
+    {
+     "t": "Brokers",
+     "kind": "tab"
+    },
+    {
+     "t": "PARTNER",
+     "kind": "input"
+    },
+    {
+     "t": "Lighter",
+     "kind": "input"
+    },
+    {
+     "t": "Total available cashback",
+     "kind": "tab"
+    },
+    {
+     "t": "7.00 USDT",
+     "kind": "tab"
+    },
+    {
+     "t": "Total exchange cashback",
+     "kind": "tab"
+    },
+    {
+     "t": "Reported by Lighter",
+     "kind": "tab"
+    },
+    {
+     "t": "5.00 USDT",
+     "kind": "tab"
+    },
+    {
+     "t": "Total event reward",
+     "kind": "tab"
+    },
+    {
+     "t": "2.00 USDT",
+     "kind": "tab"
+    },
+    {
+     "t": "You can claim cashback if you receive an additional 3.00 USDT in exchange Cashback.",
+     "kind": "tab"
+    },
+    {
+     "t": "Paid to your TetherMax balance",
+     "kind": "tab"
+    },
+    {
+     "t": "Minimum 10 USDT",
+     "kind": "tab"
+    },
+    {
+     "t": "Auto Claim",
+     "kind": "tab"
+    },
+    {
+     "t": "Cashback is claimed automatically once your claimable amount reaches 10 USDT.",
+     "kind": "tab"
+    },
+    {
+     "t": "Pick where you trade",
+     "kind": "text"
+    },
+    {
+     "t": "Every route pays back a share of your trading fees. Open one to see its partners and rates.",
+     "kind": "text"
+    },
+    {
+     "t": "Decentralised exchanges",
+     "kind": "text"
+    },
+    {
+     "t": "For traders who keep their own keys",
+     "kind": "text"
+    },
+    {
+     "t": "PARTNERS",
+     "kind": "text"
+    },
+    {
+     "t": "Claimed automatically from 10 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "UP TO",
+     "kind": "text"
+    },
+    {
+     "t": "30%",
+     "kind": "text"
+    },
+    {
+     "t": "trading fee cashback",
+     "kind": "text"
+    },
+    {
+     "t": "Centralised exchanges",
+     "kind": "text"
+    },
+    {
+     "t": "For futures traders on exchanges",
+     "kind": "text"
+    },
+    {
+     "t": "PARTNERS",
+     "kind": "text"
+    },
+    {
+     "t": "Claimed automatically from 10 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "UP TO",
+     "kind": "text"
+    },
+    {
+     "t": "90%",
+     "kind": "text"
+    },
+    {
+     "t": "futures cashback",
+     "kind": "text"
+    },
+    {
+     "t": "Brokers",
+     "kind": "text"
+    },
+    {
+     "t": "For forex and CFD traders",
+     "kind": "text"
+    },
+    {
+     "t": "PARTNERS",
+     "kind": "text"
+    },
+    {
+     "t": "Forex, commodities and indices",
+     "kind": "text"
+    },
+    {
+     "t": "UP TO",
+     "kind": "text"
+    },
+    {
+     "t": "84%",
+     "kind": "text"
+    },
+    {
+     "t": "cashback",
+     "kind": "text"
+    },
+    {
+     "t": "\"Up to\" is the highest rate among the partners on that route. Each partner's own rate is in the table and on its page.",
+     "kind": "text"
+    },
+    {
+     "t": "Compare cashback across 4 exchanges",
+     "kind": "text"
+    },
+    {
+     "t": "Monthly cashback at $100,000 monthly trading volume, from the calculator above.",
+     "kind": "text"
+    },
+    {
+     "t": "Search for a DEX",
+     "kind": "input"
+    },
+    {
+     "t": "Centralised Exchanges",
+     "kind": "chip"
+    },
+    {
+     "t": "Decentralised Exchanges",
+     "kind": "chip"
+    },
+    {
+     "t": "Brokers",
+     "kind": "chip"
+    },
+    {
+     "t": "#",
+     "kind": "text"
+    },
+    {
+     "t": "DEX",
+     "kind": "text"
+    },
+    {
+     "t": "Cashback",
+     "kind": "text"
+    },
+    {
+     "t": "Final Taker",
+     "kind": "text"
+    },
+    {
+     "t": "Final Maker",
+     "kind": "text"
+    },
+    {
+     "t": "Est. monthly cashback",
+     "kind": "text"
+    },
+    {
+     "t": "Rating",
+     "kind": "text"
+    },
+    {
+     "t": "1",
+     "kind": "text"
+    },
+    {
+     "t": "EdgeX",
+     "kind": "text"
+    },
+    {
+     "t": "30%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0266%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0105%",
+     "kind": "text"
+    },
+    {
+     "t": "$11.40",
+     "kind": "text"
+    },
+    {
+     "t": "-",
+     "kind": "text"
+    },
+    {
+     "t": "Join EdgeX",
+     "kind": "button"
+    },
+    {
+     "t": "2",
+     "kind": "text"
+    },
+    {
+     "t": "ApeX",
+     "kind": "text"
+    },
+    {
+     "t": "30%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0350%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0140%",
+     "kind": "text"
+    },
+    {
+     "t": "$15.00",
+     "kind": "text"
+    },
+    {
+     "t": "-",
+     "kind": "text"
+    },
+    {
+     "t": "Join ApeX",
+     "kind": "button"
+    },
+    {
+     "t": "3",
+     "kind": "text"
+    },
+    {
+     "t": "Lighter",
+     "kind": "text"
+    },
+    {
+     "t": "20%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0224%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0032%",
+     "kind": "text"
+    },
+    {
+     "t": "$5.60",
+     "kind": "text"
+    },
+    {
+     "t": "-",
+     "kind": "text"
+    },
+    {
+     "t": "Join Lighter",
+     "kind": "button"
+    },
+    {
+     "t": "4",
+     "kind": "text"
+    },
+    {
+     "t": "Aster",
+     "kind": "text"
+    },
+    {
+     "t": "20%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0280%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0000%",
+     "kind": "text"
+    },
+    {
+     "t": "$7.00",
+     "kind": "text"
+    },
+    {
+     "t": "-",
+     "kind": "text"
+    },
+    {
+     "t": "Join Aster",
+     "kind": "button"
+    }
+   ]
   }
  },
  "missing": [

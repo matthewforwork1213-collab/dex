@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-27T22:13",
+ "generated": "2026-11-30T10:43",
  "html": "C:\\Users\\oem\\Desktop\\tethermax_project\\DEX\\_프로토타입_전체\\_latest.html",
  "results": [
   {
@@ -34,6 +34,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 3,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -70,6 +76,7 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": null,
    "scope_overlay": true
   },
   {
@@ -106,6 +113,7 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": null,
    "scope_overlay": true
   },
   {
@@ -142,6 +150,7 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": null,
    "scope_overlay": true
   },
   {
@@ -178,6 +187,7 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": null,
    "scope_overlay": true
   },
   {
@@ -255,6 +265,7 @@
     }
    ],
    "geom": null,
+   "color": null,
    "scope_overlay": false
   },
   {
@@ -289,6 +300,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 3,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -325,6 +342,7 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": null,
    "scope_overlay": false
   },
   {
@@ -361,6 +379,7 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": null,
    "scope_overlay": false
   },
   {
@@ -451,6 +470,24 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [
+     {
+      "type": "글자색",
+      "kind": "문구",
+      "figma": "#0031c6",
+      "proto": "#666666",
+      "d": 31.9,
+      "label": "English",
+      "labels": [
+       "English"
+      ]
+     }
+    ],
+    "pairs": 11,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false,
    "same_node": []
   },
@@ -492,6 +529,12 @@
     }
    ],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 9,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -574,6 +617,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 0,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false,
    "same_node": []
   },
@@ -622,6 +671,12 @@
     }
    ],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 9,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false
   },
   {
@@ -658,6 +713,7 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": null,
    "scope_overlay": true
   },
   {
@@ -694,6 +750,7 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": null,
    "scope_overlay": true
   },
   {
@@ -730,6 +787,7 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": null,
    "scope_overlay": true
   },
   {
@@ -802,6 +860,12 @@
     }
    ],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 5,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false
   },
   {
@@ -843,6 +907,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 3,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false
   },
   {
@@ -915,6 +985,12 @@
     }
    ],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 3,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false
   },
   {
@@ -956,6 +1032,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 3,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false
   },
   {
@@ -997,6 +1079,7 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": null,
    "scope_overlay": false
   },
   {
@@ -1038,6 +1121,7 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": null,
    "scope_overlay": false
   },
   {
@@ -1075,6 +1159,7 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": null,
    "scope_overlay": true
   },
   {
@@ -1111,6 +1196,7 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": null,
    "scope_overlay": false
   }
  ],

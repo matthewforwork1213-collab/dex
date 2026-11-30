@@ -93,7 +93,7 @@ for (; i < IDS.length; i++) {
           else if (q.f) { cur = q.f.a >= 0.99 ? q.f.c : over(q.f.c, q.f.a, cur); if (q.f.a >= 0.99) known = true; inner = q; }
           if (q.s) { inner = q; if (q.h <= 80) sbox = { q, col: over(q.s.c, Math.min(1, q.s.a), cur) }; }
         }
-        let tf = n.fills; if (tf === figma.mixed) { try { tf = n.getRangeFills(0, 1); } catch (e) { tf = null; } }
+        let tf = n.fills; if (tf === figma.mixed) { try { const sg = n.getStyledTextSegments(['fills']).sort((a, b) => (b.end - b.start) - (a.end - a.start)); tf = sg.length ? sg[0].fills : null; } catch (e) { tf = null; } }   // 글자색이 섞이면 가장 긴 구간의 색(앞 상태 점 ● 등 한 글자 색으로 재지 않게)
         const tm = solidMix(tf, op);
         const tc = !tm || tm === 'unk' ? null : (known ? over(tm.c, Math.min(1, tm.a), cur) : (tm.a >= 0.99 ? tm.c : null));
         TS.push(tup([pal(tc), known ? pal(cur) : -1, !inner ? 0 : inner.h <= 32 && inner.w <= 240 ? 1 : inner.h <= 64 ? 2 : 3, sbox ? pal(sbox.col) : -1]));   // 상자 등급 0 없음 · 1 칩·배지(높이 32·폭 240 이하) · 2 컨트롤(높이 64 이하) · 3 영역

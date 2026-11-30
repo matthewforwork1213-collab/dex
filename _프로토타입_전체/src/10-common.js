@@ -141,24 +141,33 @@ R.screen({id:'notice.list',group:'common',title:'공지',route:'/notice',fu:['FU
    ${C.note('DEX 온보딩 공지는 기존 카테고리 <code>신규 거래소 추가</code>(REQ-468 · 473). 카테고리 칩 = 거래소 목록 칩 스타일. 목록 레이아웃은 Newsletter 목록 재사용(카드형) — 세부 대조 필요.')}`;
  }});
 
-// ---------- 약관 — [기존 MAX-426] PC Terms 12474:202799 · Privacy 12474:202970 / 모바일 11572:247028 · 11572:247029 ----------
-const termsShell={accent:false,moTitle:['',''],back:'home.main'};
-R.screen({id:'terms.use',group:'common',title:'이용약관',route:'/terms/use',fu:['FU-088'],shell:termsShell,
- states:[{id:'normal',label:'이용약관 — 6.8 거래 계정 기준 개정',figma:{pc:'12474:202799',mo:'11572:247028'},note:'[기존 MAX-426] Terms of Use · V2.2 cmn/TERMS#use'}],
+// ---------- 약관 — 페이지가 아니라 지금 화면 위 모달(실서비스 동작, 사용자 결정 2026-11-30) ----------
+// 모양·본문 = 실서비스 수집본 _프로토타입_실사이트/frags/guest__en__signup.{pc|mo}.2f4da091.js(Terms of Use) · 8712b61f.js(Privacy Policy)
+//   — TermsSignUp 모달(css/118l7ywoqi8m_.css · 배경 TermsModal OverLay): 연회색 #f8fafc 둥근 16 · 폭 min(100%,560) · 높이 min(80dvh,720)(모바일 85dvh) · 오른쪽 위 X
+//   · 제목 20 bold · 본문 14 스크롤(얇은 스크롤바, 첫 줄 = 부제) · 아래 전폭 파란 Close 42. 본문은 앞부분만 옮김
+// 진입: 푸터 Legal · 모바일 드로어 · 가입 약관 동의 링크 · /en/terms/* → 04-behave.js가 지금 화면 위에 연다(화면 이동·브라우저 기록 없음). 닫기 X · Close · 배경 · Esc
+const TERMS_DOC={
+ use:{t:'Terms of Use',body:'TetherMax Terms of Service<br><br>Effective [05 11, 2026]<br>The purpose of these Terms of Service is to set forth the rights, obligations, and responsibilities of JOO HOLDINGS LTD, a company incorporated in the British Virgin Islands(“TetherMax,” “we,” “us,” “our”) and the User (as defined below) in relation to the use of the referral platform, TetherMax, provided by Company, and all its associated services incidental thereto (collectively referred to as the “Service”). Please carefully read these Terms of Service in its entirety before using the Service, and contact us if you have any questions. By visiting our website (https://tethermax.io) or using the TetherMax application (the “App”) to use the Service, you acknowledge that you have carefully read and understood these Terms, and you enter into a User Agreement (as defined below) to comply with and be bound by the terms and conditions of these Terms of Service. If you do not agree to any of the terms and conditions hereunder, you may not access or use our Service.<br><br>1. DEFINITIONS<br>The terms used in these Terms of Service have the meaning set forth below:<br>(a) “Partner Exchange” shall mean a virtual asset exchange where the User inputs TetherMax as the referrer when signing up or using the exchange, and TetherMax can verify the transaction fees on the User’s exchange account;<br>(b) “Member” shall mean a User who has registered and created an account for the Service as a member;'},
+ privacy:{t:'Privacy Policy',body:'TetherMax Privacy Policy<br><br>Effective [08 28, 2023]<br><br>Last Amended [08 28, 2023]<br>JOO HOLDINGS LTD, a company incorporated in the British Virgin Islands (“TetherMax,” “we, “us,” or “our”) establishes and presents the following privacy policy describing how and why we collect, store, use, share, and/or protect your personal information during your use of TetherMax (the “Service”) and resolve any relevant complaint thereof promptly and amicably. The capitalized terms not defined hereunder shall have the meaning as set forth in our Terms of Service.<br><br>1. YOUR INFORMATION WE COLLECT OR USE<br>We collect and process the following personal information during your use of the Service; provided that we do not process the personal information of minors who are under the age of sixteen (16):<br>(a) information collected when registering as a Member (required): email address and password;<br>(b) information of Member collected when binding to an Partner Exchange UID (required): exchange name, exchange UID, exchange futures transaction history (date, volume);'}
+};
+const TERMS_X='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M20.094 5.72a1.282 1.282 0 1 0-1.813-1.814L12 10.187l-6.28-6.28a1.282 1.282 0 1 0-1.814 1.812L10.187 12l-6.28 6.28a1.282 1.282 0 0 0 1.812 1.814L12 13.813l6.28 6.28a1.282 1.282 0 0 0 1.814-1.812L13.813 12l6.28-6.28Z" fill="rgba(0,0,0,.56)"></path></svg>';
+// 모달 마크업(배경 포함). o.static = 목록판 화면 상태(모달이 열린 상태 그림), o.bg = 닫으면 돌아갈 화면
+function termsModal(kind,o={}){
+ const d=TERMS_DOC[kind]||TERMS_DOC.use;
+ return `<div class="tm-terms${o.static?' static':''}${mo()?' mo':''}" data-terms="${kind}"${o.bg?` data-terms-bg="${o.bg}"`:''} role="presentation"><div class="tw" role="dialog" aria-modal="true" aria-label="${d.t}"><div class="th"><button type="button" class="tx" data-terms-close aria-label="Close">${TERMS_X}</button></div><div class="tcw"><div class="tt">${d.t}</div><div class="tc">${d.body}</div><div class="tb"><button type="button" class="tok" data-terms-close>Close</button></div></div></div></div>`}
+window.TERMS_MODAL=termsModal;
+// 목록판 화면 = 「모달이 열린 상태」 — 배경은 지금 로그인 상태의 홈(회원) / 랜딩(게스트)
+const termsBg=()=>S.auth==='guest'?'landing.main':'home.main:'+(S.auth==='s3'?'s3':'normal');
+const termsScreen=kind=>`<div style="position:relative">${renderInner(termsBg(),true)}${termsModal(kind,{static:true,bg:termsBg()})}</div>`;
+R.screen({id:'terms.use',group:'common',title:'이용약관 (모달)',route:'푸터 · 드로어 · 가입 동의 → 지금 화면 위 모달 (/en/terms/use)',fu:['FU-088'],shell:false,
+ states:[{id:'normal',label:'모달 열림 — Terms of Use (배경 홈/랜딩)',figma:{pc:'12474:202799',mo:'11572:247028'},note:'실서비스 약관 모달(수집본 frags/guest__en__signup.*.2f4da091) · 이전 근거 [기존 MAX-426] Terms of Use 페이지'}],
  render(){
-  return `<div style="padding:${mo()?16:'48px 24px'}"><div class="col g16" style="max-width:800px;margin:0 auto"><div><h1 style="margin:0;font-size:26px;font-weight:700">Terms of Use</h1><p class="b2 c2" style="margin:4px 0 0">TetherMax Terms of Service</p></div>
-   <div class="b2" style="line-height:1.7"><p>Effective [28 08, 2023]</p><p>The purpose of these Terms of Service is to set forth the rights, obligations, and responsibilities of JOO HOLDINGS LTD, a company incorporated in the British Virgin Islands("TetherMax," "we," "us," "our") and the User (as defined below) in relation to the use of the referral platform, TETHERMAX, provided by Company, and all its associated services incidental thereto (collectively referred to as the "Service"). …</p><p class="semi">1. DEFINITIONS</p><p>…</p>
-   <p class="semi">6.8</p><p>${C.tbd('거래 계정(UID · 지갑) 기준 개정 — 본인 지갑만 연동 가능','G-425')}</p></div>
-   ${mo()?C.btn('Close',{full:true,go:'home.main'}):''}</div></div>
-   ${C.note('6.8 현행 <code>Users who have their own user code can link multiple UIDs, but only their own UIDs can be bound.</code>을 거래 계정 기준으로 개정(REQ-718 · ❓ G-425 🔴). 본문은 Figma 앞부분만 옮김.')}`;
+  return termsScreen('use')+C.note('페이지가 아니라 지금 화면 위 모달(실서비스 · 사용자 결정 2026-11-30) — 푸터 Legal <code>Terms of Service</code> · 드로어 <code>Terms of Use</code> · 가입 동의 링크 · <code>/en/terms/use</code> 모두 같은 모달, 화면 이동·브라우저 기록 없음. X · Close · 배경 · Esc로 닫힘. 본문 6.8 현행 <code>Users who have their own user code can link multiple UIDs, but only their own UIDs can be bound.</code>을 거래 계정(UID · 지갑) 기준으로 개정 — 본인 지갑만 연동 가능(REQ-718 · ❓ G-425 🔴). 본문은 수집본 앞부분만 옮김.');
  }});
-R.screen({id:'terms.privacy',group:'common',title:'개인정보처리방침',route:'/terms/privacy',fu:['FU-088'],shell:termsShell,
- states:[{id:'normal',label:'개인정보처리방침 — 지갑 주소 · DEX 거래 기록 추가',figma:{pc:'12474:202970',mo:'11572:247029'},note:'[기존 MAX-426] Privacy Policy · V2.2 cmn/TERMS#normal'}],
+R.screen({id:'terms.privacy',group:'common',title:'개인정보처리방침 (모달)',route:'푸터 · 드로어 · 가입 동의 → 지금 화면 위 모달 (/en/terms/privacy)',fu:['FU-088'],shell:false,
+ states:[{id:'normal',label:'모달 열림 — Privacy Policy (배경 홈/랜딩)',figma:{pc:'12474:202970',mo:'11572:247029'},note:'실서비스 약관 모달(수집본 frags/guest__en__signup.*.8712b61f) · 이전 근거 [기존 MAX-426] Privacy Policy 페이지'}],
  render(){
-  return `<div style="padding:${mo()?16:'48px 24px'}"><div class="col g16" style="max-width:800px;margin:0 auto"><h1 style="margin:0;font-size:26px;font-weight:700">Privacy Policy</h1>
-   <div class="b2" style="line-height:1.7"><p class="semi">(b) Members</p><p>exchange name, exchange UID, exchange futures transaction history (date, volume) + ${C.tbd('지갑 주소 · DEX 거래 기록(수수료·거래 시각 등)','G-425')}</p>
-   <p class="semi">(c) ${C.tbd('게스트 항목 — 게스트 조회에 쓰는 거래소·식별자의 처리 범위','G-425')}</p></div>${mo()?C.btn('Close',{full:true,go:'home.main'}):''}</div></div>
-   ${C.note('(b) 회원 수집 항목에 지갑 주소 · DEX 거래 기록 추가, (c) 게스트 조회 처리 범위(REQ-717 · ❓ G-425 🔴 법무).')}`;
+  return termsScreen('privacy')+C.note('페이지가 아니라 지금 화면 위 모달(실서비스 · 사용자 결정 2026-11-30) — 푸터 · 드로어 · 가입 동의 링크 · <code>/en/terms/privacy</code> 모두 같은 모달. 본문 개정: (b) 회원 수집 항목에 지갑 주소 · DEX 거래 기록(수수료 · 거래 시각 등) 추가, (c) 게스트 조회에 쓰는 거래소 · 식별자의 처리 범위(REQ-717 · ❓ G-425 🔴 법무). 본문은 수집본 앞부분만 옮김.');
  }});
 
 // ---------- 404 · 점검 · 앱 필수 업데이트 · 긴급 공지 ([MAX-497] · [MAX-273]) ----------

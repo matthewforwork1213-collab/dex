@@ -102,10 +102,10 @@ function venueCard(d,c,i){
 // 리스트 행 · 모바일 카드 공통 조각 — Figma 리스트 뷰(29361:138251 · 모바일 29363:136978) · 모바일 카드(29363:135072)
 const vStars=()=>`<span class="row" style="gap:0">${[1,2,3].map(()=>`<img src="${A('dex-dt-ic-star-full.svg')}" style="width:14px;height:14px" alt="">`).join('')}<img src="${A('dex-dt-ic-star-full.svg')}" style="width:14px;height:14px;clip-path:inset(0 50% 0 0)" alt=""><img src="${A('dex-dt-ic-star-empty.svg')}" style="width:14px;height:14px" alt=""></span><span class="b2">4.0</span><span class="b2 c2">(23)</span>`;
 const vHead=(d,stars)=>`<div class="row" style="gap:${mo()?8:8}px">${C.dex(d.name,mo()?32:24)}<span class="${mo()?'b1':'h5'} semi">${d.name}</span>${stars?`<span class="row" style="gap:6px;margin-left:${mo()?8:12}px">${vStars()}</span>`:''}</div>`;
-const vUpTo=d=>`<span class="b1 semi cb">Up to ${d.rate}% cashback</span>`;
+const vUpTo=d=>`<span class="b1 semi${mo()?'':' cb'}">Up to ${d.rate}% cashback</span>`;   // 모바일 Figma = 본문색(#212121)
 const vFees=d=>`<div class="row" style="gap:24px;${mo()?'justify-content:space-between':''}"><span class="row" style="gap:${mo()?4:6}px"><span class="b2 c2">Final Taker</span><span class="b2 semi">${pct(fin(d,'taker'))}</span></span><span class="row" style="gap:${mo()?4:6}px"><span class="b2 c2">Final Maker</span><span class="b2 semi">${pct(fin(d,'maker'))}</span></span></div>`;
 function listRow(d){
- const btn=`<button class="btn contained black lg${mo()?' full':''}" data-go="dex.detail:${d.id}">View ${d.name}</button>`;
+ const btn=`<button class="btn contained black lg${mo()?' full':''}" style="background:var(--tm-secondary-dark)" data-go="dex.detail:${d.id}">View ${d.name}</button>`;   // Figma View 버튼 = 보조 회색(#5d6067)
  if(mo())return `<div style="border:1px solid var(--divider);border-radius:8px;padding:15px;background:#fff;gap:0" class="col">
   <div class="col" style="gap:12px">${vHead(d,true)}${vUpTo(d)}</div><hr class="divider" style="margin:12px 0">${vFees(d)}<div style="height:12px"></div>${btn}</div>`;
  return `<div style="border:1px solid var(--divider);border-radius:8px;padding:17px 19px 19px;background:#fff;gap:0" class="col">
@@ -253,11 +253,11 @@ function offerBox(d,member,maker){
   ${tbl}${ret?outlinedP('Get Started',{full:true}):`<button class="btn contained primary lg full">Get Started${ext()}</button>`}${cta}</div>`;
 }
 function dtHero(d,member,maker){
- const chip=(x,out)=>`<span style="height:24px;display:inline-flex;align-items:center;padding:0 9px;border-radius:100px;font-size:13px;line-height:18px;letter-spacing:.16px;${out?'border:1px solid #bdbdbd;padding:0 8px':'background:var(--action-selected)'}">${esc(x)}</span>`;
+ const chip=(x,out)=>`<span style="height:24px;display:inline-flex;align-items:center;padding:0 9px;border-radius:100px;font-size:13px;line-height:18px;letter-spacing:.16px;${out?'border:1px solid #bdbdbd;padding:0 8px':out===0?'background:#b3e5fc;color:#01579b':'background:var(--action-selected)'}">${esc(x)}</span>`;   // out = 1 외곽선 · 0 거래소 유형 칩(Figma DEX 칩 하늘색)
  const elig=d.tiers?T('Cashback applies to Premium and Plus accounts. Standard accounts pay 0% fees, so there is no cashback on them.','캐시백은 Premium과 Plus 계정에 적용됩니다. Standard 계정은 캐시백이 쌓이지 않아요.')
   :T(`Cashback applies to eligible trading fees on ${d.name}.`,`${d.name}에서 발생한 대상 거래 수수료에 캐시백이 적용돼요.`);
  const venue=`<div class="col" style="flex:1 1 0;min-width:0;gap:20px">
-  <div class="col" style="gap:8px"><div class="row" style="gap:8px;align-items:center">${C.dex(d.name,32)}<span class="h5"${mo()?' style="font-size:20px;line-height:32px;font-weight:600;letter-spacing:.15px"':''}>${d.name}</span>${chip('DEX')}</div><p class="b2" style="margin:0">${esc(d.desc)}</p></div>
+  <div class="col" style="gap:8px"><div class="row" style="gap:8px;align-items:center">${C.dex(d.name,32)}<span class="h5"${mo()?' style="font-size:20px;line-height:32px;font-weight:600;letter-spacing:.15px"':''}>${d.name}</span>${chip('DEX',0)}</div><p class="b2" style="margin:0">${esc(d.desc)}</p></div>
   <div class="col" style="gap:16px"><div class="row" style="gap:8px;align-items:flex-start"><span class="b2 semi c2" style="width:73px;flex:none">Perpetuals</span><div class="row wrap" style="gap:8px;max-width:${mo()?'261px':'378px'}">${d.chips.map(x=>chip(x)).join('')}</div></div>
    ${d.tiers?`<div class="col" style="gap:4px">${['Trade crypto, RWAs and pre IPO perps onchain','Earn Lighter points while you trade','Leverage up to 50x on selected markets','0% maker and taker fees on Standard accounts'].map(x=>`<span class="b2">✓ ${x}</span>`).join('')}</div>`:''}
    <div class="row" style="gap:8px"><span class="b2 semi c2" style="width:73px;flex:none">Deposit</span>${d.dep.map(x=>chip(x,1)).join('')}</div></div>

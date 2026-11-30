@@ -65,10 +65,12 @@ function gnb(active,o={}){
   :`${C.btn(T('Login','로그인'),{v:'outlined',go:'auth.login'})}${C.btn(T('Sign Up','회원가입'),{go:'auth.signup'})}`;
  return `<header class="gnb"><div class="row g24"><img src="${A('logo.svg')}" style="width:142px;height:16px;cursor:pointer" data-go="${authed?'home.main':'landing.main'}" alt="TetherMax"><nav class="nav">${nav}</nav></div><div class="right">${right}<button class="icon-btn">${ic('light-mode')}</button><button class="icon-btn" data-lang>${ic('language')}</button></div></header>`}
 // 푸터 — PC FooterA 28967:127334 · 모바일 Footer/mWeb 29062:118042 · 게스트 모바일 Company 3행 = Claim Cashback(29072:1797)
+// Company = 실서비스 푸터 그대로(사용자 결정 2026-11-30): 게스트 About TetherMax · Notices · Claim Cashback / 회원 About TetherMax · Notices(3행 없음). Affiliate Partner Inquiry 없음
+// Legal 링크 = 지금 화면 위 약관 모달(04-behave.js · 10-common.js termsModal — 화면 이동 없음)
 function footer(){
  const mob=S.vp==='mo',guest=S.auth==='guest';
- const company=[['about.intro','About TetherMax'],['notice.list','Notices'],guest?['guest.search:search','Claim Cashback']:['partner.apply','Affiliate Partner Inquiry']];
- const legal=[['terms.privacy','Privacy Policy'],['terms.use','Terms of Service']];   // Figma FooterA 원문 Terms of Service(IA 1.1 TRM → /terms/use)
+ const company=[['about.intro','About TetherMax'],['notice.list','Notices']].concat(guest?[['guest.search:search','Claim Cashback']]:[]);
+ const legal=[['terms.privacy','Privacy Policy'],['terms.use','Terms of Service']];   // 실서비스 푸터 원문 Terms of Service(IA 1.1 TRM)
  const sec=(h,items)=>`<div class="fsec"><b>${h}</b><div class="flinks">${items.map(([go,t])=>`<a data-go="${go}">${t}</a>`).join('')}</div></div>`;
  const btns=`<div class="fbtns"><button class="btn contained primary md fchat">${shIc('cmn-ic-headset.svg','ic20')}Live Chat</button><button class="btn text black md fmail">support@${mob?'tethermax':'TetherMax'}.io${shIc('cmn-ic-copy.svg','ic16')}</button></div>`;
  const sns=`<div class="fsns">${[2,3].map(i=>`<img src="${A('cmn-fa-sns-'+i+'.svg')}" style="width:32px;height:32px" alt="">`).join('')}<span style="width:31px;height:32px;display:flex;align-items:center;justify-content:center"><img src="${A('cmn-fa-sns-4.svg')}" style="width:23.4px;height:24.3px" alt=""></span><img src="${A('cmn-fa-sns-5.svg')}" style="width:32px;height:28px" alt=""></div>`;
@@ -203,7 +205,9 @@ function appBase(){return '../_프로토타입_실사이트/dex/app.html'}
 function snapUrl(k){return '../_프로토타입_실사이트/index.html#key='+encodeURIComponent(k)+'&auth='+(S.auth==='guest'?'guest':'member')}   // _프로토타입_전체/_latest.html · prototype/full.html 모두 DEX 바로 아래
 function liveFrame(r){const au=S.auth==='guest'?'guest':'member';return `<iframe id="pt-live" title="실제 동작판" src="${appBase()}?auth=${au}${r}" style="display:block;width:100%;height:calc(100vh - var(--pt-bar-h,48px));border:0;background:#fff"></iframe>`}
 const REAL2SCREEN=[[/^\/en\/?$/,()=>S.auth==='guest'?'landing.main':'home.main'],[/^\/en\/login/,'auth.login'],[/^\/en\/signup/,'auth.signup'],[/^\/en\/benefits/,'benefits.list'],[/^\/en\/events/,'events.list'],[/^\/en\/beginner-guide\/cashback-basics/,'quiz.basics'],[/^\/en\/beginner-guide/,'quiz.list'],[/^\/en\/rewardHistory/,'summary.main'],[/^\/en\/tethermax-point-introduction/,'tp.intro'],[/^\/en\/tethermax-point/,'tp.main'],[/^\/en\/mypage\/invitefriend/,'invite.main'],[/^\/en\/payback/,'calc.p1'],[/^\/en\/service-intro/,'about.intro'],[/^\/en\/notice/,'notice.list'],[/^\/en\/terms\/use/,'terms.use'],[/^\/en\/terms\/privacy/,'terms.privacy'],[/^\/en\/search/,'guest.search'],[/^\/en\/coupon/,'coupon.box'],[/^\/en\/affiliated/,'cex.list'],[/^\/en\/dex\/?$/,'dex.overview']];
-window.PT_REAL_NAV=url=>{let p='';try{p=new URL(url).pathname}catch(x){p=String(url)}const cx=/^\/en\/exchangeDetail\/(.+)-referral/.exec(p);if(cx)return go('cexd:'+cx[1]);const hit=REAL2SCREEN.find(([re])=>re.test(p));if(hit){const t=typeof hit[1]==='function'?hit[1]():hit[1];go(t);return}let h='';try{h=new URL(url).host}catch(x){}if(h==='tethermax.io'&&/^\/en\//.test(p)){window.open(snapUrl(p.replace(/^\/|\/$/g,'').replace(/\//g,'__')),'_blank','noopener');window.PT_LAST_OPEN=url;return}window.open(url,'_blank','noopener');window.PT_LAST_OPEN=url};
+// /en/terms/* = 약관 모달(지금 화면 위 · 화면 이동 없음 — 사용자 결정 2026-11-30). 목록판 화면 terms.* 는 「모달 열린 상태」 그림
+const termsOf=p=>{const m=/^\/en\/terms\/(use|privacy)/.exec(p);return m&&window.ptTerms?m[1]:null};
+window.PT_REAL_NAV=url=>{let p='';try{p=new URL(url).pathname}catch(x){p=String(url)}const tk=termsOf(p);if(tk)return ptTerms(tk);const cx=/^\/en\/exchangeDetail\/(.+)-referral/.exec(p);if(cx)return go('cexd:'+cx[1]);const hit=REAL2SCREEN.find(([re])=>re.test(p));if(hit){const t=typeof hit[1]==='function'?hit[1]():hit[1];go(t);return}let h='';try{h=new URL(url).host}catch(x){}if(h==='tethermax.io'&&/^\/en\//.test(p)){window.open(snapUrl(p.replace(/^\/|\/$/g,'').replace(/\//g,'__')),'_blank','noopener');window.PT_LAST_OPEN=url;return}window.open(url,'_blank','noopener');window.PT_LAST_OPEN=url};
 // 목록판 안 수집본(cex.list · cex.detail)에서 온 메시지: 이동은 목록판 화면으로, 상태 스냅숏은 같은 틀에서 교체
 window.addEventListener('message',e=>{const m=e.data||{};if(!m.pt||!/^cex\.(list|detail)$/.test(S.screen))return;
  if(m.nav)return PT_REAL_NAV(m.nav);
@@ -214,6 +218,7 @@ window.addEventListener('message',e=>{const m=e.data||{};if(!m.pt||!/^cex\.(list
 window.addEventListener('message',e=>{const m=e.data||{};if(!m.pt||!S.live)return;
  if(m.auth){S.auth=m.auth==='member'?(S.auth==='guest'?'s4':S.auth):'guest';save()}
  if(m.nav){let p='';try{p=new URL(m.nav).pathname}catch(x){p=String(m.nav)}
+  const tk=termsOf(p);if(tk)return ptTerms(tk);
   const hit=REAL2SCREEN.find(([re])=>re.test(p));
   if(hit){S.live=false;const t=typeof hit[1]==='function'?hit[1]():hit[1];go(t);return}
   window.open(m.nav,'_blank','noopener')}
@@ -227,7 +232,27 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelect
 document.addEventListener('click',e=>{
  const pt=e.target.closest('[data-pt-go]');if(pt){e.preventDefault();go(pt.dataset.ptGo);return}   // 도구 서랍(화면 목록) — 화면 안 data-go와 섞이지 않게
  const g=e.target.closest('[data-go]');if(g&&window.PT_EMBED&&PT_EMBED.on()&&PT_EMBED.owns(g)){e.preventDefault();if(g.dataset.go)PT_EMBED.go(g.dataset.go);return}if(g&&g.dataset.go!==undefined){e.preventDefault();if(g.dataset.after)S.after=g.dataset.after;if(g.dataset.go)go(g.dataset.go);else if(S.screen){const sc=R.byId[S.screen];if(sc.closeTo)go(sc.closeTo)}return}
- if(e.target.closest('[data-lang]')){S.lang=S.lang==='en'?'ko':'en';save();render()}});
+ if(e.target.closest('[data-lang]')){langModal()}});
+// GNB 지구본 → 언어 선택 모달(실서비스 Language 모달 — 2열 14개 언어, 한국어 없음). 프로토타입은 영문만: 어떤 언어를 골라도 바뀌지 않고 닫힘(사용자 2026-11-30)
+const LANGS=['English','繁體中文','Português','简体中文','Español','日本語','Français','Монгол','Русский','O‘zbek','العربية','Bahasa Indonesia','Türkçe','Tiếng Việt'];
+function langModal(){
+ if(document.querySelector('.lang-scrim'))return;
+ const mob=window.innerWidth<600||S.vp==='mo';
+ const sc=document.createElement('div');sc.className='lang-scrim';sc.setAttribute('role','dialog');sc.setAttribute('aria-modal','true');sc.setAttribute('aria-label','Language');
+ sc.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity var(--m-modal,.22s) var(--e-io,ease)';
+ const ck='<svg width="20" height="20" viewBox="0 0 24 24" fill="#0031C6" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>';
+ sc.innerHTML=`<div class="lang-box" style="background:#fff;border-radius:4px;box-shadow:0 11px 15px -7px rgba(0,0,0,.2),0 24px 38px 3px rgba(0,0,0,.14);width:${mob?'calc(100% - 32px)':'480px'};max-width:480px;padding:24px 24px 20px;box-sizing:border-box;transform:translateY(var(--m-modal-shift,16px));transition:transform var(--m-modal,.22s) var(--e-io,ease)">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><span style="font-size:20px;line-height:32px;font-weight:500;color:rgba(0,0,0,.87)">Language</span><button type="button" data-lang-close aria-label="Close" style="border:0;background:none;padding:4px;cursor:pointer;display:flex"><svg width="24" height="24" viewBox="0 0 24 24" fill="rgba(0,0,0,.6)"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;column-gap:24px">${LANGS.map((l,i)=>`<button type="button" data-lang-pick="${i}" style="display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 16px;border:0;background:none;cursor:pointer;font:inherit;font-size:14px;text-align:left;color:${i?'rgba(0,0,0,.87)':'#0031C6'};border-radius:4px">${l}${i?'':ck}</button>`).join('')}</div></div>`;
+ document.body.appendChild(sc);
+ requestAnimationFrame(()=>{sc.style.opacity='1';sc.querySelector('.lang-box').style.transform='none'});
+ const close=()=>{sc.style.opacity='0';sc.querySelector('.lang-box').style.transform='translateY(var(--m-modal-shift,16px))';document.removeEventListener('keydown',esc,true);setTimeout(()=>sc.remove(),260)};
+ const esc=e=>{if(e.key==='Escape'){e.stopPropagation();close()}};
+ document.addEventListener('keydown',esc,true);
+ sc.addEventListener('click',e=>{e.stopPropagation();if(e.target===sc||e.target.closest('[data-lang-close],[data-lang-pick]'))close()});
+ sc.querySelectorAll('[data-lang-pick]').forEach(b=>{b.onmouseenter=()=>b.style.background='rgba(0,0,0,.04)';b.onmouseleave=()=>b.style.background='none'});
+}
+window.langModal=langModal;
 // 주소(#)로 직접 연 화면도 지금 로그인 상태로 볼 수 없으면 실제로 보게 되는 화면으로(결정 12차 — 게스트 전용 랜딩을 회원 상태로 그리지 않음)
 function syncStateAuth(){const m=AUTH_STATE[S.screen];if(!m||!S.state)return;const ks=Object.keys(m).filter(k=>m[k]===S.state);if(ks.length&&!ks.includes(S.auth)){S.auth=ks[ks.length-1];save()}}
 window.syncStateAuth=syncStateAuth;

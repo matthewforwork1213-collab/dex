@@ -802,6 +802,7 @@ STYLE_JS = r"""
       if (q.bg) { cur = q.bg[1] >= 0.99 ? q.bg[0] : over(q.bg[0], q.bg[1], cur); if (q.bg[1] >= 0.99) known = true; inner = q.r; }
       if (q.bc) { inner = q.r; if (q.r.height <= 80) sbox = over(q.bc[0], Math.min(1, q.bc[1]), cur); }
     }
+    if (cop(el) < 0.05) return;   // 보이지 않는 글자(누적 불투명도 0) — Figma 덤프도 뺀다
     const csE = getComputedStyle(el);
     let tc = rgba(colorCss || csE.color);
     if (csE.backgroundClip === 'text' || csE.webkitBackgroundClip === 'text') tc = null;
@@ -908,7 +909,15 @@ def color_compare(nid, P, vp, lang, keep_shell, tol):
     for k, fl in F.items():
         pl = Pp.get(k)
         if not pl: continue
-        if len(fl) == len(pl): pairs += list(zip(fl, pl))
+        if len(fl) == len(pl) and len(fl) > 1 and len({f[1:3] for f in fl}) > 1:
+            # 같은 문구가 여러 곳(목차 · 본문 제목 등)에서 색이 다르면 순서(Figma 레이어 순 ↔ 화면 위→아래)가 어긋날 수 있다 → 색 차이 합이 가장 작은 짝부터
+            cost = lambda f, p: sum(delta_e(a, b) for a, b in ((f[1], p[1]), (f[2], p[2])) if a and b)
+            cand = sorted((cost(f, p), i, j) for i, f in enumerate(fl) for j, p in enumerate(pl))
+            ui, uj = set(), set()
+            for c, i, j in cand:
+                if i in ui or j in uj: continue
+                ui.add(i); uj.add(j); pairs.append((fl[i], pl[j]))
+        elif len(fl) == len(pl): pairs += list(zip(fl, pl))
         elif len({f[1:] for f in fl}) == 1: pairs += [(fl[0], p) for p in pl]   # Figma 쪽이 모두 같은 색이면 프로토타입 각각과
         elif len({p[1:] for p in pl}) == 1: pairs += [(f, pl[0]) for f in fl]
     issues = {}
@@ -917,7 +926,7 @@ def color_compare(nid, P, vp, lang, keep_shell, tol):
         kind = element_kind(pk, fcls, pcls)
         chk = []
         if fbc and pbc: chk.append(('배경색', fbc, pbc))
-        if ftc and ptc: chk.append(('글자색', ftc, ptc))
+        if ftc and ptc and not re.match(r'^\s*[●•·◆■▪︎]', t): chk.append(('글자색', ftc, ptc))   # 옛 색 캐시: 글자색 섞인 문구는 첫 글자 색 — 앞 상태 점(●)이면 글자색 비교 안 함
         if (fsc or psc) and min(fcls or 9, pcls or 9) <= 2:   # 칩·버튼·입력 크기 상자의 테두리
             if fsc and psc: chk.append(('테두리색', fsc, psc))
             elif fbc and pbc and delta_e(fsc or fbc, psc or pbc) > tol: chk.append(('테두리 있음/없음', fsc or '없음', psc or '없음'))
@@ -944,6 +953,15 @@ def main():
             pg.add_init_script("localStorage.setItem('tm-full-proto', JSON.stringify({lang:'en',vp:'%s',auth:'s4',design:true}))" % vp)
             pg.goto(html_uri + '#landing.main/normal'); pg.wait_for_timeout(1200)
             pages[vp] = pg
+        style_pages = {}
+        def style_page(vp):
+            """색 측정용: 문구 대조 페이지와 같은 크기 · 움직임 줄이기(진입 애니메이션 없이 최종 상태)"""
+            if vp not in style_pages:
+                sp = b.new_page(viewport={'width': 1800 if vp == 'pc' else 700, 'height': 1000}, reduced_motion='reduce')
+                sp.add_init_script("localStorage.setItem('tm-full-proto', JSON.stringify({lang:'en',vp:'%s',auth:'s4',design:true}))" % vp)
+                sp.goto(html_uri + '#landing.main/normal'); sp.wait_for_timeout(1200)
+                style_pages[vp] = sp
+            return style_pages[vp]
         geo_pages = {}
         def geo_page(vp, w):
             """위치·크기 대조용: 뷰포트 폭 = Figma 프레임 폭, 목록판·상단 바 숨김"""
@@ -988,7 +1006,9 @@ def main():
                     P = r['items']
                     col = None
                     if nid in STYLE and not r.get('err'):   # 색: 같은 렌더(같은 범위)에서 문구별 겉보기 색을 잰다
-                        ps = pages[vp].evaluate(STYLE_JS, [scope_overlay, with_shell, lang])
+                        spg = style_page(vp)   # 움직임 줄이기 페이지: 스크롤 진입·카운트업 애니메이션 전(불투명도 0) 상태로 재지 않게 최종 상태에서
+                        spg.evaluate(EXTRACT_JS, [sc['id'], st['id'], vp, lang, scope_overlay, with_shell])
+                        ps = spg.evaluate(STYLE_JS, [scope_overlay, with_shell, lang])
                         b0 = ps.get('bg')
                         ps['bgHex'] = '#%02x%02x%02x' % tuple(int(round(v)) for v in b0[:3]) if b0 and b0[3] > 0.5 else '#ffffff'
                         col = color_compare(nid, ps, vp, lang, with_shell, ARGS.color_tol)
@@ -1162,6 +1182,135 @@ def geom_section(results):
     L.append('')
     return L
 
+COLOR_MD = REPORTS / '프로토타입_Figma_색상대조.md'
+COLOR_PRIO = {'배지': 1, '칩': 1, '칩·배지': 1, '버튼': 2, '탭': 3, '입력': 3, '컨트롤': 4, '문구': 5}
+
+def css_tokens():
+    """src/00-core.css :root 색 토큰 → {흰 바탕 위 겉보기 '#rrggbb': [토큰 이름]} — 프로토타입 색이 어느 토큰인지(없으면 하드코딩) 원인 힌트"""
+    out = collections.defaultdict(list)
+    try:
+        css = io.open(ROOT / 'src' / '00-core.css', encoding='utf-8').read()
+    except OSError:
+        return out
+    m = re.search(r':root\{(.*?)\n\}', css, re.S)
+    for name, val in re.findall(r'(--[\w-]+):\s*([^;]+);', m.group(1) if m else ''):
+        val = val.strip()
+        h = re.fullmatch(r'#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})', val)
+        if h:
+            x = h.group(1); x = ''.join(c * 2 for c in x) if len(x) == 3 else x
+            out['#' + x.lower()].append(name); continue
+        r = re.fullmatch(r'rgba?\(([^)]+)\)', val)
+        if r:
+            v = [float(t) for t in re.split(r'[ ,/]+', r.group(1).strip()) if t]
+            a = v[3] if len(v) > 3 else 1
+            out['#%02x%02x%02x' % tuple(int(round(c * a + 255 * (1 - a))) for c in v[:3])].append(name)
+    return out
+
+def write_color_report(reg, results):
+    groups = {g['id']: g for g in reg['groups']}
+    titles = {s['id']: s['title'] for s in reg['screens']}
+    cx = [x for x in results if x.get('color')]
+    dark = [x for x in cx if x['color'].get('dark')]
+    tok = css_tokens()
+    tokname = lambda h: ' · '.join(f'`{t}`' for t in tok.get((h or '').lower(), [])) or ''
+    # 같은 Figma 노드·뷰에서 같은 색 쌍은 한 줄(여러 상태가 같은 프레임을 쓰면 상태를 모아 적음)
+    rows = {}
+    for x in cx:
+        for i in x['color']['issues']:
+            k = (x['node'], x['vp'], i['type'], i['kind'], i['figma'], i['proto'])
+            r = rows.setdefault(k, {'x': x, 'i': i, 'states': [], 'labels': []})
+            r['states'].append(f"{x['screen']}:{x['state']}")
+            r['labels'] += i['labels']
+    rows = sorted(rows.values(), key=lambda r: (COLOR_PRIO.get(r['i']['kind'], 9), r['i']['kind'], r['i']['type'] == '글자색', -r['i']['d'], r['x']['screen']))
+    exc = [(x, e) for x in cx for e in x['color'].get('excepted', [])]
+    tcnt = collections.Counter(r['i']['type'] for r in rows); kcnt = collections.Counter(r['i']['kind'] for r in rows)
+    now = datetime.datetime.now().strftime('%Y-%m-%d %H:%M')
+    smeta = json.load(io.open(ARGS.style_cache, encoding='utf-8')) if os.path.exists(ARGS.style_cache) else {}
+    stale = sum(1 for v in STYLE.values() if v.get('stale'))
+    L = ['# 프로토타입 ↔ Figma 색상 대조', '',
+         '| 항목 | 내용 |', '|---|---|',
+         f'| 생성 | {now} · `python -I _프로토타입_전체/tools/figma-diff.py` 전체 실행 (스크립트가 이 문서를 통째로 다시 씁니다) |',
+         f'| 프로토타입 | `_프로토타입_전체/{pathlib.Path(ARGS.html).name}` — 상태마다 디자인 보기로 렌더(문구 대조와 같은 화면 · 같은 범위) |',
+         f'| Figma 기준 | 색 캐시 `ref/figma_style.json` {len(STYLE)}노드({smeta.get("fetched", "")} 수신, `tools/figma-text-dump.js` STYLE 모드). 그중 {stale}노드는 문구 캐시가 옛 덤프라 문구별 해시로 순서를 맞춤(캐시에 없는 새 문구는 색 대조에서 빠짐) |',
+         f'| 비교 | 같은 문구끼리 짝(문구 대조와 같은 대조 키)지어 **글자색 · 바로 뒤 배경색 · 칩·버튼·입력 크기(높이 80 이하) 상자의 테두리색**을 비교. 색은 흰 바탕 위에 덮인 상자를 그리기 순서대로 합성한 **겉보기 색**(채움·요소 불투명도 반영) · 차이 = ΔE2000, **{ARGS.color_tol:g} 넘으면 「색 다름」** |',
+         f'| 예외 | `tools/figma-diff-exceptions.json`의 `type: "color"` 규칙(결정·REQ 근거가 있는 요소만) — 적용 {len(exc)}건 |',
+         '', '## 1. 요약', '',
+         '| 항목 | 값 |', '|---|---|',
+         f'| 색 대조한 상태×뷰 | {len(cx) - len(dark)} (Figma 다크 프레임 {len(dark)}건은 프로토타입에 다크 모드가 없어 건너뜀) |',
+         f'| 짝지은 문구 | {sum(x["color"]["pairs"] for x in cx)} |',
+         f'| **색 다름** (같은 Figma 프레임·뷰·색 쌍은 한 줄) | **{len(rows)}** — ' + ' · '.join(f'{k} {v}' for k, v in tcnt.most_common()) + ' |',
+         f'| 요소별 | ' + ' · '.join(f'{k} {v}' for k, v in sorted(kcnt.items(), key=lambda kv: COLOR_PRIO.get(kv[0], 9))) + ' |',
+         f'| 뚜렷(ΔE 15 넘음) | {sum(1 for r in rows if r["i"]["d"] > 15)} |', '',
+         '### 읽는 법', '',
+         '| 구분 | 뜻 |', '|---|---|',
+         '| 배경색 | 그 문구 바로 뒤의 겉보기 색(칩·배지·버튼이면 그 채움) |',
+         '| 글자색 | 문구의 겉보기 색(글자 불투명도 · 요소 불투명도를 배경 위에 합성) |',
+         '| 테두리색 · 테두리 있음/없음 | 칩·버튼·입력 크기 상자의 네 변 테두리. 한쪽만 있으면 「있음/없음」(ΔE는 테두리 색 ↔ 배경 색) |',
+         '| 요소 | 프로토타입 요소 역할(배지 · 칩 · 버튼 · 탭 · 입력). 역할이 없으면 상자 크기로 칩·배지(높이 32·폭 240 이하) · 컨트롤(높이 64 이하) · 문구 |',
+         '| 프로토타입 토큰 | 프로토타입 색과 같은 `src/00-core.css` 토큰. 비어 있으면 토큰 밖 하드코딩 색(공통 원인 찾기 힌트) |', '']
+    # 2. 공통 원인 후보: 같은 색 쌍이 여러 화면에 반복
+    pairs = collections.defaultdict(lambda: {'n': 0, 'screens': set(), 'kinds': collections.Counter(), 'labels': collections.Counter()})
+    for r in rows:
+        p = pairs[(r['i']['type'], r['i']['figma'], r['i']['proto'])]
+        p['n'] += 1; p['screens'] |= {s.split(':')[0] for s in r['states']}; p['kinds'][r['i']['kind']] += 1
+        for lb in dict.fromkeys(r['labels']): p['labels'][lb] += 1
+    rep = sorted([(k, v) for k, v in pairs.items() if len(v['screens']) >= 2], key=lambda kv: (-len(kv[1]['screens']), -kv[1]['n']))
+    L += [f'## 2. 공통 원인 후보 — 같은 색 쌍이 2개 화면 이상에 반복 ({len(rep)})', '',
+          '같은 Figma 색 → 같은 프로토타입 색이 여러 화면에서 나오면 공통 컴포넌트·토큰 한 곳이 원인일 가능성이 큽니다.', '',
+          '| # | 구분 | Figma | 프로토타입 | 프로토타입 토큰 | 화면 수 | 행 수 | 요소 | 대표 문구 |', '|---|---|---|---|---|---|---|---|---|']
+    for n, ((typ, a, b), v) in enumerate(rep[:40], 1):
+        L.append(f"| {n} | {typ} | `{a}` | `{b}` | {tokname(b) or '(토큰 밖)'} | {len(v['screens'])} | {v['n']} | " + ' · '.join(f'{k} {c}' for k, c in v['kinds'].most_common()) + ' | ' + ' · '.join(f'`{cell(t)[:30]}`' for t, _ in v['labels'].most_common(4)) + ' |')
+    if len(rep) > 40: L.append(f'| … | 외 {len(rep) - 40} | | | | | | | |')
+    L.append('')
+    # 2-1. 사람이 확인한 공통 원인(tools/figma-color-notes.md — 스크립트가 다시 써도 남도록 별도 파일)
+    notes = TOOLS / 'figma-color-notes.md'
+    if notes.exists():
+        L += io.open(notes, encoding='utf-8').read().rstrip().splitlines() + ['']
+    # 3. 우선순위 목록
+    L += [f'## 3. 색 다름 목록 ({len(rows)}) — 칩·배지 → 버튼 → 탭·입력 → 컨트롤 → 문구 순, 같은 순위는 ΔE 큰 순', '']
+    cur = None
+    for r in rows:
+        k = r['i']['kind']
+        if k != cur:
+            cur = k
+            L += ['', f'### {k}', '', '| 화면:상태 | 뷰 | Figma 노드 | 요소 문구 | 구분 | Figma | 프로토타입 | ΔE | 프로토타입 토큰 |', '|---|---|---|---|---|---|---|---|---|']
+        st = list(dict.fromkeys(r['states']))
+        head = f"`{st[0]}`" + (f" 외 {len(st) - 1}" if len(st) > 1 else '')
+        lb = list(dict.fromkeys(r['labels']))
+        L.append(f"| {head} | {'PC' if r['x']['vp'] == 'pc' else '모바일'} | {flink(r['x']['node'])} | " + ' · '.join(f'`{cell(t)[:40]}`' for t in lb[:3]) + (f' 외 {len(lb) - 3}' if len(lb) > 3 else '') +
+                 f" | {r['i']['type']} | `{r['i']['figma']}` | `{r['i']['proto']}` | {r['i']['d']}{' 뚜렷' if r['i']['d'] > 15 else ''} | {tokname(r['i']['proto']) if r['i']['proto'].startswith('#') else ''} |")
+    L.append('')
+    # 4. 화면 묶음별
+    by = collections.defaultdict(lambda: collections.Counter())
+    for r in rows:
+        by[r['x']['group']][r['i']['type']] += 1
+    L += ['## 4. 화면 묶음별 건수', '', '| 묶음 | 색 다름 | 구분 |', '|---|---|---|']
+    for gid in sorted(by, key=lambda g: groups.get(g, {}).get('order', 999)):
+        L.append(f"| {groups.get(gid, {}).get('label', gid)} | {sum(by[gid].values())} | " + ' · '.join(f'{k} {v}' for k, v in by[gid].most_common()) + ' |')
+    L.append('')
+    if dark:
+        L += [f'## 5. Figma 다크 프레임이라 건너뜀 ({len(dark)})', '', '| 화면:상태 | 뷰 | Figma 노드 |', '|---|---|---|']
+        L += [f"| `{x['screen']}:{x['state']}` | {'PC' if x['vp'] == 'pc' else '모바일'} | {flink(x['node'])} |" for x in dark]
+        L.append('')
+    if exc:
+        L += ['## 6. 예외로 뺀 것', '', '| 화면:상태 | 뷰 | 규칙 | 구분 | 문구 | Figma | 프로토타입 |', '|---|---|---|---|---|---|---|']
+        L += [f"| `{x['screen']}:{x['state']}` | {'PC' if x['vp'] == 'pc' else '모바일'} | {e['rule']} | {e['type']} | `{cell(e['label'])[:40]}` | `{e['figma']}` | `{e['proto']}` |" for x, e in exc]
+        L.append('')
+    L += ['## 7. 측정 방법과 한계', '',
+          '| 항목 | 내용 |', '|---|---|',
+          '| Figma 쪽 | 보이는 문구마다(문구 대조와 같은 규칙 — 숨김 · 불투명도 0 · 잘림 · 가림 · 설계 메모 제외) 그 문구 중심을 덮는 FRAME·INSTANCE·COMPONENT·RECTANGLE의 단색 채움을 그리기 순서대로 흰 바탕 위에 합성. 채움 불투명도 × 누적 레이어 불투명도. 이미지·그라데이션 위 = 알 수 없음(비교 안 함) |',
+          '| 프로토타입 쪽 | 같은 상태를 문구 대조와 같은 범위(모달 프레임이면 모달)로 렌더한 뒤, 문구를 가진 요소마다 그 중심을 덮는 칠한 요소(배경색 · 배경 이미지 · 네 변 테두리)를 문서 순서대로 합성. 입력 칸은 placeholder(::placeholder 색)·값. 테두리 선 위에 걸친 글자(입력 칸 윗변의 라벨)는 그 테두리 상자 안으로 봄 |',
+          '| 짝 | 대조 키가 같은 문구끼리. 양쪽 개수가 같으면 순서대로(Figma = 레이어 순서, 프로토타입 = 위→아래), 다르면 한쪽 색이 모두 같을 때만 그 색과 비교 |',
+          '| 다크 모드 | 프로토타입에 다크 모드가 없어 Figma 프레임 배경이 어두우면(L* 40 미만) 건너뜀 |',
+          '| 한계 | 숫자·금액·거래소 이름 같은 표본 값과 3글자 미만 문구는 짝이 모호해 뺌. 그림자·블러·혼합 모드는 보지 않음. 아이콘 색은 문구가 아니라 대상 밖 |', '',
+          '## 8. 실행 방법', '',
+          '| 할 일 | 명령 (`_프로토타입_전체/`에서) |', '|---|---|',
+          '| Figma 색 캐시 다시 받기 | `python -I tools/figma-fetch.py --style-ids` → `tools/out/figma-style-dump.js`를 `use_figma`로 실행(끝나지 않으면 `START = next`로 이어서) → 반환 JSON을 한 줄씩 파일에 모아 `python -I tools/figma-fetch.py --merge-style 파일` |',
+          '| 전체 대조 + 이 문서 갱신 | `python -I tools/figma-diff.py` (색만 끄기 `--no-color` · 이 문서만 안 쓰기 `--no-color-report` · 허용 오차 `--color-tol 5`) |',
+          '| 예외 추가 | `figma-diff-exceptions.json` `rules`에 `{"id","scope","vp","type":"color","label","colorType","reason","ref"}` — `label` = 문구(또는 `/정규식/i`), `colorType` = 배경색·글자색·테두리색·테두리 있음/없음. **결정 기록·REQ 근거가 있는 요소만** |', '']
+    io.open(COLOR_MD, 'w', encoding='utf-8').write('\n'.join(L))
+    return len(rows)
+
 def write_report(reg, results, nodesign, oneside, top, shots):
     groups = {g['id']: g for g in reg['groups']}
     screens = [s for s in reg['screens'] if not s['doc'] and s['id'].startswith(ARGS.prefix)]
@@ -1198,6 +1347,7 @@ def write_report(reg, results, nodesign, oneside, top, shots):
          f'| 문제 없는 상태×뷰 | {clean} / {len(results)} |',
          f'| 예외로 뺀 건 | {exc} |',
          f'| 위치·크기 (기하 모드) | 대조한 상태×뷰 {len(gx)} · 2px 넘게 어긋난 요소 {sum(len(x["geom"]["issues"]) for x in gx)}건(' + ' · '.join(f'{k} {v}' for k, v in gcnt.most_common()) + ') — 5장 |',
+         f'| 색 (색 캐시 {len(STYLE)}노드) | 색 대조한 상태×뷰 {sum(1 for x in results if x.get("color") and not x["color"].get("dark"))} · 색 다름 {sum(len(x["color"]["issues"]) for x in results if x.get("color"))}건(상태×뷰 단위) — `05.리포트/프로토타입_Figma_색상대조.md` |',
          f'| 확인 불가 | Figma 색인에서 내부가 안 보이는 인스턴스 {sum(opq.values())}개(버튼 {opq["button"]} · 칩 {opq["chip"]} · 탭 {opq["tab"]} · 입력 {opq["input"]} · 블록 {opq["content"]}) · 그래서 판정을 보류한 프로토타입 문구 {unv}개 |',
          '', '### 읽는 법', '',
          '| 구분 | 뜻 | 보는 법 |', '|---|---|---|',
@@ -1311,6 +1461,8 @@ if __name__ == '__main__':
                              'label': iss['label'], 'crop': iss.get('card') or iss['figma']} for i, (x, iss) in enumerate(geom_top(results), 1)]},
               io.open(OUT_JSON, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(OUT_JSON)
+    if STYLE and not ARGS.prefix and not ARGS.no_color_report:
+        print('색 다름', write_color_report(reg, results), '→', COLOR_MD)
     if not ARGS.no_report:
         rate, mis, add, dif = write_report(reg, results, nodesign, oneside, top, shots)
         print(f'대조 {len(results)} 상태×뷰 · 일치율 {rate:.1f}% · 누락 {mis} · 다름 {dif} · 추가 {add} · 디자인 없음 {len(nodesign)}')
