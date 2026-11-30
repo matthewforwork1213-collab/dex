@@ -30,6 +30,8 @@
 | #59 | 쿠폰함 약관 Coupon for UID binding — 29335:140206 | 29335:140242 | `'Coupon for UID binding' is given after finishing binding exxhanges' UID for the first time.` → `'Coupon for UID binding' is given after finishing binding exchanges' UID for the first time. Linking a DEX wallet does not qualify.` |
 | #118 | 랜딩 3단계 둘째 줄 설명 — 28960:128155(다크) · 28960:128610(라이트) 인스턴스 | I28960:128155;376:83585 · I28960:128610;376:83585 | `Link your exchange UID or wallet address to TetherMax` → `Link your exchange account to TetherMax`. 제목 「Link your exchange account」는 이미 같음 |
 | #118(같은 단락 첫째 줄 · 웹 원문) | 랜딩 3단계 첫째 줄 제목 — 28960:128155 · 28960:128610 | I28960:128155;376:83577 · I28960:128610;376:83577 | `Sign up with our code` → `Sign up exchange with our code` |
+| 웹 원문(cashback-basics) | Cashback Basics PC 오른쪽 목차 — 29328:132677 | I29328:132735;19604:32283 | `Partner Exchanges Cashback Rates` → `Partner Exchange Cashback Rates`(웹 원문 단수). 모바일 29381:137153에는 목차가 없음 |
+| 웹 원문(cashback-basics) | Cashback Basics 글 끝 버튼 줄 — PC 29328:132677 · 모바일 29381:137153 | 버튼 줄(「Back」 · 「Take the Quiz」 버튼 2개) 29328:132723 숨김 · 29381:137265 숨김 | 삭제하지 않고 숨김 — 웹 글에 없는 버튼 |
 
 - KEY TAKEAWAYS: 기존 세 문단은 앞 구절만 굵게(Bold)였다. 새 세 줄은 웹처럼 구절 강조가 없어 전체를 본문 굵기(SemiBold)로 맞췄다.
 - 쿠폰 약관의 다른 오타(expriation · beeon · casback 등)는 웹 원문이고 DEX 때문에 바뀌는 문장이 아니라 그대로 두었다.
@@ -61,3 +63,5 @@
 | #67~#74 Cashback Basics PC 29328:132677 | ![후](Figma수정결과_img/r15_05_cashbackBasicsPC_after.jpg) |
 | #58 · #59 쿠폰함 약관 29335:140206 | ![후](Figma수정결과_img/r15_06_couponTerms_after.jpg) |
 | #118 랜딩 3단계 첫째·둘째 줄 28960:128610 | ![후](Figma수정결과_img/r15_07_landingSteps12_after.jpg) |
+| Cashback Basics PC 목차 소제목 29328:132677 | ![전](Figma수정결과_img/r15_08_pcSidebarHeading_before.jpg) → ![후](Figma수정결과_img/r15_08_pcSidebarHeading_after.jpg) |
+| Cashback Basics 글 끝 버튼 숨김 PC 29328:132677 · 모바일 29381:137153 | ![전](Figma수정결과_img/r15_08_pcEndButtons_before.jpg) → ![후](Figma수정결과_img/r15_08_pcEndButtons_after.jpg) · 모바일 ![전](Figma수정결과_img/r15_08_moEndButtons_before.jpg) → ![후](Figma수정결과_img/r15_08_moEndButtons_after.jpg) |
