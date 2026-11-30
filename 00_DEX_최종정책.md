@@ -4094,7 +4094,7 @@ Cashback Landing(허브) → **Centralised Exchanges**(= 기존 CEX 거래소 �
 | **비활성화** | 레코드 상태 | DEX 오프보딩 = 레코드를 inactive로. DEX Landing Page · 연동 플로우 · 모든 선택 목록에서 **즉시** 빠지고 `Add DEX`에도 안 나옴. **상세 페이지 URL은 DEX 랜딩으로 리다이렉트.** 콘텐츠·링크·캐시백 기록 보존, 백오피스에서 연동 지갑·이력 계속 보임. 이미 연동한 회원은 `Linked Accounts`·`Cashback Summary`에서 그 지갑·이력을 계속 봄(홈 행은 이슈 표시 — REQ-273). `노출여부`와의 관계는 기존 로직 그대로 (G-248) |
 | 오프보딩 확인 창 | 모달 | **연동 지갑 수 · 확인 중 연동 수 · 미연동 지갑 적립분 레코드 수 · Pending 레코드 수** 표시 (P) |
 | 비활성 후 처리 | — | 수집·대기 연동은 **설정 가능한 종료일(sunset date)**까지 계속, 연동 상태 `Inactive`, 운영 알림에 `Inactive` 태그 · Spending Estimate 제공 중단(설정 보존) · 그 DEX를 노린 예약 푸시는 표시(flag) · **리뷰는 읽기 전용** · 업로드는 경고와 함께 허용 · 재활성 시 DEX Landing Page에 **자동 재등재 안 함**(운영자가 `Add DEX`) — 전부 (P) |
-| 정산 통화·지갑 형식 변경 (연동이 있는 상태) | — | 새 레코드에만 적용 + 감사 + **영향 목록 확인 창** + 해당 DEX 파일 가져오기가 `Preview` 상태면 **변경 차단** |
+| 정산 통화·지갑 형식 변경 (연동이 있는 상태) | — | 새 레코드에만 적용 + 감사 + **영향 목록 확인 창** |
 | 생성 폼 `Wallet address`(DEX 필수)·`Account ID`(선택) | — | 지갑은 회원 연동의 속성이라 레코드에 둘 이유가 없음 — 삭제 (G-247) |
 
 근거: 04.txt EXT-1~16·LST-3, 03.txt BEC-EXT-1~16·BEC-EXT-25·BEC-DEA-1~5·BEC-SPE-8·BEC-PRI-10·BEC-URL-5·Points #6·#9, 06.txt DX-3, 05.txt CSB-15·CSB-24, 확정 E-1·R-25, 채팅 10-20(ApeX 텔레그램 10-19)

@@ -42,7 +42,7 @@ check('챌린지 수령 계정에 DEX',()=>assert(/DEX/.test(at(u,'ch/CH2'))&&/E
 check('쿠폰 계정 선택 제목',()=>assert(/Select an account to apply this coupon|이 쿠폰을 적용할 계정을 선택하세요/.test(at(u,'cp/COUPON','picker'))));
 check('퍼널 Bybit Summary 각주',()=>assert(/Calculated based on paid trading fees/.test(at(u,'pbk/P5','cex'))));
 check('챌린지 CEX 전용 문구 없음',()=>assert(!/CEX 전용/.test(at(u,'ch/CH1'))));
-check('부스트에 DEX 행',()=>assert(/EdgeX/.test(at(u,'etc/BST'))));
+check('부스트에 DEX 행 없음(N7)',()=>{const t=at(u,'etc/BST');assert(!root(u).querySelector('.v22-dexrow')&&!/G-430|G-431|DEX 부스트/.test(t))});
 check('맥스보드 DEX 보드',()=>assert(/EdgeX (맥스보드|MaxBoard)/.test(at(u,'mb/BOARD'))));
 check('초대 리워드: 계정 선택 없음',()=>{const t=at(u,'inv/IF8','rewards');assert(/관리자가 지정한|admin designated/.test(t)&&!root(u).querySelector('[data-action=selectRewardAccount]'))});
 check('지갑 상세 · 홈 지갑 표기는 0x 형식',()=>assert(/0x5290…9EE7/.test(at(u,'home/S4'))));
@@ -53,7 +53,7 @@ check('소유 확인: 기존 승인·거절 모달',()=>{assert(/UID 소유권�
 check('수동 연동: 송금 대기 상태',()=>assert(/판정 대상이 아닙니다/.test(at(a,'ac/AC-3','prelink'))));
 check('전체 내역: 지급 구분',()=>assert(/연동 전 출금/.test(at(a,'pb/PB-1'))));
 // 변경점 표시
-const staleNote=/뒤 4자리|CEX 전용 챌린지|진행률에 포함하지 않으며|부스트는 CEX 전용|소유권 확인 심사는 CEX 전용|소유권 확인 가이드는 CEX 전용|고객센터로 안내합니다|공통 출금 버튼|신청 성공 상태|페이백|DEX 계정도 선택할 수 있습니다/;
+const staleNote=/뒤 4자리|CEX 전용 챌린지|진행률에 포함하지 않으며|소유권 확인 심사는 CEX 전용|소유권 확인 가이드는 CEX 전용|고객센터로 안내합니다|공통 출금 버튼|신청 성공 상태|페이백|DEX 계정도 선택할 수 있습니다/;
 for(const [x,keys] of [[u,ukeys],[a,akeys]]){x.w.eval('S.notes=true');for(const k of keys){x.api.nav(k);const notes=x.api.getReviewNotes();check(`${x.mode} ${k} 변경점 표시`,()=>{for(const n of notes)assert(!staleNote.test(n.title+' '+n.body),n.body)});}x.w.eval('S.notes=false')}
 u.w.eval('S.notes=true');for(const k of ['own/O1','own/O3','link/PROC','link/ADDR','mb/BOARD','etc/BST']){u.api.nav(k);check(`user ${k} V2.2 변경점 있음`,()=>assert(u.api.getReviewNotes().length>0))}u.w.eval('S.notes=false');
 a.w.eval('S.notes=true');for(const k of ['ac/AC-2','ac/AC-3','pb/PB-1','dx/REC']){a.api.nav(k);check(`admin ${k} V2.2 변경점 있음`,()=>assert(a.api.getReviewNotes().length>0))}a.w.eval('S.notes=false');

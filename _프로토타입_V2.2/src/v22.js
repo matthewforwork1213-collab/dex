@@ -47,7 +47,7 @@ if(MODE==='user'){
  const hist=v22Group('hist');if(hist){hist.ko='캐시백 요약';hist.en='Cashback summary'}
  const rk=v22Group('rk');if(rk){rk.ko='캐시백 랭킹';rk.en='Cashback ranking'}
  const ch=v22Group('ch');if(ch){ch.ko='캐시백 챌린지';ch.en='Cashback challenge'}
- v22Label('exd','D1','DEX 상세');v22Label('inv','IF8','초대 리워드 · 자동 지급');v22Label('etc','BST','부스트 · CEX·DEX');
+ v22Label('exd','D1','DEX 상세');v22Label('inv','IF8','초대 리워드 · 자동 지급');v22Label('etc','BST','부스트 · CEX (DEX 범위 밖)');
  v22NewGroup('pbk','/payback 계산기',[['P1','Landing'],['P2','Choose platform'],['P3','Trading profile'],['P4','결과'],['P5','Summary']]);
 }else{
  v22Label('ex','EX-3','소유권 확인 가이드 · CEX·DEX');v22Label('ex','EX-2','거래소 추가 · 캐시백율');
@@ -363,7 +363,7 @@ function v22Buttons(root){
 function v22Screens(root){
  const k=key();
  if(MODE==='user'){
-  if(k==='etc/BST'){const list=root.querySelector('.c');if(list&&!list.querySelector('.v22-dexrow')){const a=v22Dex(),p=pBy(a.partner);list.insertAdjacentHTML('beforeend',`<div class="li v22-dexrow"><span class="ava">${esc(p.name.slice(0,1))}</span><span class="nm">${esc(p.name)} <span class="bdg gy">DEX</span><span class="sb">타 플랫폼 — · 공식 파트너 ${p.rate}%</span></span><span class="am" style="color:var(--primary)">🚀 <span class="v22-tbd">[DEX 부스트 요율·표시 — 미정 G-430 · G-431]</span></span></div>`)}
+  if(k==='etc/BST'){
    root.querySelectorAll('p').forEach(el=>{if(el.textContent.includes('3주 동안 더 높은'))el.textContent='3주 동안 더 높은 캐시백률로 거래할 수 있는 특별 혜택이에요.'})}
   if(k==='exd/D1'&&state.partner!=='lighter'){root.querySelectorAll('*').forEach(el=>{if(el.children.length===0&&/Standard 계정은|Premium과 Plus 계정에/.test(el.textContent))el.remove()})}
   if(k==='hist/CS3'){root.querySelectorAll('*').forEach(el=>{if(el.children.length===0){if(/^Lighter · /.test(el.textContent))el.textContent=el.textContent.replace('Lighter · ','EdgeX · ');}});root.querySelectorAll('.ava').forEach(el=>{if(el.textContent.trim()==='L')el.textContent='E'})}
@@ -415,7 +415,6 @@ const V22_NOTE_FIX=[
  ['DEX도 지원 조건에 따라 참여합니다. Lighter는 일별 원장','DEX 4곳 보드를 운영합니다(Lighter 포함, G-428). 사용자는 거래소를 고르지 않고 어드민이 등록한 빙고판을 봅니다(REQ-634).'],
  ['일반 회원 초대 리워드 출금에 DEX 계정도 선택할 수 있습니다','초대 리워드도 자동 지급합니다. 받을 계정은 관리자가 지정하며 회원 화면에 계정 선택이 없습니다(REQ-414 · 417).'],
  ['일반 이벤트 쿠폰의 수령 계정에 DEX를 포함합니다','일반 이벤트·챌린지 쿠폰을 DEX 지갑에도 적용합니다. LINK UID 쿠폰도 DEX 지갑에 적용 가능(발급만 CEX 첫 연동). 확인 중 지갑은 목록에서 제외(REQ-403).'],
- ['부스트는 CEX 전용으로 유지','DEX를 부스트 거래소 목록에 넣습니다(8-18). DEX 적용 방식 G-430 · DEX 행 표시 G-431 미정.'],
  ['소유권 확인 가이드는 CEX 전용입니다','DEX도 소유권 녹화 가이드(3단계)를 둡니다. 필수 언어에서 빠진 단계가 있으면 게시 불가. 형식 미정(G-432).'],
  ['UID 연동 3 USDT·챌린지와 같은 CEX 전용 보상은','일반 거래소 이벤트 관리에 DEX도 포함합니다. UID 연동 3 USDT 같은 CEX 전용 보상은 별도 대상 제한을 유지합니다.'],
  ['DEX에 KYC·소유권 확인 가이드를 만들지 않습니다','UID 찾기 대신 지갑 주소 찾기 콘텐츠를 관리합니다. KYC 섹션은 DEX에서 숨깁니다. 소유권 녹화 가이드는 소유권 확인 가이드 화면에서 관리합니다.'],
@@ -443,7 +442,6 @@ const V22_NOTES={
  'inv/IF8':['.c','초대 리워드 자동 지급','회원 화면에 계정 선택 없음. 실패 시 초대 리워드 잔액으로 복원(REQ-414 · 416).'],
  'ch/CH2':['.dlg','DEX 수령 계정','챌린지 DEX 포함(8-17, REQ-438).'],
  'mb/MB1':['.c','DEX 보드','어드민이 등록한 빙고판. 거래소 선택 없음. DEX 보드 라벨은 지갑(REQ-634 · 603).'],
- 'etc/BST':['.v22-dexrow','DEX 부스트 행','적용 방식 G-430 · 표시 G-431 미정(8-18).'],
  'ac/AC-2':['.bx','소유 확인 — DEX 지갑','기존 화면 그대로 같은 큐에 DEX 지갑 신청. DEX 행은 UID 열에 지갑 전체 주소. 10분 무응답 자동 실패는 기존 규칙(5-10, REQ-565, API-137).'],
  'ac/AC-3':['.bx','확인 중 사유 분리','귀속 확인 대기 / 연동 전 잔액 송금 대기(REQ-722). 기존 연동 신청 수동관리 화면 확장(9-4).'],
  'pb/PB-1':['.bx','자동 지급 내역','지급 구분 MEMBER_AUTO / PRELINK · DEX tx 해시 · 실패 시 차감한 잔액으로 복원(JOB-D10).'],
