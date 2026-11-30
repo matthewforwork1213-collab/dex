@@ -120,6 +120,5 @@ R('nw/NW-3',{label:'Edit Detailed Content',states:[['basic','Introduction · 태
 R('nw/NW-1',{label:'Spending Estimate',states:[['normal','DEX 탭','REQ-626 · 627'],['cex','CEX 탭','REQ-627'],['minZero','Min. spend 0 — 차단','REQ-627'],['maxLow','Max < Min — 차단','REQ-627'],['tick','눈금 범위 밖 — 차단','REQ-626'],['unsaved','미저장 탭 전환 경고','REQ-627'],['saved','저장 — 허브 즉시 반영','REQ-627'],['inactive','비활성 파트너','REQ-627 · G-275 · G-400']],render:cpSpe,fu:['FA-068']});
 R('nw/PLP',{label:'프리로그인 랜딩 관리',states:[['normal','Featured · Hero Exchange에 DEX','REQ-629 · G-260 · G-259'],['koEmpty','KO 태그라인 비움 — 차단','REQ-629']],render:cpPlp,fu:['FA-069','FA-011']});
 R('nw/SEO',{label:'SEO 관리',states:[['normal','EN — DEX 상세 경로','REQ-630 · G-361 · G-362'],['ko','KO 탭','REQ-630']],render:cpSeo,fu:['FA-069']});
-v22Retire('nw/NW-4');
 v22Order('nw',['PRINC','LIST','NW-2','NW-3','NW-1','PLP','SEO']);
 }

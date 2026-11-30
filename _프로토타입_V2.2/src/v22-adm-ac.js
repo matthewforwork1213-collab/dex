@@ -102,7 +102,6 @@ R('ac/AC-1',{group:'Account',label:'Account List',states:[['normal','기존 열 
 R('ac/EXC',{label:'UID Exception',states:[['normal','DEX 선택 → 지갑 주소','REQ-564 · G-077 · G-078'],['cex','CEX — UID','REQ-564']],render:acExc,fu:['FA-047']});
 R('ac/AC-2',{label:'소유 확인 (기존 화면)',states:[['normal','진행 중 — DEX 행은 UID 열에 지갑 주소','REQ-565'],['done','완료','REQ-565'],['approve','승인 → 상태 수정 모달','REQ-565'],['reject','거절 → 소유 확인 거절 모달','REQ-565']],render:acOwn,modal:{local:'case'},fu:['FA-047']});
 R('ac/BOOST',{label:'Account > Boost (DEX 범위 밖)',states:[['normal','기존 화면 그대로 — DEX 없음','N7']],render:acBoost,fu:['FA-047']});
-v22Retire('dx/AUD');v22Retire('dx/REC');v22Retire('dx/RPT');v22Retire('dx/BST','ac/BOOST');
 v22Retire('ac/AC-3');
 v22Order('ac',['AC-1','AC-2','EXC','BOOST']);
 }

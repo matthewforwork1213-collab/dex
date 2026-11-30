@@ -13,8 +13,16 @@ const u=open('user'),a=open('admin');
 const ukeys=u.w.eval('P.flatMap(p=>p.states.map(s=>p.id+"/"+s.id))'),akeys=a.w.eval('P.flatMap(p=>p.states.map(s=>p.id+"/"+s.id))');
 check('사용자: 지운 화면이 목록에 없음',()=>{for(const k of ['home/EXP','link/E4','wd/DW2','wd/DW3','wd/NM','link/L0','link/L3','link/L7','link/L8','link/PENDING','wd/DW1','wd/DW0'])assert(!ukeys.includes(k),k)});
 check('사용자: 새 화면이 목록에 있음',()=>{for(const k of ['own/O2','own/O3','own/O10','own/O11','own/O14','link/SEL','link/SHEET','link/GRID','link/ADDR','link/CAPTCHA','link/PROC','link/RESULT','link/DONE','link/HOME','pbk/P1','pbk/P5'])assert(ukeys.includes(k),k)});
-check('백오피스: 새 화면이 목록에 있음',()=>{for(const k of ['ac/BOOST','dx/CHS','dx/QZ'])assert(akeys.includes(k),k)});
-check('백오피스: 지운 화면이 목록에 없음',()=>{for(const k of ['adm/MENU','adm/PERM','adm/EDIT','adm/LIST','adm/EXPORT','adm/TERM','adm/WONT','pb/MENU','nw/SRC','nw/LDEF','nw/HARD','bd/API','mb/DETAIL','ac/BSTX','dx/REC','dx/RPT','ex/BADGE','sd/PLANG','sd/DEEP','iv/SET','pb/HOOK','mb/INVITE','ac/AC-3','ac/AUDIT','ac/UNLINK','ac/CAP','ex/ADDR','ex/API','ex/DEXSET','ex/RESTRICT','ex/COUNTRY'])assert(!akeys.includes(k),k)});
+check('백오피스: 새 화면이 목록에 있음',()=>{for(const k of ['ac/BOOST','dx/CHS'])assert(akeys.includes(k),k)});
+// 지운 탭: 등록 목록(P)과 빌드 결과 HTML의 실제 탭 줄(#g1 상단 메뉴 → #g2 하위 탭) 두 곳에서 모두 0이어야 합니다.
+const REMOVED_ADMIN=['adm/MENU','adm/PERM','adm/EDIT','adm/LIST','adm/EXPORT','adm/TERM','adm/WONT','pb/MENU','pb/REC','pb/RPT','pb/CSV','nw/SRC','nw/LDEF','nw/HARD','nw/NW-4','bd/API','mb/DETAIL','ac/BSTX','dx/REC','dx/AUD','dx/RPT','dx/BST','dx/QZ','ex/BADGE','ex/EX-3','ex/EX-7','sd/PLANG','sd/DEEP','iv/SET','pb/HOOK','mb/INVITE','ac/AC-3','ac/AUDIT','ac/UNLINK','ac/CAP','ex/ADDR','ex/API','ex/DEXSET','ex/RESTRICT','ex/COUNTRY'];
+const REMOVED_LABEL=/DEX Cashback Records|DEX 리포팅|연동 감사 로그|Aster 상한|퀴즈 어드민|퀴즈 설정|퀴즈 이벤트|백오피스 공통 규칙|하드코딩 이관|회원 상세|연동 신청 수동관리|통합 연동 한도|소유권 확인 가이드|거래소 표시 순서|웹훅 로그|친구 초대 설정|푸시 언어|딥링크|제한 지역|국가 노출|주소 검증|DEX별 설정|파트너 API/;
+check('백오피스: 지운 화면이 목록에 없음',()=>{for(const k of REMOVED_ADMIN)assert(!akeys.includes(k),k)});
+check('백오피스: 빌드 HTML 탭 줄에 지운 탭 없음',()=>{const groups=a.w.eval('P.map(p=>p.id)'),bad=[];let n=0;
+ a.doc.querySelectorAll('#g1 > button').forEach((_,i)=>{a.doc.querySelectorAll('#g1 > button')[i].click();const gid=groups[Number(a.doc.querySelectorAll('#g1 > button')[i].dataset.i)];
+  a.doc.querySelectorAll('#g2 > button').forEach(b=>{n++;const code=(b.querySelector('code')||{}).textContent||'',label=b.textContent.replace(code,'').trim();if(REMOVED_ADMIN.includes(gid+'/'+code)||REMOVED_LABEL.test(label))bad.push(gid+'/'+code+' '+label)})});
+ assert(n>0,'탭 줄을 읽지 못함');assert(!bad.length,bad.join(', '))});
+check('백오피스: 빌드 HTML 원문에 지운 V2.2 화면 이름 없음',()=>{const src=fs.readFileSync(path.join(__dirname,FILES.admin),'utf8'),hit=src.match(/DEX Cashback Records|DEX 리포팅|연동 감사 로그|퀴즈 어드민|'dx\/(REC|AUD|RPT|BST|QZ)'/g);assert(!hit,hit&&[...new Set(hit)].join(', '))});
 
 const banUser=[/페이백/,/\*\*\*\*(9EE7|fb77|51E9)/i,/회원가입 없이/,/CEX 전용 챌린지/,/귀속 기간/,/귀속 만료/,/참여 거래소/,/준비되지 않았습니다/,/신청이 완료되었어요/,/공유하기/,/전체 주소 보기/,/다른 회원에게 연동된 지갑입니다/];
 for(const k of ukeys)visit(u,k,(k,s)=>{

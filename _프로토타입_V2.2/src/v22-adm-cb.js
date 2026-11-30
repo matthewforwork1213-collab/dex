@@ -41,7 +41,6 @@ function cbStatus(c){
  const rows=[[1,'Bitget','tm_bitget','2026-11-25 01:00'],[2,'OKX','tm_okx','2026-11-25 02:00'],[3,'Lighter','TETHERMAX','2026-11-25 01:00'],[4,'ApeX','TETHERMAX','2026-11-25 01:00'],[5,'EdgeX','TETHERMAX','2026-11-25 01:00'],[6,'Aster','TETHERMAX','2026-11-25 09:00']].map(r=>[...r,`<span class="bdg gy">${T('Before batch','배치 전')}</span>`]);
  return v22AdmShell('Cashback','History Status',T('Payback History Status','페이백 내역 현황'),adBtn(T('Payback Excel upload','페이백 엑셀 업로드')),adBx('',`<p class="sb">※수동 업로드 거래소의 경우 '엑셀 - 히스토리'를 참고해주세요</p>`+adTbl([T('No.','번호'),T('Exchange','거래소'),T('Referral account','레퍼럴 계정'),T('Exchange update time (UTC)','거래소 업데이트 시각(UTC)'),T("Today's status",'오늘 상태')],rows)+`<p class="sb">${T('Existing screen as is — the four DEXs are added as rows of the same table.','기존 화면 그대로 — DEX 4곳은 같은 표에 행으로 추가')}</p>`));
 }
-// ---------- DEX Cashback Records (REQ-573 ~ 576 · 579)
 // ---------- Excel > Upload — Lighter weekly CSV (REQ-577)
 // ---------- Event Reward Payment (REQ-580)
 function cbErp(c){
@@ -59,7 +58,6 @@ function cbRank(c){
  const filt=`<div class="bx g"><div class="fr"><span class="fl">${T('Filter','필터')}</span>${adSel(T('Year','연도'),'2026',['2026','2025'])}${adSel(T('Exchange','거래소'),dex?'EdgeX':'Bitget',['Bitget','OKX','Bybit','Lighter','ApeX','EdgeX','Aster'])}${adSel(T('Month','월'),'11',['10','11'])}</div></div>`;
  return v22AdmShell('Event','My Cashback Ranking',T('My payback ranking payout history','나의 페이백 랭킹 지급 내역'),adBtn(T('Payback Excel upload','페이백 엑셀 업로드')),filt+adBx('',adTbl([T('No.','번호'),T('Rank','순위'),'UID',T('Member No.','회원 번호'),T('Issue status','이슈 상태')],rows)+`<p class="sb">${T('Existing screen as is — ranking and payout per exchange. DEXs added to the exchange dropdown; for a DEX the UID column shows the full wallet address.','기존 화면 그대로 — 거래소별 순위·거래소별 지급. 거래소 드롭다운에 DEX 추가, DEX면 UID 열에 지갑 전체 주소')}</p>`));
 }
-// ---------- DEX 리포팅 · Aster 상한 (REQ-584 · 585)
 const R=(k,o)=>v22Register(k,o);
 R('pb/PB-1',{label:'전체 내역',states:[['normal','CEX·DEX 행 · 계정별 결과 · 네트워크 · tx hash','REQ-568 · G-242'],['wallet','지갑 주소 검색','REQ-568'],['invalid','검색어 형식 오류','REQ-551'],['failed','FAILED · 잔액 복원','REQ-568 · JOB-D10'],['manual','HTX 수동 출금 대기','REQ-706 · G-412']],render:cbTotal,fu:['FA-048']});
 R('pb/STATUS',{label:'내역 현황',states:[['normal','기존 화면 — DEX 4곳 행 추가','REQ-569']],render:cbStatus,fu:['FA-049']});

@@ -21,7 +21,6 @@ const MODAL_SCREENS={
  admin:{
   'pa/MB-2':{background:'pa/MB-3',selector:'.ct>.bx',width:'640px'},
   'ex/EX-4':{existingBackground:true,local:'margin'},
-  'ex/EX-7':{background:'ex/EX-1',width:'720px'},
   'pt/PT-1':{existingBackground:true,local:'points'}
  }
 };

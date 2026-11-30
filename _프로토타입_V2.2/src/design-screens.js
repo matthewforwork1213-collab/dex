@@ -142,14 +142,13 @@ function externalControls(){const prior=document.getElementById('design-states')
   else if(k==='cp/CP1')list=[['normal','사용 계정 선택 전'],['selected','사용 계정 선택 완료'],['used','쿠폰 사용 완료']];
   else if(k==='inv/IF8')list=[['normal','수령 계정 선택 전'],['selected','수령 계정 선택 완료']];
   else if(k==='lg/LG1')list=[['normal','팀 리그'],['picker','참가 계정 선택'],['noaccount','참가 가능한 계정 없음']];
- }else if(k==='ac/AC-3')list=[['normal','귀속 원장 있음'],['noledger','귀속 원장 없음'],['approved','승인 완료'],['rejected','거절 완료']];
- else if(k==='pt/PT-1')list=[['normal','목록'],['manage','적립률 관리'],['featured','강조할 거래소']];
+ }else if(k==='pt/PT-1')list=[['normal','목록'],['manage','적립률 관리'],['featured','강조할 거래소']];
  else if(['nw/NW-2','nw/NW-3'].includes(k))list=[['normal','편집'],['preview','미리보기']];
  if(!list.length)return;const box=document.createElement('div');box.id='design-states';box.className='design-states';box.innerHTML=`<label for="design-state">화면 상태</label><select id="design-state" data-preview-state>${options(list,selected)}</select>`;document.getElementById('intro').after(box);
 }
 let lastDesignRoute='';
 stage=function(){
- const k=key();if(k!==lastDesignRoute){state.previewCase='normal';state.rewardSelected='';state.leagueSelected='';state.contentPreview=false;state.pointPartner=null;state.saved.featuredOpen=false;state.error='';state.notice='';state.feedStatus='ready';state.feed=clone(FEED);state.security='none';state.linkScenario='normal';if(MODE==='user'&&(!['wd/DW2','wd/DW3'].includes(k)||!['wd/NM','wd/DW2'].includes(lastDesignRoute)))state.guest=['wd/NM','link/E4'].includes(k);if(MODE==='admin'&&k==='ac/AC-3'&&pBy(state.partner).type!=='DEX')state.partner='lighter';if(k==='link/ERROR'){state.previewCase='failure';state.error='조회에 실패했습니다. 잠시 후 다시 시도해 주세요.'}lastDesignRoute=k;}
+ const k=key();if(k!==lastDesignRoute){state.previewCase='normal';state.rewardSelected='';state.leagueSelected='';state.contentPreview=false;state.pointPartner=null;state.saved.featuredOpen=false;state.error='';state.notice='';state.feedStatus='ready';state.feed=clone(FEED);state.security='none';state.linkScenario='normal';if(MODE==='user'&&(!['wd/DW2','wd/DW3'].includes(k)||!['wd/NM','wd/DW2'].includes(lastDesignRoute)))state.guest=['wd/NM','link/E4'].includes(k);if(k==='link/ERROR'){state.previewCase='failure';state.error='조회에 실패했습니다. 잠시 후 다시 시도해 주세요.'}lastDesignRoute=k;}
  designBaseStage();const root=$(legacyHost);cleanDesignRoot(root);
  const dialog=root.querySelector('.v21-member-dialog');
  root.classList.toggle('v21-has-member-modal',!!dialog);
@@ -171,8 +170,7 @@ function selectPreview(value){state.previewCase=value;state.notice='';state.erro
   else if(k==='lg/LG1')state.leagueSelected='';
   else if(['cp/CP1','inv/IF8'].includes(k))state.rewardSelected=value==='selected'?(state.accounts.find(a=>a.status==='Active')?.id||''):'';
   else if(['home/PUBLIC','etc/FEED','etc/ABOUT'].includes(k)){state.feedStatus=value==='normal'?'ready':value;state.feed=value==='empty'?[]:clone(FEED);}
- }else if(k==='ac/AC-3'){state.ledgerFound=value!=='noledger';state.manualStatus=value==='approved'?'approved':value==='rejected'?'rejected':'pending';}
- else if(k==='pt/PT-1'){state.pointPartner=value==='manage'?'lighter':null;state.saved.featuredOpen=value==='featured';}
+ }else if(k==='pt/PT-1'){state.pointPartner=value==='manage'?'lighter':null;state.saved.featuredOpen=value==='featured';}
  else if(['nw/NW-2','nw/NW-3'].includes(k)){state.contentPreview=value==='preview';}
  render();
 }

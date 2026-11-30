@@ -130,8 +130,6 @@ function currentChangeNotes(root){
     fields('페이백율|Cashback rate','공통 요율 원본','수수료·페이백률은 거래소 레코드를 원본으로 사용합니다. 계산기용 별도 요율을 중복 저장하지 않습니다.');
     fields('가입 가능|Sign-up available|Linking available','연동 가능 설정','연동 가능 여부는 신규 계정 연동을 허용하는 설정입니다. 기존 연동 상태와 구분합니다.');
     fields('정산 통화|Settlement currency','DEX 정산 정보','DEX 정산 통화·주소 형식·지역·API 설정을 관리합니다. 실제 파트너 요율·네트워크 조건은 협의 후 반영합니다.','new');break;
-   case 'ex/EX-3':
-    one('.ct>.bx,.ct>.c','CEX 소유권 확인 가이드','소유권 확인 가이드는 CEX 전용입니다. DEX에는 이 절차를 만들지 않으며 지갑 주소 찾기 안내로 별도 관리합니다.','pol');break;
    case 'ex/EX-4':
     dexRows('DEX 레퍼럴·마진','DEX 설정을 관리 목록에 포함합니다. 미설정 마진율은 0이며 실제 계약 마진율은 협의 후 반영합니다.');
     one('.v21-modal-content','레퍼럴 계정 마진 수정','계정별 기존 수정 모달을 유지합니다. 미설정 마진율은 0으로 처리하고 실제 계약값은 협의 후 반영합니다.','pol');break;
@@ -139,14 +137,10 @@ function currentChangeNotes(root){
     dexRows('DEX 거래소 이벤트','일반 거래소 이벤트 관리에 DEX도 포함합니다. UID 연동 3 USDT·챌린지와 같은 CEX 전용 보상은 별도 대상 제한을 유지합니다.');break;
    case 'ex/EX-6':
     matching('.bx','지갑 주소 찾기|How to find your wallet address','DEX 지갑 주소 가이드','UID 찾기 대신 지갑 주소 찾기 콘텐츠를 관리합니다. DEX에 KYC·소유권 확인 가이드를 만들지 않습니다.','new');break;
-   case 'ex/EX-7':
-    one('[data-dnd]','CEX·DEX 표시 순서','CEX·DEX를 같은 목록에서 정렬합니다. 공통 거래소 데이터의 표시 순서를 목록과 서비스 소개 캐러셀에 반영합니다.');break;
    case 'ac/AC-1':case 'pa/MB-5':
     one('#scope','통합 거래소 필터','전체·CEX·DEX로 거래 계정을 조회합니다.');dexRows('DEX 계정 실적','UID 대신 전체 지갑 주소를 표시하고 페이백·이벤트 리워드·누적 출금에 DEX를 포함합니다.');break;
    case 'ac/AC-2':
     one('.ct>.bx','소유권 심사 범위','소유권 확인 심사는 CEX 전용입니다. DEX 수동 연동 확인과 혼합하지 않습니다.','pol');break;
-   case 'ac/AC-3':
-    one('.ct>.bx','DEX 수동 연동 확인','조회 API가 없거나 지연된 신청은 귀속 원장을 확인해 승인·거절합니다. 귀속 원장 없이 승인하지 않으며 소유권 인증으로 대체하지 않습니다.','new');break;
    case 'mb/MB-1':
     one('.v21-table','회원 합계','회원의 남은 페이백·이벤트 리워드 등 동일 정의 금액을 CEX·DEX 합산합니다. DEX만 쓰는 회원도 조회합니다.');break;
    case 'mb/MB-4':
@@ -185,8 +179,6 @@ function currentChangeNotes(root){
     matching('.full','자주 묻는 질문','질문 개수를 고정하지 않습니다','질문은 1개부터 20개까지 추가·삭제하고 순서도 바꿀 수 있습니다. 기존 고정 7개에서 바뀐 부분입니다. 상한 20은 시연값이며 확정 대상입니다.','new');
     matching('.full','주요 특징','개수를 고정하지 않습니다','특징은 2개부터 6개까지 추가·삭제할 수 있습니다. 디자인은 2×2 로 4개가 박혀 있고 개수를 정한 결정 기록은 없습니다. 거래소마다 내세울 특징 수가 다르므로 가변이어야 합니다. <b>홀수 개일 때 2열 격자의 마지막 칸 처리는 디자인 확인이 필요합니다.</b> 항목마다 아이콘 이미지 1장이 함께 저장됩니다.','new');
     matching('.full','단계별 가이드','단계 하나에 입력이 다섯 개입니다','디자인의 단계 패널은 <b>왼쪽 목록 제목 · 오른쪽 패널 제목 · 본문 · ⓘ 보조 안내 · 이미지</b>로 이루어집니다. 기존 편집 화면은 설명 한 칸뿐이라 패널 제목과 보조 안내를 넣을 데가 없었습니다. <code>Step n of N</code> 배지는 개수에서 자동 계산합니다. 개수도 5단계 기본에 2~8개 가변으로 바꿨습니다.','new');break;
-   case 'nw/NW-4':
-    one('.ct>.bx','통합 연동 한도',quotaText+' 별도 DEX 고정 한도는 만들지 않습니다.','pol');break;
   }
  }
  return result.sort((a,b)=>(a.el.compareDocumentPosition(b.el)&2)?1:-1);

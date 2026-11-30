@@ -118,13 +118,13 @@
 
 ## API 엔드포인트 목록
 
-엔드포인트 31개 + 내부 작업 13개.
+엔드포인트 29개 + 내부 작업 13개.
 
 | API-ID | Method | URL | 기능명 | 관련 기능 ID | 구분 | 상태 |
 |---|---|---|---|---|---|---|
 | API-011 | 기존 | `/payback/member-payback-init-withdrawal` | 출금 신청 (자동 지급 호출, CEX·DEX 통합) | BA-015 · BA-016 · BA-017 · BA-019 · BA-036 | 기존·변경 | ❓ G-044 |
 | API-018 | 기존 | 기존 초대 리워드 출금 API | 초대 리워드 출금 (자동 지급) | FA-022 · BA-052 | 기존·변경 ⚠경로 | G-056 확정: 제휴사(A)도 DEX 지갑을 고정 지급 계정으로 지정할 수 있다 — V2는 테더맥스가 Wallet B로 DEX 지갑에 지급하므로 CEX 전용 제한을 없앤다 |
-| API-101 | GET | `/api/admin/exchanges` | 거래소 관리 목록 | FA-025 · FA-026 · FA-028 · FA-033 · FA-040 · FA-059 · FA-062 · FA-069 · BA-056 · BA-057 · BA-059 · BA-064 · BA-071 · BA-090 · BA-093 · BA-099 | 기존·변경 ⚠경로 | 확정 |
+| API-101 | GET | `/api/admin/exchanges` | 거래소 관리 목록 | FA-025 · FA-026 · FA-028 · FA-033 · FA-040 · FA-059 · FA-069 · BA-056 · BA-057 · BA-059 · BA-064 · BA-071 · BA-090 · BA-099 | 기존·변경 ⚠경로 | 확정 |
 | API-102 | POST | `/api/admin/exchanges` | 거래소 생성 (Exchange Type 필수) | FA-025 · FA-034 · BA-056 · BA-065 | 기존·변경 ⚠경로 | G-246 확정: 브로커 2건 · test 행 모두 `CEX`로 백필하고 비활성 유지 |
 | API-103 | PUT | `/api/admin/exchanges/{exchangeNo}` | 거래소 수정 (DEX 필드) | FA-027 · FA-034 · FA-039 · FA-041 · BA-020 · BA-026 · BA-058 · BA-065 · BA-070 | 기존·변경 ⚠경로 | G-393 확정: 일 · 주만 두고 「사용자 표시용 정산 주기, 수집 주기와 별개」 명시 |
 | API-106 | PUT | `/api/admin/exchanges/display-order` | 거래소 전역 순위 저장 | FA-027 · FA-033 · BA-058 · BA-064 | 기존·변경 ⚠경로 | 확정 |
@@ -132,7 +132,6 @@
 | API-115 | POST | `/api/admin/excel/upload` | Lighter 주간 CSV 가져오기 — 제외(G-428) | FA-052 · BA-027 · BA-083 | 기존·변경 ⚠경로 | G-338 확정: UTF-8 · 쉼표 · 50,000행 · 20 MB · ISO 8601 · 소수 6자리 · 동시 잠금 `Import in progress by {admin}` · 재업로드 `This file was already imported on {date} by {admin}` |
 | API-116 | GET | `/api/admin/dex/collection-status` | 수집 상태 (Cashback History Status) | FA-049 · BA-025 · BA-080 | 기존·변경 ⚠경로 | G-348 확정: 예상 도착 + 2시간 — ApeX 2시간 · EdgeX 03:00 UTC · Aster 11:00 UTC(G-036 따라 조정) · Lighter 일일 원장(G-428) — 도착 시각 회신 후 같은 규칙 · 공통 24시간 |
 | API-121 | POST | `/api/admin/cashback/history/search` | 캐시백 전체 내역 (출금·지급 포함) | FA-028 · FA-048 · FA-054 · BA-034 · BA-059 · BA-079 · BA-085 | 기존·변경 ⚠경로 | 확정 |
-| API-124 | GET·PUT | `/api/admin/dex/settings` | DEX 운영 설정값 | BA-015 · BA-026 · BA-030 · BA-033 | 신규 | G-044 · G-117 · G-348 확정: 예상 도착 + 2시간 — ApeX 2시간 · EdgeX 03:00 UTC · Aster 11:00 UTC(G-036 따라 조정) · Lighter 일일 원장(G-428) — 도착 시각 회신 후 같은 규칙 · 공통 24시간 |
 | API-125 | POST | `/api/admin/event-rewards` | 이벤트 리워드 지급·회수 | FA-020 · FA-053 · BA-048 · BA-074 · BA-084 | 기존·변경 ⚠경로 | 확정 |
 | API-127 | GET·PUT | `/api/admin/cashback-products/dex-landing` | DEX Landing Page 콘텐츠·리스트 | FA-027 · FA-064 · FA-065 · BA-058 · BA-094 · BA-095 | 신규 | G-266 확정: 놓으면 자동 저장 + `Saved` + 10초 Undo, 다른 페이지 이동은 `Move to position N`. 값은 전역 순위 · G-002 |
 | API-128 | GET·PUT | `/api/admin/cashback-products/exchanges/{exchangeNo}/content` | 거래소 랜딩·상세 콘텐츠 편집 | FA-027 · FA-064 · FA-066 · FA-067 · BA-058 · BA-094 · BA-096 · BA-097 | 신규 | G-366 확정: 운영자 편집 영역도 고정 폴백 문구로 언어팩에 둔다(키 수 재산정은 언어팩 작업 때) 🔴 |
@@ -142,7 +141,6 @@
 | API-132 | POST | `/api/admin/exports` | 내보내기 | FA-029 · FA-044 · BA-060 · BA-075 | 기존·변경 ⚠경로 | G-232 확정: 10,000행까지 즉시, 초과 시 백그라운드 + 알림 + 7일 만료 링크 · `=` `+` `-` `@` 이스케이프 |
 | API-133 | GET | `/api/admin/audit-logs` | 감사 로그 | FA-030 · BA-061 | 기존·변경 ⚠경로 | 확정 |
 | API-134 | POST | `/api/admin/global-leagues` | 글로벌 리그 생성 (DEX 운영 거래소) | FA-060 · BA-091 | 기존·변경 ⚠경로 | G-398 확정: 슬러그(`apex` · `edgex` · `aster`) |
-| API-136 | 기존 | 기존 퀴즈 이벤트 등록·수정 API | 퀴즈 이벤트 설정 (DEX 거래소 · 점수별 보상) | FA-062 · BA-093 | 기존·변경 ⚠경로 | G-205 확정: 콘텐츠(문항·해설·아티클)는 운영 작성 · 보상 단계 금액은 백오피스 설정 · 제출 시 완료(점수 무관), 재응시 없음 |
 | API-137 | 기존 | 기존 `Ownership Verification` 큐 조회·승인·거절 API | 소유 확인 큐 — DEX 지갑 신청 포함 | FA-047 · BA-013 · BA-078 | 기존·변경 ⚠경로 | G-063 확정: 1차 출시 미도입 — 기존 CEX처럼 캡차만. REQ-073 다이얼로그·어드민 제한 타입 추가 안 함 |
 | API-138 | GET·PUT | `/api/admin/cashback-products/dex-landing/promo-banners` | DEX 개요 배너 조회·저장 | FA-065 · BA-095 | 신규 | 확정 |
 | MB-API-115 | GET | `/api/admin/maxboard/exchanges` | 맥스보드 생성 거래소 목록 | FA-019 · FA-061 · BA-045 · BA-092 | 기존·변경 | G-317 확정: ① 목록에서 뺌(Lighter 보류 중) · G-318 확정: `LIGHTER` · `APEX` · `EDGEX` · `ASTER`(기존 대문자 규칙) |
@@ -170,7 +168,6 @@
 | API-132 | 내보내기 | `/api/admin/exports` | — |
 | API-133 | 감사 로그 | `/api/admin/audit-logs` | — |
 | API-134 | 글로벌 리그 생성 (DEX 운영 거래소) | `/api/admin/global-leagues` | — |
-| API-136 | 퀴즈 이벤트 설정 (DEX 거래소 · 점수별 보상) | 기존 퀴즈 이벤트 등록·수정 API | — |
 | API-137 | 소유 확인 큐 — DEX 지갑 신청 포함 | 기존 `Ownership Verification` 큐 조회·승인·거절 API | 기존 `Account > Ownership Verification`(`/UID/ownership`) · `/UID/restrict` 화면이 쓰는 API |
 
 ### 두지 않는 API · 작업
@@ -339,7 +336,7 @@
 | 설명 | 거래소 관리 목록(CEX·DEX 한 테이블). 비노출·비활성 포함. 유형 필터를 걸어도 2초 이내 |
 | 구분 | 기존·변경 ⚠경로 |
 | 권한 | Master · Operator · PM · CS(조회) |
-| 관련 기능 | FA-025 · FA-026 · FA-028 · FA-033 · FA-040 · FA-059 · FA-062 · FA-069 · BA-056 · BA-057 · BA-059 · BA-064 · BA-071 · BA-090 · BA-093 · BA-099 |
+| 관련 기능 | FA-025 · FA-026 · FA-028 · FA-033 · FA-040 · FA-059 · FA-069 · BA-056 · BA-057 · BA-059 · BA-064 · BA-071 · BA-090 · BA-099 |
 
 **Request**
 
@@ -643,57 +640,6 @@
 | 상태 코드 | 에러 코드 | 조건 |
 |---|---|---|
 | 400 | `VALIDATION_ERROR` | 기간 누락·검색어 형식 |
-
-#### API-124. DEX 운영 설정값
-
-| 항목 | 내용 |
-|---|---|
-| Method | GET · PUT |
-| URL | `/api/admin/dex/settings` |
-| 설명 | 하드코딩 없이 운영하는 설정값을 조회·저장한다. 값이 정해지지 않은 항목은 `null`이며, `null`이면 그 기능은 동작하지 않는다(지급 네트워크 `null` → DEX 지갑 자동 지급을 하지 않음, REQ-142) |
-| 구분 | 신규 |
-| 권한 | GET Master · Operator · PM / PUT Master |
-| 관련 기능 | BA-015 · BA-026 · BA-030 · BA-033 |
-
-**Request (PUT)**
-
-| 파라미터 | 타입 | 필수 | 설명 |
-|---|---|---|---|
-| version | integer | 필수 | |
-| settings | object | 필수 | 바꿀 키만 |
-| reason | string | 필수 | 감사 사유 |
-
-**Response (200 OK)**
-
-```json
-{
-  "status": "success",
-  "data": {
-    "version": 4,
-    "settings": {
-      "payoutNetwork": null,
-      "minimumWithdrawalUsdt": "10.00",
-      "payoutRetry": { "maxAttempts": null, "intervalSeconds": null, "delayThresholdHours": null, "gasCap": null },
-      "walletBLowBalanceThreshold": null,
-      "degradedThresholds": { "APEX": null, "EDGEX": null, "ASTER": null, "LIGHTER": null },
-      "manualLinkRecheck": { "intervalMinutes": 15, "maxAttempts": 4 },
-      "linkAttemptLimit": { "count": 0, "waitMinutes": null },
-      "asterMonthlyCapUsdt": "20000",
-      "bingoBatchTimeUtc": "12:30"
-    }
-  },
-  "meta": { "requestId": "req_…" }
-}
-```
-
-- 값 출처: 네트워크 ❓ G-044 · 재시도 G-117 확정(설정 필드) · G-118 확정(잘못된 주소 불가 · 노드 오류 자동 · 가스 부족 충전 후) · ❓ G-120 · 지연 임계 G-348 확정: 예상 도착 + 2시간 — ApeX 2시간 · EdgeX 03:00 UTC · Aster 11:00 UTC(G-036 따라 조정) · Lighter 일일 원장(G-428) — 도착 시각 회신 후 같은 규칙 · 공통 24시간 · 재확인 15분 × 4회(G-068) · 시도 제한 G-063 확정: 1차 출시 미도입 — 기존 CEX처럼 캡차만. REQ-073 다이얼로그·어드민 제한 타입 추가 안 함(0 = 비활성) · Aster 상한은 정책의 현재값(고정값 아님) · Batch 시각은 현재값 12:30 UTC.
-
-**에러 Response**
-
-| 상태 코드 | 에러 코드 | 조건 |
-|---|---|---|
-| 409 | `VERSION_CONFLICT` | 동시 편집 |
-| 422 | `VALIDATION_ERROR` | 범위 밖 값 |
 
 #### API-125. 이벤트 리워드 지급·회수
 
@@ -1018,43 +964,6 @@
 | 400 | `VALIDATION_ERROR` | 누락 → 알럿 + 칸 아래 빨간 안내 |
 | 400 | `CONFIRMATION_REQUIRED` | `Do you wish to register the league as is?` 미확인 |
 
-#### API-136. 퀴즈 이벤트 설정 (DEX 거래소 · 점수별 보상)
-
-| 항목 | 내용 |
-|---|---|
-| Method | 기존 Method 유지 |
-| URL | 기존 `Event > Quiz`(`/event/quiz`) 등록·수정 API — 경로 문자열은 확인하지 못했다 |
-| 설명 | 기존 퀴즈 이벤트 등록·수정에 DEX 거래소 선택과 점수 0 / 1 / 2별 보상 단계 금액을 더한다(REQ-606). 거래소 선택지는 API-101 목록에서 고른다 |
-| 구분 | 기존·변경 ⚠경로 |
-| 권한 | 등록·수정 Master · Operator · PM / 조회 CS(기존 규칙) |
-| 관련 기능 | FA-062 · BA-093 |
-
-**Request** (추가·변경 필드만)
-
-| 파라미터 | 타입 | 필수 | 설명 |
-|---|---|---|---|
-| exchangeNo | integer | 필수 | 퀴즈 거래소. DEX 선택 가능, 등록 후 수정 불가, 한 번에 한 거래소 |
-| rewardTiers | object[] | 필수 | 점수 단계별 보상 `[{ "score": 0, "amount": "…" }, { "score": 1, "amount": "…" }, { "score": 2, "amount": "…" }]` — USDT 10진 문자열, 금액 값 G-205 확정: 콘텐츠(문항·해설·아티클)는 운영 작성 · 보상 단계 금액은 백오피스 설정 · 제출 시 완료(점수 무관), 재응시 없음 |
-| version | integer | 수정 시 필수 | 동시 편집 |
-
-**Response (200 OK)**
-
-```json
-{ "status": "success", "data": { "quizNo": 31, "exchangeNo": 41, "rewardTiers": [ { "score": 0, "amount": "…" }, { "score": 1, "amount": "…" }, { "score": 2, "amount": "…" } ], "version": 2 }, "meta": { "requestId": "req_…" } }
-```
-
-- DEX 모듈 4·5는 최초 채점 완료 후 재응시 불가(G-205·207). 기존 운영 규칙은 퀴즈 쿠폰 30일 · 사전 공개 최소 1일 · 종료 후 7일 노출 · 합계 최대 90일.
-- 보상 경로 = 현행 퀴즈 쿠폰 경로(G-206). 사용자 채점 결과는 API-020.
-
-**에러 Response**
-
-| 상태 코드 | 에러 코드 | 조건 |
-|---|---|---|
-| 400 | `VALIDATION_ERROR` | 단계 누락 · 금액 형식 오류 |
-| 403 | `FORBIDDEN` | 권한 없음 |
-| 409 | `VERSION_CONFLICT` | 동시 편집 |
-| 422 | `VALIDATION_ERROR` | 등록 후 거래소 변경 시도 |
-
 #### API-137. 소유 확인 큐 — DEX 지갑 신청 포함
 
 | 항목 | 내용 |
@@ -1263,7 +1172,7 @@
 
 ## 내부 작업 (스케줄러·이벤트)
 
-엔드포인트가 아니라 배치 워커·이벤트 소비자로 동작하는 작업입니다. 주기·임계값은 전부 설정값(API-124·거래소 레코드)이며 코드 상수로 두지 않습니다. 모든 작업은 실행 기록(시작·종료·결과·건수·오류)을 남기고, 실패해도 기존 데이터를 지우거나 0으로 만들지 않습니다.
+엔드포인트가 아니라 배치 워커·이벤트 소비자로 동작하는 작업입니다. 주기·임계값은 전부 서버 설정값(정책 E-9-1)·거래소 레코드이며 코드 상수로 두지 않습니다. 모든 작업은 실행 기록(시작·종료·결과·건수·오류)을 남기고, 실패해도 기존 데이터를 지우거나 0으로 만들지 않습니다.
 
 | 작업 ID | 이름 | 트리거·주기 | 처리 | 출력 | 실패 처리 | 관련 기능 |
 |---|---|---|---|---|---|---|

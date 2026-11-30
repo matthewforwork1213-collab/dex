@@ -60,10 +60,6 @@ function bdBatch(c){
  const pop=c==='recover'?adDlg(T('Re-apply batch','배치 재반영'),`<p>batchDate 2026-11-23 — ${T('source','원천')}: 테더맥스 캐시백 원장(파트너 원장 수신분)</p>`):c==='noSource'?v22Note('BATCH_SOURCE_NOT_FOUND — 파트너 원장을 다시 받아 채운 뒤 재시도','error'):'';
  return v22AdmShell('League','MaxBoard',T('MaxBoard — batch tab (EdgeX)','맥스보드 — 배치 탭 (EdgeX)'),'',pop+adBx('',adTbl(['batchDate','반영 지갑 수','반영 캐시백',T('Status','상태'),''],[['2026-11-24','812','2,410.00','OK',adBtn(T('Re-apply','재반영'))],['2026-11-23','—','—',c==='pending'?`원장 미완료 — 넘긴 반영일 표시(G-389)`:'OK',adBtn(T('Re-apply','재반영'))]])+`<p class="sb">${T('DEX re-apply assumes the partner ledger is fetched again to refill the DB; no source → BATCH_SOURCE_NOT_FOUND.','DEX 보드 batchDate 재반영은 파트너 원장을 다시 받아 DB를 채우는 경로 전제, 원천 없으면 BATCH_SOURCE_NOT_FOUND')}</p>`));
 }
-// ---------- 퀴즈 (REQ-606)
-function qzAdmin(c){
- return v22AdmShell('Event','Quiz event',T('Quiz admin','퀴즈 어드민'),c==='cs'?'':adBtn(T('Register','등록'),''),adBx('',`${adSel('Exchange',c==='edit'?'EdgeX':'EdgeX',['Bitget','OKX','ApeX','EdgeX','Aster'],{ro:c==='edit'||c==='cs',hint:T('Not editable after registration; one exchange at a time.','등록 후 수정 불가, 한 번에 한 거래소')})}${adTbl([T('Score','점수'),T('Reward step amount (USDT)','보상 단계 금액(USDT)')],[['0',''],['1','1.00'],['2','3.00']])}<p class="sb">${T('Existing rules unchanged: wrong answers 10 per TUID per UTC day · quiz coupon 30 days · pre-announcement ≥ 1 day · shown 7 days after end · total ≤ 90 days · register/edit Master/Operator/PM, view CS.','기존 규칙 그대로: 오답 TUID당 UTC일 10회 · 퀴즈 쿠폰 30일 · 사전 공개 최소 1일 · 종료 후 7일 노출 · 합계 최대 90일 · 등록·수정 Master/Operator/PM, 조회 CS')}</p>`));
-}
 // ---------- 부스트 적용 거래소 (REQ-607)
 const R=(k,o)=>v22Register(k,o);
 R('sd/SD-1',{group:'발송',label:'수동 푸시 대상',states:[['normal','블록 1~6 · DEX 그룹','REQ-586 · 596'],['dexAll','DEX 전체 체크','REQ-586'],['saved','기존 저장 조건 재발송 — DEX 0','REQ-586'],['none','없음 칩','REQ-586 · G-399']],render:msPush,fu:['FA-056']});
@@ -76,5 +72,4 @@ R('lg/PART',{label:'리그 참가자 조회',states:[['normal','Participating Ac
 R('bd/LIST',{group:'맥스보드',label:'맥스보드 목록',states:[['normal','DEX 보드 — 지갑 라벨','REQ-603 · G-320'],['cex','CEX 보드','REQ-603'],['ownReset','초기화(소유권 이전)','REQ-603'],['cs','CS 조회만','REQ-603']],render:bdList,fu:['FA-061']});
 R('bd/LG-2',{label:'맥스보드 빙고판 생성',states:[['normal','DEX 거래소 선택','REQ-604 · G-317 · G-318 · G-325'],['streak','STREAK_DAYS_EXCEED_PERIOD','REQ-605 · G-391']],render:bdCreate,fu:['FA-061']});
 R('bd/BATCH',{label:'맥스보드 배치·복구',states:[['normal','배치 탭','REQ-605'],['recover','복구 팝업 — 파트너 원장 수신분','REQ-605'],['noSource','BATCH_SOURCE_NOT_FOUND','REQ-605'],['pending','원장 미완료 날','G-389']],render:bdBatch,fu:['FA-061']});
-R('dx/QZ',{label:'퀴즈 어드민',states:[['normal','Exchange에 DEX · 0/1/2 단계','REQ-606'],['edit','등록 후 — Exchange 수정 불가','REQ-606'],['cs','CS 조회','REQ-606']],render:qzAdmin,fu:['FA-062','FA-021']});
 }

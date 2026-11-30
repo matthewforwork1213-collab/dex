@@ -50,11 +50,11 @@ if(MODE==='user'){
  v22Label('exd','D1','DEX 상세');v22Label('inv','IF8','초대 리워드 · 자동 지급');v22Label('etc','BST','부스트 · CEX (DEX 범위 밖)');
  v22NewGroup('pbk','/payback 계산기',[['P1','Landing'],['P2','Choose platform'],['P3','Trading profile'],['P4','결과'],['P5','Summary']]);
 }else{
- v22Label('ex','EX-3','소유권 확인 가이드 · CEX·DEX');v22Label('ex','EX-2','거래소 추가 · 캐시백율');
- v22Label('ac','AC-2','소유 확인 심사 · CEX·DEX');v22Label('ac','AC-3','연동 신청 수동관리 · DEX');
+ v22Label('ex','EX-2','거래소 추가 · 캐시백율');
+ v22Label('ac','AC-2','소유 확인 심사 · CEX·DEX');
  const ac=v22Group('ac');if(ac){ac.ko='Account';ac.en='Account'}
  v22Label('pb','PB-1','전체 내역 · 자동 지급');
- v22NewGroup('dx','DEX 신규·확장',[['REC','DEX Cashback Records'],['AUD','연동 감사 로그'],['RPT','DEX 리포팅'],['BST','Account > Boost'],['CHS','챌린지 현황'],['QZ','퀴즈 설정']]);
+ v22NewGroup('dx','DEX 신규·확장',[['CHS','챌린지 현황']]);
 }
 for(const p of P)for(const it of p.states)if(it.dko)it.dko=String(it.dko).replace(/V2\.1/g,'V2.2');
 validDesignRoutes.clear();for(const p of P)for(const it of p.states)validDesignRoutes.add(p.id+'/'+it.id);
@@ -204,13 +204,6 @@ function v22AdminOwnership(original){
  const decide=v22Box('판정 · EdgeX 지갑',`<p class="sb">관리자 응답이 10분 안에 없으면 자동 실패 처리됩니다.</p><label>거절 사유 <select>${reasons.map(r=>`<option>${r}</option>`).join('')}<option>직접 입력</option></select></label><div class="row2">${v22Btn('승인','')}${v22Btn('거절','o')}</div>`);
  return v22AdminShell(original,'소유 확인 심사',filter+v22Box('신청 목록',v22Tbl(['회원 번호','거래소','UID / 지갑','신청 시각','녹화','상태','남은 시간'],rows))+decide);
 }
-function v22AdminManual(original){
- const c=state.previewCase||'normal';
- const prelink=c==='prelink',ledger=c!=='noledger',status=c==='approved'?'승인 완료':c==='rejected'?'거절 완료':prelink?'연동 전 잔액 송금 대기':'귀속 확인 대기';
- const rows=[['9900690760','EdgeX <span class="bdg gy">DEX</span>',`<span class="mono">${SAMPLE_WALLET}</span>`,'11. 25. 09:40',status,prelink?'—':'2 / 4회',prelink?'—':ledger?'확인됨':'없음']];
- const act=prelink?v22Note('송금 대기 건은 판정 대상이 아닙니다. 송금 결과로만 끝납니다(성공 = 연동 완료, 실패 = 연동 실패).'):c==='approved'||c==='rejected'?v22Note(`${status} · 처리자 admin_kim · 사유 기록됨`):`<label>확인 근거 또는 거절 사유 (필수)<textarea rows="2"></textarea></label><div class="row2"><button type="button" class="btn" ${ledger?'':'disabled'}>승인</button>${v22Btn('거절','o')}</div>${ledger?'':v22Note('귀속 원장에 없는 지갑은 승인할 수 없습니다.','warn')}`;
- return v22AdminShell(original,'연동 신청 수동관리',`<div class="v22-filter"><label>Exchange Type <select><option>DEX</option><option>CEX</option><option>전체</option></select></label><label>확인 중 사유 <select><option>전체</option><option>귀속 확인 대기</option><option>연동 전 잔액 송금 대기</option></select></label></div>`+v22Box('확인 중 신청',v22Tbl(['회원 번호','거래소','지갑','신청 시각','확인 중 사유','자동 재확인','귀속 원장'],rows))+v22Box('처리',act));
-}
 function v22AdminPayouts(original){
  const rows=[
   ['WD-1125-0412','Bitget <span class="bdg gy">CEX</span> · UID 123456789','10.00','회원 자동 지급','성공','거래소 처리'],
@@ -219,27 +212,9 @@ function v22AdminPayouts(original){
   ['WD-1125-0414',`ApeX <span class="bdg gy">DEX</span> · <span class="mono">${SAMPLE_WALLET2}</span>`,'30.00','연동 전 출금','처리 중','—']];
  return v22AdminShell(original,'전체 내역',`<div class="v22-filter"><label>거래소 유형 <select><option>전체</option><option>CEX</option><option>DEX</option></select></label><label>지급 구분 <select><option>전체</option><option>회원 자동 지급</option><option>연동 전 출금</option></select></label></div>`+v22Box('10분 주기 자동 지급 신청',v22Tbl(['신청 번호','계정','금액 (USDT)','지급 구분','상태','지급 증빙'],rows)+`<p class="sb">연동 전 출금은 TP · 초대 리워드 실적 · 첫 출금 혜택을 만들지 않습니다. 실패하면 그 요청이 차감한 잔액으로 복원합니다. 메일은 현행 정책대로 발송합니다.</p>`));
 }
-function v22AdminGuide(original){
- const p=pBy(state.partner);
- if(p.type!=='DEX')return null;
- const slides=V22_GUIDE.map(([t,b],i)=>`<div class="bx"><h3>슬라이드 ${i+1}</h3><label>제목 (EN)<input value="${esc(t)}"></label><label>제목 (KO)<input placeholder="국문 제목"></label><label>본문 (EN · KO)<textarea rows="2">${esc(b)}</textarea></label><div class="row2"><div class="ph">KO 이미지</div><div class="ph">EN 이미지</div></div></div>`).join('');
- return v22AdminShell(original,'거래소 가이드',`<div class="v22-filter"><label>거래소 <select>${partnerOptions(state.partner)}</select></label><label>디바이스 <select><option>모바일</option><option>PC</option></select></label></div>`+v22Box('UID 소유권 확인 · '+p.name+' 지갑 녹화 가이드 (3단계)',slides+v22Note('필수 언어(EN·KO)에서 이미지가 빠진 단계가 있으면 이 거래소의 가이드를 게시할 수 없습니다.','warn')));
-}
 function v22AdminNew(k){
  const id=k.split('/')[1];
- if(id==='REC')return v22AdminShell(null,'DEX Cashback Records',`<div class="v22-filter"><label>DEX <select><option>전체</option><option>ApeX</option><option>EdgeX</option><option>Aster</option></select></label><label>상태 <select><option>전체</option><option>적립</option><option>미연동 보관</option><option>연동 전 출금</option><option>거부</option></select></label><label>기간 (UTC) <input value="2026-11-01 ~ 2026-11-24"></label></div>`+v22Box('원장 레코드',v22Tbl(['거래일 (UTC)','DEX','지갑','원장 ID','커미션 (원통화)','캐시백 (USDT)','상태','사유 · 회원'],[
-  ['2026-11-23','EdgeX',`<span class="mono">${SAMPLE_WALLET}</span>`,'edx-88213','3.10 USDC','2.48','적립','TUID 9900690902'],
-  ['2026-11-23','Aster',`<span class="mono">${SAMPLE_WALLET2}</span>`,'ast-55102','1.20 USDT','0.96','미연동 보관','—'],
-  ['2026-11-22','ApeX',`<span class="mono">${V22_WALLET_UNKNOWN}</span>`,'apx-10931','15.00 USDT','12.00','연동 전 출금','TUID 9900690760'],
-  ['2026-11-22','ApeX','<span class="mono">0x0f4E8a1c3B5d7E9f2A4c6E8b0D2f4A6c8E0a77a1</span>','apx-10932','0.80 USDT','—','거부','레퍼럴 코드 없음']])+`<p class="sb">미연동 보관 금액은 만료 없이 보관하고, 그 지갑에 연동 신청이 들어오면 연동 전 잔액으로 처리합니다. 미매칭 큐·운영자 매칭 액션은 없습니다.</p>`)+v22Box('정정',`<div class="row2">${v22Btn('정정 레코드 추가','o')}${v22Btn('CSV 내보내기','o')}</div>`));
- if(id==='AUD')return v22AdminShell(null,'연동 감사 로그',`<div class="v22-filter"><label>행위자 <select><option>전체</option><option>회원</option><option>운영자</option><option>System</option></select></label><label>행위 <select><option>전체</option><option>연동 신청</option><option>연동 완료</option><option>운영자 승인·거절</option><option>소유권 이전</option><option>운영자 해제</option></select></label></div>`+v22Box('로그',v22Tbl(['시각 (UTC)','행위자','행위','거래소','지갑','이전 → 새 값','사유'],[
-  ['2026-11-25 01:10:22','System','자동 재확인 · 귀속 확정','EdgeX',`<span class="mono">${SAMPLE_WALLET}</span>`,'확인 중 → 연동 완료','—'],
-  ['2026-11-25 00:52:03','admin_kim','운영자 승인','Aster',`<span class="mono">${SAMPLE_WALLET2}</span>`,'확인 중 → 연동 완료','원장 2026-11-24 행 확인'],
-  ['2026-11-24 14:03:41','admin_lee','소유권 이전 승인','ApeX',`<span class="mono">${V22_WALLET_UNKNOWN}</span>`,'TUID 9900690611 → 9900690760','녹화 확인']])+`<p class="sb">감사 기록은 수정·삭제할 수 없습니다.</p>`));
- if(id==='RPT')return v22AdminShell(null,'DEX 리포팅',v22Box('DEX 요약 (2026-11)',v22Tbl(['DEX','연동 지갑','적립 캐시백 (USDT)','Paid (USDT)','미연동 보관 (건 · USDT)','수집 상태'],[['ApeX','412','8,214.20','6,930.00','38 · 211.40','LIVE'],['EdgeX','298','5,102.88','4,410.12','21 · 96.30','LIVE'],['Aster','187','3,880.50','3,120.00','17 · 84.10','DEGRADED'],['Lighter','212','3,410.20','2,960.80','14 · 61.40','LIVE']])+`<p class="sb">USDC 정산 DEX의 커미션은 원통화와 USDT 환산값을 함께 표시합니다. Aster 월 상한 소진율 리포트는 회신 대기입니다.</p>`));
- if(id==='BST')return v22AdminShell(null,'Account > Boost',v22Box('부스트 적용 거래소',v22Tbl(['거래소','유형','부스트율','기간','대상','관리'],[['Bybit','CEX','55%','3주','신규 UID',v22Btn('수정','o sm')],['Gate.io','CEX','50%','3주','신규 UID',v22Btn('수정','o sm')],['EdgeX','DEX','—','—','신규 지갑',v22Btn('수정','o sm')]])+`<p class="sb">DEX 선택 가능. DEX의 부스트 적용 방식과 화면 표시는 결정 후 입력합니다. Bitget Boost는 Bitget 전용 메뉴 그대로입니다.</p>`));
  if(id==='CHS')return v22AdminShell(null,'챌린지 현황',v22Box('신규·기존 회원 캐시백 챌린지',v22Tbl(['TUID','챌린지','게이지 (USDT)','수령 계정','레벨','상태'],[['9900690902','신규 회원 (90일)','182.40','Bitget · UID 123456789','Level 1 수령','진행 중'],['9900690760','기존 회원','620.10',`EdgeX · <span class="mono">${SAMPLE_WALLET}</span>`,'Level 2 수령 가능','진행 중']])+`<p class="sb">게이지는 CEX·DEX 커미션 캐시백 합산. 이벤트·초대 리워드는 제외합니다.</p>`));
- if(id==='QZ')return v22AdminShell(null,'퀴즈 설정',v22Box('퀴즈 이벤트 설정',`<label>거래소 (등록 후 수정 불가)<select>${partnerOptions('edgex')}</select></label>${v22Tbl(['점수','보상 금액 (USDT)'],[['0점','<input value="">'],['1점','<input value="">'],['2점','<input value="">']])}<p class="sb">보상은 현행 Beginner's Guide 퀴즈 방식 — 정답 시 퀴즈 쿠폰 발급, 지정 거래소 계정에서 사용하면 이벤트 리워드로 적립합니다.</p>${v22Btn('저장','')}`));
  return null;
 }
 
@@ -268,9 +243,7 @@ function v22Render(k,original){
   if(k.startsWith('pbk/'))return v22Funnel(Number(k.slice(-1))-1);
  }else{
   if(k==='ac/AC-2')return v22AdminOwnership(original);
-  if(k==='ac/AC-3')return v22AdminManual(original);
   if(k==='pb/PB-1')return v22AdminPayouts(original);
-  if(k==='ex/EX-3'){const g=v22AdminGuide(original);if(g)return g}
   if(k.startsWith('dx/'))return v22AdminNew(k);
  }
  return null;
@@ -294,7 +267,6 @@ externalControls=function(){
   'own/O14':[['normal','해제 행'],['reclaim','재청구 다이얼로그'],['rejected','재청구 거절 · 사유']],
   'wd/DW1':[['normal','정상'],['deducted','선차감 반영'],['loading','로딩'],['delayed','데이터 지연'],['partner','파트너 오류']],
   'wd/DW0':[['normal','전부 불가']],
-  'ac/AC-3':[['normal','귀속 확인 대기 · 원장 있음'],['noledger','귀속 확인 대기 · 원장 없음'],['prelink','연동 전 잔액 송금 대기'],['approved','승인 완료'],['rejected','거절 완료']]
  }[k];
  if(!mine){v22BaseControls();
   const sel=document.getElementById('design-state');
@@ -391,7 +363,7 @@ refineRendered=function(root){v22BaseRefine(root);v22Screens(root);v22Text(root)
 const v22BaseStage=stage;let v22Last='';
 stage=function(){
  const k=key(),fresh=k!==v22Last;v22Last=k;
- if(fresh&&['hub/H1-DEX','pbk/P2','pbk/P5','ac/AC-3','ex/EX-3','bd/LG-2'].includes(k)&&(pBy(state.partner).type!=='DEX'||state.partner==='lighter'))state.partner='edgex';
+ if(fresh&&['hub/H1-DEX','pbk/P2','pbk/P5','bd/LG-2'].includes(k)&&(pBy(state.partner).type!=='DEX'||state.partner==='lighter'))state.partner='edgex';
  if(fresh&&MODE==='user'&&k==='exd/D1'&&state.partner==='lighter')state.partner='edgex';
  v22BaseStage();
  const tag=document.querySelector('.pb-tag');if(tag)tag.textContent=V22_LABEL;
@@ -443,15 +415,9 @@ const V22_NOTES={
  'ch/CH2':['.dlg','DEX 수령 계정','챌린지 DEX 포함(8-17, REQ-438).'],
  'mb/MB1':['.c','DEX 보드','어드민이 등록한 빙고판. 거래소 선택 없음. DEX 보드 라벨은 지갑(REQ-634 · 603).'],
  'ac/AC-2':['.bx','소유 확인 — DEX 지갑','기존 화면 그대로 같은 큐에 DEX 지갑 신청. DEX 행은 UID 열에 지갑 전체 주소. 10분 무응답 자동 실패는 기존 규칙(5-10, REQ-565, API-137).'],
- 'ac/AC-3':['.bx','확인 중 사유 분리','귀속 확인 대기 / 연동 전 잔액 송금 대기(REQ-722). 기존 연동 신청 수동관리 화면 확장(9-4).'],
  'pb/PB-1':['.bx','자동 지급 내역','지급 구분 MEMBER_AUTO / PRELINK · DEX tx 해시 · 실패 시 차감한 잔액으로 복원(JOB-D10).'],
  'nw/NW-1':['.v22-default','기본 거래소 · 파트너별 범위','Default Exchange는 활성 파트너만(REQ-295). 언어 매트릭스(G-261).'],
- 'dx/REC':['.bx','DEX Cashback Records','미연동 보관 · 연동 전 출금 · 거부 + 사유(C-5-4 · C-5-5).'],
- 'dx/AUD':['.bx','연동 감사 로그','행위자 System 포함, 수정·삭제 불가(NFR-13).'],
- 'dx/RPT':['.bx','DEX 리포팅','Aster 상한 소진율 회신 대기(G-039).'],
- 'dx/BST':['.bx','Account > Boost DEX','DEX 선택 가능, 적용 방식 G-430.'],
- 'dx/CHS':['.bx','챌린지 현황 DEX','게이지 · 수령 계정에 DEX 지갑(8-17).'],
- 'dx/QZ':['.bx','퀴즈 설정','점수 0/1/2 보상 단계(API-136). 금액 G-205.']
+ 'dx/CHS':['.bx','챌린지 현황 DEX','게이지 · 수령 계정에 DEX 지갑(8-17).']
 };
 const v22BaseNotes=currentChangeNotes;
 currentChangeNotes=function(root){
