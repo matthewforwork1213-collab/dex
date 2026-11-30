@@ -128,14 +128,14 @@
 | API-018 | 기존 | 기존 초대 리워드 출금 API | 초대 리워드 출금 (자동 지급) | FA-022 · BA-052 | 기존·변경 ⚠경로 | G-056 확정: 제휴사(A)도 DEX 지갑을 고정 지급 계정으로 지정할 수 있다 — V2는 테더맥스가 Wallet B로 DEX 지갑에 지급하므로 CEX 전용 제한을 없앤다 |
 | API-101 | GET | `/api/admin/exchanges` | 거래소 관리 목록 | FA-025 · FA-026 · FA-028 · FA-033 · FA-040 · FA-059 · FA-062 · FA-069 · BA-056 · BA-057 · BA-059 · BA-064 · BA-071 · BA-090 · BA-093 · BA-099 | 기존·변경 ⚠경로 | 확정 |
 | API-102 | POST | `/api/admin/exchanges` | 거래소 생성 (Exchange Type 필수) | FA-025 · FA-034 · BA-056 · BA-065 | 기존·변경 ⚠경로 | G-246 확정: 브로커 2건 · test 행 모두 `CEX`로 백필하고 비활성 유지 |
-| API-103 | PUT | `/api/admin/exchanges/{exchangeNo}` | 거래소 수정 (DEX 필드·DEX별 설정) | FA-027 · FA-034 · FA-035 · FA-036 · FA-037 · FA-038 · FA-039 · FA-041 · BA-020 · BA-026 · BA-058 · BA-065 · BA-066 · BA-067 · BA-068 · BA-069 · BA-070 | 기존·변경 ⚠경로 | G-393 확정: 일 · 주만 두고 「사용자 표시용 정산 주기, 수집 주기와 별개」 명시 · G-022 · G-031 |
-| API-104 | PUT | `/api/admin/exchanges/{exchangeNo}/partner-credentials` | 파트너 API 키 교체 (write-only) | FA-037 · FA-038 · BA-020 · BA-068 · BA-069 | 신규 | 확정 |
-| API-105 | POST | `/api/admin/exchanges/{exchangeNo}/partner-credentials/test` | 파트너 API 연결 테스트 | FA-037 · FA-038 · BA-020 · BA-068 · BA-069 | 신규 | 확정 |
+| API-103 | PUT | `/api/admin/exchanges/{exchangeNo}` | 거래소 수정 (DEX 필드) | FA-027 · FA-034 · FA-035 · FA-039 · FA-041 · BA-020 · BA-026 · BA-058 · BA-065 · BA-066 · BA-070 | 기존·변경 ⚠경로 | G-393 확정: 일 · 주만 두고 「사용자 표시용 정산 주기, 수집 주기와 별개」 명시 |
+| API-104 | PUT | `/api/admin/exchanges/{exchangeNo}/partner-credentials` | 파트너 API 키 교체 — 제외(어드민 화면 없음) | — | 신규 | 제외 — 파트너 API 키는 백엔드 비밀값(BA-068) |
+| API-105 | POST | `/api/admin/exchanges/{exchangeNo}/partner-credentials/test` | 파트너 API 연결 테스트 — 제외(어드민 화면 없음) | — | 신규 | 제외 — 파트너 API 연결은 백엔드 설정(BA-068) |
 | API-106 | PUT | `/api/admin/exchanges/display-order` | 거래소 전역 순위 저장 | FA-027 · FA-033 · BA-058 · BA-064 | 기존·변경 ⚠경로 | 확정 |
 | API-107 | POST | `/api/admin/accounts/search` | Account List | FA-028 · FA-035 · FA-044 · FA-047 · BA-059 · BA-066 · BA-075 · BA-078 | 기존·변경 ⚠경로 | G-238 확정: 한 컬럼 `UID / Wallet address` |
 | API-108 | POST | `/api/admin/linking-applications/search` | Linking Management (DEX 확인 중 큐) | FA-010 · FA-028 · FA-045 · BA-010 · BA-059 · BA-076 | 기존·변경 ⚠경로 | G-337 확정: `Weekly CSV cut-off` 월요일 23:59 UTC · 2주 미등장 시 `Needs review` + 운영 알림 |
 | API-109 | POST | `/api/admin/linking-applications/{applicationId}/decision` | DEX 수동 연동 승인·거절 | FA-005 · FA-010 · FA-045 · FA-047 · BA-005 · BA-010 · BA-011 · BA-076 · BA-078 | 기존·변경 ⚠경로 | G-069 확정: 거절되면 홈 행 제거(한도 점유도 해제) · G-074 확정: `Not a TetherMax referral` · `Bound before program start` · `Ambiguous match not confirmed` · `Other`. `Bound before program start`는 Lighter에서만 허용 |
-| API-110 | POST | `/api/admin/linking-audit-logs/search` | 연동 감사 로그 | FA-046 · BA-011 · BA-077 | 신규 | 확정 |
+| API-110 | POST | `/api/admin/linking-audit-logs/search` | 연동 감사 로그 조회 — 제외(어드민 화면 없음) | — | 신규 | 제외 — 연동 감사 로그는 백엔드 기록(BA-077) |
 | API-111 | POST | `/api/admin/dex/cashback-records/search` | DEX Cashback Records | FA-050 · FA-051 · BA-021 · BA-023 · BA-081 · BA-082 | 신규 | 원장 필드 = 표준 요건 5필드(G-021) |
 | API-112 | POST | `/api/admin/dex/cashback-records/{recordId}/corrections` | 원장 정정 레코드 생성 | FA-050 · BA-024 · BA-081 | 신규 | G-331 확정: 확정 전 직접 수정 불가 · 정정의 정정 허용 · 파트너 음수 정정은 향후 적립에서 상계 · Lighter 정정 레코드 생성 차단 |
 | API-115 | POST | `/api/admin/excel/upload` | Lighter 주간 CSV 가져오기 — 제외(G-428) | FA-035 · FA-052 · BA-027 · BA-066 · BA-083 | 기존·변경 ⚠경로 | G-338 확정: UTF-8 · 쉼표 · 50,000행 · 20 MB · ISO 8601 · 소수 6자리 · 동시 잠금 `Import in progress by {admin}` · 재업로드 `This file was already imported on {date} by {admin}` |
@@ -172,7 +172,7 @@
 | API-018 | 초대 리워드 출금 (자동 지급) | 기존 초대 리워드 출금 API | `inviteReward` 도메인. 앱 API 맵에는 조회 4종(`/inviteReward/get-my-invite-reward-info` 등)만 있고 출금 경로는 없음. 자동 지급 내부 호출의 회원 지정 방식 포함 |
 | API-101 | 거래소 관리 목록 | `/api/admin/exchanges` | — |
 | API-102 | 거래소 생성 (Exchange Type 필수) | `/api/admin/exchanges` | — |
-| API-103 | 거래소 수정 (DEX 필드·DEX별 설정) | `/api/admin/exchanges/{exchangeNo}` | — |
+| API-103 | 거래소 수정 (DEX 필드) | `/api/admin/exchanges/{exchangeNo}` | — |
 | API-106 | 거래소 전역 순위 저장 | `/api/admin/exchanges/display-order` | — |
 | API-107 | Account List | `/api/admin/accounts/search` | — |
 | API-108 | Linking Management (DEX 확인 중 큐) | `/api/admin/linking-applications/search` | — |
@@ -422,16 +422,16 @@
 | 422 | `WALLET_FORMAT_RULE_UNDEFINED` | 규칙 없는 형식 |
 | 422 | `URL_NOT_HTTPS` | 레퍼럴 링크 형식 |
 
-#### API-103. 거래소 수정 (DEX 필드·DEX별 설정)
+#### API-103. 거래소 수정 (DEX 필드)
 
 | 항목 | 내용 |
 |---|---|
 | Method | PUT |
 | URL | `/api/admin/exchanges/{exchangeNo}` |
-| 설명 | 레코드 필드와 폼 하단 DEX별 설정 섹션(Lighter Referral Program · ApeX Affiliate API · EdgeX Partner API · Aster), 파트너 API 설정 그룹(문서 버전·base URL·인증 방식·5개 API 상태·가동일), 제한 지역, 래퍼럴 마진을 저장한다. 키 원문은 이 API로 받지 않는다(API-104) |
+| 설명 | 레코드 필드와 래퍼럴 마진을 저장한다. 파트너 API 연결 설정·DEX별 연동 설정·키는 백엔드 설정이라 이 API로 받지 않는다(BA-068 · BA-069) |
 | 구분 | 기존·변경 ⚠경로 |
-| 권한 | Master · Operator(마진·DEX별 설정), PM(콘텐츠성 필드) |
-| 관련 기능 | FA-027 · FA-034 · FA-035 · FA-036 · FA-037 · FA-038 · FA-039 · FA-041 · BA-020 · BA-026 · BA-058 · BA-065 · BA-066 · BA-067 · BA-068 · BA-069 · BA-070 |
+| 권한 | Master · Operator(마진), PM(콘텐츠성 필드) |
+| 관련 기능 | FA-027 · FA-034 · FA-035 · FA-039 · FA-041 · BA-020 · BA-026 · BA-058 · BA-065 · BA-066 · BA-070 |
 
 **Request**
 
@@ -439,22 +439,9 @@
 |---|---|---|---|
 | exchangeNo | integer | 필수 | path |
 | version | integer | 필수 | 동시 편집 |
-| fields | object | 필수 | 바꿀 필드만. 레코드 필드는 API-102와 같음 + `isVisible` · `isLinkable` · `isActive` · `defiLlamaSlug` · `restrictedRegions[]` · `asAt` |
-| dexSettings | object | 선택 | DEX별 섹션(아래) |
-| partnerApi | object | 선택 | `docVersion` · `baseUrl` · `authMethod` · `apis[]`(`{ name, status, liveSince }`) |
+| fields | object | 필수 | 바꿀 필드만. 레코드 필드는 API-102와 같음 + `isVisible` · `isLinkable` · `isActive` · `defiLlamaSlug` · `asAt` |
 | reason | string | 필수 | 감사 사유 |
 | confirmed | boolean | 필수 | 확인 창(필드별 이전·새 값)을 본 뒤 `true` |
-
-`dexSettings` 예:
-
-```json
-{
-  "lighter": { "referralCode": "TETHERMAX", "pollingIntervalMinutes": 60 },
-  "apex": { "referralCode": "TETHERMAX", "referralLink": "https://…", "accountKeyMode": "WALLET_ONLY" },
-  "edgex": { "codes": [ { "code": "…", "registrationRate": "…" } ] },
-  "aster": null
-}
-```
 
 **Response (200 OK)**
 
@@ -463,7 +450,7 @@
 ```
 
 - 이름 변경 시 `slugRedirect: { "from": "…", "to": "…" }`(이전 URL 301, 확인 창에 「공개 URL이 바뀝니다」). 비활성화 시 랜딩·연동·선택 목록에서 즉시 제외, 상세 URL → DEX 랜딩. 저장 시 관련 캐시 무효화.
-- ApeX `referralCode` 저장 전 `Validate` — 파트너가 `is_valid false`면 라이브 링크로 저장 불가. EdgeX `registrationRate`는 읽기 전용(EdgeX 콘솔에서만 변경). Aster 섹션 여부 G-251 확정: 둔다 — 필드는 G-035 · G-037 회신 후 확정 · G-035 · G-037, ApeX 키 모드 G-075 확정: 선택 표시 필드만(식별 키 아님) → ApeX `Account key mode` · `Re-key` 만들지 않음.
+- 파트너 API 연결 설정·DEX별 연동 설정(ApeX 레퍼럴 검증 · EdgeX `registrationRate` · Aster 설정)과 키는 백엔드 설정(BA-068 · BA-069) — 이 API에 필드가 없다.
 
 **에러 Response**
 
@@ -474,7 +461,9 @@
 | 422 | `REFERRAL_CODE_INVALID` | ApeX `is_valid false` |
 | 422 | `URL_NOT_HTTPS` · `WALLET_FORMAT_RULE_UNDEFINED` | 필드 검증 |
 
-#### API-104. 파트너 API 키 교체 (write-only)
+#### API-104. 파트너 API 키 교체 — 제외
+
+> **제외 — 어드민 화면 없음. 파트너 API 키는 백엔드 비밀값으로 관리한다(BA-068). 이 API는 만들지 않는다.**
 
 | 항목 | 내용 |
 |---|---|
@@ -483,7 +472,7 @@
 | 설명 | 파트너 API 키·passphrase를 교체한다. 키는 보안 저장소에만 저장, 어떤 응답·화면·로그·내보내기에도 원문 없음, 수정이 아니라 교체만 |
 | 구분 | 신규 |
 | 권한 | Master · Operator |
-| 관련 기능 | FA-037 · FA-038 · BA-020 · BA-068 · BA-069 |
+| 관련 기능 | — |
 
 **Request**
 
@@ -507,7 +496,9 @@
 | 400 | `VALIDATION_ERROR` | 빈 값 |
 | 403 | `FORBIDDEN` | 권한 없음 |
 
-#### API-105. 파트너 API 연결 테스트
+#### API-105. 파트너 API 연결 테스트 — 제외
+
+> **제외 — 어드민 화면 없음. 파트너 API 연결은 백엔드 설정이다(BA-068). 이 API는 만들지 않는다.**
 
 | 항목 | 내용 |
 |---|---|
@@ -516,7 +507,7 @@
 | 설명 | 저장된 자격증명으로 파트너 읽기 전용 엔드포인트를 1회 호출해 연결을 확인한다(`Test connection`) |
 | 구분 | 신규 |
 | 권한 | Master · Operator |
-| 관련 기능 | FA-037 · FA-038 · BA-020 · BA-068 · BA-069 |
+| 관련 기능 | — |
 
 **Request**
 
@@ -684,7 +675,9 @@
 | 409 | `NOT_ATTRIBUTION_PENDING` | 귀속 확인 단계를 지난 신청(연동 전 잔액 송금 대기 등) |
 | 422 | `ATTRIBUTION_NOT_CONFIRMED` | 귀속 원장에 없는 지갑 승인 |
 
-#### API-110. 연동 감사 로그
+#### API-110. 연동 감사 로그 조회 — 제외
+
+> **제외 — 연동 감사 로그는 백엔드 기록(BA-077)이며 어드민 조회 화면·메뉴가 없다. 이 API는 만들지 않는다.**
 
 | 항목 | 내용 |
 |---|---|
@@ -693,7 +686,7 @@
 | 설명 | 연동 생성 · 확인 중 → 승인/거절 · 해제 · DEX Account ID 변경 · 연동 전 잔액 처리(출금 · 이관)를 행위당 1건씩 조회한다 |
 | 구분 | 신규 |
 | 권한 | Master · Operator |
-| 관련 기능 | FA-046 · BA-011 · BA-077 |
+| 관련 기능 | — |
 
 **Request**
 
@@ -1486,9 +1479,8 @@
 
 | 파라미터 | 타입 | 필수 | 설명 |
 |---|---|---|---|
-| exchangeType | string | 선택 | 목록 필터 `ALL` / `CEX` / `DEX` |
 | decision | string | 판정 시 필수 | `APPROVE` / `REJECT` |
-| reason | string | 거절 시 필수 | 심사자 입력. 표준 사유: 영상 속 주소 불일치 · 연결 해제·재연결 장면 없음 · 주소가 다 보이지 않음 · 다른 DEX · 재생 불가 · 편집된 영상 |
+| reason | string | 거절 시 필수 | 심사자 입력(기존 `소유 확인 거절` 모달의 `거절 사유` 입력칸) |
 
 **Response (200 OK)** (목록의 DEX 행)
 
@@ -1690,7 +1682,7 @@
 | JOB-D04 | Aster 원장 수집 | 일 1회(09:00 UTC 공개 후) | `tranId` 멱등 저장, `usdtValue`·`payoutPrice`·`priceTime` 보관, 월 상한 소진율 갱신 → JOB-D05 | Aster 원장 레코드, 소진율 | 🔴 엔드포인트·필드 ⏳ G-035·G-373. `usdtValue` 누락 행 거부 | BA-021 · BA-030 |
 | JOB-D05 | 캐시백 산정·적립 | 원장 저장 이벤트 | 행 검증(필수 키·주소·레퍼럴 코드) → 매칭(거래일에 주소 + DEX를 연동 완료로 보유한 회원, 주소 형식별 비교. 없으면 미연동 지갑 적립분으로 보관 — 그 지갑에 연동 신청이 들어오면 API-007 · API-109 · JOB-D07이 연동 전 잔액 처리. 이미 연동 완료된 지갑의 연동 신청 시각 이전 거래분이면 도착 시 늦게 온 연동 전 금액 판정 — REQ-721, 정책 5-6 ⑪. 거래 시각 없이 하루 1건인 원장(EdgeX)은 레코드 날짜 < 연동 신청 날짜(UTC)일 때만 연동 전, 신청 당일 레코드는 연동한 회원 몫 — G-436) → 산정식 적용 → 2자리 절삭 적립 → 늦은 레코드면 합계·요약·랭킹 재계산 → UID 예외 등록 지갑 제외 → 수집 상태 `LIVE` 갱신 · FCM 103 이벤트 · 맥스보드 원장 완료 상태(JOB-D14) | 회원 적립, 미연동 지갑 적립분, 거부 레코드(사유) | 산정식 = `총 커미션 × (1 − 마진율)`(G-046). 멱등 키(❓ G-332)로 1회 적립 보장 | BA-022 · BA-023 · BA-024 · BA-031 |
 | JOB-D07 | 확인 중 연동 자동 재확인 | 설정 주기 | **귀속 확인 대기**(`manual_link_pending` 중 `PARTNER_LOOKUP`) 건만 파트너 조회로 다시 판정 — 송금 대기 건은 대상 아님(REQ-722) → 확정이면 연동 전 잔액 처리(REQ-107 — 10 USDT 미만은 바로 `연동 완료`·이관, 이상은 그 지갑으로 출금 후 자동 연동)·알림 1회, 확정적 거절이면 실패·알림 1회, 15분마다 최대 4회 뒤에도 미확정이면 운영 Slack 알림(자동 만료 없음) | 상태 전이 | G-068 확정 | FA-005 · FA-010 · BA-005 · BA-010 |
-| JOB-D08 | 제한 지역 동기화 | 매일 1회 | 파트너 restrictions API → DEX 레코드 `제한 지역` 후보 갱신(운영자 편집값 보존, 감사 `System`) | 제한 지역 | 실패 시 마지막 값 유지 + 운영 알림 | FA-036 · BA-067 |
+| JOB-D08 | 제한 지역 동기화 — 제외(제한 지역 기능 없음) | — | 만들지 않는다 — 국가·지역별 노출 제어는 현재 서비스에 없는 기능(REQ-514) | — | — | — |
 | JOB-D09 | DefiLlama 캐시 갱신 | 설정 주기(24시간 캐시) | TVL `api.llama.fi/tvl/{slug}` · 24H 거래량 `/summary/derivatives/{slug}`(slug `aster`·`lighter`·`edgex`·`apex-protocol`) | 지표 캐시 | 실패 시 24시간은 마지막 값(`stale`), 그 뒤 `null` | FA-014 · BA-040 |
 | JOB-D10 | 지급 실행 (Wallet B) | 자동 지급 신청 생성 이벤트(API-011 · API-018) · 연동 전 잔액 출금 요청(API-007 · API-109 · JOB-D07, REQ-107) + 재시도 스케줄 | **지급 구분 `payoutKind`** = `MEMBER_AUTO`(회원 자동 지급) / `PRELINK`(연동 전 출금, REQ-720 · REQ-721). 계정별 1건: 송금 직전 대조(레퍼럴 코드·지갑·DEX 계정 ID) → 네트워크 설정 확인 → Wallet B 잔액 확인(부족 = 지연, 다음 충전 후) → 송금(요청액 = 도착액, 가스 테더맥스 부담) → 확정 시 tx 해시 저장 `SENT` · 드롭·리버트·가스 급등·nonce 충돌·혼잡은 재시도 · RPC 타임아웃은 재전송 없이 결과 확인 · 재시도 소진 시 `FAILED` + 그 계정 금액만 **그 요청이 차감한 잔액**으로 전액 복원 — 지급 요청에 차감 잔액 종류 `debitSource`를 저장해 참조(`ACCOUNT_BALANCE` = 캐시백 자동 지급(API-011) → 그 계정의 회원 잔액 / `INVITATION_REWARD` = 초대 리워드(API-018) → 회원의 `Available Invitation Rewards`, 지갑 캐시백에 더하지 않음 / `PRELINK_BALANCE` = 연동 전 출금 → 그 계정의 연동 전 잔액, 연동 신청 중이면 연동 실패이고 송금 대기 중 따로 보관한 늦은 금액과 합쳐 미연동 보관 — 정책 5-6 ⑧·⑩) · 성공 후 `MEMBER_AUTO`만 TP·초대 리워드 실적·첫 출금 혜택 반영(자동 지급 완료 = 출금), `PRELINK`은 혜택 없이 연동 신청 중이면 연동 완료 1회(정책 5-6 ⑦) · 상태 변화마다 JOB-D16 | 지급 기록, 잔액 복원, 결과 알림 이벤트(JOB-D13) | 계정별 지급 최대 1회(모든 재시도에서). 재시도 값 G-117 확정(설정 필드) · G-118 확정(잘못된 주소 = 재시도 없이 `FAILED` + 복원 · 노드 오류 = 자동 재시도 · 가스 부족 = 처리 중 유지, 충전 후 재시도) · ❓ G-120, 계정별 송금 순서 = 기존 순서(금액 내림차순 → 거래소 → UID 내림차순, G-124), 대조 불일치 G-121·G-122 확정 | FA-005 · BA-005 · BA-018 · BA-032 · BA-034 · BA-035 · BA-050 · BA-051 · BA-104 |
 | JOB-D12 | 수집 상태 판정·운영 알림 | 수집 실행 후 + 주기 점검 | DEX별 `LIVE`/`DEGRADED` 판정(예정 시각 + 임계), 운영 알림 공통 규칙(조건 시 1건, 해소까지 최대 24시간에 1번, 해소 시 종료): 귀속 확인 대기 자동 재확인 4회 초과(운영 Slack) · `Degraded` · 수집 실패 · 확정 기한 · Lighter `Polling failing`·`Weekly CSV late` · ApeX `ledger delayed`·중복 지갑 신청 · 원장 D+1 미도착 · Wallet B 부족 · Aster 상한 초과 · 오프보딩 DEX 데이터 유입 | 수집 상태, 운영 메시지 | 알림에 지갑·UID·DEX 계정 ID 금지. 임계 G-348 확정: 예상 도착 + 2시간 — ApeX 2시간 · EdgeX 03:00 UTC · Aster 11:00 UTC(G-036 따라 조정) · Lighter 일일 원장(G-428) — 도착 시각 회신 후 같은 규칙 · 공통 24시간 | BA-025 · BA-107 |
@@ -1716,7 +1708,6 @@
 | Aster | 귀속 조회 | `GET /fapi/v3/referral/userStatus?address=` → `address` · `userId`(있으면) · `isTethermaxReferral` · `bindTime` · `rebateRate` | ➜ 요청안(PM 구두 수락, 사양·일정 없음) 확정 (G-035) | API-007 |
 | Aster | 리베이트 원장 | `GET /fapi/v3/referral/userIncome?address=&incomeType=REFERRAL_KICKBACK,COMMISSION_REBATE&startTime=`(`tranId`·`address`·`incomeType`·`asset`·`feeBasis`·`income`·`payoutPrice`·`priceTime`·`usdtValue`) | ➜ 요청안 🔴 G-035 · G-373 · G-038 | JOB-D04 |
 | Aster | 현존 API(대체 불가) | `GET /fapi/v3/income`(계정 소유자만 — 추천 사용자 리베이트를 테더맥스가 읽을 수 없음) · `/fapi/v3/builder/userTrades` · `/builder/userCommissionRates` · `/builder/userBalances` · `/builder/approvedUserList` | ✔ 현존이나 귀속·원장 용도로 쓸 수 없음 → 요청안 API 없이는 출시 차단 | — |
-| 4곳 공통 | 제한(restrictions) | 파트너별 | ApeX만 회신 | JOB-D08 |
 | 외부 | DefiLlama | `api.llama.fi/tvl/{slug}` · `/summary/derivatives/{slug}` | TVL ✔ / 24H 거래량 G-349 확정: `api.llama.fi/summary/derivatives/{slug}` · 캐시 24시간 · 24시간 뒤 숨김 | JOB-D09 |
 
 **호출 규약(공통, 정책 E-7-5)** — HTTPS(ApeX TLS 1.2+) · 읽기 전용 키 · 금액 소수 문자열 · 시각 UTC(ApeX ISO 8601 / EdgeX·Aster·Lighter 밀리초) · `429` + `Retry-After` 존중 · 조회 기간 최대 180일 · 개인정보(이름·이메일·IP·KYC) 미수신(ApeX `api/clients`의 `mobile`·`email`은 저장하지 않음) · 레코드 불변·정정은 원본 ID 참조 새 레코드.

@@ -81,7 +81,7 @@ function qzAdmin(c){
 }
 // ---------- 부스트 적용 거래소 (REQ-607)
 function bsAdmin(c){
- return v22AdmShell('Account','Boost',T('Boost — applied exchanges','부스트 적용 거래소'),adBtn(T('Save','저장'),''),adBx('',`<div>${['Bitget','OKX','ApeX','EdgeX','Aster'].map(n=>chip(n,['OKX','EdgeX'].includes(n))).join('')}${chip('Lighter — '+T('after onboarding','온보딩 후'))}</div><p class="sb">${T('DEX options added.','DEX 선택지 추가')} ${AD_TBD('DEX 부스트 공식·표시','G-430')}</p>`));
+ return v22AdmShell('Account','Boost',T('Boost — applied exchanges','부스트 적용 거래소'),adBtn(T('Save','저장'),''),adBx('',`<div>${['Bitget','OKX','Bybit'].map(n=>chip(n,['OKX'].includes(n))).join('')}</div><p class="sb">${T('Unchanged existing screen — CEX only. Boost does not cover DEX in this release (decision N7).','기존 화면 그대로 — CEX만. 부스트는 이번 범위에서 DEX를 다루지 않음(결정 N7)')}</p>`));
 }
 const R=(k,o)=>v22Register(k,o);
 R('sd/SD-1',{group:'발송',label:'수동 푸시 대상',states:[['normal','블록 1~6 · DEX 그룹','REQ-586 · 596'],['dexAll','DEX 전체 체크','REQ-586'],['saved','기존 저장 조건 재발송 — DEX 0','REQ-586'],['none','없음 칩','REQ-586 · G-399']],render:msPush,fu:['FA-056']});
@@ -98,5 +98,5 @@ R('bd/LIST',{group:'맥스보드',label:'맥스보드 목록',states:[['normal',
 R('bd/LG-2',{label:'맥스보드 빙고판 생성',states:[['normal','DEX 거래소 선택','REQ-604 · G-317 · G-318 · G-325'],['streak','STREAK_DAYS_EXCEED_PERIOD','REQ-605 · G-391']],render:bdCreate,fu:['FA-061']});
 R('bd/BATCH',{label:'맥스보드 배치·복구',states:[['normal','배치 탭','REQ-605'],['recover','복구 팝업 — 파트너 원장 수신분','REQ-605'],['noSource','BATCH_SOURCE_NOT_FOUND','REQ-605'],['pending','원장 미완료 날','G-389']],render:bdBatch,fu:['FA-061']});
 R('dx/QZ',{label:'퀴즈 어드민',states:[['normal','Exchange에 DEX · 0/1/2 단계','REQ-606'],['edit','등록 후 — Exchange 수정 불가','REQ-606'],['cs','CS 조회','REQ-606']],render:qzAdmin,fu:['FA-062','FA-021']});
-R('ac/BSTX',{label:'부스트 적용 거래소',states:[['normal','DEX 선택지','REQ-607 · G-430']],render:bsAdmin,fu:['FA-063']});
+R('ac/BSTX',{label:'부스트 적용 거래소 (DEX 범위 밖)',states:[['normal','기존 화면 그대로 — CEX만','N7']],render:bsAdmin,fu:['FA-063']});
 }

@@ -13,7 +13,8 @@ const u=open('user'),a=open('admin');
 const ukeys=u.w.eval('P.flatMap(p=>p.states.map(s=>p.id+"/"+s.id))'),akeys=a.w.eval('P.flatMap(p=>p.states.map(s=>p.id+"/"+s.id))');
 check('사용자: 지운 화면이 목록에 없음',()=>{for(const k of ['home/EXP','link/E4','wd/DW2','wd/DW3','wd/NM','link/L0','link/L3','link/L7','link/L8','link/PENDING','wd/DW1','wd/DW0'])assert(!ukeys.includes(k),k)});
 check('사용자: 새 화면이 목록에 있음',()=>{for(const k of ['own/O2','own/O3','own/O10','own/O11','own/O14','link/SEL','link/SHEET','link/GRID','link/ADDR','link/CAPTCHA','link/PROC','link/RESULT','link/DONE','link/HOME','pbk/P1','pbk/P5'])assert(ukeys.includes(k),k)});
-check('백오피스: 새 화면이 목록에 있음',()=>{for(const k of ['dx/REC','ac/AUDIT','dx/RPT','ac/BOOST','dx/CHS','dx/QZ'])assert(akeys.includes(k),k)});
+check('백오피스: 새 화면이 목록에 있음',()=>{for(const k of ['dx/REC','dx/RPT','ac/BOOST','dx/CHS','dx/QZ'])assert(akeys.includes(k),k)});
+check('백오피스: 지운 화면이 목록에 없음',()=>{for(const k of ['ac/AUDIT','ac/UNLINK','ac/CAP','ex/ADDR','ex/API','ex/DEXSET','ex/RESTRICT','ex/COUNTRY'])assert(!akeys.includes(k),k)});
 
 const banUser=[/페이백/,/\*\*\*\*(9EE7|fb77|51E9)/i,/회원가입 없이/,/CEX 전용 챌린지/,/귀속 기간/,/귀속 만료/,/참여 거래소/,/준비되지 않았습니다/,/신청이 완료되었어요/,/공유하기/,/전체 주소 보기/,/다른 회원에게 연동된 지갑입니다/];
 for(const k of ukeys)visit(u,k,(k,s)=>{
@@ -48,6 +49,7 @@ check('지갑 상세 · 홈 지갑 표기는 0x 형식',()=>assert(/0x5290…9EE
 check('출금 피드는 지갑 전체 주소',()=>assert(/0x52908400098527886E0F7030069857D2E4169EE7/.test(at(u,'etc/FEED'))));
 check('백오피스 메뉴 Account',()=>{at(a,'ac/AC-1');assert(/Account/.test(txt(a))&&/계정 리스트/.test(txt(a)))});
 check('소유 확인 심사에 DEX 행',()=>assert(/EdgeX/.test(at(a,'ac/AC-2'))&&/10 ?(분|minutes)/.test(at(a,'ac/AC-2'))));
+check('소유 확인: 기존 승인·거절 모달',()=>{assert(/UID 소유권을 승인하시겠습니까/.test(at(a,'ac/AC-2','approve')));assert(/소유 확인 거절|Reject ownership verification/.test(at(a,'ac/AC-2','reject')))});
 check('수동 연동: 송금 대기 상태',()=>assert(/판정 대상이 아닙니다/.test(at(a,'ac/AC-3','prelink'))));
 check('전체 내역: 지급 구분',()=>assert(/연동 전 출금/.test(at(a,'pb/PB-1'))));
 // 변경점 표시

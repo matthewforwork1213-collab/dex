@@ -6,10 +6,6 @@ function xTerm(c){
   guest:adTbl([T('Guest balance at sign-up + link','게스트 잔액 → 가입 후 연동'),T('Result','결과')],[['≥ 10 USDT',T('withdrawn to that UID, then linked','그 UID로 출금한 뒤 연동')],['< 10 USDT',T('moved to the member account (guest → member migration, C-5-11)','회원 계정으로 이관(기존 게스트 → 회원 이관, C-5-11)')]])+`<p class="sb">${T('Guest Manual Cashback migration is kept. Loss 0.','Guest Manual Cashback 이관 기능 유지, 유실 0건')}</p>`}[c]||'';
  return v22AdmShell('Admin','',{normal:T('Terms · identifier display','용어 · 식별자 표시'),guest:T('Guest feature retired — existing balances','게스트 기능 폐지 — 기존 잔액')}[c]||'',`<span></span>`,adBx('',body));
 }
-// ---------- 거래소별 국가 노출 관리 (REQ-045)
-function xCountry(c){
- return v22AdmShell('Exchange','Exchange list','거래소별 국가 노출 관리',adBtn(T('Add','추가'),''),adBx('',adTbl(['Exchange','Exchange Type',T('Blocked countries','차단 국가')],[['EdgeX','DEX','US, KP, CU'],['Aster','DEX','US'],['Bitget','CEX','US, CA']])+`<p class="sb">${T('Country = member IP country code (Cloudflare). The server removes blocked exchanges from responses (no front-end hiding). Logged-in members only; empty country code → everything shown. Existing relationships are not restricted (linked list · cashback history · detail for linked members · balance · withdrawal). 0 items → the area itself is hidden.','국가 = 회원 IP 국가 코드(Cloudflare). 서버에서 응답 제외(프론트 숨김 아님). 로그인 회원만, 국가 코드가 비면 전부 노출. 이미 맺은 관계(연동 목록·캐시백 내역·연동 회원 상세·잔액·출금)는 제한 안 함. 항목 0개면 영역 숨김')}</p><p class="sb">${T('DEX filter targets','DEX 필터 대상')}: ${T('link modal exchange picker (EX-04) · hub calculator partners (EX-09) · hub comparison/logo grid/service-intro logo band (EX-11) · DEX landing glance tiles · venue cards · promo banner · /payback platform tiles','연동 모달 거래소 선택(EX-04) · 허브 계산기 파트너 선택지(EX-09) · 허브 비교표·로고 그리드·서비스 소개 로고 띠(EX-11) · DEX 랜딩 glance 타일·venue 카드·프로모 배너·/payback 플랫폼 타일')} · ${AD_TBD('DEX 전부 차단 국가 화면 · 상세 진입 이유 표시','REQ-045')}</p>`));
-}
 // ---------- 시도 제한 설정 (REQ-073)
 function xLimit(c){
  const dlg=`<div class="dlg"><h3>Verification Limit Reached</h3><p>Too many attempts. Please wait a few minutes and try again.</p>${v22Btn('Close')}<p class="sb">Need help? Contact Support</p></div>`;
@@ -35,7 +31,6 @@ function xBoardApi(c){
 const R=(k,o)=>v22Register(k,o);
 R('adm/TERM',{label:'용어 · 식별자 표시 · 게스트 폐지',states:[['normal','Claim 계열 · 지갑 표시','REQ-719 · 011 · G-419 · G-279'],['guest','기존 게스트 잔액','REQ-709']],render:xTerm,fu:['FA-001','FA-002','FA-004']});
 R('adm/LIMIT',{label:'시도 제한 설정',states:[['normal','횟수·대기 시간 + 회원 다이얼로그','REQ-073 · G-063 · G-064']],render:xLimit,fu:['FA-008']});
-R('ex/COUNTRY',{label:'거래소별 국가 노출 관리',states:[['normal','블랙리스트 · DEX 필터 대상','REQ-045']],render:xCountry,fu:['FA-003']});
 R('nw/SRC',{label:'/payback · 허브 계산기 원천',states:[['normal','/payback 퍼널 원천','REQ-455 · 459'],['calc','허브 계산기 기본 파트너·범위·환산','REQ-295 · 317']],render:xPayback,fu:['FA-012','FA-023','FA-024']});
 R('nw/LDEF',{label:'DEX 랜딩 기본값 · 지표 · 순서',states:[['tiles','벤토 타일 기본값','REQ-329 · G-159'],['llama','DefiLlama 지표 · 경고','REQ-323 · G-349'],['order','전역 순서 4곳','REQ-319']],render:xLanding,fu:['FA-013','FA-014','FA-015']});
 R('bd/API',{label:'맥스보드 API 값 · 업데이트 표시',states:[['normal','에러 · 열거값 · 지갑 필드','REQ-639 · 650 · 656 · G-315']],render:xBoardApi,fu:['FA-017','FA-018','FA-019']});
