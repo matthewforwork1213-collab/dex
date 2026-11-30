@@ -118,7 +118,7 @@
 
 ## API 엔드포인트 목록
 
-엔드포인트 33개 + 내부 작업 13개.
+엔드포인트 31개 + 내부 작업 13개.
 
 | API-ID | Method | URL | 기능명 | 관련 기능 ID | 구분 | 상태 |
 |---|---|---|---|---|---|---|
@@ -133,12 +133,10 @@
 | API-112 | POST | `/api/admin/dex/cashback-records/{recordId}/corrections` | 원장 정정 레코드 생성 | FA-050 · BA-024 · BA-081 | 신규 | G-331 확정: 확정 전 직접 수정 불가 · 정정의 정정 허용 · 파트너 음수 정정은 향후 적립에서 상계 · Lighter 정정 레코드 생성 차단 |
 | API-115 | POST | `/api/admin/excel/upload` | Lighter 주간 CSV 가져오기 — 제외(G-428) | FA-035 · FA-052 · BA-027 · BA-066 · BA-083 | 기존·변경 ⚠경로 | G-338 확정: UTF-8 · 쉼표 · 50,000행 · 20 MB · ISO 8601 · 소수 6자리 · 동시 잠금 `Import in progress by {admin}` · 재업로드 `This file was already imported on {date} by {admin}` |
 | API-116 | GET | `/api/admin/dex/collection-status` | 수집 상태 (Cashback History Status) | FA-049 · BA-025 · BA-080 | 기존·변경 ⚠경로 | G-348 확정: 예상 도착 + 2시간 — ApeX 2시간 · EdgeX 03:00 UTC · Aster 11:00 UTC(G-036 따라 조정) · Lighter 일일 원장(G-428) — 도착 시각 회신 후 같은 규칙 · 공통 24시간 |
-| API-117 | POST | `/api/admin/dex/{exchangeNo}/poll` | Poll now (1회 즉시 수집) | FA-049 · BA-080 | 신규 | 확정 |
-| API-118 | GET | `/api/admin/dex/webhook-logs` | 웹훅 로그 (ApeX) | FA-049 · BA-025 · BA-080 | 신규 | ❓ G-024 |
 | API-121 | POST | `/api/admin/cashback/history/search` | 캐시백 전체 내역 (출금·지급 포함) | FA-028 · FA-048 · FA-054 · BA-034 · BA-059 · BA-079 · BA-085 | 기존·변경 ⚠경로 | 확정 |
 | API-124 | GET·PUT | `/api/admin/dex/settings` | DEX 운영 설정값 | FA-055 · BA-015 · BA-026 · BA-030 · BA-033 · BA-086 | 신규 | G-044 · G-117 · G-348 확정: 예상 도착 + 2시간 — ApeX 2시간 · EdgeX 03:00 UTC · Aster 11:00 UTC(G-036 따라 조정) · Lighter 일일 원장(G-428) — 도착 시각 회신 후 같은 규칙 · 공통 24시간 |
 | API-125 | POST | `/api/admin/event-rewards` | 이벤트 리워드 지급·회수 | FA-020 · FA-053 · BA-048 · BA-074 · BA-084 | 기존·변경 ⚠경로 | 확정 |
-| API-126 | GET | `/api/admin/members/{memberNo}/linked-accounts` | 회원 상세 Linked Accounts | FA-042 · FA-043 · BA-072 · BA-073 | 기존·변경 ⚠경로 | G-237 확정: 분리 표기 `UID {n} · 지갑 {n}` + 필터 `UID만 / 지갑만 / 둘 다` |
+| API-126 | GET | `/api/admin/members/{memberNo}/linked-accounts` | 회원 상세 Linked Accounts | FA-042 · FA-043 · BA-072 · BA-073 | 기존·변경 ⚠경로 | G-237 확정: 연동 계정 수 하나(UID·지갑 구분 없음) |
 | API-127 | GET·PUT | `/api/admin/cashback-products/dex-landing` | DEX Landing Page 콘텐츠·리스트 | FA-027 · FA-064 · FA-065 · BA-058 · BA-094 · BA-095 | 신규 | G-266 확정: 놓으면 자동 저장 + `Saved` + 10초 Undo, 다른 페이지 이동은 `Move to position N`. 값은 전역 순위 · G-002 |
 | API-128 | GET·PUT | `/api/admin/cashback-products/exchanges/{exchangeNo}/content` | 거래소 랜딩·상세 콘텐츠 편집 | FA-027 · FA-064 · FA-066 · FA-067 · BA-058 · BA-094 · BA-096 · BA-097 | 신규 | G-366 확정: 운영자 편집 영역도 고정 폴백 문구로 언어팩에 둔다(키 수 재산정은 언어팩 작업 때) 🔴 |
 | API-129 | POST | `/api/admin/media` | 미디어 업로드 | FA-064 · FA-067 · BA-094 · BA-097 | 신규 | 일부 미정 |
@@ -694,72 +692,6 @@
 | 상태 코드 | 에러 코드 | 조건 |
 |---|---|---|
 | 403 | `FORBIDDEN` | 권한 없음 |
-
-#### API-117. Poll now (1회 즉시 수집)
-
-| 항목 | 내용 |
-|---|---|
-| Method | POST |
-| URL | `/api/admin/dex/{exchangeNo}/poll` |
-| 설명 | Lighter·ApeX·EdgeX 수집을 1회 즉시 실행하고 결과·오류를 돌려준다. 누가 언제 눌렀는지 감사 |
-| 구분 | 신규 |
-| 권한 | Master · Operator(없으면 비활성 + 403) |
-| 관련 기능 | FA-049 · BA-080 |
-
-**Request**
-
-| 파라미터 | 타입 | 필수 | 설명 |
-|---|---|---|---|
-| exchangeNo | integer | 필수 | path(Lighter·ApeX·EdgeX) |
-
-**Response (200 OK)**
-
-```json
-{ "status": "success", "data": { "runId": "run_…", "result": "SUCCESS", "recordsReceived": 42, "recordsNew": 3, "error": null, "finishedAt": "…" }, "meta": { "requestId": "req_…" } }
-```
-
-- Lighter는 레이트리밋(분당 8회 / Builder 80회) 안에서만 실행.
-
-**에러 Response**
-
-| 상태 코드 | 에러 코드 | 조건 |
-|---|---|---|
-| 409 | `POLL_IN_PROGRESS` | 같은 DEX 수집 실행 중 |
-| 422 | `VALIDATION_ERROR` | Aster 등 Poll now 대상 아님 |
-| 429 | `RATE_LIMITED` | 파트너 레이트리밋 여유 없음 |
-
-#### API-118. 웹훅 로그 (ApeX)
-
-| 항목 | 내용 |
-|---|---|
-| Method | GET |
-| URL | `/api/admin/dex/webhook-logs` |
-| 설명 | 파트너 웹훅 수신 기록을 조회한다 |
-| 구분 | 신규 |
-| 권한 | Master · Operator |
-| 관련 기능 | FA-049 · BA-025 · BA-080 |
-
-**Request**
-
-| 파라미터 | 타입 | 필수 | 설명 |
-|---|---|---|---|
-| exchangeNo | integer | 필수 | |
-| from · to | string | 필수 | UTC |
-| result | string | 선택 | `PROCESSED` / `DUPLICATE` / `REJECTED` |
-
-**Response (200 OK)**
-
-```json
-{ "status": "success", "data": [ { "receivedAt": "…", "eventType": "…", "eventId": "…", "result": "REJECTED", "rejectReason": "IP not whitelisted" } ], "meta": { "requestId": "req_…" } }
-```
-
-- 페이로드 원문은 보관하되 이 응답에 지갑·계정 ID를 넣지 않는다. 이벤트·서명 형식 ❓ G-024.
-
-**에러 Response**
-
-| 상태 코드 | 에러 코드 | 조건 |
-|---|---|---|
-| 400 | `VALIDATION_ERROR` | 기간 누락 |
 
 #### API-121. 캐시백 전체 내역 (출금·지급 포함)
 
@@ -1406,7 +1338,7 @@
 { "status": "success", "data": { "result": "PROCESSED" }, "meta": { "requestId": "req_…" } }
 ```
 
-- `result` = `PROCESSED` / `DUPLICATE`. 거부는 아래 에러로 응답하고 `Webhook log`에 `Rejected` + 사유.
+- `result` = `PROCESSED` / `DUPLICATE`. 거부는 아래 에러로 응답하고 거부 사유를 백엔드에 기록한다.
 
 **에러 Response**
 

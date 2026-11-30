@@ -14,7 +14,7 @@ const ukeys=u.w.eval('P.flatMap(p=>p.states.map(s=>p.id+"/"+s.id))'),akeys=a.w.e
 check('사용자: 지운 화면이 목록에 없음',()=>{for(const k of ['home/EXP','link/E4','wd/DW2','wd/DW3','wd/NM','link/L0','link/L3','link/L7','link/L8','link/PENDING','wd/DW1','wd/DW0'])assert(!ukeys.includes(k),k)});
 check('사용자: 새 화면이 목록에 있음',()=>{for(const k of ['own/O2','own/O3','own/O10','own/O11','own/O14','link/SEL','link/SHEET','link/GRID','link/ADDR','link/CAPTCHA','link/PROC','link/RESULT','link/DONE','link/HOME','pbk/P1','pbk/P5'])assert(ukeys.includes(k),k)});
 check('백오피스: 새 화면이 목록에 있음',()=>{for(const k of ['dx/REC','dx/RPT','ac/BOOST','dx/CHS','dx/QZ'])assert(akeys.includes(k),k)});
-check('백오피스: 지운 화면이 목록에 없음',()=>{for(const k of ['ac/AC-3','ac/AUDIT','ac/UNLINK','ac/CAP','ex/ADDR','ex/API','ex/DEXSET','ex/RESTRICT','ex/COUNTRY'])assert(!akeys.includes(k),k)});
+check('백오피스: 지운 화면이 목록에 없음',()=>{for(const k of ['sd/PLANG','sd/DEEP','iv/SET','pb/HOOK','mb/INVITE','ac/AC-3','ac/AUDIT','ac/UNLINK','ac/CAP','ex/ADDR','ex/API','ex/DEXSET','ex/RESTRICT','ex/COUNTRY'])assert(!akeys.includes(k),k)});
 
 const banUser=[/페이백/,/\*\*\*\*(9EE7|fb77|51E9)/i,/회원가입 없이/,/CEX 전용 챌린지/,/귀속 기간/,/귀속 만료/,/참여 거래소/,/준비되지 않았습니다/,/신청이 완료되었어요/,/공유하기/,/전체 주소 보기/,/다른 회원에게 연동된 지갑입니다/];
 for(const k of ukeys)visit(u,k,(k,s)=>{

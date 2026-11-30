@@ -23,7 +23,13 @@ function cbTotal(c){
   ['WD-20261125-000413','T-10871','DEX','Aster',cFull(CW2),'14.00','회원 자동 지급','PROCESSING',AD_TBD('','G-044'),'—','—','1'],
   ['WD-20261125-000414','T-11902','DEX','ApeX',cFull('0xde70a1c4b9e2f03d5a6b7c8d9e0f1a2b3c4dfb77'),'16.00','연동 전 출금','SENT',AD_TBD('','G-044'),'0.04 (TetherMax)',txL(V22_TX),'2'],
   ['WD-20261125-000415','T-10012','DEX','EdgeX',cFull('0x91be44d0a1c2e3f4a5b6c7d8e9f0a1b2c3d4e5f6'),'22.00','회원 자동 지급','FAILED · '+T('balance restored','잔액 복원'),AD_TBD('','G-044'),'—','—','3'],
-  ['WD-20261125-000416','T-10500','CEX','HTX','UID 55501234','18.00','회원 자동 지급',T('Awaiting manual withdrawal','수동 출금 대기'),'—','—','—','—']];
+  ['WD-20261125-000416','T-10500','CEX','HTX','UID 55501234','18.00','회원 자동 지급',T('Awaiting manual withdrawal','수동 출금 대기'),'—','—','—','—'],
+  ['WD-20261125-000417','T-10600','CEX','Bybit','UID 66601234','12.00','회원 자동 지급','REQUEST','—','—','—','—'],
+  ['WD-20261125-000418','T-10601','CEX','Bitget','UID 66601235','15.00','회원 자동 지급','WAIT','—','—','—','—'],
+  ['WD-20261125-000419','T-10602','CEX','OKX','UID 66601236','11.00','회원 자동 지급','PROCESSING','—','—','—','—'],
+  ['WD-20261125-000420','T-10603','CEX','Bybit','UID 66601237','20.00','회원 자동 지급','REVIEW','—','—','—','—'],
+  ['WD-20261125-000421','T-10604','DEX','ApeX',cFull('0xab12cd34ef56ab78cd90ef12ab34cd56ef78ab90'),'13.00','회원 자동 지급','PROCESSING · '+T('Wallet B low — sent after top-up','Wallet B 잔액 부족 — 충전 후 송금'),AD_TBD('','G-044'),'—','—','1'],
+  ['WD-20261125-000422','T-10605','DEX','EdgeX',cFull('0xcd34ef56ab78cd90ef12ab34cd56ef78ab90ab12'),'10.00','회원 자동 지급','PROCESSING · '+T('On hold — pre-payout check mismatch','운영 보류 — 지급 전 대조 불일치'),AD_TBD('','G-044'),'—','—','—']];
  let rows=all;
  if(c==='wallet'||c==='dexId')rows=all.filter(r=>r[4].includes(esc(CW1)));
  if(c==='prelink')rows=all.filter(r=>r[6]==='연동 전 출금');
@@ -38,26 +44,8 @@ function cbTotal(c){
 }
 // ---------- 내역 현황 (REQ-569 ~ 571)
 function cbStatus(c){
- const st={degraded:'Degraded',overdue:'Live'}[c];
- const rows=[['Lighter','API','2026-11-25 08:30','—','—','v1.0','0','Live',''],['ApeX','API+웹훅','2026-11-25 08:50','2026-11-25 08:55','—','v2.1','0','Live',''],['EdgeX','API',c==='degraded'?'2026-11-23 01:00':'2026-11-25 01:00','—','—','v1.4',c==='degraded'?'27':'0',st||'Live',c==='overdue'?'<span class="bdg gy">overdue</span>':''],['Aster','API+웹훅','2026-11-25 08:40','2026-11-25 08:41','—','v1.0','2','Live','']];
- const H=[T('DEX','DEX'),T('Collection path','수집 경로'),T('Last ledger query OK','마지막 원장 조회 성공'),T('Last webhook','마지막 웹훅 수신'),T('Last file import','마지막 파일 가져오기'),T('Doc version','연동 문서 버전'),T('Errors (24h)','최근 24시간 오류 수'),"Today's Status",'P1'];
- const detail={
-  lighter:adBx('Lighter',adTbl(['',T('Value','값')],[["Today's Status",'Manual'],[T('Last poll OK','마지막 폴링 성공'),'2026-11-25 08:00'],[T('Next poll','다음 폴링'),'2026-11-25 09:00'],[T('Consecutive failures + last error','연속 실패 횟수 + 마지막 오류'),'0'],[T('Rate-limited requests (24h)','최근 24시간 rate limit 요청 수'),'0'],[T('Referees in last poll','마지막 폴링 referee 수'),'1,204'],[T('Last weekly CSV','마지막 주간 CSV 수신'),'2026-11-24 06:10'],[T('This week CSV','이번 주 CSV 상태'),'Awaiting']])+`<p class="sb">Awaiting / Received / Late — ${T('past the cut-off → Late','마감 초과 → Late')} · ${`Lighter도 다른 DEX와 같은 표준 방식(G-428)`}</p>`),
-  lighterLate:adBx('Lighter',adTbl(['',T('Value','값')],[[T('This week CSV','이번 주 CSV 상태'),'<b>Late</b>'],['Weekly CSV cut-off','Mon 06:00 UTC']])),
-  apex:adBx('ApeX',adTbl(['',T('Value','값')],[[T('Last ledger query OK','마지막 원장 조회 성공'),'2026-11-25 08:50'],[T('Consecutive failures','연속 실패'),'2 — 429'],[T('Rate-limited requests','rate limit 요청 수'),'5']])+`<p class="sb">429 + Retry-After — ${T('wait, then retry','대기 후 재시도')}</p>`),
-  edgex:adBx('EdgeX',adTbl(['',T('Value','값')],[[T('Last ledger query OK','마지막 원장 조회 성공'),'2026-11-25 01:00'],[T('Consecutive failures','연속 실패'),'0'],[T('Previous-day records received at','전일 레코드 수신 시각'),'2026-11-25 01:04']])),
-  pollNow:adBx('EdgeX',`${adBtn('Poll now','')} ${v22Note(T('Ran once now — 128 records fetched, 0 errors. Audited: admin_kim at 2026-11-25 09:12 UTC.','1회 즉시 실행 — 레코드 128건, 오류 0. 감사: admin_kim · 2026-11-25 09:12 UTC'))}`),
-  pollFail:adBx('ApeX',`${adBtn('Poll now','')} ${v22Note(T('Poll failed — 429, Retry-After 60 s. Audited.','즉시 수집 실패 — 429, Retry-After 60초. 감사 기록'),'error')}`),
-  noPerm:adBx('EdgeX',`${adOff('Poll now')}<div class="dlg"><p>${`You don't have access to this page`}</p>${v22Btn('OK')}</div><p class="sb">API 403</p>`)}[c]||'';
- const deg=c==='degraded'?v22Note(T('EdgeX Degraded — past the threshold: ops are alerted (no delay notice on member screens); cleared when the feed resumes.','EdgeX Degraded — 임계 초과: 운영 알림(회원 화면에는 지연 표시 없음), 피드 재개 시 해제')+' '+`예상 도착 + 2시간(G-348)`,'warn'):'';
- const od=c==='overdue'?v22Note(T('EdgeX P1 overdue — not all P1 APIs live 30 days after launch.','EdgeX P1 overdue — 출시 30일 뒤에도 P1 미가동'),'warn'):'';
- return v22AdmShell('Cashback','History Status','Cashback History Status',['pollNow','pollFail','noPerm','apex','edgex','lighter','lighterLate'].includes(c)?'':adBtn('Poll now'),deg+od+adBx('',adTbl(H,rows)+`<p class="sb">Live / Degraded / Manual (${T('not an error','오류 아님')}) / Not integrated (${T('not an error','오류 아님')}). Poll now: Lighter · ApeX · EdgeX — ${T('runs once, shows result/error here, audited (who, when); no permission → disabled + alert, API 403.','1회 즉시 실행, 결과·오류 같은 화면, 누가 언제 감사, 권한 없으면 비활성 + 알럿, API 403')}</p>`)+detail);
-}
-// ---------- ApeX Webhook log (REQ-572)
-function cbHook(c){
- const rows=[['2026-11-25 08:55','commission.paid','evt_7781','Processed',''],['2026-11-25 08:56','commission.paid','evt_7781','Duplicate',''],['2026-11-25 08:57','commission.created','evt_7790','Rejected','IP not whitelisted'],['2026-11-25 08:58','commission.created','evt_7791','Rejected','signature invalid'],['2026-11-25 08:59','commission.paid','evt_7792','Rejected','unknown record']];
- const v=c==='rejected'?rows.filter(r=>r[3]==='Rejected'):rows;
- return v22AdmShell('Cashback','History Status','Webhook log — ApeX','',adFilter([T('Result','결과')+': '+(c==='rejected'?'Rejected':T('All','전체'))])+adBx('',adTbl([T('Received (UTC)','수신 시각'),T('Event type','이벤트 유형'),T('Event ID','이벤트 ID'),T('Result','결과'),T('Reject reason','거절 사유')],v)+`<p class="sb">${T('Second delivery of the same event ID → Duplicate.','같은 이벤트 ID 두 번째 → Duplicate')} ${AD_TBD('ApeX 웹훅 사양','G-024')}</p>`));
+ const rows=[[1,'Bitget','tm_bitget','2026-11-25 01:00'],[2,'OKX','tm_okx','2026-11-25 02:00'],[3,'Lighter','TETHERMAX','2026-11-25 01:00'],[4,'ApeX','TETHERMAX','2026-11-25 01:00'],[5,'EdgeX','TETHERMAX','2026-11-25 01:00'],[6,'Aster','TETHERMAX','2026-11-25 09:00']].map(r=>[...r,`<span class="bdg gy">${T('Before batch','배치 전')}</span>`]);
+ return v22AdmShell('Cashback','History Status',T('Payback History Status','페이백 내역 현황'),adBtn(T('Payback Excel upload','페이백 엑셀 업로드')),adBx('',`<p class="sb">※수동 업로드 거래소의 경우 '엑셀 - 히스토리'를 참고해주세요</p>`+adTbl([T('No.','번호'),T('Exchange','거래소'),T('Referral account','레퍼럴 계정'),T('Exchange update time (UTC)','거래소 업데이트 시각(UTC)'),T("Today's status",'오늘 상태')],rows)+`<p class="sb">${T('Existing screen as is — the four DEXs are added as rows of the same table.','기존 화면 그대로 — DEX 4곳은 같은 표에 행으로 추가')}</p>`));
 }
 // ---------- DEX Cashback Records (REQ-573 ~ 576 · 579)
 function cbRec(c){
@@ -109,13 +97,15 @@ function cbErp(c){
   reclaim:adDlg(T('Reclaim','회수'),`${adFld(T('Account','계정'),'EdgeX · '+CW1,{ro:1})}<p class="sb">${T('Remaining on this account','이 계정 잔여 금액')}: 7.00 USDT</p>${adFld(T('Amount to reclaim (up to all remaining)','회수 금액(잔여 금액 전부까지)'),'7.00',{req:1})}${adFld(T('Reason (required)','사유(필수)'),'중복 지급 회수',{req:1})}`,v22Btn('Cancel','sec')+v22Btn(T('Reclaim','회수'))),
   noReason:adDlg(T('Pay event reward','이벤트 리워드 지급'),`${adFld(T('Amount (USDT)','금액(USDT)'),'5.00',{req:1})}${adFld(T('Reason (required)','사유(필수)'),'',{req:1,err:T('Enter a reason — manual pay and deduction both need one.','사유를 입력하세요 — 수동 지급·차감 모두 사유 필수')})}`,v22Btn('Cancel','sec')+adOff(T('Pay','지급'))),
   over:adDlg(T('Reclaim','회수'),`${adFld(T('Amount to reclaim','회수 금액'),'9.00',{req:1,err:T('Exceeds the remaining amount (7.00 USDT).','잔여 금액(7.00 USDT)을 넘습니다.')})}`,v22Btn('Cancel','sec')+adOff(T('Reclaim','회수')))}[c]||'';
- return v22AdmShell('Event','Event Reward Payment','Event Reward Payment',adBtn(T('Pay','지급'),''),adFilter(['Exchange Type: '+T('All','전체'),T('Exchange','거래소')+': EdgeX'])+modal+adBx('',adTbl(['TetherMax UID','Exchange Type','Exchange','UID / Wallet address',T('Event','이벤트'),T('Amount','금액'),T('Type','구분'),T('Reason','사유'),''],[['T-10233','DEX','EdgeX',cFull(CW1),'BTC Prediction','+5.00',T('Pay','지급'),'11월 지급',adBtn(T('Reclaim','회수'))],['T-10233','CEX','Bitget','UID ****6789','Challenge','+3.00',T('Pay','지급'),'챌린지 달성',adBtn(T('Reclaim','회수'))]])));
+ return v22AdmShell('Event','Event Reward Payment','Event Reward Payment',adBtn(T('Pay','지급'),''),adFilter(['Exchange Type: '+T('All','전체'),T('Exchange','거래소')+': EdgeX'])+modal+adBx('',adTbl(['TetherMax UID','Exchange Type','Exchange','UID / Wallet address',T('Event','이벤트'),T('Amount','금액'),T('Type','구분'),T('Reason','사유'),''],[['T-10233','DEX','EdgeX',cFull(CW1),'BTC Prediction','+5.00',T('Pay','지급'),'11월 지급',adBtn(T('Reclaim','회수'))],['T-10233','CEX','Bitget','UID 123456789','Challenge','+3.00',T('Pay','지급'),'챌린지 달성',adBtn(T('Reclaim','회수'))]])));
 }
 // ---------- 출금 트리 · 어드민 랭킹 (REQ-582)
 function cbRank(c){
- const all=[[1,'CEX','Bitget','UID ****1234','','52.40'],[2,'DEX','EdgeX',cFull(CW1),'2384011 / 5520193','30.00 (USDC 1:1)'],[3,'CEX','Bybit','UID ****9171','','25.00'],[4,'DEX','Aster',cFull(CW2),'','12.10']];
- const v=c==='dex'?all.filter(r=>r[2]==='EdgeX'):all;
- return v22AdmShell('Event','My Cashback Ranking','Event > My Cashback Ranking','',adFilter(['Exchange List: '+(c==='dex'?'EdgeX':T('All','전체'))])+adBx('',adTbl(['#','Exchange Type','Exchange','UID / Wallet',T('Account ID','Account ID'),T('Cashback (USDT)','캐시백 (USDT)')],v)+`<p class="sb">${T('CEX UIDs and DEX wallets in one list. Picking a DEX in Exchange List shows all of that DEX’s records. Stored in partner currency, displayed in USDT (USDC 1:1).','CEX UID·DEX 지갑 한 목록. Exchange List 필터에서 DEX 선택 시 그 DEX 레코드 전부. 저장은 파트너 통화, 표시는 USDT(USDC 1:1)')}</p>`));
+ const dex=c==='dex';
+ const issue=y=>y?'<b style="color:#d33">Y</b>':'N';
+ const rows=dex?[[1,T('1st','1등'),cFull(CW1),'10233',issue(false)],[2,T('2nd','2등'),cFull('0x91be44d0a1c2e3f4a5b6c7d8e9f0a1b2c3d4e5f6'),'10012',issue(false)],[3,T('3rd','3등'),cFull(CW2),'10871',issue(true)],[4,'10%',cFull('0xde70a1c4b9e2f03d5a6b7c8d9e0f1a2b3c4dfb77'),'11902',issue(false)]]:[[1,T('1st','1등'),'123456789','10233',issue(false)],[2,T('2nd','2등'),'987654321','10500',issue(false)],[3,T('3rd','3등'),'55501234','10871',issue(true)],[4,'10%','77700123','11902',issue(false)]];
+ const filt=`<div class="bx g"><div class="fr"><span class="fl">${T('Filter','필터')}</span>${adSel(T('Year','연도'),'2026',['2026','2025'])}${adSel(T('Exchange','거래소'),dex?'EdgeX':'Bitget',['Bitget','OKX','Bybit','Lighter','ApeX','EdgeX','Aster'])}${adSel(T('Month','월'),'11',['10','11'])}</div></div>`;
+ return v22AdmShell('Event','My Cashback Ranking',T('My payback ranking payout history','나의 페이백 랭킹 지급 내역'),adBtn(T('Payback Excel upload','페이백 엑셀 업로드')),filt+adBx('',adTbl([T('No.','번호'),T('Rank','순위'),'UID',T('Member No.','회원 번호'),T('Issue status','이슈 상태')],rows)+`<p class="sb">${T('Existing screen as is — ranking and payout per exchange. DEXs added to the exchange dropdown; for a DEX the UID column shows the full wallet address.','기존 화면 그대로 — 거래소별 순위·거래소별 지급. 거래소 드롭다운에 DEX 추가, DEX면 UID 열에 지갑 전체 주소')}</p>`));
 }
 // ---------- DEX 리포팅 · Aster 상한 (REQ-584 · 585)
 function cbRpt(c){
@@ -130,12 +120,11 @@ function cbRpt(c){
 const R=(k,o)=>v22Register(k,o);
 R('pb/MENU',{group:'페이백',label:'캐시백 하위 메뉴 판정',states:[['normal','✅ · ❓ · ⛔ · ➖','REQ-567 · G-240']],render:cbMenu,fu:['FA-048']});
 R('pb/PB-1',{label:'전체 내역 (자동 지급 신청)',states:[['normal','통합 신청 ID · CEX·DEX · 계정별 결과','REQ-568 · API-121'],['wallet','지갑 주소 검색','REQ-568'],['dexId','DEX 계정 ID 검색','REQ-568'],['invalid','검색어 형식 오류','REQ-551'],['failed','FAILED · 잔액 복원','REQ-568 · JOB-D10'],['prelink','연동 전 출금','REQ-568'],['manual','HTX 수동 출금 대기','REQ-706 · G-412']],render:cbTotal,fu:['FA-048']});
-R('pb/STATUS',{label:'내역 현황 (수집 상태)',states:[['normal','DEX 4곳 · Live/Manual','REQ-569 · G-243'],['degraded','Degraded — 운영 알림','REQ-569 · G-348'],['overdue','P1 overdue','REQ-516 · 569'],['apex','ApeX 상세 — 429 Retry-After','REQ-570'],['edgex','EdgeX 상세 — 전일 수신 시각','REQ-570'],['pollNow','Poll now 결과 + 감사','REQ-571'],['pollFail','Poll now 실패','REQ-571'],['noPerm','Poll now 권한 없음','REQ-571']],render:cbStatus,fu:['FA-049']});
-R('pb/HOOK',{label:'ApeX Webhook log',states:[['normal','Processed / Duplicate / Rejected','REQ-572'],['rejected','Rejected 사유 3종','REQ-572 · G-024']],render:cbHook,fu:['FA-049']});
+R('pb/STATUS',{label:'내역 현황',states:[['normal','기존 화면 — DEX 4곳 행 추가','REQ-569']],render:cbStatus,fu:['FA-049']});
 R('dx/REC',{label:'DEX Cashback Records',states:[['normal','적립 원장 — 편집 없음','REQ-573'],['empty','결과 없음','REQ-573'],['unlinked','미연동 보관','REQ-576'],['prelinkPaid','연동 전 출금','REQ-576'],['rejected','거부 + 사유 5종','REQ-576'],['correction','정정 — 원본·정정 연결','REQ-579 · G-330 · G-331'],['apex','ApeX 뷰 — Pending/Paid/Held','REQ-575'],['apexReject','ApeX 필수값 누락 거부','REQ-575'],['edgex','EdgeX 뷰','REQ-575 · G-031'],['edgexPayout','EdgeX payoutId 필터','REQ-575']],render:cbRec,fu:['FA-050','FA-051']});
 if(0)R('xl/UPLOAD',{group:'엑셀',label:'Lighter 주간 CSV 가져오기',states:[['normal','Excel > Upload — Lighter weekly CSV','REQ-577 · G-338'],['done','가져오기 완료 — CSV received','REQ-577'],['wrongTemplate','템플릿 아님 — 전체 거부','REQ-577'],['rowErrors','행 단위 거부 리포트','REQ-577'],['allFailed','전 행 거절 — Failed','REQ-577'],['dup','같은 파일 재업로드','REQ-577'],['locked','동시 가져오기 잠금','REQ-577'],['noPerm','권한 없음','REQ-577'],['history','Excel > History','REQ-577']],render:cbCsv,fu:['FA-052']});
 R('pb/ERP',{label:'Event Reward Payment',states:[['normal','DEX 대상 포함','REQ-580'],['pay','지급 모달','REQ-580'],['noReason','사유 없음 — 저장 불가','REQ-580'],['reclaim','회수 — 잔여 전부까지','REQ-580'],['over','잔여 초과 회수','REQ-580']],render:cbErp,fu:['FA-053','FA-020']});
-R('pb/RANK',{label:'Event > My Cashback Ranking',states:[['normal','CEX·DEX 한 목록','REQ-582'],['dex','DEX 필터','REQ-582']],render:cbRank,fu:['FA-054']});
+R('pb/RANK',{label:'Event > My Cashback Ranking (지급 내역)',states:[['normal','CEX 거래소 선택','REQ-582'],['dex','DEX 거래소 선택 — UID 열에 지갑','REQ-582']],render:cbRank,fu:['FA-054']});
 R('dx/RPT',{label:'DEX 리포팅 · Aster 상한',states:[['normal','RPT-2 공통 요약','REQ-585 · G-008'],['rpt5','RPT-5 ApeX·EdgeX','REQ-585'],['aster','Aster 상한·소진율','REQ-584 · G-344 · G-039'],['asterOver','Aster 상한 초과 알림','REQ-584']],render:cbRpt,fu:['FA-055']});
-v22Order('pb',['MENU','PB-1','STATUS','HOOK','ERP','RANK']);
+v22Order('pb',['MENU','PB-1','STATUS','ERP','RANK']);
 }
