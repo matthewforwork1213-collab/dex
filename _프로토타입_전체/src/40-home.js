@@ -143,7 +143,7 @@ function badgeRow(a,o={}){
  const st=(ST[a.st]||ST.ok),go=accGo(a);
  return `<div data-acc-row="${accKey(a)}"${go?` data-go="${go}"`:''} style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 8px;cursor:pointer"><div style="display:flex;align-items:center;gap:8px;min-width:0"><span data-dot style="width:8px;height:8px;border-radius:50%;flex:none;background:${DOT[st.tone]}"></span><span style="${HS.num}">${idOf(a,o.app)}</span></div>${o.amt?`<span style="display:flex;align-items:center;flex:none"><span class="tnum" style="${HS.num}">${amtOf(a)}</span>${st.clock?clockR:''}</span>`:''}</div>${a.st==='own'?ownLineRow(a):''}${rowBanner(a)}`}
 function accGroup(g,o={}){
- const multi=g.rows.length>1,a=g.rows[0],st=(ST[a.st]||ST.ok),open=multi&&!!o.expand;
+ const multi=g.rows.length>1,a=g.rows[0],st=(ST[a.st]||ST.ok),open=multi&&(Array.isArray(o.expand)?o.expand.includes(g.ex):!!o.expand);
  const amtTxt=multi?(g.linked?n2(g.sum)+' USDT':'-'):amtOf(a);
  const go=multi?'':accGo(a);
  const attr=multi?`data-acc-group="${esc(g.ex)}" role="button" tabindex="0" aria-expanded="${open}"`:`data-acc-row="${accKey(a)}"${go?` data-go="${go}"`:''}`;
@@ -154,7 +154,7 @@ function accGroup(g,o={}){
 function linkedCard(rows,o={}){
  const app=o.app,max=o.max||(S.vp==='mo'?3:10);
  const foot=app?'Trading on multiple exchanges? Link more':'Using multiple platforms? Link more accounts';
- const head=`<div style="display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:16px"><span style="font-size:16px;line-height:1.5;font-weight:600;letter-spacing:.15px;color:rgba(0,0,0,.87)">Linked Accounts</span><button class="btn text primary sm" style="padding:4px 5px" data-go="home.main:seeAll">See All</button></div>`;
+ const head=`<div style="display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:16px"><span style="font-size:16px;line-height:1.5;font-weight:600;letter-spacing:.15px;color:rgba(0,0,0,.87)">Linked Accounts</span><button class="btn text primary sm" style="padding:4px 5px;font-size:13px;line-height:22.75px" data-go="home.main:seeAll">See All</button></div>`;
  const list=o.loading?[1,2,3].map(()=>`<div class="row" style="gap:8px;padding:8px 0"><span class="skel" style="width:30px;height:30px;border-radius:50%"></span><div class="col grow" style="gap:6px">${C.skel('40%',12)}${C.skel('70%',10)}</div>${C.skel('64px',14)}</div>`).join('')
   :groupRows(rows).slice(0,max).map(g=>accGroup(g,{app,expand:o.expand})).join('');
  return `<div data-linked-card data-no-addr-tip style="background:#fff;border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:16px">
@@ -383,15 +383,15 @@ const hm=R.screen({id:'home.main',group:'home',title:'홈 (S3 · S4 · 게스트
   const card=(rows,x={})=>balanceCard({amount:sumLinked(rows),...x});
   if(st==='s3'||st==='s3App')left=balanceCard({amount:0})+(S.vp==='mo'?s3Empty():s3Checklist()+s3Preview());   // 웹 = 체크리스트 · Cashback Preview, 앱·모바일웹 = 빈 홈 카드(REQ-267)
   else{
-   const demo=['statuses','walletStates','expanded','multi'].includes(st);   // 상태 보기용 — 모든 묶음을 펼치고 모바일도 3곳 제한 없이(실서비스 모바일은 3곳까지 · 나머지 See All)
+   const demo=['statuses','walletStates','multi'].includes(st);   // 상태 보기용 — 모든 묶음을 펼치고 모바일도 3곳 제한 없이(실서비스 모바일은 3곳까지 · 나머지 See All)
    let rows=[R_BITGET,R_LIGHTER,R_APEX],x={},lc={app,expand:demo,max:demo?10:0};
    if(st==='s3Pending')rows=[{ex:'EdgeX',id:WAL.edgex,amt:null,st:'pend'}];
    if(st==='hw1')rows=[R_BITGET,R_LIGHTER,R_APEX,{ex:'Aster',id:WAL.aster,amt:0,st:'ok'}];
    if(st==='statuses')rows=Object.entries(ST).filter(([,v])=>v.pri).sort((a,b)=>a[1].pri-b[1].pri).map(([k],i)=>({ex:['Bitget','Bybit','Bitget','OKX','OKX','Bybit','Binance','Binance'][i],id:['685432171','512093847','685432179','734305240','734305277','512093855','40213377','40213391'][i],amt:k==='ok'?120:null,st:k}));
    if(st==='loading'){x={loading:true};lc.loading=true}
    if(st==='error')x={error:true};
-   if(st==='many')rows=[R_BITGET,R_LIGHTER,R_APEX,{ex:'Aster',id:WAL.aster,amt:3.2,st:'ok'},...['Bybit','OKX','EdgeX','ApeX','Aster','Bitget','EdgeX','OKX','Binance'].map((e,i)=>({ex:e,id:isCex(e)?String(70001230+i):[WAL.edgex,WAL.w2][i%2],amt:5+i,st:'ok'}))];
-   if(st==='expanded')rows=[R_LIGHTER,{ex:'Bybit',id:'512093847',amt:42.5,st:'ok'},{ex:'Bybit',id:'512093912',amt:8.1,st:'ok'},R_BITGET,R_APEX];
+   if(st==='many')rows=STG_ROWS;   // 거래소 15곳 — 웹 10곳 · 모바일 3곳까지, 나머지는 See All
+   if(st==='expanded'){rows=STG_ROWS;lc.expand=['BloFin']}   // 기본 홈 표본에서 BloFin(2 UIDs)만 펼침(Figma 20차와 같은 거래소)
    if(st==='errToast')o.errToast=true;
    if(st==='first'){rows=[{ex:'Lighter',id:WAL.lighter,amt:0,st:'ok'}];o.toast=true}
    if(st==='newRow'){rows=S.vp==='mo'?[R_BITGET,R_APEX,{ex:'Lighter',id:WAL.lighter,amt:0,st:'ok'}]:[R_BITGET,R_LIGHTER,R_APEX,{ex:'Aster',id:WAL.aster,amt:0,st:'ok'}];o.toast=true}   // 모바일 = Figma 29381:137457(새로 연동한 Lighter가 맨 아래 0.00 USDT)
@@ -570,7 +570,7 @@ R.screen({id:'my.main',group:'home',title:'마이 (My Page)',route:'mypage (홈 
   return `<div style="position:relative;min-height:900px;overflow:hidden">${renderInner('home.main:normal',true)}<div style="position:absolute;inset:0;background:rgba(0,0,0,.5);z-index:20;display:flex;justify-content:flex-end">${panel}</div></div>`;
  }});
 // 소유권 홈(60-own.js)이 같은 Linked Accounts 카드를 쓴다(결정 10차 행 표시 — 칩 없이 점 · 시계 · 배너)
-window.HOME_ROWS={linkedCard,WAL,R_BITGET,R_APEX};
+window.HOME_ROWS={linkedCard,WAL,R_BITGET,R_APEX,STG_ROWS};
 window.HOME_MARK=mark;   // 소유권 확인 화면 거래소 로고(CEX도 실제 로고)
 
 // ---------- 홈 동작(목록판) — 실제 동작판(pt-runtime.js dexRowOpen · rowBannerClick · centerPopup · dexInject)과 같은 클릭 결과 ----------

@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-27T22:14",
+ "generated": "2026-11-30T22:26",
  "html": "C:\\Users\\oem\\Desktop\\tethermax_project\\DEX\\_프로토타입_전체\\_latest.html",
  "results": [
   {
@@ -34,6 +34,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 5,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -80,6 +86,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 5,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false,
    "same_node": []
   },
@@ -115,6 +127,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 5,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -161,6 +179,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 5,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false
   },
   {
@@ -195,6 +219,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 5,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -241,6 +271,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 5,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false
   },
   {
@@ -275,6 +311,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 5,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -321,6 +363,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 5,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false
   },
   {
@@ -328,11 +376,11 @@
    "group": "email",
    "title": "지갑 연동 결과 메일 (30·31·32)",
    "state": "e31op",
-   "label": "31 · 운영자 거절",
+   "label": "31 · 확인 불가 (자동 재확인 끝)",
    "vp": "pc",
    "node": "29061:1106",
    "src": "정밀",
-   "node_name": "31 · 운영자 거절",
+   "node_name": "31 · 확인 불가 (자동 재확인 끝)",
    "found": true,
    "fig_hidden": false,
    "full": false,
@@ -341,7 +389,7 @@
    "auth": "s4",
    "render_err": null,
    "opaque": {},
-   "generic": 0,
+   "generic": 1,
    "replaced": 0,
    "allow_added": [],
    "nF": 9,
@@ -354,7 +402,21 @@
    "unverifiable": 1,
    "diff": [],
    "excepted": [],
-   "geom": null,
+   "geom": {
+    "issues": [],
+    "pairs": 6,
+    "cards": 0,
+    "fw": 630,
+    "pw": 1440,
+    "scope": true,
+    "excepted": []
+   },
+   "color": {
+    "issues": [],
+    "pairs": 5,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -362,11 +424,11 @@
    "group": "email",
    "title": "지갑 연동 결과 메일 (30·31·32)",
    "state": "e31op",
-   "label": "31 · 운영자 거절",
+   "label": "31 · 확인 불가 (자동 재확인 끝)",
    "vp": "mo",
    "node": "29064:2403",
    "src": "정밀",
-   "node_name": "31 · 운영자 거절 / 모바일 375",
+   "node_name": "31 · 확인 불가 (자동 재확인 끝) / 모바일 375",
    "found": true,
    "fig_hidden": false,
    "full": true,
@@ -375,7 +437,7 @@
    "auth": "s4",
    "render_err": null,
    "opaque": {},
-   "generic": 0,
+   "generic": 1,
    "replaced": 0,
    "allow_added": [
     "badge",
@@ -400,7 +462,21 @@
    "unverifiable": 0,
    "diff": [],
    "excepted": [],
-   "geom": null,
+   "geom": {
+    "issues": [],
+    "pairs": 6,
+    "cards": 0,
+    "fw": 375,
+    "pw": 375,
+    "scope": false,
+    "excepted": []
+   },
+   "color": {
+    "issues": [],
+    "pairs": 5,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false
   },
   {
@@ -435,6 +511,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 4,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -481,6 +563,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 4,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false
   },
   {
@@ -515,6 +603,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 6,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -569,6 +663,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 6,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false,
    "same_node": []
   },
@@ -604,6 +704,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 4,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -650,6 +756,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 4,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false
   },
   {
@@ -684,6 +796,47 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [
+     {
+      "type": "글자색",
+      "kind": "문구",
+      "figma": "#000000",
+      "proto": "#212121",
+      "d": 7.7,
+      "label": "Your Auto Cashback withdrawal has been successfully processed.\nPlease find the details of your withdrawal below.",
+      "labels": [
+       "Your Auto Cashback withdrawal has been successfully processed.\nPlease find the details of your withdrawal below.",
+       "Each eligible account is paid automatically once its claimable cashback reaches 10 USDT. Event rewards are matched up to 1:1 with eligible exchange cashback."
+      ]
+     },
+     {
+      "type": "글자색",
+      "kind": "문구",
+      "figma": "#000000",
+      "proto": "#202020",
+      "d": 7.4,
+      "label": "Important Notice",
+      "labels": [
+       "Important Notice"
+      ]
+     },
+     {
+      "type": "글자색",
+      "kind": "문구",
+      "figma": "#000000",
+      "proto": "#666666",
+      "d": 30.4,
+      "label": "Please note that this email is for outgoing communication only.\n If you have any questions regarding your TetherMax account, contact our Customer Support.",
+      "labels": [
+       "Please note that this email is for outgoing communication only.\n If you have any questions regarding your TetherMax account, contact our Customer Support."
+      ]
+     }
+    ],
+    "pairs": 5,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -730,6 +883,36 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [
+     {
+      "type": "글자색",
+      "kind": "문구",
+      "figma": "#000000",
+      "proto": "#212121",
+      "d": 7.7,
+      "label": "Your Auto Cashback withdrawal has been successfully processed.\nPlease find the details of your withdrawal below.",
+      "labels": [
+       "Your Auto Cashback withdrawal has been successfully processed.\nPlease find the details of your withdrawal below.",
+       "Each eligible account is paid automatically once its claimable cashback reaches 10 USDT. Event rewards are matched up to 1:1 with eligible exchange cashback."
+      ]
+     },
+     {
+      "type": "글자색",
+      "kind": "문구",
+      "figma": "#000000",
+      "proto": "#202020",
+      "d": 7.4,
+      "label": "Important Notice",
+      "labels": [
+       "Important Notice"
+      ]
+     }
+    ],
+    "pairs": 5,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false,
    "same_node": []
   },
@@ -765,6 +948,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 4,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -811,6 +1000,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 4,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false
   },
   {
@@ -845,6 +1040,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 4,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -891,6 +1092,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 4,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false,
    "same_node": []
   },
@@ -926,6 +1133,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 14,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -972,6 +1185,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 14,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false,
    "same_node": []
   },
@@ -1007,6 +1226,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 4,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -1053,6 +1278,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 4,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false
   },
   {
@@ -1087,6 +1318,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 5,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -1133,6 +1370,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 5,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false
   },
   {
@@ -1167,6 +1410,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 4,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -1213,6 +1462,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 4,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false
   },
   {
@@ -1247,6 +1502,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 5,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -1293,6 +1554,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 5,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false
   },
   {
@@ -1327,6 +1594,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 5,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -1373,6 +1646,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 5,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false,
    "same_node": []
   },
@@ -1408,6 +1687,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 5,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -1454,6 +1739,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 5,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false
   },
   {
@@ -1488,6 +1779,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 4,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -1534,6 +1831,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 4,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false
   },
   {
@@ -1568,6 +1871,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 4,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -1614,6 +1923,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 4,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false
   },
   {
@@ -1648,6 +1963,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 5,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -1710,6 +2031,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 3,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false,
    "same_node": []
   }

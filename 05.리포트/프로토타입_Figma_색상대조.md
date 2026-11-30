@@ -2,9 +2,9 @@
 
 | 항목 | 내용 |
 |---|---|
-| 생성 | 2026-11-30 12:36 · `python -I _프로토타입_전체/tools/figma-diff.py` 전체 실행 (스크립트가 이 문서를 통째로 다시 씁니다) |
+| 생성 | 2026-11-30 22:32 · `python -I _프로토타입_전체/tools/figma-diff.py` 전체 실행 (스크립트가 이 문서를 통째로 다시 씁니다) |
 | 프로토타입 | `_프로토타입_전체/_latest.html` — 상태마다 디자인 보기로 렌더(문구 대조와 같은 화면 · 같은 범위) |
-| Figma 기준 | 색 캐시 `ref/figma_style.json` 450노드(2026-11-30T12:32 수신, `tools/figma-text-dump.js` STYLE 모드). 그중 253노드는 문구 캐시가 옛 덤프라 문구별 해시로 순서를 맞춤(캐시에 없는 새 문구는 색 대조에서 빠짐) |
+| Figma 기준 | 색 캐시 `ref/figma_style.json` 460노드(2026-11-30T22:29 수신, `tools/figma-text-dump.js` STYLE 모드). 그중 251노드는 문구 캐시가 옛 덤프라 문구별 해시로 순서를 맞춤(캐시에 없는 새 문구는 색 대조에서 빠짐) |
 | 비교 | 같은 문구끼리 짝(문구 대조와 같은 대조 키)지어 **글자색 · 바로 뒤 배경색 · 칩·버튼·입력 크기(높이 80 이하) 상자의 테두리색**을 비교. 색은 흰 바탕 위에 덮인 상자를 그리기 순서대로 합성한 **겉보기 색**(채움·요소 불투명도 반영) · 차이 = ΔE2000, **5 넘으면 「색 다름」** |
 | 예외 | `tools/figma-diff-exceptions.json`의 `type: "color"` 규칙(결정·REQ 근거가 있는 요소만) — 적용 21건 |
 
@@ -12,11 +12,11 @@
 
 | 항목 | 값 |
 |---|---|
-| 색 대조한 상태×뷰 | 472 (Figma 다크 프레임 2건은 프로토타입에 다크 모드가 없어 건너뜀) |
-| 짝지은 문구 | 9845 |
-| **색 다름** (같은 Figma 프레임·뷰·색 쌍은 한 줄) | **242** — 글자색 151 · 배경색 48 · 테두리 있음/없음 37 · 테두리색 6 |
-| 요소별 | 배지 1 · 칩 1 · 칩·배지 7 · 버튼 61 · 입력 18 · 컨트롤 51 · 문구 103 |
-| 뚜렷(ΔE 15 넘음) | 152 |
+| 색 대조한 상태×뷰 | 482 (Figma 다크 프레임 2건은 프로토타입에 다크 모드가 없어 건너뜀) |
+| 짝지은 문구 | 9980 |
+| **색 다름** (같은 Figma 프레임·뷰·색 쌍은 한 줄) | **245** — 글자색 151 · 배경색 49 · 테두리 있음/없음 39 · 테두리색 6 |
+| 요소별 | 배지 1 · 칩 1 · 칩·배지 7 · 버튼 64 · 입력 18 · 컨트롤 51 · 문구 103 |
+| 뚜렷(ΔE 15 넘음) | 154 |
 
 ### 읽는 법
 
@@ -36,7 +36,7 @@
 |---|---|---|---|---|---|---|---|---|
 | 1 | 글자색 | `#212121` | `#666666` | `--text-secondary` | 7 | 17 | 문구 9 · 컨트롤 5 · 입력 3 | `Search` · `Search for an exchange` · `Trading conditions tailored to` · `Create a Web3 wallet` |
 | 2 | 테두리 있음/없음 | `없음` | `#e0e0e0` | `--divider` · `--action-disabled-bg` | 4 | 12 | 컨트롤 7 · 버튼 5 | `Browse by tag` · `Confirm` · `Close` · `Exchange Cashback` |
-| 3 | 테두리 있음/없음 | `없음` | `#c4c4c4` | `--input-border` | 3 | 3 | 버튼 2 · 컨트롤 1 | `All Exchanges` · `CEX` · `DEX` · `All Types` |
+| 3 | 테두리 있음/없음 | `없음` | `#c4c4c4` | `--input-border` | 3 | 4 | 버튼 3 · 컨트롤 1 | `CEX` · `DEX` · `All Exchanges` · `All Types` |
 | 4 | 글자색 | `#000000` | `#1f1f20` | (토큰 밖) | 2 | 9 | 버튼 9 | `Cancel` · `Remove Wallet` |
 | 5 | 글자색 | `#9e9e9e` | `#666666` | `--text-secondary` | 2 | 8 | 입력 8 | `Search for an exchange` · `Search exchanges` |
 | 6 | 글자색 | `#0031c6` | `#666666` | `--text-secondary` | 2 | 5 | 버튼 4 · 문구 1 | `Using multiple platforms? Link` · `English` |
@@ -85,7 +85,7 @@ Brokers 노드(28537:*)의 `#2453f0`은 실서비스와 같아 Figma 수정 대�
 | 같은 문구가 여러 곳·짝 모호 | `Start Earning Cashback with …`(배너·하단 두 곳) | 도구 한계 — 색 대조 키에 위치를 더하려면 좌표 캐시 필요 |
 | 다른 담당 진행 중 | 약관 모달 `Close` 채움 `#2453f0`(`00-core.css .tm-terms .tok`, 약관 모달 작업) | 약관 담당 |
 
-## 3. 색 다름 목록 (242) — 칩·배지 → 버튼 → 탭·입력 → 컨트롤 → 문구 순, 같은 순위는 ΔE 큰 순
+## 3. 색 다름 목록 (245) — 칩·배지 → 버튼 → 탭·입력 → 컨트롤 → 문구 순, 같은 순위는 ΔE 큰 순
 
 
 ### 배지
@@ -144,6 +144,8 @@ Brokers 노드(28537:*)의 `#2453f0`은 실서비스와 같아 Figma 수정 대�
 | `guest.modal:picker` | PC | [29035:98030](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29035-98030) | `DEX` | 배경색 | `#ffffff` | `#808080` | 33.2 뚜렷 |  |
 | `home.main:seeAll` | PC | [29606:136127](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29606-136127) | `All` | 배경색 | `#0031c6` | `#1c1c1e` | 31.5 뚜렷 | `--black` |
 | `home.main:seeAll` | PC | [29606:136127](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29606-136127) | `All` | 테두리 있음/없음 | `없음` | `#1c1c1e` | 31.5 뚜렷 | `--black` |
+| `home.main:seeAll` | 모바일 | [29611:134766](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29611-134766) | `All` | 배경색 | `#0031c6` | `#1c1c1e` | 31.5 뚜렷 | `--black` |
+| `home.main:seeAll` | 모바일 | [29611:134766](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29611-134766) | `All` | 테두리 있음/없음 | `없음` | `#1c1c1e` | 31.5 뚜렷 | `--black` |
 | `own.inuse:cooldown` | PC | [28960:127650](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=28960-127650) | `Close` | 테두리 있음/없음 | `없음` | `#8e8e8f` | 28.5 뚜렷 |  |
 | `own.inuse:cooldown` | 모바일 | [28982:126298](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=28982-126298) | `Close` | 테두리 있음/없음 | `없음` | `#8e8e8f` | 28.5 뚜렷 |  |
 | `events.list:filterMo` | 모바일 | [29069:6544](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29069-6544) | `All Exchanges` | 테두리 있음/없음 | `없음` | `#c4c4c4` | 13.1 | `--input-border` |
@@ -152,6 +154,7 @@ Brokers 노드(28537:*)의 `#2453f0`은 실서비스와 같아 Figma 수정 대�
 | `brokers.detail:infinox` | 모바일 | [28537:495010](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=28537-495010) | `Get Started` | 테두리색 | `#0031c6` | `#2453f0` | 11.0 |  |
 | `brokers.learn:normal` | 모바일 | [28537:495560](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=28537-495560) | `Compare Brokers` | 배경색 | `#2453f0` | `#0031c6` | 11.0 | `--blue` |
 | `home.main:seeAll` | PC | [29606:136127](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29606-136127) | `CEX` · `DEX` | 테두리 있음/없음 | `없음` | `#c4c4c4` | 10.6 | `--input-border` |
+| `home.main:seeAll` | 모바일 | [29611:134766](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29611-134766) | `CEX` · `DEX` | 테두리 있음/없음 | `없음` | `#c4c4c4` | 10.6 | `--input-border` |
 | `calc.p2:dexChip` | PC | [29064:934](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29064-934) | `30% Cashback` | 배경색 | `#e9f0ff` | `#f8fafc` | 6.1 | `--bg-accent` |
 | `calc.p2:dexChip` | 모바일 | [29064:1384](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29064-1384) | `30% Cashback` | 배경색 | `#e9f0ff` | `#f8fafc` | 6.1 | `--bg-accent` |
 | `home.main:hw1` | PC | [28960:126108](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=28960-126108) | `Using multiple platforms? Link more acco` | 글자색 | `#0031c6` | `#666666` | 31.9 뚜렷 | `--text-secondary` |
@@ -372,7 +375,7 @@ Brokers 노드(28537:*)의 `#2453f0`은 실서비스와 같아 Figma 수정 대�
 | 1. 공통 · 셸 (헤더·푸터·공지·약관) | 1 | 글자색 1 |
 | 2. 랜딩 · 서비스 소개 | 3 | 글자색 3 |
 | 3. 비회원 캐시백 조회 | 30 | 테두리 있음/없음 15 · 글자색 12 · 배경색 3 |
-| 4. 홈 · 잔액 · 지갑 상세 | 9 | 글자색 5 · 배경색 2 · 테두리 있음/없음 2 |
+| 4. 홈 · 잔액 · 지갑 상세 | 12 | 글자색 5 · 테두리 있음/없음 4 · 배경색 3 |
 | 5. 거래 계정 연동 | 19 | 글자색 14 · 테두리색 3 · 테두리 있음/없음 2 |
 | 6. 소유권 인증 | 4 | 테두리 있음/없음 2 · 글자색 2 |
 | 7. 캐시백 허브 | 2 | 배경색 1 · 글자색 1 |
