@@ -1,6 +1,6 @@
 {
  "source": "use_figma",
- "fetched": "2026-11-30T11:44",
+ "fetched": "2026-11-30T12:33",
  "nodes": {
   "22442:219830": {
    "name": "MAX1216 / detail / S6 Empty — 0 reviews / light",
@@ -25356,6 +25356,10 @@
    "overlay": false,
    "texts": [
     {
+     "t": "148.00 USDT",
+     "kind": "text"
+    },
+    {
      "t": "Total Cashback Balance",
      "kind": "text"
     },
@@ -25376,11 +25380,39 @@
      "kind": "text"
     },
     {
-     "t": "Wallet 0x7a3f…51e9",
+     "t": "-",
      "kind": "text"
     },
     {
-     "t": "Ownership verification in progress",
+     "t": "Wallet 0x7a3F…51e9",
+     "kind": "text"
+    },
+    {
+     "t": "Ownership verification in progress · 06:46",
+     "kind": "text"
+    },
+    {
+     "t": "Bitget",
+     "kind": "text"
+    },
+    {
+     "t": "14.00 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "UID 685432171",
+     "kind": "text"
+    },
+    {
+     "t": "ApeX",
+     "kind": "text"
+    },
+    {
+     "t": "14.00 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Wallet 0x91c4…a07b",
      "kind": "text"
     },
     {
@@ -25388,7 +25420,7 @@
      "kind": "text"
     },
     {
-     "t": "Exclusive For Members",
+     "t": "Exchange Events",
      "kind": "text"
     },
     {
@@ -25396,35 +25428,7 @@
      "kind": "button"
     },
     {
-     "t": "Bitget",
-     "kind": "chip"
-    },
-    {
-     "t": "Guess Bitcoin Price",
-     "kind": "text"
-    },
-    {
-     "t": "Win Up to 1,000 USDT",
-     "kind": "text"
-    },
-    {
-     "t": "Top",
-     "kind": "text"
-    },
-    {
-     "t": "R\ni\ng\nh\nt",
-     "kind": "text"
-    },
-    {
-     "t": "Bottom",
-     "kind": "text"
-    },
-    {
-     "t": "L\ne\nf\nt",
-     "kind": "text"
-    },
-    {
-     "t": "Center",
+     "t": "Vol & ROI Trading Competition",
      "kind": "text"
     },
     {
@@ -25432,51 +25436,51 @@
      "kind": "chip"
     },
     {
-     "t": "Earn More Cashback",
+     "t": "Total Prize Pool",
      "kind": "text"
     },
     {
-     "t": "Earn extra USDT",
+     "t": "150,000 USDT",
      "kind": "text"
     },
     {
-     "t": "Limited Time Offers",
+     "t": "22",
      "kind": "text"
     },
     {
-     "t": "See All",
-     "kind": "button"
-    },
-    {
-     "t": "Trade to win up to $100K prize pool",
+     "t": "D",
      "kind": "text"
     },
     {
-     "t": "Bitget",
-     "kind": "chip"
-    },
-    {
-     "t": "Rewards",
+     "t": "09",
      "kind": "text"
     },
     {
-     "t": "Ends in",
-     "kind": "chip"
+     "t": "H",
+     "kind": "text"
+    },
+    {
+     "t": "23",
+     "kind": "text"
     },
     {
      "t": "M",
-     "kind": "chip"
+     "kind": "text"
+    },
+    {
+     "t": "19",
+     "kind": "text"
     },
     {
      "t": "S",
-     "kind": "chip"
+     "kind": "text"
     },
     {
      "t": "Join Now",
      "kind": "button"
     },
     {
-     "t": "Top Partner Exchanges",
+     "t": "Top Popular Exchanges",
      "kind": "text"
     },
     {
@@ -25488,7 +25492,15 @@
      "kind": "text"
     },
     {
-     "t": "54% Total Savings",
+     "t": "77% Total Savings",
+     "kind": "text"
+    },
+    {
+     "t": "WOO X Pro",
+     "kind": "text"
+    },
+    {
+     "t": "93% Total Savings",
      "kind": "text"
     },
     {
@@ -25496,24 +25508,60 @@
      "kind": "text"
     },
     {
-     "t": "55% Total Savings",
+     "t": "52% Total Savings",
      "kind": "text"
     },
     {
-     "t": "Binance",
+     "t": "Toobit",
      "kind": "text"
     },
     {
-     "t": "50% Total Savings",
+     "t": "65% Total Savings",
      "kind": "text"
     },
     {
-     "t": "OKX",
+     "t": "Live Chat",
+     "kind": "shell"
+    },
+    {
+     "t": "support@tethermax.io",
+     "kind": "shell"
+    },
+    {
+     "t": "Company",
+     "kind": "shell"
+    },
+    {
+     "t": "About TetherMax",
+     "kind": "shell"
+    },
+    {
+     "t": "Notices",
+     "kind": "shell"
+    },
+    {
+     "t": "Legal",
+     "kind": "shell"
+    },
+    {
+     "t": "Privacy Policy",
+     "kind": "shell"
+    },
+    {
+     "t": "Terms of Service",
+     "kind": "shell"
+    },
+    {
+     "t": "© 2026 TetherMax. All rights reserved.",
+     "kind": "shell"
+    },
+    {
+     "t": "https://TetherMax.io",
      "kind": "text"
     },
     {
-     "t": "50% Total Savings",
-     "kind": "text"
+     "t": "9:41",
+     "kind": "shell"
     }
    ]
   },
@@ -45145,6 +45193,14 @@
      "kind": "tab"
     },
     {
+     "t": "Total claimed",
+     "kind": "tab"
+    },
+    {
+     "t": "0.00 USDT",
+     "kind": "tab"
+    },
+    {
      "t": "Paid to your TetherMax balance",
      "kind": "tab"
     },
@@ -62401,7 +62457,7 @@
      "kind": "shell"
     },
     {
-     "t": "5,137.70 USDT",
+     "t": "148.00 USDT",
      "kind": "text"
     },
     {
@@ -62421,15 +62477,11 @@
      "kind": "button"
     },
     {
-     "t": "Bitget",
+     "t": "Lighter",
      "kind": "text"
     },
     {
-     "t": "●  UID 685432171",
-     "kind": "text"
-    },
-    {
-     "t": "14.00",
+     "t": "120.00",
      "kind": "text"
     },
     {
@@ -62437,15 +62489,7 @@
      "kind": "text"
     },
     {
-     "t": "Lighter",
-     "kind": "text"
-    },
-    {
-     "t": "●  Wallet 0x7a3f…51e9",
-     "kind": "text"
-    },
-    {
-     "t": "-",
+     "t": "Wallet 0x7a3F…51e9",
      "kind": "text"
     },
     {
@@ -62453,11 +62497,7 @@
      "kind": "text"
     },
     {
-     "t": "ApeX",
-     "kind": "text"
-    },
-    {
-     "t": "●  Wallet 0x91c4…a07b",
+     "t": "Bitget",
      "kind": "text"
     },
     {
@@ -62469,15 +62509,15 @@
      "kind": "text"
     },
     {
-     "t": "Aster",
+     "t": "UID 685432171",
      "kind": "text"
     },
     {
-     "t": "●  Wallet 0x5e0d…c2f4",
+     "t": "ApeX",
      "kind": "text"
     },
     {
-     "t": "3.20",
+     "t": "14.00",
      "kind": "text"
     },
     {
@@ -62485,11 +62525,15 @@
      "kind": "text"
     },
     {
+     "t": "Wallet 0x91c4…a07b",
+     "kind": "text"
+    },
+    {
      "t": "Using multiple platforms? Link more accounts",
-     "kind": "button"
+     "kind": "text"
     },
     {
-     "t": "Exclusive For Members",
+     "t": "Exchange Events",
      "kind": "text"
     },
     {
@@ -62497,7 +62541,7 @@
      "kind": "button"
     },
     {
-     "t": "Predict Bitcoin price and win up to 1,000.00 USDT",
+     "t": "Vol & ROI Trading Competition",
      "kind": "text"
     },
     {
@@ -62505,111 +62549,15 @@
      "kind": "chip"
     },
     {
-     "t": "Rewards",
+     "t": "Total Prize Pool",
      "kind": "text"
     },
     {
-     "t": "Up to 1,000.00 USDT",
+     "t": "150,000 USDT",
      "kind": "text"
     },
     {
-     "t": "Ongoing",
-     "kind": "text"
-    },
-    {
-     "t": "Join Now",
-     "kind": "button"
-    },
-    {
-     "t": "Earn More Cashback.  Earn Extra USDT",
-     "kind": "text"
-    },
-    {
-     "t": "Bitget",
-     "kind": "chip"
-    },
-    {
-     "t": "Rewards",
-     "kind": "text"
-    },
-    {
-     "t": "Up to 37 USDT",
-     "kind": "text"
-    },
-    {
-     "t": "Ongoing",
-     "kind": "text"
-    },
-    {
-     "t": "Join Now",
-     "kind": "button"
-    },
-    {
-     "t": "Limited Time Offers",
-     "kind": "text"
-    },
-    {
-     "t": "See All",
-     "kind": "button"
-    },
-    {
-     "t": "Trade to win up to $100K prize pool",
-     "kind": "text"
-    },
-    {
-     "t": "Bitget",
-     "kind": "chip"
-    },
-    {
-     "t": "Rewards",
-     "kind": "text"
-    },
-    {
-     "t": "$100,000.00",
-     "kind": "text"
-    },
-    {
-     "t": "Ends in",
-     "kind": "chip"
-    },
-    {
-     "t": "45",
-     "kind": "chip"
-    },
-    {
-     "t": "M",
-     "kind": "chip"
-    },
-    {
-     "t": "37",
-     "kind": "chip"
-    },
-    {
-     "t": "S",
-     "kind": "chip"
-    },
-    {
-     "t": "Join Now",
-     "kind": "button"
-    },
-    {
-     "t": "Become a VIP & enjoy the benefits.",
-     "kind": "text"
-    },
-    {
-     "t": "Bitget",
-     "kind": "chip"
-    },
-    {
-     "t": "Voucher",
-     "kind": "text"
-    },
-    {
-     "t": "Claim VIP2 Trial",
-     "kind": "text"
-    },
-    {
-     "t": "--",
+     "t": "22",
      "kind": "text"
     },
     {
@@ -62617,7 +62565,7 @@
      "kind": "text"
     },
     {
-     "t": "16",
+     "t": "09",
      "kind": "text"
     },
     {
@@ -62625,7 +62573,7 @@
      "kind": "text"
     },
     {
-     "t": "00",
+     "t": "23",
      "kind": "text"
     },
     {
@@ -62633,7 +62581,7 @@
      "kind": "text"
     },
     {
-     "t": "30",
+     "t": "19",
      "kind": "text"
     },
     {
@@ -62645,7 +62593,59 @@
      "kind": "button"
     },
     {
-     "t": "Top Partner Exchanges",
+     "t": "WSOT Vol & PnL Trading Competition",
+     "kind": "text"
+    },
+    {
+     "t": "Bybit",
+     "kind": "chip"
+    },
+    {
+     "t": "Total Prize Pool",
+     "kind": "text"
+    },
+    {
+     "t": "Up to 3,200,000 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "6",
+     "kind": "text"
+    },
+    {
+     "t": "D",
+     "kind": "text"
+    },
+    {
+     "t": "04",
+     "kind": "text"
+    },
+    {
+     "t": "H",
+     "kind": "text"
+    },
+    {
+     "t": "24",
+     "kind": "text"
+    },
+    {
+     "t": "M",
+     "kind": "text"
+    },
+    {
+     "t": "19",
+     "kind": "text"
+    },
+    {
+     "t": "S",
+     "kind": "text"
+    },
+    {
+     "t": "Join Now",
+     "kind": "button"
+    },
+    {
+     "t": "Top Popular Exchanges",
      "kind": "text"
     },
     {
@@ -62657,7 +62657,15 @@
      "kind": "text"
     },
     {
-     "t": "54% Total Savings",
+     "t": "77% Total Savings",
+     "kind": "text"
+    },
+    {
+     "t": "WOO X Pro",
+     "kind": "text"
+    },
+    {
+     "t": "93% Total Savings",
      "kind": "text"
     },
     {
@@ -62665,19 +62673,11 @@
      "kind": "text"
     },
     {
-     "t": "55% Total Savings",
+     "t": "52% Total Savings",
      "kind": "text"
     },
     {
-     "t": "Binance",
-     "kind": "text"
-    },
-    {
-     "t": "50% Total Savings",
-     "kind": "text"
-    },
-    {
-     "t": "OKX",
+     "t": "Toobit",
      "kind": "text"
     },
     {
@@ -62702,10 +62702,6 @@
     },
     {
      "t": "Notices",
-     "kind": "shell"
-    },
-    {
-     "t": "Affiliate Partner Inquiry",
      "kind": "shell"
     },
     {
@@ -73254,7 +73250,7 @@
   "29585:135008": {
    "name": "DEX / Mobile / Hub H4-DEX DEX balance under 10 USDT (S4) / Light",
    "w": 375,
-   "h": 6629,
+   "h": 4181,
    "hidden": false,
    "overlay": false,
    "texts": [
@@ -73324,6 +73320,14 @@
     },
     {
      "t": "You can claim cashback if you receive an additional 3.00 USDT in exchange Cashback.",
+     "kind": "text"
+    },
+    {
+     "t": "Total claimed",
+     "kind": "text"
+    },
+    {
+     "t": "0.00 USDT",
      "kind": "text"
     },
     {
@@ -73435,7 +73439,7 @@
      "kind": "text"
     },
     {
-     "t": "Compare cashback across 16 exchanges",
+     "t": "Compare cashback across 4 DEXs",
      "kind": "text"
     },
     {
@@ -73443,7 +73447,7 @@
      "kind": "text"
     },
     {
-     "t": "Search for a partner",
+     "t": "Search for a DEX",
      "kind": "input"
     },
     {
@@ -73459,11 +73463,11 @@
      "kind": "chip"
     },
     {
-     "t": "Bitget",
+     "t": "EdgeX",
      "kind": "text"
     },
     {
-     "t": "50% cashback",
+     "t": "Up to 30% cashback",
      "kind": "text"
     },
     {
@@ -73471,7 +73475,7 @@
      "kind": "text"
     },
     {
-     "t": "0.0300%",
+     "t": "0.0266%",
      "kind": "text"
     },
     {
@@ -73479,19 +73483,19 @@
      "kind": "text"
     },
     {
-     "t": "0.0100%",
+     "t": "0.0105%",
      "kind": "text"
     },
     {
-     "t": "Join Bitget",
+     "t": "Join EdgeX",
      "kind": "button"
     },
     {
-     "t": "OKX",
+     "t": "ApeX",
      "kind": "text"
     },
     {
-     "t": "25% cashback",
+     "t": "Up to 30% cashback",
      "kind": "text"
     },
     {
@@ -73499,7 +73503,7 @@
      "kind": "text"
     },
     {
-     "t": "0.0375%",
+     "t": "0.0350%",
      "kind": "text"
     },
     {
@@ -73507,19 +73511,19 @@
      "kind": "text"
     },
     {
-     "t": "0.0150%",
+     "t": "0.0140%",
      "kind": "text"
     },
     {
-     "t": "Join OKX",
+     "t": "Join ApeX",
      "kind": "button"
     },
     {
-     "t": "Bybit",
+     "t": "Lighter",
      "kind": "text"
     },
     {
-     "t": "45% cashback",
+     "t": "Up to 20% cashback",
      "kind": "text"
     },
     {
@@ -73527,7 +73531,7 @@
      "kind": "text"
     },
     {
-     "t": "0.0303%",
+     "t": "0.0224%",
      "kind": "text"
     },
     {
@@ -73535,19 +73539,19 @@
      "kind": "text"
     },
     {
-     "t": "0.0110%",
+     "t": "0.0032%",
      "kind": "text"
     },
     {
-     "t": "Join Bybit",
+     "t": "Join Lighter",
      "kind": "button"
     },
     {
-     "t": "Binance",
+     "t": "Aster",
      "kind": "text"
     },
     {
-     "t": "20% cashback",
+     "t": "Up to 20% cashback",
      "kind": "text"
     },
     {
@@ -73555,35 +73559,7 @@
      "kind": "text"
     },
     {
-     "t": "0.0400%",
-     "kind": "text"
-    },
-    {
-     "t": "Final Maker",
-     "kind": "text"
-    },
-    {
-     "t": "0.0160%",
-     "kind": "text"
-    },
-    {
-     "t": "Join Binance",
-     "kind": "button"
-    },
-    {
-     "t": "MEXC",
-     "kind": "text"
-    },
-    {
-     "t": "40% cashback",
-     "kind": "text"
-    },
-    {
-     "t": "Final Taker",
-     "kind": "text"
-    },
-    {
-     "t": "0.0120%",
+     "t": "0.0280%",
      "kind": "text"
     },
     {
@@ -73595,315 +73571,7 @@
      "kind": "text"
     },
     {
-     "t": "Join MEXC",
-     "kind": "button"
-    },
-    {
-     "t": "Gate",
-     "kind": "text"
-    },
-    {
-     "t": "35% cashback",
-     "kind": "text"
-    },
-    {
-     "t": "Final Taker",
-     "kind": "text"
-    },
-    {
-     "t": "0.0325%",
-     "kind": "text"
-    },
-    {
-     "t": "Final Maker",
-     "kind": "text"
-    },
-    {
-     "t": "0.0130%",
-     "kind": "text"
-    },
-    {
-     "t": "Join Gate",
-     "kind": "button"
-    },
-    {
-     "t": "DeepCoin",
-     "kind": "text"
-    },
-    {
-     "t": "70% cashback",
-     "kind": "text"
-    },
-    {
-     "t": "Final Taker",
-     "kind": "text"
-    },
-    {
-     "t": "0.0180%",
-     "kind": "text"
-    },
-    {
-     "t": "Final Maker",
-     "kind": "text"
-    },
-    {
-     "t": "0.0060%",
-     "kind": "text"
-    },
-    {
-     "t": "Join DeepCoin",
-     "kind": "button"
-    },
-    {
-     "t": "BingX",
-     "kind": "text"
-    },
-    {
-     "t": "50% cashback",
-     "kind": "text"
-    },
-    {
-     "t": "Final Taker",
-     "kind": "text"
-    },
-    {
-     "t": "0.0250%",
-     "kind": "text"
-    },
-    {
-     "t": "Final Maker",
-     "kind": "text"
-    },
-    {
-     "t": "0.0100%",
-     "kind": "text"
-    },
-    {
-     "t": "Join BingX",
-     "kind": "button"
-    },
-    {
-     "t": "BitMEX",
-     "kind": "text"
-    },
-    {
-     "t": "70% cashback",
-     "kind": "text"
-    },
-    {
-     "t": "Final Taker",
-     "kind": "text"
-    },
-    {
-     "t": "0.0150%",
-     "kind": "text"
-    },
-    {
-     "t": "Final Maker",
-     "kind": "text"
-    },
-    {
-     "t": "0.0060%",
-     "kind": "text"
-    },
-    {
-     "t": "Join BitMEX",
-     "kind": "button"
-    },
-    {
-     "t": "LBank",
-     "kind": "text"
-    },
-    {
-     "t": "65% cashback",
-     "kind": "text"
-    },
-    {
-     "t": "Final Taker",
-     "kind": "text"
-    },
-    {
-     "t": "0.0210%",
-     "kind": "text"
-    },
-    {
-     "t": "Final Maker",
-     "kind": "text"
-    },
-    {
-     "t": "0.0070%",
-     "kind": "text"
-    },
-    {
-     "t": "Join LBank",
-     "kind": "button"
-    },
-    {
-     "t": "BlockFin",
-     "kind": "text"
-    },
-    {
-     "t": "70% cashback",
-     "kind": "text"
-    },
-    {
-     "t": "Final Taker",
-     "kind": "text"
-    },
-    {
-     "t": "0.0150%",
-     "kind": "text"
-    },
-    {
-     "t": "Final Maker",
-     "kind": "text"
-    },
-    {
-     "t": "0.0060%",
-     "kind": "text"
-    },
-    {
-     "t": "Join BlockFin",
-     "kind": "button"
-    },
-    {
-     "t": "Kucoin",
-     "kind": "text"
-    },
-    {
-     "t": "65% cashback",
-     "kind": "text"
-    },
-    {
-     "t": "Final Taker",
-     "kind": "text"
-    },
-    {
-     "t": "0.0175%",
-     "kind": "text"
-    },
-    {
-     "t": "Final Maker",
-     "kind": "text"
-    },
-    {
-     "t": "0.0070%",
-     "kind": "text"
-    },
-    {
-     "t": "Join Kucoin",
-     "kind": "button"
-    },
-    {
-     "t": "Zoomex",
-     "kind": "text"
-    },
-    {
-     "t": "50% cashback",
-     "kind": "text"
-    },
-    {
-     "t": "Final Taker",
-     "kind": "text"
-    },
-    {
-     "t": "0.0250%",
-     "kind": "text"
-    },
-    {
-     "t": "Final Maker",
-     "kind": "text"
-    },
-    {
-     "t": "0.0100%",
-     "kind": "text"
-    },
-    {
-     "t": "Join Zoomex",
-     "kind": "button"
-    },
-    {
-     "t": "Bitunix",
-     "kind": "text"
-    },
-    {
-     "t": "85% cashback",
-     "kind": "text"
-    },
-    {
-     "t": "Final Taker",
-     "kind": "text"
-    },
-    {
-     "t": "0.0075%",
-     "kind": "text"
-    },
-    {
-     "t": "Final Maker",
-     "kind": "text"
-    },
-    {
-     "t": "0.0030%",
-     "kind": "text"
-    },
-    {
-     "t": "Join Bitunix",
-     "kind": "button"
-    },
-    {
-     "t": "BioFin",
-     "kind": "text"
-    },
-    {
-     "t": "70% cashback",
-     "kind": "text"
-    },
-    {
-     "t": "Final Taker",
-     "kind": "text"
-    },
-    {
-     "t": "0.0150%",
-     "kind": "text"
-    },
-    {
-     "t": "Final Maker",
-     "kind": "text"
-    },
-    {
-     "t": "0.0060%",
-     "kind": "text"
-    },
-    {
-     "t": "Join BioFin",
-     "kind": "button"
-    },
-    {
-     "t": "BVOX",
-     "kind": "text"
-    },
-    {
-     "t": "60% cashback",
-     "kind": "text"
-    },
-    {
-     "t": "Final Taker",
-     "kind": "text"
-    },
-    {
-     "t": "0.0200%",
-     "kind": "text"
-    },
-    {
-     "t": "Final Maker",
-     "kind": "text"
-    },
-    {
-     "t": "0.0080%",
-     "kind": "text"
-    },
-    {
-     "t": "Join BVOX",
+     "t": "Join Aster",
      "kind": "button"
     },
     {
@@ -73941,6 +73609,2678 @@
     {
      "t": "© 2026 TetherMax. All rights reserved.",
      "kind": "shell"
+    }
+   ]
+  },
+  "29602:135801": {
+   "name": "Home / Web / 회원 홈 · STG 구성 · Linked Accounts 기본 (20차)",
+   "w": 1440,
+   "h": 1199,
+   "hidden": false,
+   "overlay": false,
+   "texts": [
+    {
+     "t": "Cashback",
+     "kind": "shell"
+    },
+    {
+     "t": "Rewards Hub",
+     "kind": "shell"
+    },
+    {
+     "t": "Discover",
+     "kind": "shell"
+    },
+    {
+     "t": "148.00 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Total Cashback Balance",
+     "kind": "text"
+    },
+    {
+     "t": "Auto Claim",
+     "kind": "button"
+    },
+    {
+     "t": "Linked Accounts",
+     "kind": "text"
+    },
+    {
+     "t": "See All",
+     "kind": "button"
+    },
+    {
+     "t": "Lighter",
+     "kind": "text"
+    },
+    {
+     "t": "120.00",
+     "kind": "text"
+    },
+    {
+     "t": "USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Wallet 0x7a3F…51e9",
+     "kind": "text"
+    },
+    {
+     "t": "Bitget",
+     "kind": "text"
+    },
+    {
+     "t": "14.00",
+     "kind": "text"
+    },
+    {
+     "t": "USDT",
+     "kind": "text"
+    },
+    {
+     "t": "UID 685432171",
+     "kind": "text"
+    },
+    {
+     "t": "ApeX",
+     "kind": "text"
+    },
+    {
+     "t": "14.00",
+     "kind": "text"
+    },
+    {
+     "t": "USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Wallet 0x91c4…a07b",
+     "kind": "text"
+    },
+    {
+     "t": "Using multiple platforms? Link more accounts",
+     "kind": "text"
+    },
+    {
+     "t": "Exchange Events",
+     "kind": "text"
+    },
+    {
+     "t": "See All",
+     "kind": "button"
+    },
+    {
+     "t": "Vol & ROI Trading Competition",
+     "kind": "text"
+    },
+    {
+     "t": "Bitget",
+     "kind": "chip"
+    },
+    {
+     "t": "Total Prize Pool",
+     "kind": "text"
+    },
+    {
+     "t": "150,000 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "22",
+     "kind": "text"
+    },
+    {
+     "t": "D",
+     "kind": "text"
+    },
+    {
+     "t": "09",
+     "kind": "text"
+    },
+    {
+     "t": "H",
+     "kind": "text"
+    },
+    {
+     "t": "23",
+     "kind": "text"
+    },
+    {
+     "t": "M",
+     "kind": "text"
+    },
+    {
+     "t": "19",
+     "kind": "text"
+    },
+    {
+     "t": "S",
+     "kind": "text"
+    },
+    {
+     "t": "Join Now",
+     "kind": "button"
+    },
+    {
+     "t": "WSOT Vol & PnL Trading Competition",
+     "kind": "text"
+    },
+    {
+     "t": "Bybit",
+     "kind": "chip"
+    },
+    {
+     "t": "Total Prize Pool",
+     "kind": "text"
+    },
+    {
+     "t": "Up to 3,200,000 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "6",
+     "kind": "text"
+    },
+    {
+     "t": "D",
+     "kind": "text"
+    },
+    {
+     "t": "04",
+     "kind": "text"
+    },
+    {
+     "t": "H",
+     "kind": "text"
+    },
+    {
+     "t": "24",
+     "kind": "text"
+    },
+    {
+     "t": "M",
+     "kind": "text"
+    },
+    {
+     "t": "19",
+     "kind": "text"
+    },
+    {
+     "t": "S",
+     "kind": "text"
+    },
+    {
+     "t": "Join Now",
+     "kind": "button"
+    },
+    {
+     "t": "Top Popular Exchanges",
+     "kind": "text"
+    },
+    {
+     "t": "See All",
+     "kind": "button"
+    },
+    {
+     "t": "Bitget",
+     "kind": "text"
+    },
+    {
+     "t": "77% Total Savings",
+     "kind": "text"
+    },
+    {
+     "t": "WOO X Pro",
+     "kind": "text"
+    },
+    {
+     "t": "93% Total Savings",
+     "kind": "text"
+    },
+    {
+     "t": "Bybit",
+     "kind": "text"
+    },
+    {
+     "t": "52% Total Savings",
+     "kind": "text"
+    },
+    {
+     "t": "Toobit",
+     "kind": "text"
+    },
+    {
+     "t": "65% Total Savings",
+     "kind": "text"
+    },
+    {
+     "t": "Live Chat",
+     "kind": "shell"
+    },
+    {
+     "t": "support@TetherMax.io",
+     "kind": "shell"
+    },
+    {
+     "t": "Company",
+     "kind": "shell"
+    },
+    {
+     "t": "About TetherMax",
+     "kind": "shell"
+    },
+    {
+     "t": "Notices",
+     "kind": "shell"
+    },
+    {
+     "t": "Legal",
+     "kind": "shell"
+    },
+    {
+     "t": "Privacy Policy",
+     "kind": "shell"
+    },
+    {
+     "t": "Terms of Use",
+     "kind": "shell"
+    },
+    {
+     "t": "© 2026 TetherMax. All rights reserved.",
+     "kind": "shell"
+    }
+   ]
+  },
+  "29603:140285": {
+   "name": "Home / mWeb / 회원 홈 · STG 구성 · Linked Accounts 기본 (20차)",
+   "w": 375,
+   "h": 1945,
+   "hidden": false,
+   "overlay": false,
+   "texts": [
+    {
+     "t": "148.00 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Total Cashback Balance",
+     "kind": "text"
+    },
+    {
+     "t": "Auto Claim",
+     "kind": "button"
+    },
+    {
+     "t": "Linked Accounts",
+     "kind": "text"
+    },
+    {
+     "t": "See All",
+     "kind": "button"
+    },
+    {
+     "t": "Lighter",
+     "kind": "text"
+    },
+    {
+     "t": "120.00 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Wallet 0x7a3F…51e9",
+     "kind": "text"
+    },
+    {
+     "t": "Bitget",
+     "kind": "text"
+    },
+    {
+     "t": "14.00 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "UID 685432171",
+     "kind": "text"
+    },
+    {
+     "t": "ApeX",
+     "kind": "text"
+    },
+    {
+     "t": "14.00 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Wallet 0x91c4…a07b",
+     "kind": "text"
+    },
+    {
+     "t": "Using multiple platforms? Link more accounts",
+     "kind": "text"
+    },
+    {
+     "t": "Exchange Events",
+     "kind": "text"
+    },
+    {
+     "t": "See All",
+     "kind": "button"
+    },
+    {
+     "t": "Vol & ROI Trading Competition",
+     "kind": "text"
+    },
+    {
+     "t": "Bitget",
+     "kind": "chip"
+    },
+    {
+     "t": "Total Prize Pool",
+     "kind": "text"
+    },
+    {
+     "t": "150,000 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "22",
+     "kind": "text"
+    },
+    {
+     "t": "D",
+     "kind": "text"
+    },
+    {
+     "t": "09",
+     "kind": "text"
+    },
+    {
+     "t": "H",
+     "kind": "text"
+    },
+    {
+     "t": "23",
+     "kind": "text"
+    },
+    {
+     "t": "M",
+     "kind": "text"
+    },
+    {
+     "t": "19",
+     "kind": "text"
+    },
+    {
+     "t": "S",
+     "kind": "text"
+    },
+    {
+     "t": "Join Now",
+     "kind": "button"
+    },
+    {
+     "t": "Top Popular Exchanges",
+     "kind": "text"
+    },
+    {
+     "t": "See All",
+     "kind": "button"
+    },
+    {
+     "t": "Bitget",
+     "kind": "text"
+    },
+    {
+     "t": "77% Total Savings",
+     "kind": "text"
+    },
+    {
+     "t": "WOO X Pro",
+     "kind": "text"
+    },
+    {
+     "t": "93% Total Savings",
+     "kind": "text"
+    },
+    {
+     "t": "Bybit",
+     "kind": "text"
+    },
+    {
+     "t": "52% Total Savings",
+     "kind": "text"
+    },
+    {
+     "t": "Toobit",
+     "kind": "text"
+    },
+    {
+     "t": "65% Total Savings",
+     "kind": "text"
+    },
+    {
+     "t": "Live Chat",
+     "kind": "shell"
+    },
+    {
+     "t": "support@tethermax.io",
+     "kind": "shell"
+    },
+    {
+     "t": "Company",
+     "kind": "shell"
+    },
+    {
+     "t": "About TetherMax",
+     "kind": "shell"
+    },
+    {
+     "t": "Notices",
+     "kind": "shell"
+    },
+    {
+     "t": "Legal",
+     "kind": "shell"
+    },
+    {
+     "t": "Privacy Policy",
+     "kind": "shell"
+    },
+    {
+     "t": "Terms of Service",
+     "kind": "shell"
+    },
+    {
+     "t": "© 2026 TetherMax. All rights reserved.",
+     "kind": "shell"
+    },
+    {
+     "t": "https://TetherMax.io",
+     "kind": "text"
+    },
+    {
+     "t": "9:41",
+     "kind": "shell"
+    }
+   ]
+  },
+  "29606:136055": {
+   "name": "홈 행 모달 · UID Linking Unsuccessful (CEX 수동 연동 실패)",
+   "w": 1440,
+   "h": 900,
+   "hidden": false,
+   "overlay": true,
+   "texts": [
+    {
+     "t": "UID Linking Unsuccessful",
+     "kind": "text"
+    },
+    {
+     "t": "UID is not found in the tetherMax database. Please contact customer service for assistance.",
+     "kind": "text"
+    },
+    {
+     "t": "Remove UID",
+     "kind": "button"
+    },
+    {
+     "t": "UID Link",
+     "kind": "button"
+    }
+   ]
+  },
+  "29606:136070": {
+   "name": "홈 행 모달 · Wallet Linking Unsuccessful (DEX 수동 연동 실패)",
+   "w": 1440,
+   "h": 900,
+   "hidden": false,
+   "overlay": true,
+   "texts": [
+    {
+     "t": "Wallet Linking Unsuccessful",
+     "kind": "text"
+    },
+    {
+     "t": "{Reason provided by backend}",
+     "kind": "text"
+    },
+    {
+     "t": "Remove Wallet",
+     "kind": "button"
+    },
+    {
+     "t": "Wallet Link",
+     "kind": "button"
+    }
+   ]
+  },
+  "29606:136085": {
+   "name": "홈 행 모달 · Verify Ownership to Reclaim This Wallet (연동 해제 되찾기)",
+   "w": 1440,
+   "h": 900,
+   "hidden": false,
+   "overlay": true,
+   "texts": [
+    {
+     "t": "Verify Ownership to Reclaim This Wallet",
+     "kind": "text"
+    },
+    {
+     "t": "This wallet address was unlinked after another user verified ownership. If it belongs to you, submit a new claim.",
+     "kind": "text"
+    },
+    {
+     "t": "Submit Wallet Ownership",
+     "kind": "button"
+    },
+    {
+     "t": "Remove Wallet",
+     "kind": "button"
+    }
+   ]
+  },
+  "29606:136100": {
+   "name": "홈 행 모달 · Ownership Verification Unsuccessful (소유 확인 실패 · Please try again)",
+   "w": 1440,
+   "h": 900,
+   "hidden": false,
+   "overlay": true,
+   "texts": [
+    {
+     "t": "Ownership Verification Unsuccessful",
+     "kind": "text"
+    },
+    {
+     "t": "We were unable to verify your wallet ownership. Please review your submission and try again.",
+     "kind": "text"
+    },
+    {
+     "t": "OK",
+     "kind": "button"
+    }
+   ]
+  },
+  "29606:136112": {
+   "name": "홈 행 모달 · Ownership Verification Unsuccessful (소유 확인 실패 · View reason)",
+   "w": 1440,
+   "h": 900,
+   "hidden": false,
+   "overlay": true,
+   "texts": [
+    {
+     "t": "Ownership Verification Unsuccessful",
+     "kind": "text"
+    },
+    {
+     "t": "We were unable to verify your wallet ownership.\n\nReason from review: The full wallet address is not visible in the recording.",
+     "kind": "text"
+    },
+    {
+     "t": "Apply for Ownership",
+     "kind": "button"
+    },
+    {
+     "t": "Remove Wallet",
+     "kind": "button"
+    }
+   ]
+  },
+  "29606:136127": {
+   "name": "홈 모달 · See All — Linked Accounts (All · CEX · DEX 칩)",
+   "w": 1440,
+   "h": 900,
+   "hidden": false,
+   "overlay": true,
+   "texts": [
+    {
+     "t": "Linked Accounts",
+     "kind": "text"
+    },
+    {
+     "t": "5",
+     "kind": "text"
+    },
+    {
+     "t": "6 Total",
+     "kind": "text"
+    },
+    {
+     "t": "All",
+     "kind": "chip"
+    },
+    {
+     "t": "CEX",
+     "kind": "chip"
+    },
+    {
+     "t": "DEX",
+     "kind": "chip"
+    },
+    {
+     "t": "Bitget",
+     "kind": "text"
+    },
+    {
+     "t": "14.00 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "UID 685432171",
+     "kind": "text"
+    },
+    {
+     "t": "Bybit",
+     "kind": "text"
+    },
+    {
+     "t": "2 accounts",
+     "kind": "text"
+    },
+    {
+     "t": "50.60 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "UID 512093847",
+     "kind": "text"
+    },
+    {
+     "t": "42.50 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "UID 512093912",
+     "kind": "text"
+    },
+    {
+     "t": "8.10 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Lighter",
+     "kind": "text"
+    },
+    {
+     "t": "120.00 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Wallet 0x7a3F…51e9",
+     "kind": "text"
+    },
+    {
+     "t": "ApeX",
+     "kind": "text"
+    },
+    {
+     "t": "14.00 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Wallet 0x91c4…a07b",
+     "kind": "text"
+    },
+    {
+     "t": "Aster",
+     "kind": "text"
+    },
+    {
+     "t": "-",
+     "kind": "text"
+    },
+    {
+     "t": "Wallet 0x5e0d…c2f4",
+     "kind": "text"
+    },
+    {
+     "t": "Close",
+     "kind": "text"
+    }
+   ]
+  },
+  "29606:143518": {
+   "name": "DEX / own / O14 Wallet unlinked by another claim / light (원본 28960:127727)",
+   "w": 1440,
+   "h": 900,
+   "hidden": false,
+   "overlay": false,
+   "texts": [
+    {
+     "t": "Cashback",
+     "kind": "shell"
+    },
+    {
+     "t": "Rewards Hub",
+     "kind": "shell"
+    },
+    {
+     "t": "Discover",
+     "kind": "shell"
+    },
+    {
+     "t": "148.00 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Total Cashback Balance",
+     "kind": "text"
+    },
+    {
+     "t": "Auto Claim",
+     "kind": "button"
+    },
+    {
+     "t": "Linked Accounts",
+     "kind": "text"
+    },
+    {
+     "t": "See All",
+     "kind": "button"
+    },
+    {
+     "t": "Lighter",
+     "kind": "text"
+    },
+    {
+     "t": "120.00",
+     "kind": "text"
+    },
+    {
+     "t": "USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Wallet 0x7a3F…51e9",
+     "kind": "text"
+    },
+    {
+     "t": "This wallet has been unlinked. Tap to verify ownership and reclaim it.",
+     "kind": "text"
+    },
+    {
+     "t": "Bitget",
+     "kind": "text"
+    },
+    {
+     "t": "14.00",
+     "kind": "text"
+    },
+    {
+     "t": "USDT",
+     "kind": "text"
+    },
+    {
+     "t": "UID 685432171",
+     "kind": "text"
+    },
+    {
+     "t": "ApeX",
+     "kind": "text"
+    },
+    {
+     "t": "14.00",
+     "kind": "text"
+    },
+    {
+     "t": "USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Wallet 0x91c4…a07b",
+     "kind": "text"
+    },
+    {
+     "t": "Using multiple platforms? Link more accounts",
+     "kind": "text"
+    },
+    {
+     "t": "Exchange Events",
+     "kind": "text"
+    },
+    {
+     "t": "See All",
+     "kind": "button"
+    },
+    {
+     "t": "Vol & ROI Trading Competition",
+     "kind": "text"
+    },
+    {
+     "t": "Bitget",
+     "kind": "chip"
+    },
+    {
+     "t": "Total Prize Pool",
+     "kind": "text"
+    },
+    {
+     "t": "150,000 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "22",
+     "kind": "text"
+    },
+    {
+     "t": "D",
+     "kind": "text"
+    },
+    {
+     "t": "09",
+     "kind": "text"
+    },
+    {
+     "t": "H",
+     "kind": "text"
+    },
+    {
+     "t": "23",
+     "kind": "text"
+    },
+    {
+     "t": "M",
+     "kind": "text"
+    },
+    {
+     "t": "19",
+     "kind": "text"
+    },
+    {
+     "t": "S",
+     "kind": "text"
+    },
+    {
+     "t": "Join Now",
+     "kind": "button"
+    },
+    {
+     "t": "WSOT Vol & PnL Trading Competition",
+     "kind": "text"
+    },
+    {
+     "t": "Bybit",
+     "kind": "chip"
+    },
+    {
+     "t": "Total Prize Pool",
+     "kind": "text"
+    },
+    {
+     "t": "Up to 3,200,000 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "6",
+     "kind": "text"
+    },
+    {
+     "t": "D",
+     "kind": "text"
+    },
+    {
+     "t": "04",
+     "kind": "text"
+    },
+    {
+     "t": "H",
+     "kind": "text"
+    },
+    {
+     "t": "24",
+     "kind": "text"
+    },
+    {
+     "t": "M",
+     "kind": "text"
+    },
+    {
+     "t": "19",
+     "kind": "text"
+    },
+    {
+     "t": "S",
+     "kind": "text"
+    },
+    {
+     "t": "Join Now",
+     "kind": "button"
+    },
+    {
+     "t": "Top Popular Exchanges",
+     "kind": "text"
+    },
+    {
+     "t": "See All",
+     "kind": "button"
+    },
+    {
+     "t": "Bitget",
+     "kind": "text"
+    },
+    {
+     "t": "77% Total Savings",
+     "kind": "text"
+    },
+    {
+     "t": "WOO X Pro",
+     "kind": "text"
+    },
+    {
+     "t": "93% Total Savings",
+     "kind": "text"
+    },
+    {
+     "t": "Bybit",
+     "kind": "text"
+    },
+    {
+     "t": "52% Total Savings",
+     "kind": "text"
+    },
+    {
+     "t": "Toobit",
+     "kind": "text"
+    },
+    {
+     "t": "65% Total Savings",
+     "kind": "text"
+    },
+    {
+     "t": "Live Chat",
+     "kind": "shell"
+    },
+    {
+     "t": "support@TetherMax.io",
+     "kind": "shell"
+    },
+    {
+     "t": "Company",
+     "kind": "shell"
+    },
+    {
+     "t": "About TetherMax",
+     "kind": "shell"
+    },
+    {
+     "t": "Notices",
+     "kind": "shell"
+    },
+    {
+     "t": "Legal",
+     "kind": "shell"
+    },
+    {
+     "t": "Privacy Policy",
+     "kind": "shell"
+    },
+    {
+     "t": "Terms of Use",
+     "kind": "shell"
+    },
+    {
+     "t": "© 2026 TetherMax. All rights reserved.",
+     "kind": "shell"
+    }
+   ]
+  },
+  "29606:139634": {
+   "name": "DEX / Web / Hub H4-DEX DEX balance under 10 USDT (S4) / Light (원본 29327:390594)",
+   "w": 1440,
+   "h": 2901,
+   "hidden": false,
+   "overlay": false,
+   "texts": [
+    {
+     "t": "Cashback",
+     "kind": "shell"
+    },
+    {
+     "t": "Rewards Hub",
+     "kind": "shell"
+    },
+    {
+     "t": "Discover",
+     "kind": "shell"
+    },
+    {
+     "t": "Trade, Earn Back. Repeat.",
+     "kind": "tab"
+    },
+    {
+     "t": "Compare cashback opportunities across exchanges and brokers in one place.",
+     "kind": "tab"
+    },
+    {
+     "t": "YOUR CASHBACK",
+     "kind": "tab"
+    },
+    {
+     "t": "Centralised Exchanges",
+     "kind": "tab"
+    },
+    {
+     "t": "Decentralised Exchanges",
+     "kind": "tab"
+    },
+    {
+     "t": "Brokers",
+     "kind": "tab"
+    },
+    {
+     "t": "PARTNER",
+     "kind": "input"
+    },
+    {
+     "t": "Lighter",
+     "kind": "input"
+    },
+    {
+     "t": "Total available cashback",
+     "kind": "tab"
+    },
+    {
+     "t": "7.00 USDT",
+     "kind": "tab"
+    },
+    {
+     "t": "Total exchange cashback",
+     "kind": "tab"
+    },
+    {
+     "t": "Reported by Lighter",
+     "kind": "tab"
+    },
+    {
+     "t": "5.00 USDT",
+     "kind": "tab"
+    },
+    {
+     "t": "Total event reward",
+     "kind": "tab"
+    },
+    {
+     "t": "2.00 USDT",
+     "kind": "tab"
+    },
+    {
+     "t": "You can claim cashback if you receive an additional 3.00 USDT in exchange Cashback.",
+     "kind": "tab"
+    },
+    {
+     "t": "Total claimed",
+     "kind": "tab"
+    },
+    {
+     "t": "0.00 USDT",
+     "kind": "tab"
+    },
+    {
+     "t": "Paid to your TetherMax balance",
+     "kind": "tab"
+    },
+    {
+     "t": "Minimum 10 USDT",
+     "kind": "tab"
+    },
+    {
+     "t": "Auto Claim",
+     "kind": "tab"
+    },
+    {
+     "t": "Cashback is claimed automatically once your claimable amount reaches 10 USDT.",
+     "kind": "tab"
+    },
+    {
+     "t": "Pick where you trade",
+     "kind": "text"
+    },
+    {
+     "t": "Every route pays back a share of your trading fees. Open one to see its partners and rates.",
+     "kind": "text"
+    },
+    {
+     "t": "Decentralised exchanges",
+     "kind": "text"
+    },
+    {
+     "t": "For traders who keep their own keys",
+     "kind": "text"
+    },
+    {
+     "t": "PARTNERS",
+     "kind": "text"
+    },
+    {
+     "t": "Claimed automatically from 10 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "UP TO",
+     "kind": "text"
+    },
+    {
+     "t": "30%",
+     "kind": "text"
+    },
+    {
+     "t": "trading fee cashback",
+     "kind": "text"
+    },
+    {
+     "t": "Centralised exchanges",
+     "kind": "text"
+    },
+    {
+     "t": "For futures traders on exchanges",
+     "kind": "text"
+    },
+    {
+     "t": "PARTNERS",
+     "kind": "text"
+    },
+    {
+     "t": "Claimed automatically from 10 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "UP TO",
+     "kind": "text"
+    },
+    {
+     "t": "90%",
+     "kind": "text"
+    },
+    {
+     "t": "futures cashback",
+     "kind": "text"
+    },
+    {
+     "t": "Brokers",
+     "kind": "text"
+    },
+    {
+     "t": "For forex and CFD traders",
+     "kind": "text"
+    },
+    {
+     "t": "PARTNERS",
+     "kind": "text"
+    },
+    {
+     "t": "Forex, commodities and indices",
+     "kind": "text"
+    },
+    {
+     "t": "UP TO",
+     "kind": "text"
+    },
+    {
+     "t": "84%",
+     "kind": "text"
+    },
+    {
+     "t": "cashback",
+     "kind": "text"
+    },
+    {
+     "t": "\"Up to\" is the highest rate among the partners on that route. Each partner's own rate is in the table and on its page.",
+     "kind": "text"
+    },
+    {
+     "t": "Compare cashback across 4 exchanges",
+     "kind": "text"
+    },
+    {
+     "t": "Monthly cashback at $100,000 monthly trading volume, from the calculator above.",
+     "kind": "text"
+    },
+    {
+     "t": "Search for a DEX",
+     "kind": "input"
+    },
+    {
+     "t": "Centralised Exchanges",
+     "kind": "chip"
+    },
+    {
+     "t": "Decentralised Exchanges",
+     "kind": "chip"
+    },
+    {
+     "t": "Brokers",
+     "kind": "chip"
+    },
+    {
+     "t": "#",
+     "kind": "text"
+    },
+    {
+     "t": "DEX",
+     "kind": "text"
+    },
+    {
+     "t": "Cashback",
+     "kind": "text"
+    },
+    {
+     "t": "Final Taker",
+     "kind": "text"
+    },
+    {
+     "t": "Final Maker",
+     "kind": "text"
+    },
+    {
+     "t": "Est. monthly cashback",
+     "kind": "text"
+    },
+    {
+     "t": "Rating",
+     "kind": "text"
+    },
+    {
+     "t": "1",
+     "kind": "text"
+    },
+    {
+     "t": "EdgeX",
+     "kind": "text"
+    },
+    {
+     "t": "30%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0266%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0105%",
+     "kind": "text"
+    },
+    {
+     "t": "$11.40",
+     "kind": "text"
+    },
+    {
+     "t": "-",
+     "kind": "text"
+    },
+    {
+     "t": "Join EdgeX",
+     "kind": "button"
+    },
+    {
+     "t": "2",
+     "kind": "text"
+    },
+    {
+     "t": "ApeX",
+     "kind": "text"
+    },
+    {
+     "t": "30%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0350%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0140%",
+     "kind": "text"
+    },
+    {
+     "t": "$15.00",
+     "kind": "text"
+    },
+    {
+     "t": "-",
+     "kind": "text"
+    },
+    {
+     "t": "Join ApeX",
+     "kind": "button"
+    },
+    {
+     "t": "3",
+     "kind": "text"
+    },
+    {
+     "t": "Lighter",
+     "kind": "text"
+    },
+    {
+     "t": "20%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0224%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0032%",
+     "kind": "text"
+    },
+    {
+     "t": "$5.60",
+     "kind": "text"
+    },
+    {
+     "t": "-",
+     "kind": "text"
+    },
+    {
+     "t": "Join Lighter",
+     "kind": "button"
+    },
+    {
+     "t": "4",
+     "kind": "text"
+    },
+    {
+     "t": "Aster",
+     "kind": "text"
+    },
+    {
+     "t": "20%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0280%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0000%",
+     "kind": "text"
+    },
+    {
+     "t": "$7.00",
+     "kind": "text"
+    },
+    {
+     "t": "-",
+     "kind": "text"
+    },
+    {
+     "t": "Join Aster",
+     "kind": "button"
+    },
+    {
+     "t": "Live Chat",
+     "kind": "shell"
+    },
+    {
+     "t": "support@TetherMax.io",
+     "kind": "shell"
+    },
+    {
+     "t": "Company",
+     "kind": "shell"
+    },
+    {
+     "t": "About TetherMax",
+     "kind": "shell"
+    },
+    {
+     "t": "Notices",
+     "kind": "shell"
+    },
+    {
+     "t": "Legal",
+     "kind": "shell"
+    },
+    {
+     "t": "Privacy Policy",
+     "kind": "shell"
+    },
+    {
+     "t": "Terms of Use",
+     "kind": "shell"
+    },
+    {
+     "t": "© 2026 TetherMax. All rights reserved.",
+     "kind": "shell"
+    }
+   ]
+  },
+  "29610:138745": {
+   "name": "Home / Web / 회원 홈 · STG 구성 · 여러 계정 묶음 펼침 (2 UIDs ▴) (20차)",
+   "w": 1440,
+   "h": 1199,
+   "hidden": false,
+   "overlay": false,
+   "texts": [
+    {
+     "t": "Cashback",
+     "kind": "shell"
+    },
+    {
+     "t": "Rewards Hub",
+     "kind": "shell"
+    },
+    {
+     "t": "Discover",
+     "kind": "shell"
+    },
+    {
+     "t": "148.00 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Total Cashback Balance",
+     "kind": "text"
+    },
+    {
+     "t": "Auto Claim",
+     "kind": "button"
+    },
+    {
+     "t": "Linked Accounts",
+     "kind": "text"
+    },
+    {
+     "t": "See All",
+     "kind": "button"
+    },
+    {
+     "t": "Lighter",
+     "kind": "text"
+    },
+    {
+     "t": "120.00",
+     "kind": "text"
+    },
+    {
+     "t": "USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Wallet 0x7a3F…51e9",
+     "kind": "text"
+    },
+    {
+     "t": "BloFin",
+     "kind": "text"
+    },
+    {
+     "t": "2 UIDs",
+     "kind": "text"
+    },
+    {
+     "t": "31.76",
+     "kind": "text"
+    },
+    {
+     "t": "USDT",
+     "kind": "text"
+    },
+    {
+     "t": "UID 30418572260",
+     "kind": "text"
+    },
+    {
+     "t": "31.76 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "UID 30418572291",
+     "kind": "text"
+    },
+    {
+     "t": "0.00 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "ApeX",
+     "kind": "text"
+    },
+    {
+     "t": "14.00",
+     "kind": "text"
+    },
+    {
+     "t": "USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Wallet 0x91c4…a07b",
+     "kind": "text"
+    },
+    {
+     "t": "Using multiple platforms? Link more accounts",
+     "kind": "text"
+    },
+    {
+     "t": "Exchange Events",
+     "kind": "text"
+    },
+    {
+     "t": "See All",
+     "kind": "button"
+    },
+    {
+     "t": "Vol & ROI Trading Competition",
+     "kind": "text"
+    },
+    {
+     "t": "Bitget",
+     "kind": "chip"
+    },
+    {
+     "t": "Total Prize Pool",
+     "kind": "text"
+    },
+    {
+     "t": "150,000 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "22",
+     "kind": "text"
+    },
+    {
+     "t": "D",
+     "kind": "text"
+    },
+    {
+     "t": "09",
+     "kind": "text"
+    },
+    {
+     "t": "H",
+     "kind": "text"
+    },
+    {
+     "t": "23",
+     "kind": "text"
+    },
+    {
+     "t": "M",
+     "kind": "text"
+    },
+    {
+     "t": "19",
+     "kind": "text"
+    },
+    {
+     "t": "S",
+     "kind": "text"
+    },
+    {
+     "t": "Join Now",
+     "kind": "button"
+    },
+    {
+     "t": "WSOT Vol & PnL Trading Competition",
+     "kind": "text"
+    },
+    {
+     "t": "Bybit",
+     "kind": "chip"
+    },
+    {
+     "t": "Total Prize Pool",
+     "kind": "text"
+    },
+    {
+     "t": "Up to 3,200,000 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "6",
+     "kind": "text"
+    },
+    {
+     "t": "D",
+     "kind": "text"
+    },
+    {
+     "t": "04",
+     "kind": "text"
+    },
+    {
+     "t": "H",
+     "kind": "text"
+    },
+    {
+     "t": "24",
+     "kind": "text"
+    },
+    {
+     "t": "M",
+     "kind": "text"
+    },
+    {
+     "t": "19",
+     "kind": "text"
+    },
+    {
+     "t": "S",
+     "kind": "text"
+    },
+    {
+     "t": "Join Now",
+     "kind": "button"
+    },
+    {
+     "t": "Top Popular Exchanges",
+     "kind": "text"
+    },
+    {
+     "t": "See All",
+     "kind": "button"
+    },
+    {
+     "t": "Bitget",
+     "kind": "text"
+    },
+    {
+     "t": "77% Total Savings",
+     "kind": "text"
+    },
+    {
+     "t": "WOO X Pro",
+     "kind": "text"
+    },
+    {
+     "t": "93% Total Savings",
+     "kind": "text"
+    },
+    {
+     "t": "Bybit",
+     "kind": "text"
+    },
+    {
+     "t": "52% Total Savings",
+     "kind": "text"
+    },
+    {
+     "t": "Toobit",
+     "kind": "text"
+    },
+    {
+     "t": "65% Total Savings",
+     "kind": "text"
+    },
+    {
+     "t": "Live Chat",
+     "kind": "shell"
+    },
+    {
+     "t": "support@TetherMax.io",
+     "kind": "shell"
+    },
+    {
+     "t": "Company",
+     "kind": "shell"
+    },
+    {
+     "t": "About TetherMax",
+     "kind": "shell"
+    },
+    {
+     "t": "Notices",
+     "kind": "shell"
+    },
+    {
+     "t": "Legal",
+     "kind": "shell"
+    },
+    {
+     "t": "Privacy Policy",
+     "kind": "shell"
+    },
+    {
+     "t": "Terms of Use",
+     "kind": "shell"
+    },
+    {
+     "t": "© 2026 TetherMax. All rights reserved.",
+     "kind": "shell"
+    }
+   ]
+  },
+  "29610:139712": {
+   "name": "Home / mWeb / 회원 홈 · STG 구성 · 여러 계정 묶음 펼침 (2 UIDs ▴) (20차)",
+   "w": 375,
+   "h": 1945,
+   "hidden": false,
+   "overlay": false,
+   "texts": [
+    {
+     "t": "148.00 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Total Cashback Balance",
+     "kind": "text"
+    },
+    {
+     "t": "Auto Claim",
+     "kind": "button"
+    },
+    {
+     "t": "Linked Accounts",
+     "kind": "text"
+    },
+    {
+     "t": "See All",
+     "kind": "button"
+    },
+    {
+     "t": "Lighter",
+     "kind": "text"
+    },
+    {
+     "t": "120.00 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Wallet 0x7a3F…51e9",
+     "kind": "text"
+    },
+    {
+     "t": "BloFin",
+     "kind": "text"
+    },
+    {
+     "t": "2 UIDs",
+     "kind": "text"
+    },
+    {
+     "t": "31.76 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "UID 30418572260",
+     "kind": "text"
+    },
+    {
+     "t": "31.76 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "UID 30418572291",
+     "kind": "text"
+    },
+    {
+     "t": "0.00 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "ApeX",
+     "kind": "text"
+    },
+    {
+     "t": "14.00 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Wallet 0x91c4…a07b",
+     "kind": "text"
+    },
+    {
+     "t": "Using multiple platforms? Link more accounts",
+     "kind": "text"
+    },
+    {
+     "t": "Exchange Events",
+     "kind": "text"
+    },
+    {
+     "t": "See All",
+     "kind": "button"
+    },
+    {
+     "t": "Vol & ROI Trading Competition",
+     "kind": "text"
+    },
+    {
+     "t": "Bitget",
+     "kind": "chip"
+    },
+    {
+     "t": "Total Prize Pool",
+     "kind": "text"
+    },
+    {
+     "t": "150,000 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "22",
+     "kind": "text"
+    },
+    {
+     "t": "D",
+     "kind": "text"
+    },
+    {
+     "t": "09",
+     "kind": "text"
+    },
+    {
+     "t": "H",
+     "kind": "text"
+    },
+    {
+     "t": "23",
+     "kind": "text"
+    },
+    {
+     "t": "M",
+     "kind": "text"
+    },
+    {
+     "t": "19",
+     "kind": "text"
+    },
+    {
+     "t": "S",
+     "kind": "text"
+    },
+    {
+     "t": "Join Now",
+     "kind": "button"
+    },
+    {
+     "t": "Top Popular Exchanges",
+     "kind": "text"
+    },
+    {
+     "t": "See All",
+     "kind": "button"
+    },
+    {
+     "t": "Bitget",
+     "kind": "text"
+    },
+    {
+     "t": "77% Total Savings",
+     "kind": "text"
+    },
+    {
+     "t": "WOO X Pro",
+     "kind": "text"
+    },
+    {
+     "t": "93% Total Savings",
+     "kind": "text"
+    },
+    {
+     "t": "Bybit",
+     "kind": "text"
+    },
+    {
+     "t": "52% Total Savings",
+     "kind": "text"
+    },
+    {
+     "t": "Toobit",
+     "kind": "text"
+    },
+    {
+     "t": "65% Total Savings",
+     "kind": "text"
+    },
+    {
+     "t": "Live Chat",
+     "kind": "shell"
+    },
+    {
+     "t": "support@tethermax.io",
+     "kind": "shell"
+    },
+    {
+     "t": "Company",
+     "kind": "shell"
+    },
+    {
+     "t": "About TetherMax",
+     "kind": "shell"
+    },
+    {
+     "t": "Notices",
+     "kind": "shell"
+    },
+    {
+     "t": "Legal",
+     "kind": "shell"
+    },
+    {
+     "t": "Privacy Policy",
+     "kind": "shell"
+    },
+    {
+     "t": "Terms of Service",
+     "kind": "shell"
+    },
+    {
+     "t": "© 2026 TetherMax. All rights reserved.",
+     "kind": "shell"
+    },
+    {
+     "t": "https://TetherMax.io",
+     "kind": "text"
+    },
+    {
+     "t": "9:41",
+     "kind": "shell"
+    }
+   ]
+  },
+  "29610:138214": {
+   "name": "Home / Web / 회원 홈 · STG 구성 · 여러 계정 묶음 접힘 (2 UIDs ▾) (20차)",
+   "w": 1440,
+   "h": 1199,
+   "hidden": false,
+   "overlay": false,
+   "texts": [
+    {
+     "t": "Cashback",
+     "kind": "shell"
+    },
+    {
+     "t": "Rewards Hub",
+     "kind": "shell"
+    },
+    {
+     "t": "Discover",
+     "kind": "shell"
+    },
+    {
+     "t": "148.00 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Total Cashback Balance",
+     "kind": "text"
+    },
+    {
+     "t": "Auto Claim",
+     "kind": "button"
+    },
+    {
+     "t": "Linked Accounts",
+     "kind": "text"
+    },
+    {
+     "t": "See All",
+     "kind": "button"
+    },
+    {
+     "t": "Lighter",
+     "kind": "text"
+    },
+    {
+     "t": "120.00",
+     "kind": "text"
+    },
+    {
+     "t": "USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Wallet 0x7a3F…51e9",
+     "kind": "text"
+    },
+    {
+     "t": "BloFin",
+     "kind": "text"
+    },
+    {
+     "t": "2 UIDs",
+     "kind": "text"
+    },
+    {
+     "t": "31.76",
+     "kind": "text"
+    },
+    {
+     "t": "USDT",
+     "kind": "text"
+    },
+    {
+     "t": "ApeX",
+     "kind": "text"
+    },
+    {
+     "t": "14.00",
+     "kind": "text"
+    },
+    {
+     "t": "USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Wallet 0x91c4…a07b",
+     "kind": "text"
+    },
+    {
+     "t": "Using multiple platforms? Link more accounts",
+     "kind": "text"
+    },
+    {
+     "t": "Exchange Events",
+     "kind": "text"
+    },
+    {
+     "t": "See All",
+     "kind": "button"
+    },
+    {
+     "t": "Vol & ROI Trading Competition",
+     "kind": "text"
+    },
+    {
+     "t": "Bitget",
+     "kind": "chip"
+    },
+    {
+     "t": "Total Prize Pool",
+     "kind": "text"
+    },
+    {
+     "t": "150,000 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "22",
+     "kind": "text"
+    },
+    {
+     "t": "D",
+     "kind": "text"
+    },
+    {
+     "t": "09",
+     "kind": "text"
+    },
+    {
+     "t": "H",
+     "kind": "text"
+    },
+    {
+     "t": "23",
+     "kind": "text"
+    },
+    {
+     "t": "M",
+     "kind": "text"
+    },
+    {
+     "t": "19",
+     "kind": "text"
+    },
+    {
+     "t": "S",
+     "kind": "text"
+    },
+    {
+     "t": "Join Now",
+     "kind": "button"
+    },
+    {
+     "t": "WSOT Vol & PnL Trading Competition",
+     "kind": "text"
+    },
+    {
+     "t": "Bybit",
+     "kind": "chip"
+    },
+    {
+     "t": "Total Prize Pool",
+     "kind": "text"
+    },
+    {
+     "t": "Up to 3,200,000 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "6",
+     "kind": "text"
+    },
+    {
+     "t": "D",
+     "kind": "text"
+    },
+    {
+     "t": "04",
+     "kind": "text"
+    },
+    {
+     "t": "H",
+     "kind": "text"
+    },
+    {
+     "t": "24",
+     "kind": "text"
+    },
+    {
+     "t": "M",
+     "kind": "text"
+    },
+    {
+     "t": "19",
+     "kind": "text"
+    },
+    {
+     "t": "S",
+     "kind": "text"
+    },
+    {
+     "t": "Join Now",
+     "kind": "button"
+    },
+    {
+     "t": "Top Popular Exchanges",
+     "kind": "text"
+    },
+    {
+     "t": "See All",
+     "kind": "button"
+    },
+    {
+     "t": "Bitget",
+     "kind": "text"
+    },
+    {
+     "t": "77% Total Savings",
+     "kind": "text"
+    },
+    {
+     "t": "WOO X Pro",
+     "kind": "text"
+    },
+    {
+     "t": "93% Total Savings",
+     "kind": "text"
+    },
+    {
+     "t": "Bybit",
+     "kind": "text"
+    },
+    {
+     "t": "52% Total Savings",
+     "kind": "text"
+    },
+    {
+     "t": "Toobit",
+     "kind": "text"
+    },
+    {
+     "t": "65% Total Savings",
+     "kind": "text"
+    },
+    {
+     "t": "Live Chat",
+     "kind": "shell"
+    },
+    {
+     "t": "support@TetherMax.io",
+     "kind": "shell"
+    },
+    {
+     "t": "Company",
+     "kind": "shell"
+    },
+    {
+     "t": "About TetherMax",
+     "kind": "shell"
+    },
+    {
+     "t": "Notices",
+     "kind": "shell"
+    },
+    {
+     "t": "Legal",
+     "kind": "shell"
+    },
+    {
+     "t": "Privacy Policy",
+     "kind": "shell"
+    },
+    {
+     "t": "Terms of Use",
+     "kind": "shell"
+    },
+    {
+     "t": "© 2026 TetherMax. All rights reserved.",
+     "kind": "shell"
+    }
+   ]
+  },
+  "29610:139286": {
+   "name": "Home / mWeb / 회원 홈 · STG 구성 · 여러 계정 묶음 접힘 (2 UIDs ▾) (20차)",
+   "w": 375,
+   "h": 1945,
+   "hidden": false,
+   "overlay": false,
+   "texts": [
+    {
+     "t": "148.00 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Total Cashback Balance",
+     "kind": "text"
+    },
+    {
+     "t": "Auto Claim",
+     "kind": "button"
+    },
+    {
+     "t": "Linked Accounts",
+     "kind": "text"
+    },
+    {
+     "t": "See All",
+     "kind": "button"
+    },
+    {
+     "t": "Lighter",
+     "kind": "text"
+    },
+    {
+     "t": "120.00 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Wallet 0x7a3F…51e9",
+     "kind": "text"
+    },
+    {
+     "t": "BloFin",
+     "kind": "text"
+    },
+    {
+     "t": "2 UIDs",
+     "kind": "text"
+    },
+    {
+     "t": "31.76 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "ApeX",
+     "kind": "text"
+    },
+    {
+     "t": "14.00 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Wallet 0x91c4…a07b",
+     "kind": "text"
+    },
+    {
+     "t": "Using multiple platforms? Link more accounts",
+     "kind": "text"
+    },
+    {
+     "t": "Exchange Events",
+     "kind": "text"
+    },
+    {
+     "t": "See All",
+     "kind": "button"
+    },
+    {
+     "t": "Vol & ROI Trading Competition",
+     "kind": "text"
+    },
+    {
+     "t": "Bitget",
+     "kind": "chip"
+    },
+    {
+     "t": "Total Prize Pool",
+     "kind": "text"
+    },
+    {
+     "t": "150,000 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "22",
+     "kind": "text"
+    },
+    {
+     "t": "D",
+     "kind": "text"
+    },
+    {
+     "t": "09",
+     "kind": "text"
+    },
+    {
+     "t": "H",
+     "kind": "text"
+    },
+    {
+     "t": "23",
+     "kind": "text"
+    },
+    {
+     "t": "M",
+     "kind": "text"
+    },
+    {
+     "t": "19",
+     "kind": "text"
+    },
+    {
+     "t": "S",
+     "kind": "text"
+    },
+    {
+     "t": "Join Now",
+     "kind": "button"
+    },
+    {
+     "t": "Top Popular Exchanges",
+     "kind": "text"
+    },
+    {
+     "t": "See All",
+     "kind": "button"
+    },
+    {
+     "t": "Bitget",
+     "kind": "text"
+    },
+    {
+     "t": "77% Total Savings",
+     "kind": "text"
+    },
+    {
+     "t": "WOO X Pro",
+     "kind": "text"
+    },
+    {
+     "t": "93% Total Savings",
+     "kind": "text"
+    },
+    {
+     "t": "Bybit",
+     "kind": "text"
+    },
+    {
+     "t": "52% Total Savings",
+     "kind": "text"
+    },
+    {
+     "t": "Toobit",
+     "kind": "text"
+    },
+    {
+     "t": "65% Total Savings",
+     "kind": "text"
+    },
+    {
+     "t": "Live Chat",
+     "kind": "shell"
+    },
+    {
+     "t": "support@tethermax.io",
+     "kind": "shell"
+    },
+    {
+     "t": "Company",
+     "kind": "shell"
+    },
+    {
+     "t": "About TetherMax",
+     "kind": "shell"
+    },
+    {
+     "t": "Notices",
+     "kind": "shell"
+    },
+    {
+     "t": "Legal",
+     "kind": "shell"
+    },
+    {
+     "t": "Privacy Policy",
+     "kind": "shell"
+    },
+    {
+     "t": "Terms of Service",
+     "kind": "shell"
+    },
+    {
+     "t": "© 2026 TetherMax. All rights reserved.",
+     "kind": "shell"
+    },
+    {
+     "t": "https://TetherMax.io",
+     "kind": "text"
+    },
+    {
+     "t": "9:41",
+     "kind": "shell"
+    }
+   ]
+  },
+  "29611:134694": {
+   "name": "홈 행 모달 · UID Linking Unsuccessful (CEX 수동 연동 실패) (모바일)",
+   "w": 375,
+   "h": 812,
+   "hidden": false,
+   "overlay": true,
+   "texts": [
+    {
+     "t": "UID Linking Unsuccessful",
+     "kind": "text"
+    },
+    {
+     "t": "UID is not found in the tetherMax database. Please contact customer service for assistance.",
+     "kind": "text"
+    },
+    {
+     "t": "Remove UID",
+     "kind": "button"
+    },
+    {
+     "t": "UID Link",
+     "kind": "button"
+    }
+   ]
+  },
+  "29611:134709": {
+   "name": "홈 행 모달 · Wallet Linking Unsuccessful (DEX 수동 연동 실패) (모바일)",
+   "w": 375,
+   "h": 812,
+   "hidden": false,
+   "overlay": true,
+   "texts": [
+    {
+     "t": "Wallet Linking Unsuccessful",
+     "kind": "text"
+    },
+    {
+     "t": "{Reason provided by backend}",
+     "kind": "text"
+    },
+    {
+     "t": "Remove Wallet",
+     "kind": "button"
+    },
+    {
+     "t": "Wallet Link",
+     "kind": "button"
+    }
+   ]
+  },
+  "29611:134724": {
+   "name": "홈 행 모달 · Verify Ownership to Reclaim This Wallet (연동 해제 되찾기) (모바일)",
+   "w": 375,
+   "h": 812,
+   "hidden": false,
+   "overlay": true,
+   "texts": [
+    {
+     "t": "Verify Ownership to Reclaim This Wallet",
+     "kind": "text"
+    },
+    {
+     "t": "This wallet address was unlinked after another user verified ownership. If it belongs to you, submit a new claim.",
+     "kind": "text"
+    },
+    {
+     "t": "Submit Wallet Ownership",
+     "kind": "button"
+    },
+    {
+     "t": "Remove Wallet",
+     "kind": "button"
+    }
+   ]
+  },
+  "29611:134739": {
+   "name": "홈 행 모달 · Ownership Verification Unsuccessful (소유 확인 실패 · Please try again) (모바일)",
+   "w": 375,
+   "h": 812,
+   "hidden": false,
+   "overlay": true,
+   "texts": [
+    {
+     "t": "Ownership Verification Unsuccessful",
+     "kind": "text"
+    },
+    {
+     "t": "We were unable to verify your wallet ownership. Please review your submission and try again.",
+     "kind": "text"
+    },
+    {
+     "t": "OK",
+     "kind": "button"
+    }
+   ]
+  },
+  "29611:134751": {
+   "name": "홈 행 모달 · Ownership Verification Unsuccessful (소유 확인 실패 · View reason) (모바일)",
+   "w": 375,
+   "h": 812,
+   "hidden": false,
+   "overlay": true,
+   "texts": [
+    {
+     "t": "Ownership Verification Unsuccessful",
+     "kind": "text"
+    },
+    {
+     "t": "We were unable to verify your wallet ownership.\n\nReason from review: The full wallet address is not visible in the recording.",
+     "kind": "text"
+    },
+    {
+     "t": "Apply for Ownership",
+     "kind": "button"
+    },
+    {
+     "t": "Remove Wallet",
+     "kind": "button"
+    }
+   ]
+  },
+  "29611:134766": {
+   "name": "홈 모달 · See All — Linked Accounts (All · CEX · DEX 칩) (모바일)",
+   "w": 375,
+   "h": 812,
+   "hidden": false,
+   "overlay": true,
+   "texts": [
+    {
+     "t": "Linked Accounts",
+     "kind": "text"
+    },
+    {
+     "t": "5",
+     "kind": "text"
+    },
+    {
+     "t": "6 Total",
+     "kind": "text"
+    },
+    {
+     "t": "All",
+     "kind": "chip"
+    },
+    {
+     "t": "CEX",
+     "kind": "chip"
+    },
+    {
+     "t": "DEX",
+     "kind": "chip"
+    },
+    {
+     "t": "Bitget",
+     "kind": "text"
+    },
+    {
+     "t": "14.00 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "UID 685432171",
+     "kind": "text"
+    },
+    {
+     "t": "Bybit",
+     "kind": "text"
+    },
+    {
+     "t": "2 accounts",
+     "kind": "text"
+    },
+    {
+     "t": "50.60 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "UID 512093847",
+     "kind": "text"
+    },
+    {
+     "t": "42.50 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "UID 512093912",
+     "kind": "text"
+    },
+    {
+     "t": "8.10 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Lighter",
+     "kind": "text"
+    },
+    {
+     "t": "120.00 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Wallet 0x7a3F…51e9",
+     "kind": "text"
+    },
+    {
+     "t": "ApeX",
+     "kind": "text"
+    },
+    {
+     "t": "14.00 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Close",
+     "kind": "text"
     }
    ]
   }

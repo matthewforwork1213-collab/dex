@@ -250,7 +250,7 @@ if os.path.exists(ARGS.text_cache):
     except Exception as e:
         print('정밀 문구 캐시를 읽지 못함:', e)
 
-BACKDROP = re.compile(r'^(backdrop|scrim|dim|overlay)\b|/ scrim$|\bbackdrop$|· 배경$|^딤(\s|$)', re.I)
+BACKDROP = re.compile(r'^(backdrop|scrim|dim|dimmed|overlay)\b|/ scrim$|\bbackdrop$|· 배경$|^딤(\s|$)', re.I)
 # 정밀 문구 중 화면 문구가 아닌 것: 여백 표시 컴포넌트(Top·Left…·세로 글자), 모바일 브라우저 주소창, 컴포넌트 기본 글자(Chip·Tab·Label)
 PRECISE_NOISE = re.compile(r'^(top|bottom|left|right|center|chip|tab|label|button|text|title|value|placeholder)$|^https?://(www\.)?tethermax\.io/?$|^(\S\n)+\S$', re.I)
 
@@ -347,10 +347,16 @@ EXC = json.load(io.open(EXC_PATH, encoding='utf-8')) if EXC_PATH.exists() else {
 for t in EXC.get('brands', []): BRANDS.add(t.lower())
 FIG_ANNOT = {key(x['name']) for x in EXC.get('figmaAnnotations', [])}
 
+def excluded(rule, sid, st, vp):
+    """규칙의 except 목록(`화면:상태` 또는 `화면:상태@pc|mo`) — 범위 안이지만 근거가 사라진 상태(예: 새 Figma 프레임으로 바뀐 상태)는 뺀다"""
+    ex = rule.get('except') or []
+    return f'{sid}:{st}' in ex or f'{sid}:{st}@{vp}' in ex
+
 def rule_hits(rule, sid, st, vp, typ, ftxt, ptxt):
     sc = rule.get('scope', '*')
     if sc != '*' and not (f'{sid}:{st}' == sc or sid == sc or (sc.endswith('.') and sid.startswith(sc)) or (sc.endswith('*') and f'{sid}:{st}'.startswith(sc[:-1]))):
         return False
+    if excluded(rule, sid, st, vp): return False
     if rule.get('vp', '*') not in ('*', vp): return False
     if rule.get('type', 'any') not in ('any', typ): return False
     def m(pat, t):
@@ -380,7 +386,7 @@ def geom_rule(sid, st, vp, iss):
         if r.get('type') != 'geom': continue
         sc = r.get('scope', '*')
         if sc != '*' and not (f'{sid}:{st}' == sc or sid == sc or (sc.endswith('.') and sid.startswith(sc)) or (sc.endswith('*') and f'{sid}:{st}'.startswith(sc[:-1]))): continue
-        if r.get('vp', '*') not in ('*', vp): continue
+        if excluded(r, sid, st, vp) or r.get('vp', '*') not in ('*', vp): continue
         if rx(r.get('label', '/.*/'), iss.get('label')) and (r.get('geomType') is None or rx(r['geomType'], iss.get('type'))): return r
     return None
 
@@ -875,7 +881,7 @@ def color_rule(sid, st, vp, iss):
         if r.get('type') != 'color': continue
         sc = r.get('scope', '*')
         if sc != '*' and not (f'{sid}:{st}' == sc or sid == sc or (sc.endswith('.') and sid.startswith(sc)) or (sc.endswith('*') and f'{sid}:{st}'.startswith(sc[:-1]))): continue
-        if r.get('vp', '*') not in ('*', vp): continue
+        if excluded(r, sid, st, vp) or r.get('vp', '*') not in ('*', vp): continue
         if r.get('figmaColor') and r['figmaColor'].lower() != (iss['figma'] or '').lower(): continue   # Figma 쪽 색이 이 값일 때만(예: Figma 수정 필요 색)
         if any(rx(r.get('label', '/.*/'), lb) for lb in iss.get('labels') or [iss['label']]) and (r.get('colorType') is None or rx(r['colorType'], iss['type'])): return r
     return None

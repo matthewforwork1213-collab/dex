@@ -60,9 +60,9 @@ function seg(route){
 function partnerSel(p,extra){return `<div class="col" style="gap:8px;flex:1;min-width:0"><span class="b2 med c2" style="line-height:24px">PARTNER</span><div class="row" style="gap:10px;border:1px solid var(--divider);border-radius:12px;padding:10px 12px;background:#fff;cursor:pointer">${plogo(p,HB_BRK.includes(p)?32:28)}<span class="b1 semi grow">${esc(p.name)}${extra?`<span class="b2 c2" style="font-weight:400;margin-left:12px">${extra}</span>`:''}</span>${ic('arrow-drop-down')}</div></div>`}
 
 // 영수증 카드 (계산기 · 잔액 패널 공용) — 흰 카드 + 아래 찢김 + 우상단 3D 계산기
-function receipt(inner){
+function receipt(inner,gap){   // gap: 줄 간격(기본 PC 24 · 모바일 20 — PC H8은 20)
  const calc3d=`<img src="${A('hub-calc-3d.png')}" alt="" style="position:absolute;${mo()?'right:-14px;top:-56px;width:80px;height:80px':'right:-110px;top:-64px;width:158px;height:158px'};transform:rotate(-8deg);pointer-events:none">`;
- return `<div style="width:${mo()?'100%':'608px'};position:relative">${calc3d}<div class="col" style="background:#fff;border-radius:4px 4px 0 0;box-shadow:0 24px 48px rgba(0,0,0,.12);padding:${mo()?'24px 20px':'32px'};gap:${mo()?20:24}px">${inner}</div><img src="${A('hub-torn.svg')}" alt="" style="width:100%;height:10px;display:block"></div>`}
+ return `<div style="width:${mo()?'100%':'608px'};position:relative">${calc3d}<div class="col" style="background:#fff;border-radius:4px 4px 0 0;box-shadow:0 24px 48px rgba(0,0,0,.12);padding:${mo()?'24px 20px':'32px'};gap:${gap||(mo()?20:24)}px">${inner}</div><img src="${A('hub-torn.svg')}" alt="" style="width:100%;height:10px;display:block"></div>`}
 const rHead=t=>`<span class="b1 med" style="line-height:24px">${t}</span>`;
 const autoClaim=()=>C.btn('Auto Claim',{full:true,disabled:true});
 
@@ -124,21 +124,21 @@ function panelCard(c){
  const claimable=c==='dexPartial'||c==='dexBelowMin'?'':`<span class="b1">${T(`Claimable ${amt(w)}`,`출금 가능 ${amt(w)}`)}</span>`;
  const claimed=lineKV('Total claimed','',c==='totalClaimed'?'240.00 USDT':'0.00 USDT');
  // H8 줄 구성(dexPanel · 실제 동작판 계정 데이터 'site' — 출금 가능액 10 이상): Total available cashback · 구분선 · 거래소 줄 · (이벤트 리워드가 있으면 구분선 + 이벤트 줄, 모바일은 H4-DEX처럼 선 없음) · 구분선 · Total claimed(G-053) · Paid to / Minimum · Auto Claim · 지급 지갑 각주. 10 미만은 dexBelowMin(H4-DEX)
- if(c==='dexPanel'||c==='site')return receipt(`${head}${bigLine('Total available cashback',amt(w))}${rule()}${lineKV('Total exchange cashback',reported,amt(a))}${b>0?`${mo()?'':rule()}${lineKV('Total event reward','',amt(b))}`:''}${rule()}${claimed}${paid}${autoClaim()}${dest}`)+
-  (c==='dexPanel'?C.note('H8 EdgeX 지갑 연동 — Figma H8(PC 29354:139273 · 모바일 29515:144188) 줄 구성, 표본 금액 3.10. `Total claimed` 줄은 G-053으로 PC에도 둠(PC H8에는 없음). 다음 날 반영 예정 줄은 두지 않음(G-100 · 반영 지연 표시 없음 원칙). 실제 동작판은 연동 계정 금액으로 같은 줄 구성(출금 가능액 10 미만이면 H4-DEX 넛지). REQ-300 원문(`Withdrawable {amount} USDT` · 각주 `You withdraw on TetherMax, …`)과 다름 → 질문_hub #3.'):'');
+ if(c==='dexPanel'||c==='site')return receipt(`${head}${bigLine('Total available cashback',amt(w))}${rule()}${lineKV('Total exchange cashback',reported,amt(a))}${b>0?`${mo()?'':rule()}${lineKV('Total event reward','',amt(b))}`:''}${rule()}${claimed}${paid}${autoClaim()}${dest}`,20)+
+  (c==='dexPanel'?C.note('H8 EdgeX 지갑 연동 — Figma H8(PC 29354:139273 · 모바일 29515:144188) 줄 구성, 표본 금액 3.10. `Total claimed` 줄 유지(G-053). 다음 날 반영 예정 줄은 두지 않음(G-100 · 반영 지연 표시 없음 원칙). 실제 동작판은 연동 계정 금액으로 같은 줄 구성(출금 가능액 10 미만이면 H4-DEX 넛지). REQ-300 원문(`Withdrawable {amount} USDT` · 각주 `You withdraw on TetherMax, …`)과 다름 → 질문_hub #3.'):'');
  const multiNote=c==='dexMulti'?`<p class="b2 c2" style="margin:0">${T('Wallets: 12.00 (auto-paid next cycle) · 4.00 (not included)','지갑 12.00(다음 10분 주기 자동 지급) · 4.00(제외)')}</p>`:'';
  const accr='';
- const bottom=c==='dexBelowMin'?`${mo()?rule():''}<span class="b2 cb">${T(`You can claim cashback if you receive an additional ${amt(n).replace(' USDT','')} USDT in exchange Cashback.`,`거래소 캐시백을 ${amt(n).replace(' USDT','')} USDT 더 받으면 출금할 수 있어요.`)}</span>${paid}${autoClaim()}<p class="cap c2" style="margin:0">${T('Cashback is claimed automatically once your claimable amount reaches 10 USDT.','출금 가능액이 10 USDT가 되면 자동으로 출금돼요.')}</p>`
+ const bottom=c==='dexBelowMin'?`${mo()?rule():''}<span class="${mo()?'b2':'b1'} cb">${T(`You can claim cashback if you receive an additional ${amt(n).replace(' USDT','')} USDT in exchange Cashback.`,`거래소 캐시백을 ${amt(n).replace(' USDT','')} USDT 더 받으면 출금할 수 있어요.`)}</span>${claimed}${paid}${autoClaim()}<p class="cap c2" style="margin:0">${T('Cashback is claimed automatically once your claimable amount reaches 10 USDT.','출금 가능액이 10 USDT가 되면 자동으로 출금돼요.')}</p>`
   :`${paid}${autoClaim()}${dest}`;
  const notes={
   dexPartial:'A=3 · B=8 → 3 + MIN(8, 3) = 6.00. 패널은 H5(28960:126908) 구성, 매칭 설명 3줄은 DEX(revision) 지갑 잔액 카드 「부분 매칭 · 최소액 미만」(29026:97704) 문구·스타일 그대로(<code>Matched … in event rewards</code> · <code>Claimable … · Minimum 10 USDT</code> · <code>Additional exchange cashback needed</code>). Total event reward 줄 = 매칭된 금액 min(A,B). V2.2 `hub/HUB#dexPartial`(V2.2 안내 문장 대신 Figma 문구).',
-  dexBelowMin:'H4-DEX(PC 29327:390594 · 모바일 29585:135008, DEX 탭) 줄 구성. 출금 가능 줄은 넛지로 교체(REQ-301). `Total claimed` 줄은 유지(G-053 — Figma H4-DEX에는 없음). 넛지 = G-139 확정 문구(DEX(revision) 지갑 카드의 `Additional exchange cashback needed: {n} USDT`와 다름 — 결정대로), 금액은 매칭 기준 부족분(A=4 · B=3 → 3.00) + `Minimum 10 USDT` + 각주(REQ-301). 버튼은 숨기지 않고 비활성.',
+  dexBelowMin:'H4-DEX(PC 29606:139634 · 모바일 29585:135008, DEX 탭) 줄 구성. 출금 가능 줄은 넛지로 교체(REQ-301). `Total claimed` 줄 유지(G-053). 넛지 = G-139 확정 문구(DEX(revision) 지갑 카드의 `Additional exchange cashback needed: {n} USDT`와 다름 — 결정대로), 금액은 매칭 기준 부족분(A=4 · B=3 → 3.00) + `Minimum 10 USDT` + 각주(REQ-301). 버튼은 숨기지 않고 비활성.',
   dexMulti:'파트너 선택 `EdgeX   +1` 표기 = DEX(revision) 상태 정의 S4_18 `EdgeX   +1`(29002:128037, 전환 「선택한 패널 유지」). 같은 DEX 지갑 2개(12 · 4) → 12 USDT 지갑만 다음 10분 주기 자동 지급, 4 USDT 지갑 제외(REQ-302). 패널은 H5 구성 재사용(전용 프레임 없음). V2.2 `hub/HUB#dexMulti`.',
   aster:'Aster: `Reported by Aster, USDT value at payout`(REQ-300). H9·H10(귀속 만료)은 범위 밖 폐기안. 패널은 H5(28960:126908) 구성 재사용 — 이벤트 리워드 0이면 Total event reward 줄 숨김(DEX(revision) 상태 정의 S4_22 「이벤트 행 숨김」 29002:128137). `USDT value at payout` 줄 디자인은 어디에도 없음. V2.2 `hub/HUB#aster`.',
   totalClaimed:'`Total claimed` 유지(G-053 확정) — 테더맥스를 통해 지급한 누계, `Sent` 시 증가(REQ-307). H5 패널 줄(Figma 29352:145077, 기본 0.00 USDT) — 이 상태는 누계가 있는 표본(240.00). V2.2 `hub/HUB#totalClaimed`.',
   lighterAccruing:'Lighter: Figma H5의 `Accruing this week (estimate)` 3.20 USDT 추정 줄은 G-100 확정(주중 「집계 전」, 추정치 미표시)으로 쓰지 않음. 나머지는 H5 구성. 「집계 전」 표시 자리·영문 문구는 어디에도 없음(DEX(revision) 상태 정의 S6_06 `DEX data pending` 29002:129262는 캐시백 요약 쪽) → C.tbd 유지. Lighter 온보딩 보류(G-428).',
  };
- return receipt(`${head}${bigLine('Total available cashback',amt(w))}${rule()}${lines}${accr}${claimable}${claimed}${partial}${multiNote}${bottom}`)+(notes[c]?C.note(notes[c]):'')}
+ return receipt(`${head}${bigLine('Total available cashback',amt(w))}${rule()}${lines}${accr}${claimable}${c==='dexBelowMin'?'':claimed}${partial}${multiNote}${bottom}`)+(notes[c]?C.note(notes[c]):'')}
 
 // ---------- 히어로 (HA5) ----------
 function hero(right,route){
@@ -262,7 +262,7 @@ R.screen({id:'hub.main',group:'hub',title:'캐시백 허브',route:'/cashback-hu
   {id:'cexBelowMin',label:'CEX 잔액 10 USDT 미만 (H4)',figma:{pc:'28960:126902',mo:'29515:140513'},note:'Figma에만 있는 상태 — 정책 B-5-4 유효 · 넛지 문구는 G-139'},
   {id:'dexPanel',label:'DEX 잔액 패널 — EdgeX 지갑 연동 (H8)',figma:{pc:'29354:139273',mo:'29515:144188'},note:'V2.2 hub/HUB#dexPanel'},
   {id:'dexPartial',label:'A=3 · B=8 — 일부만 출금',note:'V2.2 hub/HUB#dexPartial · 재사용: H5 패널 + 지갑 잔액 카드 「부분 매칭 · 최소액 미만」(29026:97704)'},
-  {id:'dexBelowMin',label:'최소액 미만 — 넛지 (H4-DEX)',figma:{pc:'29327:390594',mo:'29585:135008'},note:'V2.2 hub/HUB#dexBelowMin · Figma `Hub H4-DEX DEX balance under 10 USDT`(PC 29327:390594 · 모바일 29585:135008, DEX 탭)'},
+  {id:'dexBelowMin',label:'최소액 미만 — 넛지 (H4-DEX)',figma:{pc:'29606:139634',mo:'29585:135008'},note:'V2.2 hub/HUB#dexBelowMin · Figma `Hub H4-DEX DEX balance under 10 USDT`(PC 29606:139634 · 모바일 29585:135008, DEX 탭)'},
     {id:'dexLoading',label:'패널 로딩',note:'V2.2 hub/HUB#dexLoading · 재사용: H5 패널 + 코어 스켈레톤(지갑 카드 메모 29026:97581 「조회 중에는 스켈레톤」)'},
   {id:'dexError',label:'잔액 로드 실패 → 기본 카드 + 오류 토스트',figma:{pc:'28960:126920',mo:'29515:142500'},note:'V2.2 hub/HUB#dexError · 사용자 결정 2026-11-30: 실패 전용 카드·`Try again` 없음 → 기본 계산기(`CASHBACK ESTIMATE`) + 공통 오류 토스트 `Something went wrong`(Figma Error 6042:46857 · 29571:250601). H7 = Figma 17차(같은 ID, 토스트 PC 29574:143494 · 모바일 29574:143468 — 헤더 아래 16 가운데)'},
   {id:'dexMulti',label:'같은 DEX 복수 지갑 +N',note:'V2.2 hub/HUB#dexMulti · 재사용: H5 패널 · `EdgeX +1` 표기는 상태 정의 S4_18(29002:128037)'},

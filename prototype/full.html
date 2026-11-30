@@ -4806,24 +4806,24 @@ const HOME_STATES=[
  {id:'s3',label:'S3 연동 0 — 체크리스트 · Cashback Preview (S3-1)',figma:{pc:'28960:127759',mo:'29420:138295'},note:'모바일 = 앱·모바일웹 빈 홈 카드(REQ-267) DEX(revision) Home / mWeb / S3 · Empty home card 29420:138295. V2.2 home/S3#normal. L16(연동 화면 배경)도 이 화면'},
  {id:'s3App',label:'S3 앱·모바일웹 빈 홈 카드',figma:{mo:'29420:138295'},note:'DEX(revision) Home / mWeb / S3 · Empty home card 29420:138295(Figma 4차 #12 — 문구 `Link once and cashback keeps coming` · `Link Account`). V2.2 home/S3#app · REQ-267'},
  {id:'s3Pending',label:'확인 중 계정만 있음 → S4 전환',note:'V2.2 home/S3#pendingOnly · G-070 확정: S4로 전환하고 행에 확인 중 표시'},
- {id:'normal',label:'S4 연동 있음 — CEX·DEX 한 목록 (S4-1)',figma:{pc:'28960:127837',mo:'29330:208569'},note:'페이지 전체 = [기존 MAX-7] MAXOP-731 Web 22913:1052131 · mWeb 22913:1051713(누적 캐시백 카드 22913:1054295 포함) + DEX S4-1. V2.2 home/S4#normal · REQ-268·271. L17(연동 화면 배경)도 이 화면. 총액은 행 합계(매칭 전) — Figma 표본 5,137.70은 행 합계와 달라 합계로 씀'},
+ {id:'normal',label:'S4 연동 있음 — CEX·DEX 한 목록 (S4-1)',figma:{pc:'29602:135801',mo:'29603:140285'},note:'페이지 전체 = [기존 MAX-7] MAXOP-731 Web 22913:1052131 · mWeb 22913:1051713(누적 캐시백 카드 22913:1054295 포함) + DEX S4-1. V2.2 home/S4#normal · REQ-268·271. L17(연동 화면 배경)도 이 화면. 총액은 행 합계(매칭 전) — Figma 표본 5,137.70은 행 합계와 달라 합계로 씀'},
  {id:'hw1',label:'총액 카드 · 4행 (HW1)',figma:{pc:'28960:126108'},note:'Figma HW1. Figma의 Aster 칩 자리는 결정 10차(`Data delayed` 칩 없음)로 비움'},
  {id:'statuses',label:'상태 행(CEX) — 점 색 · 시계(확인 중 · 소유 확인 중) · 배너(수동 연동 실패 · 소유 확인 실패 · 해제), 칩 없음',figma:{pc:'29447:141189'},note:'V2.2 home/S4#statuses · REQ-272 · 결정 10차: 자동 연동 실패 행 없음, 칩 대신 기존 디자인(9401:87675 계열 행 점 + 행 아래 배너). '+N_FIG},
  {id:'walletStates',label:'상태 행(DEX 지갑) — wallet 문구 분기',note:'결정 10차 — DEX 행은 `UID` 자리를 `Wallet`/`wallet`로'},
- {id:'linkFail',label:'수동 연동 실패 배너 탭 → UID Linking Unsuccessful',figma:{pc:'29447:143890'},note:'결정 10차 — 사유 문구는 거래소 응답별(예시 문구) · `Remove UID` · `UID Link`'},
- {id:'linkFailWallet',label:'수동 연동 실패(DEX) → Wallet Linking Unsuccessful',figma:{pc:'29447:144198'},note:'결정 10차 — `Remove Wallet` · `Wallet Link`. DEX 사유 원문 없음'},
+ {id:'linkFail',label:'수동 연동 실패 배너 탭 → UID Linking Unsuccessful',figma:{pc:'29606:136055',mo:'29611:134694'},note:'결정 10차 — 사유 문구는 거래소 응답별(예시 문구) · `Remove UID` · `UID Link`'},
+ {id:'linkFailWallet',label:'수동 연동 실패(DEX) → Wallet Linking Unsuccessful',figma:{pc:'29606:136070',mo:'29611:134709'},note:'결정 10차 — `Remove Wallet` · `Wallet Link`. DEX 사유 원문 없음'},
  {id:'issue',label:'이슈 행 탭 → 문제 안내 모달',figma:{pc:'29447:144506'},note:'결정 10차 — `There is a problem with this UID.` / `Please contact our support team for assistance.` / `Contact Support`'},
  {id:'issueWallet',label:'이슈(DEX) → There is a problem with this wallet.',figma:{pc:'29447:144810'},note:'결정 10차 — DEX 행 문구 분기'},
  {id:'errToast',label:'공통 오류 토스트 — Something went wrong. Please try again.',figma:{pc:'29449:145568'},note:'Figma 29449:145568([MAX-426, MAX-498] Error 토스트) · 429 · 중복 요청 · 잘못된 값 공통(결정 3차 #10 · G-459)'},
  {id:'loading',label:'로딩 — 스켈레톤',note:'V2.2 home/S4#loading · REQ-269·271'},
  {id:'error',label:'잔액 로드 실패',note:'V2.2 home/S4#error · REQ-269'},
- {id:'many',label:'계정 여러 개 — 거래소별 묶음 · 금액 큰 순 · 웹 10곳 · 모바일 3곳까지',note:'STG 회원 홈(사용자 2026-11-30): 거래소별 한 행, 금액 큰 순, 웹 10곳 · 모바일 3곳까지 보이고 나머지는 See All. `Show More` 없음(V2.2 home/S4#many · REQ-271의 「10개 + 더보기」 대신 실서비스 동작)'},
- {id:'expanded',label:'여러 UID 거래소 펼침 — `2 UIDs` ▾ → 계정 줄 · 계정 금액',note:'STG 회원 홈(사용자 2026-11-30): 같은 거래소 계정이 둘 이상이면 이름 아래 `{n} UIDs`(DEX는 `{n} Wallets`) + 합계 + ▾, 누르면 계정 줄(점 · UID · 계정 금액 12 회색)이 펼쳐짐(▾ 180° 회전 .2s). 계정 줄 = 그 계정 상세'},
- {id:'reclaimPop',label:'연동 해제 행(DEX) 탭 → Verify Ownership to Reclaim This Wallet',note:'실제 동작판(pt-runtime rowBannerClick)과 같은 CenterPopup — `Submit Wallet Ownership` = 소유권 확인 화면 · `Remove Wallet` = 행 제거(O15 · REQ-729)'},
+ {id:'many',label:'계정 여러 개 — 거래소별 묶음 · 금액 큰 순 · 웹 10곳 · 모바일 3곳까지',figma:{pc:'29610:138214',mo:'29610:139286'},note:'STG 회원 홈(사용자 2026-11-30): 거래소별 한 행, 금액 큰 순, 웹 10곳 · 모바일 3곳까지 보이고 나머지는 See All. `Show More` 없음(V2.2 home/S4#many · REQ-271의 「10개 + 더보기」 대신 실서비스 동작)'},
+ {id:'expanded',label:'여러 UID 거래소 펼침 — `2 UIDs` ▾ → 계정 줄 · 계정 금액',figma:{pc:'29610:138745',mo:'29610:139712'},note:'STG 회원 홈(사용자 2026-11-30): 같은 거래소 계정이 둘 이상이면 이름 아래 `{n} UIDs`(DEX는 `{n} Wallets`) + 합계 + ▾, 누르면 계정 줄(점 · UID · 계정 금액 12 회색)이 펼쳐짐(▾ 180° 회전 .2s). 계정 줄 = 그 계정 상세'},
+ {id:'reclaimPop',label:'연동 해제 행(DEX) 탭 → Verify Ownership to Reclaim This Wallet',figma:{pc:'29606:136085',mo:'29611:134724'},note:'실제 동작판(pt-runtime rowBannerClick)과 같은 CenterPopup — `Submit Wallet Ownership` = 소유권 확인 화면 · `Remove Wallet` = 행 제거(O15 · REQ-729)'},
  {id:'reclaimPopUid',label:'연동 해제 행(CEX) 탭 → Verify Ownership to Reclaim This UID',note:'기존 MAX-561 문구 — `Submit UID Ownership` · `Remove UID`'},
- {id:'ownFail',label:'소유 확인 실패 배너(DEX) `Please try again.` → 결과 모달 · OK',figma:null,note:'REQ-728 · O13 문구(Figma 29205:124663 — 지갑 카드 포함 MUI Dialog). 홈 배너에서는 실제 동작판 팝업 모양, `OK` = 소유권 확인 화면(그 지갑이 채워짐, 사용자 2026-11-30)'},
+ {id:'ownFail',label:'소유 확인 실패 배너(DEX) `Please try again.` → 결과 모달 · OK',figma:{pc:'29606:136100',mo:'29611:134739'},note:'REQ-728 · O13 문구(Figma 29205:124663 — 지갑 카드 포함 MUI Dialog). 홈 배너에서는 실제 동작판 팝업 모양, `OK` = 소유권 확인 화면(그 지갑이 채워짐, 사용자 2026-11-30)'},
  {id:'ownFailUid',label:'소유 확인 실패 배너(CEX) `Please try again.` → 결과 모달 · OK',figma:null,note:'CEX 행 = `wallet` 자리 `UID`(결정 「행 배너·모달 문구의 계정 표기」). `OK` = 소유권 확인 화면(그 UID가 채워짐)'},
- {id:'ownReason',label:'소유 확인 실패 배너(DEX) `View reason.` → 사유 모달',figma:null,note:'O16 문구(Figma 29202:120644) · REQ-729 — `Apply for Ownership` = 소유권 확인 화면 · `Remove Wallet` = 행 제거 · X = 닫기'},
+ {id:'ownReason',label:'소유 확인 실패 배너(DEX) `View reason.` → 사유 모달',figma:{pc:'29606:136112',mo:'29611:134751'},note:'O16 문구(Figma 29202:120644) · REQ-729 — `Apply for Ownership` = 소유권 확인 화면 · `Remove Wallet` = 행 제거 · X = 닫기'},
  {id:'ownReasonUid',label:'소유 확인 실패 배너(CEX) `View reason.` → 사유 모달',figma:null,note:'기존 MAX-561 Web 13060:147002 — `Ownership Verification Unsuccessful` / `{Reason provided by backend}` / `Apply for Ownership` · `Remove UID`. STG 연동 계정 목록 수집본(Bybit 행)도 이 배너'},
  {id:'app',label:'앱·모바일웹 — Wallet 라벨 없음 · 푸터 문구',figma:{mo:'8582:156599'},note:'[기존 MAX-7] mAPP S4 8582:156599 — 하단 탭은 앱에서만. V2.2 home/S4#app · REQ-271. 모바일 보기에서는 모든 상태에 같은 규칙'},
  {id:'first',label:'첫 연동 — 체크리스트 없는 S4 + 토스트 (S3-7)',figma:{pc:'28960:127795',mo:'29530:134341'},note:'V2.2 link/HOME#first · REQ-096 · G-070. Figma 총액 5,137.70은 표본이라 행 합계 0.00으로 씀'},
@@ -4834,7 +4834,7 @@ const HOME_STATES=[
  {id:'multi',label:'같은 DEX 지갑 3개 · Aster 하위 계정',figma:{mo:'7633:92140'},note:'[기존 MAX-7] mWeb [2 or more UID per exchange] 7633:92140 · 7633:90865(거래소별 묶음 패턴). V2.2 link/HOME#multi · REQ-118·084 · G-087 확정: 하위 계정마다 따로 연동'},
  {id:'rejected',label:'확인 중 거절 — 행 제거',note:'V2.2 link/HOME#rejected · REQ-102 · G-069 확정: 거절되면 홈 행 제거(한도 점유 해제)'},
  {id:'faq',label:'게스트 홈 FAQ — 회원 · 게스트 답변',note:'게스트 홈(프리로그인 랜딩) FAQ(웹 수집본 guest__en.pc.html) · FU-044 · REQ-711 · 문구표 #13 · #127 · #128 · #129'},
- {id:'seeAll',label:'See All — 연동 계정 목록 모달',figma:null,note:'All · CEX · DEX 칩(사용자 결정 2026-11-26, 쿠폰 계정 선택과 같은 칩) · 근거: 기존 9401:160223 연동 UID 목록 모달(거래소별 묶음 · 계정 수 · 거래소 합계 · 계정별 금액 · 상태 점 · <code>Close</code>) — 표기는 Accounts(결정 Q3 · N5). 행 표기는 홈 Linked Accounts 행과 같게(CEX <code>UID</code> · DEX <code>Wallet</code> 축약). 모바일은 바텀시트. <b>Figma 미반영 — 승인 후 Figma에 추가</b>'},
+ {id:'seeAll',label:'See All — 연동 계정 목록 모달',figma:{pc:'29606:136127',mo:'29611:134766'},note:'All · CEX · DEX 칩(사용자 결정 2026-11-26, 쿠폰 계정 선택과 같은 칩) · 근거: 기존 9401:160223 연동 UID 목록 모달(거래소별 묶음 · 계정 수 · 거래소 합계 · 계정별 금액 · 상태 점 · <code>Close</code>) — 표기는 Accounts(결정 Q3 · N5). 행 표기는 홈 Linked Accounts 행과 같게(CEX <code>UID</code> · DEX <code>Wallet</code> 축약). 모바일은 바텀시트. <b>Figma 미반영 — 승인 후 Figma에 추가</b>'},
 ];
 const hm=R.screen({id:'home.main',group:'home',title:'홈 (S3 · S4 · 게스트)',route:'/',fu:['FU-037','FU-038','FU-039','FU-029','FU-022','FU-011','FU-044'],shell:false,
  states:HOME_STATES,
@@ -5733,7 +5733,7 @@ R.screen({id:'own.home',group:'own',title:'홈 · 심사 상태 · 이전 보유
   {id:'review',label:'소유 확인중 (O11)',figma:{pc:'29453:143874',mo:'28982:126253'},note:'V2.2 <code>own/O11#normal</code>'},
   {id:'approved',label:'승인 — Ownership Verification Complete (O12)',figma:{pc:'29205:124141',mo:'28982:126268'},note:'V2.2 <code>own/O11#approved</code>'},
   {id:'rejected',label:'거절 — Ownership Verification Unsuccessful (O13)',figma:{pc:'29205:124663',mo:'28982:126283'},note:'V2.2 <code>own/O11#rejected</code>'},
-  {id:'unlinked',label:'이전 보유자 · 연동 해제 행 (O14)',figma:{pc:'28960:127727',mo:'12783:404139'},note:'V2.2 <code>own/O14#normal</code>. 모바일 = [기존 MAX-561] mWeb Unlinked and UID claim by others(행 아래 경고 Alert + 오른쪽 화살표) — DEX 모바일 프레임 없음'},
+  {id:'unlinked',label:'이전 보유자 · 연동 해제 행 (O14)',figma:{pc:'29606:143518',mo:'12783:404139'},note:'V2.2 <code>own/O14#normal</code>. 모바일 = [기존 MAX-561] mWeb Unlinked and UID claim by others(행 아래 경고 Alert + 오른쪽 화살표) — DEX 모바일 프레임 없음'},
   {id:'reclaim',label:'재청구 다이얼로그 (O15)',figma:{pc:'29202:120092',mo:'28982:126318'},note:'V2.2 <code>own/O14#reclaim</code>'},
   {id:'reclaimUid',label:'재청구 다이얼로그 — CEX UID (기존 MAX-561)',note:'CEX 해제 행은 기존 UID 문구 — 지갑 문구(O15)를 쓰지 않음'},
   {id:'reclaimRejectedRow',label:'재청구 거절 · 홈 계정 행',figma:null,note:'행 전용 Figma 프레임 없음 — 29202:120644 · 28982:126338은 행을 누른 뒤 O16 다이얼로그(<code>reclaimRejected</code>)'},
@@ -5836,9 +5836,9 @@ function seg(route){
 function partnerSel(p,extra){return `<div class="col" style="gap:8px;flex:1;min-width:0"><span class="b2 med c2" style="line-height:24px">PARTNER</span><div class="row" data-hub-partner style="gap:10px;border:1px solid var(--divider);border-radius:12px;padding:10px 12px;background:#fff;cursor:pointer">${plogo(p,HB_BRK.includes(p)?32:28)}<span class="b1 semi grow">${esc(p.name)}${extra?`<span class="b2 c2" style="font-weight:400;margin-left:12px">${extra}</span>`:''}</span>${ic('arrow-drop-down')}</div></div>`}
 
 // 영수증 카드 (계산기 · 잔액 패널 공용) — 흰 카드 + 아래 찢김 + 우상단 3D 계산기
-function receipt(inner){
+function receipt(inner,gap){   // gap: 줄 간격(기본 PC 24 · 모바일 20 — PC H8은 20)
  const calc3d=`<img src="${A('hub-calc-3d.png')}" alt="" style="position:absolute;${mo()?'right:-14px;top:-56px;width:80px;height:80px':'right:-110px;top:-64px;width:158px;height:158px'};transform:rotate(-8deg);pointer-events:none">`;
- return `<div style="width:${mo()?'100%':'608px'};position:relative">${calc3d}<div class="col" style="background:#fff;border-radius:4px 4px 0 0;box-shadow:0 24px 48px rgba(0,0,0,.12);padding:${mo()?'24px 20px':'32px'};gap:${mo()?20:24}px">${inner}</div><img src="${A('hub-torn.svg')}" alt="" style="width:100%;height:10px;display:block"></div>`}
+ return `<div style="width:${mo()?'100%':'608px'};position:relative">${calc3d}<div class="col" style="background:#fff;border-radius:4px 4px 0 0;box-shadow:0 24px 48px rgba(0,0,0,.12);padding:${mo()?'24px 20px':'32px'};gap:${gap||(mo()?20:24)}px">${inner}</div><img src="${A('hub-torn.svg')}" alt="" style="width:100%;height:10px;display:block"></div>`}
 const rHead=t=>`<span class="b1 med" style="line-height:24px">${t}</span>`;
 const autoClaim=()=>C.btn('Auto Claim',{full:true,disabled:true});
 
@@ -5900,21 +5900,21 @@ function panelCard(c){
  const claimable=c==='dexPartial'||c==='dexBelowMin'?'':`<span class="b1">${T(`Claimable ${amt(w)}`,`출금 가능 ${amt(w)}`)}</span>`;
  const claimed=lineKV('Total claimed','',c==='totalClaimed'?'240.00 USDT':'0.00 USDT');
  // H8 줄 구성(dexPanel · 실제 동작판 계정 데이터 'site' — 출금 가능액 10 이상): Total available cashback · 구분선 · 거래소 줄 · (이벤트 리워드가 있으면 구분선 + 이벤트 줄, 모바일은 H4-DEX처럼 선 없음) · 구분선 · Total claimed(G-053) · Paid to / Minimum · Auto Claim · 지급 지갑 각주. 10 미만은 dexBelowMin(H4-DEX)
- if(c==='dexPanel'||c==='site')return receipt(`${head}${bigLine('Total available cashback',amt(w))}${rule()}${lineKV('Total exchange cashback',reported,amt(a))}${b>0?`${mo()?'':rule()}${lineKV('Total event reward','',amt(b))}`:''}${rule()}${claimed}${paid}${autoClaim()}${dest}`)+
-  (c==='dexPanel'?C.note('H8 EdgeX 지갑 연동 — Figma H8(PC 29354:139273 · 모바일 29515:144188) 줄 구성, 표본 금액 3.10. `Total claimed` 줄은 G-053으로 PC에도 둠(PC H8에는 없음). 다음 날 반영 예정 줄은 두지 않음(G-100 · 반영 지연 표시 없음 원칙). 실제 동작판은 연동 계정 금액으로 같은 줄 구성(출금 가능액 10 미만이면 H4-DEX 넛지). REQ-300 원문(`Withdrawable {amount} USDT` · 각주 `You withdraw on TetherMax, …`)과 다름 → 질문_hub #3.'):'');
+ if(c==='dexPanel'||c==='site')return receipt(`${head}${bigLine('Total available cashback',amt(w))}${rule()}${lineKV('Total exchange cashback',reported,amt(a))}${b>0?`${mo()?'':rule()}${lineKV('Total event reward','',amt(b))}`:''}${rule()}${claimed}${paid}${autoClaim()}${dest}`,20)+
+  (c==='dexPanel'?C.note('H8 EdgeX 지갑 연동 — Figma H8(PC 29354:139273 · 모바일 29515:144188) 줄 구성, 표본 금액 3.10. `Total claimed` 줄 유지(G-053). 다음 날 반영 예정 줄은 두지 않음(G-100 · 반영 지연 표시 없음 원칙). 실제 동작판은 연동 계정 금액으로 같은 줄 구성(출금 가능액 10 미만이면 H4-DEX 넛지). REQ-300 원문(`Withdrawable {amount} USDT` · 각주 `You withdraw on TetherMax, …`)과 다름 → 질문_hub #3.'):'');
  const multiNote=c==='dexMulti'?`<p class="b2 c2" style="margin:0">${T('Wallets: 12.00 (auto-paid next cycle) · 4.00 (not included)','지갑 12.00(다음 10분 주기 자동 지급) · 4.00(제외)')}</p>`:'';
  const accr='';
- const bottom=c==='dexBelowMin'?`${mo()?rule():''}<span class="b2 cb">${T(`You can claim cashback if you receive an additional ${amt(n).replace(' USDT','')} USDT in exchange Cashback.`,`거래소 캐시백을 ${amt(n).replace(' USDT','')} USDT 더 받으면 출금할 수 있어요.`)}</span>${paid}${autoClaim()}<p class="cap c2" style="margin:0">${T('Cashback is claimed automatically once your claimable amount reaches 10 USDT.','출금 가능액이 10 USDT가 되면 자동으로 출금돼요.')}</p>`
+ const bottom=c==='dexBelowMin'?`${mo()?rule():''}<span class="${mo()?'b2':'b1'} cb">${T(`You can claim cashback if you receive an additional ${amt(n).replace(' USDT','')} USDT in exchange Cashback.`,`거래소 캐시백을 ${amt(n).replace(' USDT','')} USDT 더 받으면 출금할 수 있어요.`)}</span>${claimed}${paid}${autoClaim()}<p class="cap c2" style="margin:0">${T('Cashback is claimed automatically once your claimable amount reaches 10 USDT.','출금 가능액이 10 USDT가 되면 자동으로 출금돼요.')}</p>`
   :`${paid}${autoClaim()}${dest}`;
  const notes={
   dexPartial:'A=3 · B=8 → 3 + MIN(8, 3) = 6.00. 패널은 H5(28960:126908) 구성, 매칭 설명 3줄은 DEX(revision) 지갑 잔액 카드 「부분 매칭 · 최소액 미만」(29026:97704) 문구·스타일 그대로(<code>Matched … in event rewards</code> · <code>Claimable … · Minimum 10 USDT</code> · <code>Additional exchange cashback needed</code>). Total event reward 줄 = 매칭된 금액 min(A,B). V2.2 `hub/HUB#dexPartial`(V2.2 안내 문장 대신 Figma 문구).',
-  dexBelowMin:'H4-DEX(PC 29327:390594 · 모바일 29585:135008, DEX 탭) 줄 구성. 출금 가능 줄은 넛지로 교체(REQ-301). `Total claimed` 줄은 유지(G-053 — Figma H4-DEX에는 없음). 넛지 = G-139 확정 문구(DEX(revision) 지갑 카드의 `Additional exchange cashback needed: {n} USDT`와 다름 — 결정대로), 금액은 매칭 기준 부족분(A=4 · B=3 → 3.00) + `Minimum 10 USDT` + 각주(REQ-301). 버튼은 숨기지 않고 비활성.',
+  dexBelowMin:'H4-DEX(PC 29606:139634 · 모바일 29585:135008, DEX 탭) 줄 구성. 출금 가능 줄은 넛지로 교체(REQ-301). `Total claimed` 줄 유지(G-053). 넛지 = G-139 확정 문구(DEX(revision) 지갑 카드의 `Additional exchange cashback needed: {n} USDT`와 다름 — 결정대로), 금액은 매칭 기준 부족분(A=4 · B=3 → 3.00) + `Minimum 10 USDT` + 각주(REQ-301). 버튼은 숨기지 않고 비활성.',
   dexMulti:'파트너 선택 `EdgeX   +1` 표기 = DEX(revision) 상태 정의 S4_18 `EdgeX   +1`(29002:128037, 전환 「선택한 패널 유지」). 같은 DEX 지갑 2개(12 · 4) → 12 USDT 지갑만 다음 10분 주기 자동 지급, 4 USDT 지갑 제외(REQ-302). 패널은 H5 구성 재사용(전용 프레임 없음). V2.2 `hub/HUB#dexMulti`.',
   aster:'Aster: `Reported by Aster, USDT value at payout`(REQ-300). H9·H10(귀속 만료)은 범위 밖 폐기안. 패널은 H5(28960:126908) 구성 재사용 — 이벤트 리워드 0이면 Total event reward 줄 숨김(DEX(revision) 상태 정의 S4_22 「이벤트 행 숨김」 29002:128137). `USDT value at payout` 줄 디자인은 어디에도 없음. V2.2 `hub/HUB#aster`.',
   totalClaimed:'`Total claimed` 유지(G-053 확정) — 테더맥스를 통해 지급한 누계, `Sent` 시 증가(REQ-307). H5 패널 줄(Figma 29352:145077, 기본 0.00 USDT) — 이 상태는 누계가 있는 표본(240.00). V2.2 `hub/HUB#totalClaimed`.',
   lighterAccruing:'Lighter: Figma H5의 `Accruing this week (estimate)` 3.20 USDT 추정 줄은 G-100 확정(주중 「집계 전」, 추정치 미표시)으로 쓰지 않음. 나머지는 H5 구성. 「집계 전」 표시 자리·영문 문구는 어디에도 없음(DEX(revision) 상태 정의 S6_06 `DEX data pending` 29002:129262는 캐시백 요약 쪽) → C.tbd 유지. Lighter 온보딩 보류(G-428).',
  };
- return receipt(`${head}${bigLine('Total available cashback',amt(w))}${rule()}${lines}${accr}${claimable}${claimed}${partial}${multiNote}${bottom}`)+(notes[c]?C.note(notes[c]):'')}
+ return receipt(`${head}${bigLine('Total available cashback',amt(w))}${rule()}${lines}${accr}${claimable}${c==='dexBelowMin'?'':claimed}${partial}${multiNote}${bottom}`)+(notes[c]?C.note(notes[c]):'')}
 
 // ---------- 히어로 (HA5) ----------
 function hero(right,route){
@@ -6038,7 +6038,7 @@ R.screen({id:'hub.main',group:'hub',title:'캐시백 허브',route:'/cashback-hu
   {id:'cexBelowMin',label:'CEX 잔액 10 USDT 미만 (H4)',figma:{pc:'28960:126902',mo:'29515:140513'},note:'Figma에만 있는 상태 — 정책 B-5-4 유효 · 넛지 문구는 G-139'},
   {id:'dexPanel',label:'DEX 잔액 패널 — EdgeX 지갑 연동 (H8)',figma:{pc:'29354:139273',mo:'29515:144188'},note:'V2.2 hub/HUB#dexPanel'},
   {id:'dexPartial',label:'A=3 · B=8 — 일부만 출금',note:'V2.2 hub/HUB#dexPartial · 재사용: H5 패널 + 지갑 잔액 카드 「부분 매칭 · 최소액 미만」(29026:97704)'},
-  {id:'dexBelowMin',label:'최소액 미만 — 넛지 (H4-DEX)',figma:{pc:'29327:390594',mo:'29585:135008'},note:'V2.2 hub/HUB#dexBelowMin · Figma `Hub H4-DEX DEX balance under 10 USDT`(PC 29327:390594 · 모바일 29585:135008, DEX 탭)'},
+  {id:'dexBelowMin',label:'최소액 미만 — 넛지 (H4-DEX)',figma:{pc:'29606:139634',mo:'29585:135008'},note:'V2.2 hub/HUB#dexBelowMin · Figma `Hub H4-DEX DEX balance under 10 USDT`(PC 29606:139634 · 모바일 29585:135008, DEX 탭)'},
     {id:'dexLoading',label:'패널 로딩',note:'V2.2 hub/HUB#dexLoading · 재사용: H5 패널 + 코어 스켈레톤(지갑 카드 메모 29026:97581 「조회 중에는 스켈레톤」)'},
   {id:'dexError',label:'잔액 로드 실패 → 기본 카드 + 오류 토스트',figma:{pc:'28960:126920',mo:'29515:142500'},note:'V2.2 hub/HUB#dexError · 사용자 결정 2026-11-30: 실패 전용 카드·`Try again` 없음 → 기본 계산기(`CASHBACK ESTIMATE`) + 공통 오류 토스트 `Something went wrong`(Figma Error 6042:46857 · 29571:250601). H7 = Figma 17차(같은 ID, 토스트 PC 29574:143494 · 모바일 29574:143468 — 헤더 아래 16 가운데)'},
   {id:'dexMulti',label:'같은 DEX 복수 지갑 +N',note:'V2.2 hub/HUB#dexMulti · 재사용: H5 패널 · `EdgeX +1` 표기는 상태 정의 S4_18(29002:128037)'},

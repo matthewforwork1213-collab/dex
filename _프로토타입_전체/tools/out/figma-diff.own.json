@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-27T22:27",
+ "generated": "2026-11-30T12:27",
  "html": "C:\\Users\\oem\\Desktop\\tethermax_project\\DEX\\_프로토타입_전체\\_latest.html",
  "results": [
   {
@@ -41,6 +41,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 4,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false
   },
   {
@@ -82,6 +88,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 4,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false
   },
   {
@@ -128,6 +140,24 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [
+     {
+      "type": "테두리 있음/없음",
+      "kind": "버튼",
+      "figma": "없음",
+      "proto": "#8e8e8f",
+      "d": 28.5,
+      "label": "Close",
+      "labels": [
+       "Close"
+      ]
+     }
+    ],
+    "pairs": 3,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false,
    "same_node": []
   },
@@ -175,6 +205,24 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [
+     {
+      "type": "테두리 있음/없음",
+      "kind": "버튼",
+      "figma": "없음",
+      "proto": "#8e8e8f",
+      "d": 28.5,
+      "label": "Close",
+      "labels": [
+       "Close"
+      ]
+     }
+    ],
+    "pairs": 3,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false
   },
   {
@@ -221,6 +269,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 10,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false
   },
   {
@@ -267,6 +321,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 10,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false
   },
   {
@@ -313,6 +373,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 10,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false
   },
   {
@@ -359,6 +425,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 10,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false
   },
   {
@@ -405,6 +477,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 10,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false
   },
   {
@@ -451,6 +529,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 10,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false
   },
   {
@@ -492,6 +576,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 2,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -533,6 +623,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 2,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -583,6 +679,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 8,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false,
    "same_node": []
   },
@@ -634,6 +736,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 8,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false
   },
   {
@@ -675,6 +783,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 2,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -716,6 +830,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 2,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -757,6 +877,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 4,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -798,6 +924,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 4,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -839,6 +971,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 5,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -880,6 +1018,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 5,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -900,7 +1044,7 @@
    "auth": "s4",
    "render_err": null,
    "opaque": {},
-   "generic": 13,
+   "generic": 12,
    "replaced": 0,
    "allow_added": [
     "badge",
@@ -910,23 +1054,537 @@
     "tab",
     "text"
    ],
-   "nF": 22,
-   "nP": 22,
-   "matched": 22,
+   "nF": 15,
+   "nP": 16,
+   "matched": 15,
    "missing": [],
-   "added": [],
+   "added": [
+    {
+     "t": "Nov Vol & PnL Trading Competition",
+     "kind": "text"
+    }
+   ],
    "below_frame": 0,
    "frame_cut": null,
    "unverifiable": 0,
    "diff": [],
    "excepted": [],
    "geom": {
-    "issues": [],
-    "pairs": 34,
-    "cards": 8,
+    "issues": [
+     {
+      "type": "카드 높이",
+      "label": "see all",
+      "figma": [
+       176,
+       192,
+       347,
+       385
+      ],
+      "proto": [
+       160,
+       192,
+       347,
+       506
+      ],
+      "d": 121,
+      "card": [
+       176,
+       192,
+       347,
+       385
+      ],
+      "pcard": [
+       160,
+       192,
+       347,
+       506
+      ]
+     },
+     {
+      "type": "카드 폭",
+      "label": "vol & roi trading competition",
+      "figma": [
+       571,
+       186,
+       336,
+       298
+      ],
+      "proto": [
+       575,
+       206,
+       303,
+       140
+      ],
+      "d": -33,
+      "card": [
+       571,
+       186,
+       336,
+       298
+      ],
+      "pcard": [
+       575,
+       206,
+       303,
+       140
+      ]
+     },
+     {
+      "type": "카드 높이",
+      "label": "vol & roi trading competition",
+      "figma": [
+       571,
+       186,
+       336,
+       298
+      ],
+      "proto": [
+       575,
+       206,
+       303,
+       140
+      ],
+      "d": -158,
+      "card": [
+       571,
+       186,
+       336,
+       298
+      ],
+      "pcard": [
+       575,
+       206,
+       303,
+       140
+      ]
+     },
+     {
+      "type": "안쪽 왼쪽 여백",
+      "label": "ownership verification in progress · #:#",
+      "figma": [
+       224,
+       324,
+       246,
+       20
+      ],
+      "proto": [
+       220,
+       593,
+       246,
+       14
+      ],
+      "d": 12,
+      "fv": 48,
+      "pv": 60,
+      "card": [
+       176,
+       192,
+       347,
+       385
+      ],
+      "pcard": [
+       160,
+       192,
+       347,
+       506
+      ]
+     },
+     {
+      "type": "안쪽 세로 위치(중심)",
+      "label": "ownership verification in progress · #:#",
+      "figma": [
+       224,
+       324,
+       246,
+       20
+      ],
+      "proto": [
+       220,
+       593,
+       246,
+       14
+      ],
+      "d": 266,
+      "fv": 142,
+      "pv": 408,
+      "card": [
+       176,
+       192,
+       347,
+       385
+      ],
+      "pcard": [
+       160,
+       192,
+       347,
+       506
+      ]
+     },
+     {
+      "type": "안쪽 세로 위치(중심)",
+      "label": "using multiple platforms? link more accounts",
+      "figma": [
+       220,
+       541,
+       270,
+       20
+      ],
+      "proto": [
+       205,
+       660,
+       252,
+       14
+      ],
+      "d": 116,
+      "fv": 359,
+      "pv": 475,
+      "card": [
+       176,
+       192,
+       347,
+       385
+      ],
+      "pcard": [
+       160,
+       192,
+       347,
+       506
+      ]
+     },
+     {
+      "type": "가로 위치",
+      "label": "exchange events",
+      "figma": [
+       571,
+       133,
+       196,
+       32
+      ],
+      "proto": [
+       555,
+       134,
+       195,
+       29
+      ],
+      "d": -16
+     },
+     {
+      "type": "안쪽 왼쪽 여백",
+      "label": "vol & roi trading competition",
+      "figma": [
+       603,
+       226,
+       148,
+       48
+      ],
+      "proto": [
+       591,
+       232,
+       132,
+       43
+      ],
+      "d": -16,
+      "fv": 32,
+      "pv": 16,
+      "card": [
+       571,
+       186,
+       336,
+       298
+      ],
+      "pcard": [
+       575,
+       206,
+       303,
+       140
+      ]
+     },
+     {
+      "type": "안쪽 세로 위치(중심)",
+      "label": "vol & roi trading competition",
+      "figma": [
+       603,
+       226,
+       148,
+       48
+      ],
+      "proto": [
+       591,
+       232,
+       132,
+       43
+      ],
+      "d": -16,
+      "fv": 64,
+      "pv": 48,
+      "card": [
+       571,
+       186,
+       336,
+       298
+      ],
+      "pcard": [
+       575,
+       206,
+       303,
+       140
+      ]
+     },
+     {
+      "type": "안쪽 왼쪽 여백",
+      "label": "up to # usdt",
+      "figma": [
+       1096,
+       358,
+       147,
+       20
+      ],
+      "proto": [
+       1094,
+       364,
+       143,
+       16
+      ],
+      "d": 3,
+      "fv": 173,
+      "pv": 176,
+      "card": [
+       923,
+       186,
+       336,
+       298
+      ],
+      "pcard": [
+       918,
+       190,
+       335,
+       300
+      ]
+     },
+     {
+      "type": "가로 위치",
+      "label": "top popular exchanges",
+      "figma": [
+       571,
+       561,
+       268,
+       32
+      ],
+      "proto": [
+       555,
+       572,
+       268,
+       29
+      ],
+      "d": -16
+     },
+     {
+      "type": "가로 위치",
+      "label": "#% total savings",
+      "figma": [
+       571,
+       718,
+       155,
+       20
+      ],
+      "proto": [
+       555,
+       738,
+       103,
+       14
+      ],
+      "d": -16
+     },
+     {
+      "type": "가로 위치",
+      "label": "#% total savings",
+      "figma": [
+       742,
+       718,
+       155,
+       20
+      ],
+      "proto": [
+       726,
+       738,
+       104,
+       14
+      ],
+      "d": -16
+     },
+     {
+      "type": "가로 위치",
+      "label": "#% total savings",
+      "figma": [
+       914,
+       718,
+       155,
+       20
+      ],
+      "proto": [
+       897,
+       738,
+       104,
+       14
+      ],
+      "d": -17
+     },
+     {
+      "type": "가로 위치",
+      "label": "#% total savings",
+      "figma": [
+       1085,
+       718,
+       155,
+       20
+      ],
+      "proto": [
+       1068,
+       738,
+       104,
+       14
+      ],
+      "d": -17
+     },
+     {
+      "type": "요소 간격",
+      "label": "linked accounts → ownership verification in progress · #:#",
+      "figma": [
+       224,
+       324,
+       246,
+       20
+      ],
+      "proto": [
+       220,
+       593,
+       246,
+       14
+      ],
+      "d": 266,
+      "fv": 112,
+      "pv": 378,
+      "card": [
+       176,
+       192,
+       347,
+       385
+      ],
+      "pcard": [
+       160,
+       192,
+       347,
+       506
+      ]
+     },
+     {
+      "type": "요소 간격",
+      "label": "ownership verification in progress · #:# → using multiple platforms? link more accounts",
+      "figma": [
+       220,
+       541,
+       270,
+       20
+      ],
+      "proto": [
+       205,
+       660,
+       252,
+       14
+      ],
+      "d": -150,
+      "fv": 217,
+      "pv": 67,
+      "card": [
+       176,
+       192,
+       347,
+       385
+      ],
+      "pcard": [
+       160,
+       192,
+       347,
+       506
+      ]
+     },
+     {
+      "type": "요소 간격",
+      "label": "wsot vol & pnl trading competition → up to # usdt",
+      "figma": [
+       1096,
+       358,
+       147,
+       20
+      ],
+      "proto": [
+       1094,
+       364,
+       143,
+       16
+      ],
+      "d": 12,
+      "fv": 106,
+      "pv": 118,
+      "card": [
+       923,
+       186,
+       336,
+       298
+      ],
+      "pcard": [
+       918,
+       190,
+       335,
+       300
+      ]
+     }
+    ],
+    "pairs": 21,
+    "cards": 4,
     "fw": 1440,
     "pw": 1440,
     "scope": false,
+    "excepted": []
+   },
+   "color": {
+    "issues": [
+     {
+      "type": "배경색",
+      "kind": "문구",
+      "figma": "#e5f6fd",
+      "proto": "#ffffff",
+      "d": 7.4,
+      "label": "Ownership verification in progress · 06:46",
+      "labels": [
+       "Ownership verification in progress · 06:46"
+      ]
+     },
+     {
+      "type": "글자색",
+      "kind": "문구",
+      "figma": "#014361",
+      "proto": "#666666",
+      "d": 21.0,
+      "label": "Ownership verification in progress · 06:46",
+      "labels": [
+       "Ownership verification in progress · 06:46"
+      ]
+     },
+     {
+      "type": "글자색",
+      "kind": "버튼",
+      "figma": "#0031c6",
+      "proto": "#666666",
+      "d": 31.9,
+      "label": "Using multiple platforms? Link more accounts",
+      "labels": [
+       "Using multiple platforms? Link more accounts"
+      ]
+     }
+    ],
+    "pairs": 16,
+    "dark": false,
     "excepted": []
    },
    "scope_overlay": false
@@ -949,7 +1607,7 @@
    "auth": "s4",
    "render_err": null,
    "opaque": {},
-   "generic": 5,
+   "generic": 11,
    "replaced": 0,
    "allow_added": [
     "badge",
@@ -959,33 +1617,442 @@
     "tab",
     "text"
    ],
-   "nF": 19,
-   "nP": 18,
-   "matched": 17,
+   "nF": 13,
+   "nP": 16,
+   "matched": 13,
    "missing": [],
    "added": [
     {
-     "t": "Ownership verification in progress · 06:46",
+     "t": "WSOT Vol & PnL Trading Competition",
+     "kind": "text"
+    },
+    {
+     "t": "Up to 3,200,000 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Nov Vol & PnL Trading Competition",
      "kind": "text"
     }
    ],
    "below_frame": 0,
-   "frame_cut": 852,
+   "frame_cut": null,
    "unverifiable": 0,
    "diff": [],
-   "excepted": [
-    {
-     "type": "missing",
-     "t": "Wallet 0x7a3f…51e9",
-     "rule": "EX-B22"
-    },
-    {
-     "type": "diff",
-     "t": "Using multiple platforms? Link more accounts ⇄ Trading on multiple exchanges? Link more",
-     "rule": "EX-B5o"
-    }
-   ],
-   "geom": null,
+   "excepted": [],
+   "geom": {
+    "issues": [
+     {
+      "type": "카드 높이",
+      "label": "linked accounts",
+      "figma": [
+       16,
+       202,
+       343,
+       408
+      ],
+      "proto": [
+       16,
+       152,
+       343,
+       506
+      ],
+      "d": 98,
+      "card": [
+       16,
+       202,
+       343,
+       408
+      ],
+      "pcard": [
+       16,
+       152,
+       343,
+       506
+      ]
+     },
+     {
+      "type": "카드 폭",
+      "label": "vol & roi trading competition",
+      "figma": [
+       16,
+       670,
+       343,
+       298
+      ],
+      "proto": [
+       32,
+       769,
+       311,
+       140
+      ],
+      "d": -32,
+      "card": [
+       16,
+       670,
+       343,
+       298
+      ],
+      "pcard": [
+       32,
+       769,
+       311,
+       140
+      ]
+     },
+     {
+      "type": "카드 높이",
+      "label": "vol & roi trading competition",
+      "figma": [
+       16,
+       670,
+       343,
+       298
+      ],
+      "proto": [
+       32,
+       769,
+       311,
+       140
+      ],
+      "d": -158,
+      "card": [
+       16,
+       670,
+       343,
+       298
+      ],
+      "pcard": [
+       32,
+       769,
+       311,
+       140
+      ]
+     },
+     {
+      "type": "안쪽 왼쪽 여백",
+      "label": "ownership verification in progress · #:#",
+      "figma": [
+       64,
+       332,
+       246,
+       20
+      ],
+      "proto": [
+       76,
+       553,
+       246,
+       14
+      ],
+      "d": 12,
+      "fv": 48,
+      "pv": 60,
+      "card": [
+       16,
+       202,
+       343,
+       408
+      ],
+      "pcard": [
+       16,
+       152,
+       343,
+       506
+      ]
+     },
+     {
+      "type": "안쪽 세로 위치(중심)",
+      "label": "ownership verification in progress · #:#",
+      "figma": [
+       64,
+       332,
+       246,
+       20
+      ],
+      "proto": [
+       76,
+       553,
+       246,
+       14
+      ],
+      "d": 268,
+      "fv": 140,
+      "pv": 408,
+      "card": [
+       16,
+       202,
+       343,
+       408
+      ],
+      "pcard": [
+       16,
+       152,
+       343,
+       506
+      ]
+     },
+     {
+      "type": "안쪽 왼쪽 여백",
+      "label": "using multiple platforms? link more accounts",
+      "figma": [
+       66,
+       571,
+       252,
+       17
+      ],
+      "proto": [
+       61,
+       620,
+       252,
+       14
+      ],
+      "d": -5,
+      "fv": 50,
+      "pv": 45,
+      "card": [
+       16,
+       202,
+       343,
+       408
+      ],
+      "pcard": [
+       16,
+       152,
+       343,
+       506
+      ]
+     },
+     {
+      "type": "안쪽 세로 위치(중심)",
+      "label": "using multiple platforms? link more accounts",
+      "figma": [
+       66,
+       571,
+       252,
+       17
+      ],
+      "proto": [
+       61,
+       620,
+       252,
+       14
+      ],
+      "d": 97,
+      "fv": 378,
+      "pv": 475,
+      "card": [
+       16,
+       202,
+       343,
+       408
+      ],
+      "pcard": [
+       16,
+       152,
+       343,
+       506
+      ]
+     },
+     {
+      "type": "안쪽 왼쪽 여백",
+      "label": "vol & roi trading competition",
+      "figma": [
+       48,
+       710,
+       148,
+       48
+      ],
+      "proto": [
+       48,
+       795,
+       132,
+       43
+      ],
+      "d": -16,
+      "fv": 32,
+      "pv": 16,
+      "card": [
+       16,
+       670,
+       343,
+       298
+      ],
+      "pcard": [
+       32,
+       769,
+       311,
+       140
+      ]
+     },
+     {
+      "type": "안쪽 세로 위치(중심)",
+      "label": "vol & roi trading competition",
+      "figma": [
+       48,
+       710,
+       148,
+       48
+      ],
+      "proto": [
+       48,
+       795,
+       132,
+       43
+      ],
+      "d": -16,
+      "fv": 64,
+      "pv": 48,
+      "card": [
+       16,
+       670,
+       343,
+       298
+      ],
+      "pcard": [
+       32,
+       769,
+       311,
+       140
+      ]
+     },
+     {
+      "type": "안쪽 왼쪽 여백",
+      "label": "auto claim",
+      "figma": [
+       247,
+       132,
+       102,
+       37
+      ],
+      "proto": [
+       241,
+       82,
+       102,
+       37
+      ],
+      "d": -6,
+      "fv": 231,
+      "pv": 225,
+      "card": [
+       16,
+       114,
+       343,
+       72
+      ],
+      "pcard": [
+       16,
+       64,
+       343,
+       72
+      ]
+     },
+     {
+      "type": "안쪽 오른쪽 여백",
+      "label": "auto claim",
+      "figma": [
+       247,
+       132,
+       102,
+       37
+      ],
+      "proto": [
+       241,
+       82,
+       102,
+       37
+      ],
+      "d": 6,
+      "fv": 10,
+      "pv": 16,
+      "card": [
+       16,
+       114,
+       343,
+       72
+      ],
+      "pcard": [
+       16,
+       64,
+       343,
+       72
+      ]
+     },
+     {
+      "type": "요소 간격",
+      "label": "linked accounts → ownership verification in progress · #:#",
+      "figma": [
+       64,
+       332,
+       246,
+       20
+      ],
+      "proto": [
+       76,
+       553,
+       246,
+       14
+      ],
+      "d": 268,
+      "fv": 110,
+      "pv": 378,
+      "card": [
+       16,
+       202,
+       343,
+       408
+      ],
+      "pcard": [
+       16,
+       152,
+       343,
+       506
+      ]
+     },
+     {
+      "type": "요소 간격",
+      "label": "ownership verification in progress · #:# → using multiple platforms? link more accounts",
+      "figma": [
+       66,
+       571,
+       252,
+       17
+      ],
+      "proto": [
+       61,
+       620,
+       252,
+       14
+      ],
+      "d": -171,
+      "fv": 238,
+      "pv": 67,
+      "card": [
+       16,
+       202,
+       343,
+       408
+      ],
+      "pcard": [
+       16,
+       152,
+       343,
+       506
+      ]
+     }
+    ],
+    "pairs": 8,
+    "cards": 3,
+    "fw": 375,
+    "pw": 375,
+    "scope": false,
+    "excepted": []
+   },
+   "color": {
+    "issues": [],
+    "pairs": 14,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": false,
    "same_node": []
   },
@@ -1028,6 +2095,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 3,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -1069,6 +2142,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 3,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -1110,6 +2189,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 3,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -1151,6 +2236,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 3,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -1160,9 +2251,9 @@
    "state": "unlinked",
    "label": "이전 보유자 · 연동 해제 행 (O14)",
    "vp": "pc",
-   "node": "28960:127727",
+   "node": "29606:143518",
    "src": "정밀",
-   "node_name": "DEX / own / O14 Wallet unlinked by another claim / light",
+   "node_name": "DEX / own / O14 Wallet unlinked by another claim / light (원본 28960:127727)",
    "found": true,
    "fig_hidden": false,
    "full": true,
@@ -1171,7 +2262,7 @@
    "auth": "s4",
    "render_err": null,
    "opaque": {},
-   "generic": 11,
+   "generic": 12,
    "replaced": 0,
    "allow_added": [
     "badge",
@@ -1181,17 +2272,467 @@
     "tab",
     "text"
    ],
-   "nF": 22,
-   "nP": 22,
-   "matched": 22,
+   "nF": 15,
+   "nP": 16,
+   "matched": 15,
    "missing": [],
-   "added": [],
+   "added": [
+    {
+     "t": "Nov Vol & PnL Trading Competition",
+     "kind": "text"
+    }
+   ],
    "below_frame": 0,
-   "frame_cut": 940,
+   "frame_cut": null,
    "unverifiable": 0,
    "diff": [],
    "excepted": [],
-   "geom": null,
+   "geom": {
+    "issues": [
+     {
+      "type": "카드 높이",
+      "label": "see all",
+      "figma": [
+       176,
+       192,
+       347,
+       433
+      ],
+      "proto": [
+       160,
+       192,
+       347,
+       538
+      ],
+      "d": 105,
+      "card": [
+       176,
+       192,
+       347,
+       433
+      ],
+      "pcard": [
+       160,
+       192,
+       347,
+       538
+      ]
+     },
+     {
+      "type": "카드 높이",
+      "label": "this wallet has been unlinked. tap to verify ownership and reclaim it",
+      "figma": [
+       192,
+       324,
+       315,
+       68
+      ],
+      "proto": [
+       176,
+       595,
+       315,
+       48
+      ],
+      "d": -20,
+      "card": [
+       192,
+       324,
+       315,
+       68
+      ],
+      "pcard": [
+       176,
+       595,
+       315,
+       48
+      ]
+     },
+     {
+      "type": "카드 폭",
+      "label": "vol & roi trading competition",
+      "figma": [
+       571,
+       186,
+       336,
+       298
+      ],
+      "proto": [
+       575,
+       206,
+       303,
+       140
+      ],
+      "d": -33,
+      "card": [
+       571,
+       186,
+       336,
+       298
+      ],
+      "pcard": [
+       575,
+       206,
+       303,
+       140
+      ]
+     },
+     {
+      "type": "카드 높이",
+      "label": "vol & roi trading competition",
+      "figma": [
+       571,
+       186,
+       336,
+       298
+      ],
+      "proto": [
+       575,
+       206,
+       303,
+       140
+      ],
+      "d": -158,
+      "card": [
+       571,
+       186,
+       336,
+       298
+      ],
+      "pcard": [
+       575,
+       206,
+       303,
+       140
+      ]
+     },
+     {
+      "type": "안쪽 왼쪽 여백",
+      "label": "this wallet has been unlinked. tap to verify ownership and reclaim it",
+      "figma": [
+       240,
+       338,
+       251,
+       40
+      ],
+      "proto": [
+       214,
+       603,
+       207,
+       30
+      ],
+      "d": -10,
+      "fv": 48,
+      "pv": 38,
+      "card": [
+       192,
+       324,
+       315,
+       68
+      ],
+      "pcard": [
+       176,
+       595,
+       315,
+       48
+      ]
+     },
+     {
+      "type": "안쪽 세로 위치(중심)",
+      "label": "using multiple platforms? link more accounts",
+      "figma": [
+       220,
+       589,
+       270,
+       20
+      ],
+      "proto": [
+       205,
+       692,
+       252,
+       14
+      ],
+      "d": 100,
+      "fv": 407,
+      "pv": 507,
+      "card": [
+       176,
+       192,
+       347,
+       433
+      ],
+      "pcard": [
+       160,
+       192,
+       347,
+       538
+      ]
+     },
+     {
+      "type": "가로 위치",
+      "label": "exchange events",
+      "figma": [
+       571,
+       133,
+       196,
+       32
+      ],
+      "proto": [
+       555,
+       134,
+       195,
+       29
+      ],
+      "d": -16
+     },
+     {
+      "type": "안쪽 왼쪽 여백",
+      "label": "vol & roi trading competition",
+      "figma": [
+       603,
+       226,
+       148,
+       48
+      ],
+      "proto": [
+       591,
+       232,
+       132,
+       43
+      ],
+      "d": -16,
+      "fv": 32,
+      "pv": 16,
+      "card": [
+       571,
+       186,
+       336,
+       298
+      ],
+      "pcard": [
+       575,
+       206,
+       303,
+       140
+      ]
+     },
+     {
+      "type": "안쪽 세로 위치(중심)",
+      "label": "vol & roi trading competition",
+      "figma": [
+       603,
+       226,
+       148,
+       48
+      ],
+      "proto": [
+       591,
+       232,
+       132,
+       43
+      ],
+      "d": -16,
+      "fv": 64,
+      "pv": 48,
+      "card": [
+       571,
+       186,
+       336,
+       298
+      ],
+      "pcard": [
+       575,
+       206,
+       303,
+       140
+      ]
+     },
+     {
+      "type": "안쪽 왼쪽 여백",
+      "label": "up to # usdt",
+      "figma": [
+       1096,
+       358,
+       147,
+       20
+      ],
+      "proto": [
+       1094,
+       364,
+       143,
+       16
+      ],
+      "d": 3,
+      "fv": 173,
+      "pv": 176,
+      "card": [
+       923,
+       186,
+       336,
+       298
+      ],
+      "pcard": [
+       918,
+       190,
+       335,
+       300
+      ]
+     },
+     {
+      "type": "가로 위치",
+      "label": "top popular exchanges",
+      "figma": [
+       571,
+       561,
+       268,
+       32
+      ],
+      "proto": [
+       555,
+       572,
+       268,
+       29
+      ],
+      "d": -16
+     },
+     {
+      "type": "가로 위치",
+      "label": "#% total savings",
+      "figma": [
+       571,
+       718,
+       155,
+       20
+      ],
+      "proto": [
+       555,
+       738,
+       103,
+       14
+      ],
+      "d": -16
+     },
+     {
+      "type": "가로 위치",
+      "label": "#% total savings",
+      "figma": [
+       742,
+       718,
+       155,
+       20
+      ],
+      "proto": [
+       726,
+       738,
+       104,
+       14
+      ],
+      "d": -16
+     },
+     {
+      "type": "가로 위치",
+      "label": "#% total savings",
+      "figma": [
+       914,
+       718,
+       155,
+       20
+      ],
+      "proto": [
+       897,
+       738,
+       104,
+       14
+      ],
+      "d": -17
+     },
+     {
+      "type": "가로 위치",
+      "label": "#% total savings",
+      "figma": [
+       1085,
+       718,
+       155,
+       20
+      ],
+      "proto": [
+       1068,
+       738,
+       104,
+       14
+      ],
+      "d": -17
+     },
+     {
+      "type": "요소 간격",
+      "label": "linked accounts → using multiple platforms? link more accounts",
+      "figma": [
+       220,
+       589,
+       270,
+       20
+      ],
+      "proto": [
+       205,
+       692,
+       252,
+       14
+      ],
+      "d": 101,
+      "fv": 377,
+      "pv": 478,
+      "card": [
+       176,
+       192,
+       347,
+       433
+      ],
+      "pcard": [
+       160,
+       192,
+       347,
+       538
+      ]
+     },
+     {
+      "type": "요소 간격",
+      "label": "wsot vol & pnl trading competition → up to # usdt",
+      "figma": [
+       1096,
+       358,
+       147,
+       20
+      ],
+      "proto": [
+       1094,
+       364,
+       143,
+       16
+      ],
+      "d": 12,
+      "fv": 106,
+      "pv": 118,
+      "card": [
+       923,
+       186,
+       336,
+       298
+      ],
+      "pcard": [
+       918,
+       190,
+       335,
+       300
+      ]
+     }
+    ],
+    "pairs": 21,
+    "cards": 5,
+    "fw": 1440,
+    "pw": 1440,
+    "scope": false,
+    "excepted": []
+   },
+   "color": null,
    "scope_overlay": false
   },
   {
@@ -1223,13 +2764,17 @@
     "text"
    ],
    "nF": 18,
-   "nP": 18,
-   "matched": 14,
+   "nP": 16,
+   "matched": 5,
    "missing": [],
    "added": [
     {
      "t": "Auto Claim",
      "kind": "button"
+    },
+    {
+     "t": "Wallet 0x91c4…a07b",
+     "kind": "text"
     }
    ],
    "below_frame": 0,
@@ -1243,14 +2788,84 @@
      "rule": "EX-B26"
     },
     {
+     "type": "missing",
+     "t": "Exclusive For Members",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Guess Bitcoin Price",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Earn More Cashback",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Earn extra USDT",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Limited Time Offers",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Trade to win up to $100K prize pool",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Rewards",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Ends in",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "added",
+     "t": "Exchange Events",
+     "rule": "EX-H22"
+    },
+    {
+     "type": "added",
+     "t": "Vol & ROI Trading Competition",
+     "rule": "EX-H22"
+    },
+    {
+     "type": "added",
+     "t": "Total Prize Pool",
+     "rule": "EX-H22"
+    },
+    {
+     "type": "added",
+     "t": "WSOT Vol & PnL Trading Competition",
+     "rule": "EX-H22"
+    },
+    {
+     "type": "added",
+     "t": "Nov Vol & PnL Trading Competition",
+     "rule": "EX-H22"
+    },
+    {
      "type": "diff",
      "t": "This UID has been unlinked. Tap to verify ownership and reclaim it. ⇄ This wallet has been unlinked. Tap to verify ownership and reclaim it.",
      "rule": "EX-B27"
     },
     {
      "type": "diff",
-     "t": "Using multiple exchanges? Link more UIDs ⇄ Trading on multiple exchanges? Link more",
-     "rule": "EX-B5o"
+     "t": "Top Partner Exchanges ⇄ Top Popular Exchanges",
+     "rule": "EX-H21"
+    },
+    {
+     "type": "diff",
+     "t": "Using multiple exchanges? Link more UIDs ⇄ Using multiple platforms? Link more accounts",
+     "rule": "EX-03"
     },
     {
      "type": "diff",
@@ -1261,10 +2876,119 @@
    "geom": {
     "issues": [],
     "pairs": 7,
-    "cards": 1,
+    "cards": 2,
     "fw": 375,
     "pw": 375,
     "scope": false,
+    "excepted": [
+     {
+      "type": "카드 높이",
+      "label": "see all",
+      "figma": [
+       16,
+       202,
+       343,
+       264
+      ],
+      "proto": [
+       16,
+       152,
+       343,
+       538
+      ],
+      "d": 274,
+      "card": [
+       16,
+       202,
+       343,
+       264
+      ],
+      "pcard": [
+       16,
+       152,
+       343,
+       538
+      ],
+      "rule": "EX-H23"
+     },
+     {
+      "type": "버튼 폭",
+      "label": "see all",
+      "figma": [
+       307,
+       498,
+       52,
+       28
+      ],
+      "proto": [
+       296,
+       730,
+       63,
+       39
+      ],
+      "d": 11,
+      "rule": "EX-H23"
+     },
+     {
+      "type": "버튼 높이",
+      "label": "see all",
+      "figma": [
+       307,
+       498,
+       52,
+       28
+      ],
+      "proto": [
+       296,
+       730,
+       63,
+       39
+      ],
+      "d": 11,
+      "rule": "EX-H23"
+     },
+     {
+      "type": "버튼 폭",
+      "label": "see all",
+      "figma": [
+       307,
+       777,
+       52,
+       28
+      ],
+      "proto": [
+       312,
+       1173,
+       63,
+       39
+      ],
+      "d": 11,
+      "rule": "EX-H23"
+     },
+     {
+      "type": "버튼 높이",
+      "label": "see all",
+      "figma": [
+       307,
+       777,
+       52,
+       28
+      ],
+      "proto": [
+       312,
+       1173,
+       63,
+       39
+      ],
+      "d": 11,
+      "rule": "EX-H23"
+     }
+    ]
+   },
+   "color": {
+    "issues": [],
+    "pairs": 8,
+    "dark": false,
     "excepted": []
    },
    "scope_overlay": false
@@ -1308,6 +3032,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 4,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -1349,6 +3079,24 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [
+     {
+      "type": "글자색",
+      "kind": "버튼",
+      "figma": "#000000",
+      "proto": "#1f1f20",
+      "d": 7.2,
+      "label": "Remove Wallet",
+      "labels": [
+       "Remove Wallet"
+      ]
+     }
+    ],
+    "pairs": 4,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -1390,6 +3138,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [],
+    "pairs": 4,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -1431,6 +3185,24 @@
    "diff": [],
    "excepted": [],
    "geom": null,
+   "color": {
+    "issues": [
+     {
+      "type": "글자색",
+      "kind": "버튼",
+      "figma": "#000000",
+      "proto": "#1f1f20",
+      "d": 7.2,
+      "label": "Remove Wallet",
+      "labels": [
+       "Remove Wallet"
+      ]
+     }
+    ],
+    "pairs": 4,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   }
  ],
@@ -1449,5 +3221,51 @@
   }
  ],
  "oneside": [],
- "geom_top": []
+ "geom_top": [
+  {
+   "i": 1,
+   "node": "29453:143874",
+   "screen": "own.home",
+   "state": "review",
+   "vp": "pc",
+   "type": "안쪽 왼쪽 여백",
+   "label": "vol & roi trading competition",
+   "crop": [
+    571,
+    186,
+    336,
+    298
+   ]
+  },
+  {
+   "i": 2,
+   "node": "29606:143518",
+   "screen": "own.home",
+   "state": "unlinked",
+   "vp": "pc",
+   "type": "안쪽 왼쪽 여백",
+   "label": "vol & roi trading competition",
+   "crop": [
+    571,
+    186,
+    336,
+    298
+   ]
+  },
+  {
+   "i": 3,
+   "node": "28982:126253",
+   "screen": "own.home",
+   "state": "review",
+   "vp": "mo",
+   "type": "안쪽 왼쪽 여백",
+   "label": "vol & roi trading competition",
+   "crop": [
+    16,
+    670,
+    343,
+    298
+   ]
+  }
+ ]
 }

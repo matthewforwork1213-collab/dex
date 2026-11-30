@@ -81,7 +81,8 @@
 | 페이지 목록 | `en__cashback`(캐시백 허브)을 DEX 앱 `#/hub`로(`en__affiliated`는 기존 CEX 거래소 목록 수집본), `/en/dex` · `/en/dex/{slug}` 5개 추가(목록 그룹 「DEX 신규 (DEX 앱)」). 해시에 `dr`(DEX 앱 경로) 추가 |
 | `render()` → `renderDex()` | DEX 페이지면 iframe에 `dex/app.html?auth=…#경로`. 경로만 바뀌면 다시 불러오지 않고 앱에 `dexGo` 메시지 |
 | 연동 모달 레이어 | `#wrap` 위 `#dexm` iframe(투명). 스냅숏 페이지의 연동 버튼이 `dexLink`를 보내면 `dex/app.html?modal=1`을 띄운다 — 어디서 열어도 같은 모달 |
-| 메시지 | `dexRoute`(앱 안 이동 → 주소·목록 동기화) · `dexLink` · `dexModal:'close'` · `dexChanged`(홈 행 즉시 반영) · `dexHome`(Back to Home) |
+| 메시지 | `dexRoute`(앱 안 이동 → 주소·목록 동기화 · 연동 모달 레이어(☰ 드로어)에서 온 것은 모달을 닫고 그 페이지로 실제 이동) · `dexLink` · `dexModal:'close'` · `dexChanged`(홈 행 즉시 반영) · `dexHome`(Back to Home) |
+| 셸 키 ↔ 화면 동기(2026-11-30) | 프레임이 실제로 보여 주는 파일로 비교(`src` 속성이 아니라 지금 주소). 브라우저 뒤로/앞으로로 프레임만 바뀌면 불러온 화면의 `PT`(키·화면 상태·게스트/회원) 또는 DEX 앱 경로로 셸 키·목록·주소를 맞춘다 — 셸 키 `/en`인데 Partner Hub가 보여 로고가 안 먹던 문제. 게스트가 회원 전용 수집본(`/en/coupon` 등)을 열면 로그인으로, 수집본이 없는 페이지는 안내만 하고 셸 키를 되돌림 |
 
 ### 런타임(`pt-runtime.js`)에서 고친 곳
 
@@ -91,6 +92,8 @@
 | GNB `Cashback ▾` | 결정 D4: `Cashback Hub`(→ 허브) · `Cashback Calculator`(→ `/en/payback`). 실사이트 `Exchanges`를 `Cashback Hub`로 바꾸고 `Brokers` 항목을 뺀다. 회원 GNB `Cashback` 클릭 → 허브. 모바일 ☰ → DEX 앱 드로어(같은 D4 구성) |
 | 회원 홈 `See All` · 행 클릭 | `See All` → 연동 계정 목록 모달(결정 Q3, 수집본 모달 대신). 행 → 지갑/UID 상세(여러 UID 묶음 행은 목록 모달). DEX 행이 있으면 왼쪽 아래 「테스트 · 연동 계정 행 상태」(행마다 상태 선택 · 심사 중이면 승인/거절) |
 | 푸터 Legal `Privacy Policy` · `Terms of Service`(·레이어 안 `/en/terms/*` 링크) | 페이지 이동 대신 지금 화면 위 약관 모달 — 가입 화면에서 수집한 실서비스 약관 모달 조각(`frags/guest__en__signup.{pc\|mo}.2f4da091` · `8712b61f`)을 `TermsModal` 배경으로 띄움. X · `Close` · 배경 · Esc로 닫힘, 주소(화면 상태)·기록 변화 없음(사용자 결정 2026-11-30). DEX 앱 푸터 · 드로어 · 가입 동의 링크는 `04-behave.js` 같은 모양 모달 |
+| 계정 아이콘 → 마이페이지 드로어(`pt-drawer.js`, 2026-11-30) | 회원 PC·모바일 모든 수집 페이지와 DEX 앱(`my.main`)에서 **지금 화면 위에** 실서비스 MyPageDrawer를 연다(모양·문구 = 회원 홈 드로어 스냅숏 `member__en.pc.s-a723d3a2`, 하위 화면 `s-84211965` · `s-810c2841`, 필요한 CSS 규칙만 골라 넣음). 회원 홈 PC는 수집 화면 상태 그대로. 항목 → `Cashback Summary` `/en/rewardHistory`(DEX 앱 요약) · `Partners Hub` `/en/mypage/invitefriend/invitefriend` · `My Coupons` `/en/coupon`, `Account Security` · `Notification Settings` = 드로어 안 하위 화면(← = 첫 화면), `Log out` = 게스트 홈. 배경 · X · Esc = 닫기(PC 드로어 폭 375 — 배경이 헤더까지 덮어 로고는 닫은 뒤 이동, 모바일은 전체 화면) |
+| 수집 화면 상태의 배경 | 바텀시트·메뉴 상태 스냅숏에서 배경(`…Overlay` · `…Backdrop`) 누르면 기본 화면으로(닫기) |
 | 회원 홈 | `Linked UID` → `Linked Accounts`, 푸터 `Using multiple platforms? Link more accounts`(Figma HW1), 연동한 계정 행을 금액순 위치에 추가(행 상태 표시는 「클릭 전수 점검」 절의 행 상태 표 — 결정 10차), 총액에 합산. 방금 연동한 행은 스크롤 + 강조 + `Account linked successfully` 토스트 |
 
 수집 도구(`tools/`)·스냅숏(`pages/`)은 고치지 않았다.

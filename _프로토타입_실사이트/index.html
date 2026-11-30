@@ -83,7 +83,8 @@ function render(){
   var v=vp(), A=pageFor(S.key,S.auth), note='';
   if(!A&&S.auth==='member'&&pageFor(S.key,'guest')){A=pageFor(S.key,'guest');note=' · 회원 수집본 없음(게스트 화면)'}
   var useAuth=A===pageFor(S.key,S.auth)?S.auth:'guest';
-  if(!A){toast('이 페이지는 수집본이 없습니다');return}
+  if(!A&&S.auth==='guest'&&pageFor(S.key,'member')){toast('로그인이 필요한 페이지 → 로그인으로 이동');return go('en__login')}   // 실사이트: 회원 전용 주소를 게스트로 열면 로그인
+  if(!A){toast('이 페이지는 수집본이 없습니다');if(render.ok){S.key=render.ok.key;S.state=render.ok.state;S.dr=render.ok.dr;$('pg').value=S.key;history.replaceState(null,'','#'+new URLSearchParams(S).toString())}return}   // 화면은 그대로 → 셸 키도 되돌림
   var V=A.vp[v]||A.vp[v==='pc'?'mo':'pc'];
   if(V&&V.redirect){var k=keyOf(V.redirect);if(k&&k!==S.key){toast(useAuth==='guest'?'로그인이 필요한 페이지 → 로그인으로 이동':'리다이렉트');return go(k)}}
   var file='pages/'+useAuth+'__'+S.key+'.'+(A.vp[v]?v:(v==='pc'?'mo':'pc'));
@@ -91,7 +92,7 @@ function render(){
   if(st&&st.indexOf('o:')!==0){var ok=(V.states||[]).some(function(x){return x.id===st});if(ok)file+='.'+st;else st=S.state=''}
   file+='.html';
   var fr=$('fr');
-  if(fr.getAttribute('src')!==file){fr.setAttribute('src',file)}else if(st.indexOf('o:')===0){fr.contentWindow.postMessage({openFrag:useAuth+'__'+st.slice(2)},'*')}else{fr.contentWindow.postMessage({closeLayers:1},'*')}
+  if(frFile()!==file){frGo(file)}else if(st.indexOf('o:')===0){fr.contentWindow.postMessage({openFrag:useAuth+'__'+st.slice(2)},'*')}else{fr.contentWindow.postMessage({closeLayers:1},'*')}
   render.pendingFrag=st.indexOf('o:')===0?useAuth+'__'+st.slice(2):'';
   // 바
   $('wrap').className=S.view==='mo'?'forced-mo':S.view==='pc'?'forced-pc':'';
@@ -103,13 +104,33 @@ function render(){
   $('info').textContent=window.innerWidth+'px → '+(v==='pc'?'PC':'모바일')+' 스냅숏'+note;
   $('live').href=D.pages[S.key].url;
   history.replaceState(null,'','#'+new URLSearchParams(S).toString());
+  render.ok={key:S.key,state:S.state,dr:S.dr};
+}
+// 프레임이 실제로 보여 주는 파일(셸이 넣은 src 속성이 아니라 지금 주소 — 브라우저 뒤로/앞으로는 프레임 주소만 바꾼다)
+function frFile(){try{var p=decodeURIComponent($('fr').contentWindow.location.pathname),i=p.indexOf('/pages/');if(i>=0)return 'pages/'+p.slice(i+7);if(/\/dex\/app\.html$/.test(p))return 'dex/app.html'}catch(e){}return null}
+function frGo(u){var fr=$('fr');if(fr.getAttribute('src')!==u)fr.setAttribute('src',u);else fr.contentWindow.location.href=new URL(u,location.href).href}
+// 뒤로/앞으로 등으로 프레임에 다른 화면이 뜨면 셸 키·화면 상태·게스트/회원을 그 화면에 맞춘다(셸 키와 화면이 어긋나 로고·메뉴가 안 먹던 문제)
+function syncFromFrame(){
+  var w,p;try{w=$('fr').contentWindow;p=decodeURIComponent(w.location.pathname)}catch(e){return}
+  if(p.indexOf('/pages/')>=0&&w.PT&&w.PT.key&&D.pages[w.PT.key]){
+    var k=w.PT.key,a=w.PT.auth,sn=w.PT.snap||'',s=/\.s-[0-9a-f]+$/.test(sn)?sn.split('.').pop():'',cur=S.state.indexOf('o:')===0?'':S.state;
+    var au=(S.auth==='member'&&a==='guest'&&!pageFor(k,'member'))?'member':a;
+    if(k===S.key&&s===cur&&au===S.auth&&!renderDex.base)return;
+    renderDex.base=null;S.key=k;S.state=s;S.dr='';S.auth=au;closeDexModal();return render();
+  }
+  if(/\/dex\/app\.html$/.test(p)){
+    var r=(w.location.hash||'#/hub').slice(1),au2=/[?&]auth=member/.test(w.location.search)?'member':'guest',k2=dexKeyOf(r);
+    if(/[?&]modal=1/.test(w.location.search)||!D.pages[k2])return;
+    if(renderDex.base==='dex/app.html?auth='+au2&&S.key===k2&&S.auth===au2)return;
+    S.key=k2;S.dr=r;S.auth=au2;S.state='';renderDex.base='dex/app.html?auth='+au2;renderDex.route=r;closeDexModal();render();
+  }
 }
 // DEX 앱 페이지: 경로만 바뀌면 다시 불러오지 않고 앱에 경로를 보낸다(앱 안 상태·스크롤 유지)
 function renderDex(P){
   var route=S.dr&&dexKeyOf(S.dr)===S.key?S.dr:P.dex;S.dr=route;S.state='';
   var base='dex/app.html?auth='+S.auth, fr=$('fr');
-  if(renderDex.base===base){if(renderDex.route!==route)fr.contentWindow.postMessage({dexGo:route},'*')}
-  else fr.setAttribute('src',base+'#'+route);
+  if(renderDex.base===base&&frFile()==='dex/app.html'){if(renderDex.route!==route)fr.contentWindow.postMessage({dexGo:route},'*')}
+  else frGo(base+'#'+route);
   renderDex.base=base;renderDex.route=route;render.pendingFrag='';
   $('wrap').className=S.view==='mo'?'forced-mo':S.view==='pc'?'forced-pc':'';
   $('stage').className=S.view==='pc'?'scroll-x':'';
@@ -118,6 +139,7 @@ function renderDex(P){
   [].forEach.call($('view').children,function(s){s.className=s.dataset.v===S.view?'on':''});
   $('pg').value=S.key;$('info').textContent=window.innerWidth+'px → DEX 앱 '+route;$('live').href=P.url;
   history.replaceState(null,'','#'+new URLSearchParams(S).toString());
+  render.ok={key:S.key,state:'',dr:S.dr};
 }
 function openDexModal(o){
   if(S.auth!=='member'&&!(o&&o.mode==='drawer')){toast('로그인이 필요해요');return go('en__login')}
@@ -146,13 +168,14 @@ $('st').onchange=function(){S.state=this.value;render()};
 $('auth').onclick=function(e){var v=e.target.dataset.v;if(!v)return;if(v==='member'&&!hasMember())return toast('회원 수집본이 아직 없습니다');S.auth=v;render()};
 $('view').onclick=function(e){var v=e.target.dataset.v;if(!v)return;S.view=v;render()};
 $('tog').onclick=function(){$('bar').classList.toggle('open')};
-$('fr').onload=function(){if(render.pendingFrag)$('fr').contentWindow.postMessage({openFrag:render.pendingFrag},'*')};
+$('fr').onload=function(){syncFromFrame();if(render.pendingFrag)$('fr').contentWindow.postMessage({openFrag:render.pendingFrag},'*')};
 var lastVp=vp();
 window.addEventListener('resize',function(){var v=vp();if(v!==lastVp){lastVp=v;render()}else{$('info').textContent=window.innerWidth+'px → '+(v==='pc'?'PC':'모바일')+' 스냅숏'}});
 window.addEventListener('message',function(e){
   var m=e.data||{};if(!m.pt)return;
   // DEX 앱 · 연동 모달 메시지
   if(m.dexReady)return;
+  if(m.dexRoute&&e.source===$('dexm').contentWindow){var mk=dexKeyOf(m.dexRoute);closeDexModal();if(D.pages[mk])go(mk,{dr:m.dexRoute});return}   // 모달(☰ 드로어 등) 안에서 고른 DEX 앱 화면 = 실제 페이지 이동(셸 키만 바뀌고 화면은 그대로이던 문제)
   if(m.dexRoute){S.dr=m.dexRoute;var dk=dexKeyOf(m.dexRoute);if(D.pages[dk])S.key=dk;renderDex.route=m.dexRoute;$('pg').value=S.key;$('info').textContent=window.innerWidth+'px → DEX 앱 '+m.dexRoute;history.replaceState(null,'','#'+new URLSearchParams(S).toString());return}
   if(m.dexLink){openDexModal(m.dexLink);return}
   if(m.dexModal==='close'){closeDexModal();return}

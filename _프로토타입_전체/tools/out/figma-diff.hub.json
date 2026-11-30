@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T12:03",
+ "generated": "2026-11-30T12:29",
  "html": "C:\\Users\\oem\\Desktop\\tethermax_project\\DEX\\_프로토타입_전체\\_latest.html",
  "results": [
   {
@@ -1032,15 +1032,11 @@
     "tab",
     "text"
    ],
-   "nF": 36,
+   "nF": 37,
    "nP": 38,
-   "matched": 36,
+   "matched": 37,
    "missing": [],
    "added": [
-    {
-     "t": "Total claimed",
-     "kind": "text"
-    },
     {
      "t": "Highest payout",
      "kind": "badge"
@@ -1053,171 +1049,12 @@
    "excepted": [],
    "geom": {
     "issues": [],
-    "pairs": 58,
+    "pairs": 59,
     "cards": 5,
     "fw": 1440,
     "pw": 1440,
     "scope": false,
-    "excepted": [
-     {
-      "type": "카드 높이",
-      "label": "your cashback",
-      "figma": [
-       712,
-       136,
-       608,
-       628
-      ],
-      "proto": [
-       712,
-       136,
-       608,
-       676
-      ],
-      "d": 48,
-      "card": [
-       712,
-       136,
-       608,
-       628
-      ],
-      "pcard": [
-       712,
-       136,
-       608,
-       676
-      ],
-      "rule": "EX-A52"
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "paid to your % balance",
-      "figma": [
-       744,
-       602,
-       209,
-       20
-      ],
-      "proto": [
-       744,
-       652,
-       208,
-       16
-      ],
-      "d": 48,
-      "fv": 476,
-      "pv": 524,
-      "card": [
-       712,
-       136,
-       608,
-       628
-      ],
-      "pcard": [
-       712,
-       136,
-       608,
-       676
-      ],
-      "rule": "EX-A52"
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "minimum # usdt",
-      "figma": [
-       977,
-       602,
-       116,
-       20
-      ],
-      "proto": [
-       976,
-       652,
-       116,
-       16
-      ],
-      "d": 48,
-      "fv": 476,
-      "pv": 524,
-      "card": [
-       712,
-       136,
-       608,
-       628
-      ],
-      "pcard": [
-       712,
-       136,
-       608,
-       676
-      ],
-      "rule": "EX-A52"
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "cashback is sent automatically to your linked % wallet",
-      "figma": [
-       744,
-       712,
-       544,
-       20
-      ],
-      "proto": [
-       744,
-       762,
-       347,
-       14
-      ],
-      "d": 47,
-      "fv": 586,
-      "pv": 633,
-      "card": [
-       712,
-       136,
-       608,
-       628
-      ],
-      "pcard": [
-       712,
-       136,
-       608,
-       676
-      ],
-      "rule": "EX-A52"
-     },
-     {
-      "type": "요소 간격",
-      "label": "reported by % → paid to your % balance",
-      "figma": [
-       744,
-       602,
-       209,
-       20
-      ],
-      "proto": [
-       744,
-       652,
-       208,
-       16
-      ],
-      "d": 49,
-      "fv": 68,
-      "pv": 117,
-      "card": [
-       712,
-       136,
-       608,
-       628
-      ],
-      "pcard": [
-       712,
-       136,
-       608,
-       676
-      ],
-      "rule": "EX-A52"
-     }
-    ]
+    "excepted": []
    },
    "color": {
     "issues": [],
@@ -1294,9 +1131,9 @@
    "state": "dexBelowMin",
    "label": "최소액 미만 — 넛지 (H4-DEX)",
    "vp": "pc",
-   "node": "29327:390594",
+   "node": "29606:139634",
    "src": "정밀",
-   "node_name": "DEX / Web / Hub H4-DEX DEX balance under 10 USDT (S4) / Light",
+   "node_name": "DEX / Web / Hub H4-DEX DEX balance under 10 USDT (S4) / Light (원본 29327:390594)",
    "found": true,
    "fig_hidden": false,
    "full": true,
@@ -1305,7 +1142,7 @@
    "auth": "s4",
    "render_err": null,
    "opaque": {},
-   "generic": 0,
+   "generic": 12,
    "replaced": 0,
    "allow_added": [
     "badge",
@@ -1315,44 +1152,31 @@
     "tab",
     "text"
    ],
-   "nF": 38,
+   "nF": 39,
    "nP": 40,
-   "matched": 38,
+   "matched": 39,
    "missing": [],
    "added": [
-    {
-     "t": "Total claimed",
-     "kind": "text"
-    },
     {
      "t": "Highest payout",
      "kind": "badge"
     }
    ],
    "below_frame": 0,
-   "frame_cut": 2973,
+   "frame_cut": null,
    "unverifiable": 0,
    "diff": [],
    "excepted": [],
-   "geom": null,
-   "color": {
-    "issues": [
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#212121",
-      "proto": "#0031c6",
-      "d": 32.3,
-      "label": "You can claim cashback if you receive an additional 3.00 USDT in exchange Cashback.",
-      "labels": [
-       "You can claim cashback if you receive an additional 3.00 USDT in exchange Cashback."
-      ]
-     }
-    ],
-    "pairs": 53,
-    "dark": false,
+   "geom": {
+    "issues": [],
+    "pairs": 61,
+    "cards": 5,
+    "fw": 1440,
+    "pw": 1440,
+    "scope": false,
     "excepted": []
    },
+   "color": null,
    "scope_overlay": false
   },
   {
@@ -1383,19 +1207,11 @@
     "tab",
     "text"
    ],
-   "nF": 42,
+   "nF": 41,
    "nP": 42,
-   "matched": 38,
+   "matched": 41,
    "missing": [],
    "added": [
-    {
-     "t": "Total claimed",
-     "kind": "text"
-    },
-    {
-     "t": "Up to 30% cashback",
-     "kind": "text"
-    },
     {
      "t": "Highest payout",
      "kind": "badge"
@@ -1405,233 +1221,18 @@
    "frame_cut": null,
    "unverifiable": 0,
    "diff": [],
-   "excepted": [
-    {
-     "type": "missing",
-     "t": "BVOX",
-     "rule": "EX-A02"
-    },
-    {
-     "type": "missing",
-     "t": "Join BVOX",
-     "rule": "EX-A02"
-    },
-    {
-     "type": "diff",
-     "t": "Compare cashback across 16 exchanges ⇄ Compare cashback across 4 DEXs",
-     "rule": "EX-A02"
-    },
-    {
-     "type": "diff",
-     "t": "Search for a partner ⇄ Search for a DEX",
-     "rule": "EX-A02"
-    }
-   ],
+   "excepted": [],
    "geom": {
     "issues": [],
-    "pairs": 43,
-    "cards": 4,
+    "pairs": 66,
+    "cards": 8,
     "fw": 375,
     "pw": 375,
     "scope": false,
-    "excepted": [
-     {
-      "type": "카드 높이",
-      "label": "your cashback",
-      "figma": [
-       16,
-       522,
-       343,
-       748
-      ],
-      "proto": [
-       16,
-       474,
-       343,
-       792
-      ],
-      "d": 44,
-      "card": [
-       16,
-       522,
-       343,
-       748
-      ],
-      "pcard": [
-       16,
-       474,
-       343,
-       792
-      ],
-      "rule": "EX-A46"
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "you can claim cashback if you receive an additional # usdt in exchange cashback",
-      "figma": [
-       36,
-       1020,
-       303,
-       40
-      ],
-      "proto": [
-       36,
-       1018,
-       292,
-       36
-      ],
-      "d": 44,
-      "fv": 518,
-      "pv": 562,
-      "card": [
-       16,
-       522,
-       343,
-       748
-      ],
-      "pcard": [
-       16,
-       474,
-       343,
-       792
-      ],
-      "rule": "EX-A46"
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "paid to your % balance",
-      "figma": [
-       36,
-       1080,
-       209,
-       20
-      ],
-      "proto": [
-       36,
-       1078,
-       208,
-       16
-      ],
-      "d": 44,
-      "fv": 568,
-      "pv": 612,
-      "card": [
-       16,
-       522,
-       343,
-       748
-      ],
-      "pcard": [
-       16,
-       474,
-       343,
-       792
-      ],
-      "rule": "EX-A46"
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "minimum # usdt",
-      "figma": [
-       36,
-       1104,
-       116,
-       20
-      ],
-      "proto": [
-       36,
-       1102,
-       116,
-       16
-      ],
-      "d": 44,
-      "fv": 592,
-      "pv": 636,
-      "card": [
-       16,
-       522,
-       343,
-       748
-      ],
-      "pcard": [
-       16,
-       474,
-       343,
-       792
-      ],
-      "rule": "EX-A46"
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "cashback is claimed automatically once your claimable amount reaches # usdt",
-      "figma": [
-       36,
-       1206,
-       303,
-       40
-      ],
-      "proto": [
-       36,
-       1204,
-       264,
-       34
-      ],
-      "d": 43,
-      "fv": 704,
-      "pv": 747,
-      "card": [
-       16,
-       522,
-       343,
-       748
-      ],
-      "pcard": [
-       16,
-       474,
-       343,
-       792
-      ],
-      "rule": "EX-A46"
-     },
-     {
-      "type": "요소 간격",
-      "label": "total event reward → you can claim cashback if you receive an additional # usdt in exchange cashback",
-      "figma": [
-       36,
-       1020,
-       303,
-       40
-      ],
-      "proto": [
-       36,
-       1018,
-       292,
-       36
-      ],
-      "d": 44,
-      "fv": 72,
-      "pv": 116,
-      "card": [
-       16,
-       522,
-       343,
-       748
-      ],
-      "pcard": [
-       16,
-       474,
-       343,
-       792
-      ],
-      "rule": "EX-A46"
-     }
-    ]
+    "excepted": []
    },
    "color": {
-    "issues": [],
-    "pairs": 52,
-    "dark": false,
-    "excepted": [
+    "issues": [
      {
       "type": "배경색",
       "kind": "칩",
@@ -1641,8 +1242,7 @@
       "label": "CEX",
       "labels": [
        "CEX"
-      ],
-      "rule": "EX-COL-H4"
+      ]
      },
      {
       "type": "글자색",
@@ -1653,8 +1253,7 @@
       "label": "CEX",
       "labels": [
        "CEX"
-      ],
-      "rule": "EX-COL-H4"
+      ]
      },
      {
       "type": "배경색",
@@ -1665,8 +1264,7 @@
       "label": "DEX",
       "labels": [
        "DEX"
-      ],
-      "rule": "EX-COL-H4"
+      ]
      },
      {
       "type": "글자색",
@@ -1677,10 +1275,12 @@
       "label": "DEX",
       "labels": [
        "DEX"
-      ],
-      "rule": "EX-COL-H4"
+      ]
      }
-    ]
+    ],
+    "pairs": 52,
+    "dark": false,
+    "excepted": []
    },
    "scope_overlay": false
   },
