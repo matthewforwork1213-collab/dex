@@ -1,6 +1,6 @@
 {
  "source": "use_figma",
- "fetched": "2026-11-30T09:47",
+ "fetched": "2026-11-30T10:36",
  "nodes": {
   "22442:219830": {
    "name": "MAX1216 / detail / S6 Empty — 0 reviews / light",
@@ -15113,12 +15113,24 @@
    ]
   },
   "28960:126920": {
-   "name": "DEX / Web / Hub H7 Balance did not load (S4) / Light",
+   "name": "DEX / Web / Hub H7 Balance load failed → error toast (S4) / Light",
    "w": 1440,
    "h": 3788,
    "hidden": false,
    "overlay": false,
    "texts": [
+    {
+     "t": "Cashback",
+     "kind": "shell"
+    },
+    {
+     "t": "Rewards Hub",
+     "kind": "shell"
+    },
+    {
+     "t": "Discover",
+     "kind": "shell"
+    },
     {
      "t": "Trade, Earn Back. Repeat.",
      "kind": "tab"
@@ -15128,7 +15140,7 @@
      "kind": "tab"
     },
     {
-     "t": "YOUR CASHBACK",
+     "t": "CASHBACK ESTIMATE",
      "kind": "tab"
     },
     {
@@ -15152,16 +15164,72 @@
      "kind": "input"
     },
     {
-     "t": "Cashback could not load",
+     "t": "Monthly trading volume",
+     "kind": "input"
+    },
+    {
+     "t": "$100,000",
+     "kind": "input"
+    },
+    {
+     "t": "$10K",
      "kind": "tab"
     },
     {
-     "t": "Try again",
+     "t": "$500K",
      "kind": "tab"
     },
     {
-     "t": "We could not load your cashback. Please try again.",
+     "t": "Trading fees",
      "kind": "tab"
+    },
+    {
+     "t": "Bybit taker fee, 0.0550%",
+     "kind": "tab"
+    },
+    {
+     "t": "$55.00",
+     "kind": "tab"
+    },
+    {
+     "t": "Cashback, 45%",
+     "kind": "tab"
+    },
+    {
+     "t": "Paid to your TetherMax balance",
+     "kind": "tab"
+    },
+    {
+     "t": "−$24.75",
+     "kind": "tab"
+    },
+    {
+     "t": "Trading fees after cashback",
+     "kind": "tab"
+    },
+    {
+     "t": "$30.25",
+     "kind": "tab"
+    },
+    {
+     "t": "Estimated monthly cashback",
+     "kind": "tab"
+    },
+    {
+     "t": "$24.75",
+     "kind": "tab"
+    },
+    {
+     "t": "Per day $0.83",
+     "kind": "tab"
+    },
+    {
+     "t": "Per year $297.00",
+     "kind": "tab"
+    },
+    {
+     "t": "Learn More",
+     "kind": "input"
     },
     {
      "t": "Pick where you trade",
@@ -15192,6 +15260,10 @@
      "kind": "text"
     },
     {
+     "t": "30%",
+     "kind": "text"
+    },
+    {
      "t": "trading fee cashback",
      "kind": "text"
     },
@@ -15216,6 +15288,10 @@
      "kind": "text"
     },
     {
+     "t": "90%",
+     "kind": "text"
+    },
+    {
      "t": "futures cashback",
      "kind": "text"
     },
@@ -15237,6 +15313,10 @@
     },
     {
      "t": "UP TO",
+     "kind": "text"
+    },
+    {
+     "t": "84%",
      "kind": "text"
     },
     {
@@ -15272,7 +15352,15 @@
      "kind": "chip"
     },
     {
+     "t": "#",
+     "kind": "text"
+    },
+    {
      "t": "Exchange",
+     "kind": "text"
+    },
+    {
+     "t": "Cashback",
      "kind": "text"
     },
     {
@@ -15292,7 +15380,35 @@
      "kind": "text"
     },
     {
+     "t": "1",
+     "kind": "text"
+    },
+    {
      "t": "Bitget",
+     "kind": "text"
+    },
+    {
+     "t": "50%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0300%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0100%",
+     "kind": "text"
+    },
+    {
+     "t": "$30.00",
+     "kind": "text"
+    },
+    {
+     "t": "4.2",
+     "kind": "text"
+    },
+    {
+     "t": "(23)",
      "kind": "text"
     },
     {
@@ -15300,7 +15416,35 @@
      "kind": "button"
     },
     {
+     "t": "2",
+     "kind": "text"
+    },
+    {
      "t": "OKX",
+     "kind": "text"
+    },
+    {
+     "t": "25%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0375%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0150%",
+     "kind": "text"
+    },
+    {
+     "t": "$12.50",
+     "kind": "text"
+    },
+    {
+     "t": "4.6",
+     "kind": "text"
+    },
+    {
+     "t": "(41)",
      "kind": "text"
     },
     {
@@ -15308,7 +15452,31 @@
      "kind": "button"
     },
     {
+     "t": "3",
+     "kind": "text"
+    },
+    {
      "t": "Bybit",
+     "kind": "text"
+    },
+    {
+     "t": "45%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0303%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0110%",
+     "kind": "text"
+    },
+    {
+     "t": "$24.75",
+     "kind": "text"
+    },
+    {
+     "t": "-",
      "kind": "text"
     },
     {
@@ -15316,7 +15484,31 @@
      "kind": "button"
     },
     {
+     "t": "4",
+     "kind": "text"
+    },
+    {
      "t": "Binance",
+     "kind": "text"
+    },
+    {
+     "t": "20%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0400%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0160%",
+     "kind": "text"
+    },
+    {
+     "t": "$10.00",
+     "kind": "text"
+    },
+    {
+     "t": "-",
      "kind": "text"
     },
     {
@@ -15324,7 +15516,31 @@
      "kind": "button"
     },
     {
+     "t": "5",
+     "kind": "text"
+    },
+    {
      "t": "MEXC",
+     "kind": "text"
+    },
+    {
+     "t": "40%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0120%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0000%",
+     "kind": "text"
+    },
+    {
+     "t": "$8.00",
+     "kind": "text"
+    },
+    {
+     "t": "-",
      "kind": "text"
     },
     {
@@ -15332,7 +15548,35 @@
      "kind": "button"
     },
     {
+     "t": "6",
+     "kind": "text"
+    },
+    {
      "t": "Gate",
+     "kind": "text"
+    },
+    {
+     "t": "35%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0325%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0130%",
+     "kind": "text"
+    },
+    {
+     "t": "$17.50",
+     "kind": "text"
+    },
+    {
+     "t": "3.9",
+     "kind": "text"
+    },
+    {
+     "t": "(27)",
      "kind": "text"
     },
     {
@@ -15340,7 +15584,31 @@
      "kind": "button"
     },
     {
+     "t": "7",
+     "kind": "text"
+    },
+    {
      "t": "DeepCoin",
+     "kind": "text"
+    },
+    {
+     "t": "70%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0180%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0060%",
+     "kind": "text"
+    },
+    {
+     "t": "$42.00",
+     "kind": "text"
+    },
+    {
+     "t": "-",
      "kind": "text"
     },
     {
@@ -15348,7 +15616,31 @@
      "kind": "button"
     },
     {
+     "t": "8",
+     "kind": "text"
+    },
+    {
      "t": "BingX",
+     "kind": "text"
+    },
+    {
+     "t": "50%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0250%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0100%",
+     "kind": "text"
+    },
+    {
+     "t": "$25.00",
+     "kind": "text"
+    },
+    {
+     "t": "-",
      "kind": "text"
     },
     {
@@ -15356,7 +15648,31 @@
      "kind": "button"
     },
     {
+     "t": "9",
+     "kind": "text"
+    },
+    {
      "t": "BitMEX",
+     "kind": "text"
+    },
+    {
+     "t": "70%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0150%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0060%",
+     "kind": "text"
+    },
+    {
+     "t": "$35.00",
+     "kind": "text"
+    },
+    {
+     "t": "-",
      "kind": "text"
     },
     {
@@ -15364,7 +15680,31 @@
      "kind": "button"
     },
     {
+     "t": "10",
+     "kind": "text"
+    },
+    {
      "t": "LBank",
+     "kind": "text"
+    },
+    {
+     "t": "65%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0210%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0070%",
+     "kind": "text"
+    },
+    {
+     "t": "$39.00",
+     "kind": "text"
+    },
+    {
+     "t": "-",
      "kind": "text"
     },
     {
@@ -15372,7 +15712,31 @@
      "kind": "button"
     },
     {
+     "t": "11",
+     "kind": "text"
+    },
+    {
      "t": "BlockFin",
+     "kind": "text"
+    },
+    {
+     "t": "70%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0150%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0060%",
+     "kind": "text"
+    },
+    {
+     "t": "$35.00",
+     "kind": "text"
+    },
+    {
+     "t": "-",
      "kind": "text"
     },
     {
@@ -15380,7 +15744,31 @@
      "kind": "button"
     },
     {
+     "t": "12",
+     "kind": "text"
+    },
+    {
      "t": "Kucoin",
+     "kind": "text"
+    },
+    {
+     "t": "65%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0175%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0070%",
+     "kind": "text"
+    },
+    {
+     "t": "$32.50",
+     "kind": "text"
+    },
+    {
+     "t": "-",
      "kind": "text"
     },
     {
@@ -15388,12 +15776,40 @@
      "kind": "button"
     },
     {
+     "t": "13",
+     "kind": "text"
+    },
+    {
      "t": "Zoomex",
+     "kind": "text"
+    },
+    {
+     "t": "50%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0250%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0100%",
+     "kind": "text"
+    },
+    {
+     "t": "$25.00",
+     "kind": "text"
+    },
+    {
+     "t": "-",
      "kind": "text"
     },
     {
      "t": "Join Zoomex",
      "kind": "button"
+    },
+    {
+     "t": "14",
+     "kind": "text"
     },
     {
      "t": "Bitunix",
@@ -15404,11 +15820,55 @@
      "kind": "chip"
     },
     {
+     "t": "85%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0075%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0030%",
+     "kind": "text"
+    },
+    {
+     "t": "$42.50",
+     "kind": "text"
+    },
+    {
+     "t": "-",
+     "kind": "text"
+    },
+    {
      "t": "Join Bitunix",
      "kind": "button"
     },
     {
+     "t": "15",
+     "kind": "text"
+    },
+    {
      "t": "BioFin",
+     "kind": "text"
+    },
+    {
+     "t": "70%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0150%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0060%",
+     "kind": "text"
+    },
+    {
+     "t": "$35.00",
+     "kind": "text"
+    },
+    {
+     "t": "-",
      "kind": "text"
     },
     {
@@ -15416,12 +15876,76 @@
      "kind": "button"
     },
     {
+     "t": "16",
+     "kind": "text"
+    },
+    {
      "t": "BVOX",
+     "kind": "text"
+    },
+    {
+     "t": "60%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0200%",
+     "kind": "text"
+    },
+    {
+     "t": "0.0080%",
+     "kind": "text"
+    },
+    {
+     "t": "$30.00",
+     "kind": "text"
+    },
+    {
+     "t": "-",
      "kind": "text"
     },
     {
      "t": "Join BVOX",
      "kind": "button"
+    },
+    {
+     "t": "Live Chat",
+     "kind": "shell"
+    },
+    {
+     "t": "support@TetherMax.io",
+     "kind": "shell"
+    },
+    {
+     "t": "Company",
+     "kind": "shell"
+    },
+    {
+     "t": "About TetherMax",
+     "kind": "shell"
+    },
+    {
+     "t": "Notices",
+     "kind": "shell"
+    },
+    {
+     "t": "Affiliate Partner Inquiry",
+     "kind": "shell"
+    },
+    {
+     "t": "Legal",
+     "kind": "shell"
+    },
+    {
+     "t": "Privacy Policy",
+     "kind": "shell"
+    },
+    {
+     "t": "Terms of Use",
+     "kind": "shell"
+    },
+    {
+     "t": "© 2026 TetherMax. All rights reserved.",
+     "kind": "shell"
     }
    ]
   },
@@ -65327,9 +65851,9 @@
    ]
   },
   "29515:142500": {
-   "name": "DEX / Mobile / Hub H7 Balance did not load (S4) / Light",
+   "name": "DEX / Mobile / Hub H7 Balance load failed → error toast (S4) / Light",
    "w": 375,
-   "h": 6317,
+   "h": 6731,
    "hidden": false,
    "overlay": false,
    "texts": [
@@ -65346,7 +65870,7 @@
      "kind": "text"
     },
     {
-     "t": "YOUR CASHBACK",
+     "t": "CASHBACK ESTIMATE",
      "kind": "text"
     },
     {
@@ -65370,16 +65894,72 @@
      "kind": "input"
     },
     {
-     "t": "Cashback could not load",
+     "t": "Monthly trading volume",
+     "kind": "input"
+    },
+    {
+     "t": "$100,000",
+     "kind": "input"
+    },
+    {
+     "t": "$1K",
      "kind": "text"
     },
     {
-     "t": "Try again",
+     "t": "$250K",
      "kind": "text"
     },
     {
-     "t": "We could not load your cashback. Please try again.",
+     "t": "Trading fees",
      "kind": "text"
+    },
+    {
+     "t": "Bybit taker fee, 0.0550%",
+     "kind": "text"
+    },
+    {
+     "t": "$55.00",
+     "kind": "text"
+    },
+    {
+     "t": "Cashback, 45%",
+     "kind": "text"
+    },
+    {
+     "t": "Paid to your TetherMax balance",
+     "kind": "text"
+    },
+    {
+     "t": "−$24.75",
+     "kind": "text"
+    },
+    {
+     "t": "Trading fees after cashback",
+     "kind": "text"
+    },
+    {
+     "t": "$30.25",
+     "kind": "text"
+    },
+    {
+     "t": "Estimated monthly cashback",
+     "kind": "text"
+    },
+    {
+     "t": "$24.75",
+     "kind": "text"
+    },
+    {
+     "t": "Per day $0.83",
+     "kind": "text"
+    },
+    {
+     "t": "Per year $297.00",
+     "kind": "text"
+    },
+    {
+     "t": "Learn More",
+     "kind": "input"
     },
     {
      "t": "Pick where you trade",

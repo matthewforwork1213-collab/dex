@@ -17,6 +17,9 @@ Figma 쪽 문구 출처(우선순위)
          색인(레이어 이름) 출처는 MEMO_NAME으로 설계 메모만 뺀다(불투명도·가림은 색인으로 알 수 없어 정밀 덤프가 필요).
 예외     tools/figma-diff-exceptions.json — 결정 기록·정책 REQ로 의도적으로 다르게 한 것만(근거 위치 필수). 결과에서 빼고 따로 센다.
 결과     05.리포트/프로토타입_Figma_자동대조.md · _img/ · tools/out/figma-diff.json(전체) · figma-diff.<접두사>.json(접두사 실행)
+색       ref/figma_style.json(tools/figma-text-dump.js STYLE 모드 → figma-fetch.py --merge-style)이 있으면 같은 문구끼리 짝지어
+         글자색 · 바로 뒤 배경색 · 칩·버튼 테두리색(흰 바탕 위 합성한 겉보기 색, 불투명도 반영)을 ΔE2000으로 비교 → 「색 다름」.
+         결과 05.리포트/프로토타입_Figma_색상대조.md(전체 실행 · --no-color-report로 끔). Figma 다크 프레임은 프로토타입에 다크 모드가 없어 건너뜀
 부분 프레임  Figma 화면 프레임이 푸터까지 그리지 않았으면 프레임 높이(+40px) 아래 프로토타입 문구는 「추가」로 세지 않는다(frame_cut)
 """
 import sys, os, re, io, json, glob, html, unicodedata, difflib, pathlib, datetime, collections, argparse
@@ -40,9 +43,14 @@ ap.add_argument('--no-report', action='store_true')
 ap.add_argument('--geom-cache', default=str(ROOT / 'ref' / 'figma_geom.json'))
 ap.add_argument('--no-geom', action='store_true')
 ap.add_argument('--geom-tol', type=float, default=2.0)
+ap.add_argument('--style-cache', default=str(ROOT / 'ref' / 'figma_style.json'))
+ap.add_argument('--no-color', action='store_true')
+ap.add_argument('--color-tol', type=float, default=5.0)   # ΔE2000 — 이보다 크면 「색 다름」
+ap.add_argument('--no-color-report', action='store_true')
+ap.add_argument('--out-json', default='')   # 기계용 결과를 다른 곳에(점검용 실행이 공유 결과 파일을 덮어쓰지 않게)
 ARGS = ap.parse_args()
 # 기계용 결과: 전체 실행 = tools/out/figma-diff.json · 접두사 실행 = tools/out/figma-diff.<접두사>.json(담당별 동시 실행이 서로 덮어쓰지 않게)
-OUT_JSON = TOOLS / 'out' / ('figma-diff.json' if not ARGS.prefix else 'figma-diff.' + re.sub(r'[^\w.-]+', '_', ARGS.prefix).strip('.') + '.json')
+OUT_JSON = pathlib.Path(ARGS.out_json) if ARGS.out_json else TOOLS / 'out' / ('figma-diff.json' if not ARGS.prefix else 'figma-diff.' + re.sub(r'[^\w.-]+', '_', ARGS.prefix).strip('.') + '.json')
 
 # ───────────────────────── 공통: 정규화 · 데이터성 판정 ─────────────────────────
 def norm(t):
@@ -740,6 +748,190 @@ def geom_top(results, n=12):
         if len(out) >= n: break
     return out
 
+# ───────────────────────── 색 대조 ─────────────────────────
+# Figma: ref/figma_style.json — 노드별 texts=[문구, 글자색, 배경색, 상자 등급, 테두리색] (흰 바탕 위 합성한 겉보기 색 · null = 이미지·그라데이션 위)
+# 프로토타입: 같은 상태를 렌더한 뒤 문구를 가진 요소마다 같은 방식(조상의 배경을 바깥→안쪽으로 합성, 누적 불투명도 반영)으로 잰다.
+STYLE = {}
+if not ARGS.no_color and os.path.exists(ARGS.style_cache):
+    try:
+        STYLE = json.load(io.open(ARGS.style_cache, encoding='utf-8')).get('nodes', {})
+    except Exception as e:
+        print('색 캐시를 읽지 못함:', e)
+
+STYLE_JS = r"""
+([scopeOverlay, withShell, lang]) => {
+  const fr = document.getElementById('pt-frame');
+  let root = fr;
+  if (scopeOverlay) { const s = fr.querySelector('.scrim, .modal, .dialog, .toast'); if (s) root = s; }   // EXTRACT_JS와 같은 범위
+  const SKIP = '.note, .tbd, script, style, template, .pt-b, .sheet-grab';
+  const SHELL = 'header.gnb, footer, .mo-top, .mo-nav';
+  const vis = el => (!el.checkVisibility || el.checkVisibility({checkVisibilityCSS: true}));
+  const rgba = s => { const m = /rgba?\(([^)]+)\)/.exec(s || ''); if (!m) return null; const v = m[1].split(/[ ,\/]+/).filter(Boolean).map(parseFloat); return [v[0], v[1], v[2], v.length > 3 ? v[3] : 1]; };
+  const over = (t, a, b) => t.map((v, j) => v * a + b[j] * (1 - a));
+  const hex = c => c ? '#' + c.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('') : null;
+  const fullBorder = cs => ['Top', 'Right', 'Bottom', 'Left'].every(k => (parseFloat(cs['border' + k + 'Width']) || 0) > 0 && cs['border' + k + 'Style'] !== 'none');
+  const KIND = [['button', 'button, .btn, [role=button]'], ['chip', '.chip'], ['tab', '.tab'], ['badge', '.badge']];
+  const out = [];
+  // 칠한 상자(배경 · 그라데이션/이미지 · 네 변 테두리)를 문서 순서(≈ 그리기 순서)로: 프레임의 조상 + 프레임 하위. Figma 덤프처럼 「문구 중심을 덮는 상자」를 위치로 찾는다
+  const opc = new Map(); const cop = e => { if (!e || e.nodeType !== 1) return 1; if (opc.has(e)) return opc.get(e); const v = (parseFloat(getComputedStyle(e).opacity) || 0) * cop(e.parentElement); opc.set(e, v); return v; };
+  const order = new Map(), boxes = [];
+  const anc = []; for (let p = fr.parentElement; p; p = p.parentElement) anc.unshift(p);
+  [...anc, fr, ...fr.querySelectorAll('*')].forEach((e, i) => {
+    order.set(e, i);
+    if (e.closest && e !== fr && fr.contains(e) && (e.closest(SKIP) || !vis(e))) return;
+    const cs = getComputedStyle(e), r = e.getBoundingClientRect();
+    if (r.width <= 0 || r.height <= 0) return;
+    const bg = rgba(cs.backgroundColor), o = cop(e), ba = bg ? bg[3] * o : 0;
+    const bi = cs.backgroundImage && cs.backgroundImage !== 'none' && e !== document.documentElement && e !== document.body;
+    const bc = fullBorder(cs) ? rgba(cs.borderTopColor) : null, bca = bc ? bc[3] * o : 0;
+    if (ba > 0.01 || bi || bca > 0.05) boxes.push({ i, r, bg: ba > 0.01 ? [bg.slice(0, 3), ba] : null, bi, bc: bca > 0.05 ? [bc.slice(0, 3), bca] : null });
+  });
+  const measure = (el, t, colorCss) => {
+    const ti = order.get(el), er = el.getBoundingClientRect(), cx = er.left + er.width / 2, cy = er.top + er.height / 2;
+    let cur = [255, 255, 255], known = true, inner = null, sbox = null;
+    const M = 4;   // 테두리 선 위에 걸친 글자(입력 칸 윗변에 뜬 라벨)는 그 테두리 상자 안으로 본다
+    for (const q of boxes) {
+      const inBox = !(cx < q.r.left || cx > q.r.right || cy < q.r.top || cy > q.r.bottom);
+      const onEdge = !inBox && q.bc && !(cx < q.r.left - M || cx > q.r.right + M || cy < q.r.top - M || cy > q.r.bottom + M);
+      if (!inBox && !onEdge) continue;
+      if (q.i > ti || onEdge) {   // 문구 뒤에 그려지는 상자 · 선 위에 걸친 상자: 배경 없는 외곽선(입력 칸 테두리 등)만 본다
+        if ((onEdge || (!q.bg && !q.bi)) && q.bc && q.r.height <= 80) sbox = over(q.bc[0], Math.min(1, q.bc[1]), cur);
+        continue;
+      }
+      if (q.bi) { known = false; inner = q.r; }
+      if (q.bg) { cur = q.bg[1] >= 0.99 ? q.bg[0] : over(q.bg[0], q.bg[1], cur); if (q.bg[1] >= 0.99) known = true; inner = q.r; }
+      if (q.bc) { inner = q.r; if (q.r.height <= 80) sbox = over(q.bc[0], Math.min(1, q.bc[1]), cur); }
+    }
+    const csE = getComputedStyle(el);
+    let tc = rgba(colorCss || csE.color);
+    if (csE.backgroundClip === 'text' || csE.webkitBackgroundClip === 'text') tc = null;
+    const ta = tc ? tc[3] * cop(el) : 0;
+    const tcol = !tc ? null : known ? over(tc.slice(0, 3), Math.min(1, ta), cur) : (ta >= 0.99 ? tc.slice(0, 3) : null);
+    const cls = !inner ? 0 : inner.height <= 32 && inner.width <= 240 ? 1 : inner.height <= 64 ? 2 : 3;
+    let kind = ''; for (const [k, sel] of KIND) if (el.closest(sel)) { kind = k; break; }
+    if (!kind && el.matches('input, textarea, select')) kind = 'input';
+    out.push([t, hex(tcol), known ? hex(cur) : null, cls, sbox ? hex(sbox) : null, kind, Math.round(er.top), Math.round(er.left)]);
+  };
+  for (const el of root.querySelectorAll('*')) {
+    if (el.closest(SKIP) || !vis(el)) continue;
+    if (!withShell && el.closest(SHELL)) continue;
+    if (el.matches('input, textarea')) {
+      if (el.placeholder && !el.value) measure(el, el.placeholder, getComputedStyle(el, '::placeholder').color);
+      if (el.value && el.type !== 'hidden' && el.type !== 'checkbox' && el.type !== 'radio') measure(el, el.value);
+      continue;
+    }
+    let own = false; for (const c of el.childNodes) if (c.nodeType === 3 && c.textContent.trim()) { own = true; break; }
+    if (!own) continue;
+    const t = (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
+    if (!t || (lang === 'en' && /[가-힣]/.test(t))) continue;
+    measure(el, t);
+  }
+  const fcs = getComputedStyle(fr);
+  return {items: out, bg: rgba(fcs.backgroundColor)};
+}
+"""
+
+def _lab(h):
+    """'#rrggbb' → CIELAB (D65)"""
+    c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    c = [((v + 0.055) / 1.055) ** 2.4 if v > 0.04045 else v / 12.92 for v in c]
+    x = (c[0] * 0.4124 + c[1] * 0.3576 + c[2] * 0.1805) / 0.95047
+    y = (c[0] * 0.2126 + c[1] * 0.7152 + c[2] * 0.0722)
+    z = (c[0] * 0.0193 + c[1] * 0.1192 + c[2] * 0.9505) / 1.08883
+    f = lambda t: t ** (1 / 3) if t > 0.008856 else 7.787 * t + 16 / 116
+    fx, fy, fz = f(x), f(y), f(z)
+    return 116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)
+
+def delta_e(h1, h2):
+    """CIEDE2000"""
+    import math
+    L1, a1, b1 = _lab(h1); L2, a2, b2 = _lab(h2)
+    C1, C2 = math.hypot(a1, b1), math.hypot(a2, b2); Cb = (C1 + C2) / 2
+    G = 0.5 * (1 - math.sqrt(Cb ** 7 / (Cb ** 7 + 25 ** 7)))
+    a1p, a2p = a1 * (1 + G), a2 * (1 + G)
+    C1p, C2p = math.hypot(a1p, b1), math.hypot(a2p, b2)
+    h1p = math.degrees(math.atan2(b1, a1p)) % 360; h2p = math.degrees(math.atan2(b2, a2p)) % 360
+    dL, dC = L2 - L1, C2p - C1p
+    dh = 0 if C1p * C2p == 0 else (h2p - h1p if abs(h2p - h1p) <= 180 else h2p - h1p - 360 if h2p - h1p > 180 else h2p - h1p + 360)
+    dH = 2 * math.sqrt(C1p * C2p) * math.sin(math.radians(dh / 2))
+    Lb, Cbp = (L1 + L2) / 2, (C1p + C2p) / 2
+    hb = h1p + h2p if C1p * C2p == 0 else ((h1p + h2p) / 2 if abs(h1p - h2p) <= 180 else (h1p + h2p + 360) / 2 if h1p + h2p < 360 else (h1p + h2p - 360) / 2)
+    T = 1 - 0.17 * math.cos(math.radians(hb - 30)) + 0.24 * math.cos(math.radians(2 * hb)) + 0.32 * math.cos(math.radians(3 * hb + 6)) - 0.20 * math.cos(math.radians(4 * hb - 63))
+    SL = 1 + 0.015 * (Lb - 50) ** 2 / math.sqrt(20 + (Lb - 50) ** 2); SC = 1 + 0.045 * Cbp; SH = 1 + 0.015 * Cbp * T
+    RT = -2 * math.sqrt(Cbp ** 7 / (Cbp ** 7 + 25 ** 7)) * math.sin(math.radians(60 * math.exp(-((hb - 275) / 25) ** 2)))
+    return math.sqrt((dL / SL) ** 2 + (dC / SC) ** 2 + (dH / SH) ** 2 + RT * (dC / SC) * (dH / SH))
+
+def is_dark(h):
+    return h is not None and _lab(h)[0] < 40
+
+def color_rule(sid, st, vp, iss):
+    """색 예외: type=color 규칙의 label(문구) · colorType(색 종류) 패턴 — 결정·REQ로 의도적으로 다르게 둔 요소만"""
+    def rx(pat, t):
+        if pat.startswith('/') and pat.rfind('/') > 0:
+            return re.search(pat[1:pat.rfind('/')], t or '', re.I if 'i' in pat[pat.rfind('/') + 1:] else 0) is not None
+        return key(pat) == key(t or '')
+    for r in EXC.get('rules', []):
+        if r.get('type') != 'color': continue
+        sc = r.get('scope', '*')
+        if sc != '*' and not (f'{sid}:{st}' == sc or sid == sc or (sc.endswith('.') and sid.startswith(sc)) or (sc.endswith('*') and f'{sid}:{st}'.startswith(sc[:-1]))): continue
+        if r.get('vp', '*') not in ('*', vp): continue
+        if rx(r.get('label', '/.*/'), iss['label']) and (r.get('colorType') is None or rx(r['colorType'], iss['type'])): return r
+    return None
+
+COLOR_KIND_KO = {'badge': '배지', 'chip': '칩', 'button': '버튼', 'tab': '탭', 'input': '입력'}
+
+def element_kind(pk, fcls, pcls):
+    """보고용 요소 종류: 프로토타입 요소 역할 → 없으면 상자 등급(칩·배지 / 컨트롤 / 문구)"""
+    if pk in COLOR_KIND_KO: return COLOR_KIND_KO[pk]
+    if 1 in (fcls, pcls): return '칩·배지'
+    if 2 in (fcls, pcls): return '컨트롤'
+    return '문구'
+
+def color_compare(nid, P, vp, lang, keep_shell, tol):
+    """Figma 색 캐시 노드 vs 프로토타입 측정 → (이슈 목록, 짝 수, 다크 건너뜀 여부)"""
+    fsn = STYLE.get(nid)
+    if not fsn: return None
+    if is_dark(fsn.get('bg')) and not is_dark(P.get('bgHex')):
+        return {'issues': [], 'pairs': 0, 'dark': True}
+    shell = {akey(x['t']) for x in PRECISE.get(nid, {}).get('texts', []) if x.get('kind') == 'shell'} if not keep_shell else set()
+    fg = GEOM.get(nid)
+    if not keep_shell:
+        shell |= (shell_split(fg, vp)[0] if fg and screen_sized(fg['w'], fg['h'], vp) else (SHELL_ONLY if screen_sized(PRECISE.get(nid, {}).get('w', 0), PRECISE.get(nid, {}).get('h', 0), vp) else set()))
+    ok = lambda t: not is_data(t) and len(re.findall(r'[a-z가-힣]', akey(t))) >= 3
+    F = collections.defaultdict(list); Pp = collections.defaultdict(list)
+    for t, tc, bc, cls, sc in fsn['texts']:
+        if not ok(t) or akey(t) in shell or (lang == 'en' and re.search(r'[가-힣]', t)): continue
+        F[akey(t)].append((t, tc, bc, cls, sc))
+    for t, tc, bc, cls, sc, kd, y, x in sorted(P['items'], key=lambda r: (r[6], r[7])):
+        if ok(t): Pp[akey(t)].append((t, tc, bc, cls, sc, kd))
+    pairs = []
+    for k, fl in F.items():
+        pl = Pp.get(k)
+        if not pl: continue
+        if len(fl) == len(pl): pairs += list(zip(fl, pl))
+        elif len({f[1:] for f in fl}) == 1: pairs += [(fl[0], p) for p in pl]   # Figma 쪽이 모두 같은 색이면 프로토타입 각각과
+        elif len({p[1:] for p in pl}) == 1: pairs += [(f, pl[0]) for f in fl]
+    issues = {}
+    for f, p in pairs:
+        t, ftc, fbc, fcls, fsc = f; _, ptc, pbc, pcls, psc, pk = p
+        kind = element_kind(pk, fcls, pcls)
+        chk = []
+        if fbc and pbc: chk.append(('배경색', fbc, pbc))
+        if ftc and ptc: chk.append(('글자색', ftc, ptc))
+        if (fsc or psc) and min(fcls or 9, pcls or 9) <= 2:   # 칩·버튼·입력 크기 상자의 테두리
+            if fsc and psc: chk.append(('테두리색', fsc, psc))
+            elif fbc and pbc and delta_e(fsc or fbc, psc or pbc) > tol: chk.append(('테두리 있음/없음', fsc or '없음', psc or '없음'))
+        for typ, a, b in chk:
+            if typ == '테두리 있음/없음':
+                d = round(delta_e(a if a != '없음' else fbc, b if b != '없음' else pbc), 1)
+            else:
+                d = round(delta_e(a, b), 1)
+                if d <= tol: continue
+            kk = (typ, a, b, kind)
+            if kk not in issues: issues[kk] = {'type': typ, 'kind': kind, 'figma': a, 'proto': b, 'd': d, 'label': t, 'labels': []}
+            issues[kk]['labels'].append(t)
+    return {'issues': list(issues.values()), 'pairs': len(pairs), 'dark': False}
+
 def main():
     from playwright.sync_api import sync_playwright
     html_uri = pathlib.Path(ARGS.html).resolve().as_uri()
@@ -794,6 +986,15 @@ def main():
                     with_shell = sc['id'].startswith('cmn.')
                     r = pages[vp].evaluate(EXTRACT_JS, [sc['id'], st['id'], vp, lang, scope_overlay, with_shell])
                     P = r['items']
+                    col = None
+                    if nid in STYLE and not r.get('err'):   # 색: 같은 렌더(같은 범위)에서 문구별 겉보기 색을 잰다
+                        ps = pages[vp].evaluate(STYLE_JS, [scope_overlay, with_shell, lang])
+                        b0 = ps.get('bg')
+                        ps['bgHex'] = '#%02x%02x%02x' % tuple(int(round(v)) for v in b0[:3]) if b0 and b0[3] > 0.5 else '#ffffff'
+                        col = color_compare(nid, ps, vp, lang, with_shell, ARGS.color_tol)
+                        if col:
+                            cx = [(i, color_rule(sc['id'], st['id'], vp, i)) for i in col['issues']]
+                            col['issues'] = [i for i, ru in cx if not ru]; col['excepted'] = [dict(i, rule=ru['id']) for i, ru in cx if ru]
                     geo = None
                     # 바텀시트: 배경 위 프레임이라도 화면 크기 프레임에 화면 폭 카드가 프레임 아래 끝에 붙어 있으면 위치를 잰다.
                     #   프로토타입 시트는 뷰포트 아래(고정 배치)에 붙으므로 뷰포트 높이를 Figma 프레임 높이로 맞춘 뒤 잰다
@@ -847,7 +1048,7 @@ def main():
                                     'nF': cmpd['nF'], 'nP': cmpd['nP'], 'matched': cmpd['matched'],
                                     'missing': [{'t': x['t'], 'kind': x['kind']} for x in cmpd['missing']],
                                     'added': [{'t': x['t'], 'kind': x['kind']} for x in cmpd['added']], 'below_frame': len(below), 'frame_cut': cut,
-                                    'unverifiable': len(cmpd['unverifiable']), 'diff': cmpd['diff'], 'excepted': exc, 'geom': geo,
+                                    'unverifiable': len(cmpd['unverifiable']), 'diff': cmpd['diff'], 'excepted': exc, 'geom': geo, 'color': col,
                                     'scope_overlay': bool(scope_overlay)})
         # 상위 문제 캡처
         # 상위 문제: 누락 + 다름 우선(추가는 동점 정리용), 같은 Figma 노드는 한 번만

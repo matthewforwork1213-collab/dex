@@ -16,6 +16,8 @@ const KIND = [['b', /button|variant=|^cta/i], ['c', /chip/i], ['t', /\btabs?\b|<
 const BD = /^(backdrop|scrim|dim|overlay)\b|\/ scrim$|\bbackdrop$|· 배경$/i;
 // 설계 메모 레이어(화면 문구 아님): 프레임 이름 또는 글자 레이어 이름으로 판정 — 비교 대상에서 뺀다
 const MEMO = /SCREEN-LABEL|^API[- ]?\d|· 입력$|^(상태|판정) · |^(진입|금액 기준|행 기준|수정 내용·근거)$|개발 메모|정책 변경 메모|설계 메모|인계 메모/i;
+// 토스트(떴다 사라지는 알림 — 프로토타입은 화면 틀 밖 동작으로 그림): 화면 프레임 안에 겹쳐 그린 토스트 레이어는 빼고, 프레임 자체가 토스트인 경우(토스트 상태 프레임)만 대조한다
+const TOAST = /toast|snackbar/i;
 const SHELL = /webprelogin|gnb|navigation|footer|^header$|^top ?nav|bottom ?nav|tab ?bar|^frame 8100$|bottomnavigation/i;
 // 위에 겹친 불투명 레이어(나중에 그려지는 형제 · 단색 채움)에 완전히 가려진 글자는 보이지 않는 것으로 본다
 const inside = (a, c) => a.x >= c.x - 1 && a.y >= c.y - 1 && a.x + a.width <= c.x + c.width + 1 && a.y + a.height <= c.y + c.height + 1;
@@ -67,7 +69,9 @@ for (; i < IDS.length; i++) {
   const firstText = n => { if (n.type === 'TEXT') return n.characters; if ('children' in n) for (const c of n.children) { if (c.visible === false) continue; const r = firstText(c); if (r) return r; } return ''; };
   // 화면에 실제로 보이는 글자만: 누적 불투명도 0 · 보이는 채움 없음 · 렌더 범위 없음 · 잘림(clipsContent) 밖 · 설계 메모 레이어는 뺀다
   const isect = (a, c) => !c || (a.x < c.x + c.width && a.x + a.width > c.x && a.y < c.y + c.height && a.y + a.height > c.y);
+  const rootToast = /토스트/.test(node.name) || /^(error |success )?(toast|snackbar)/i.test(node.name);   // 프레임 자체가 토스트(이름이 토스트로 시작 · 국문 「토스트」) — 화면 이름에 `→ error toast`가 들어간 경우는 화면
   const walk = (n, names, d, op = 1, clip = null, covers = [], shell = false) => {
+    if (d > 0 && !rootToast && TOAST.test(n.name)) return;
     shell = shell || (d > 0 && SHELL.test(n.name));   // GNB · 푸터 · 하단 탭 하위 = 종류 's'(figma-diff.py가 공통 셸 화면 cmn.*에서만 대조)
     if (n.visible === false || (names.length && BD.test(n.name))) return;
     if (d > 0 && MEMO.test(n.name)) return;
