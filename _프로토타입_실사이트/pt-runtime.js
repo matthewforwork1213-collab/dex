@@ -192,7 +192,9 @@
     if (dis) { e.preventDefault(); e.stopPropagation(); return generic(dis) }
     var layer = t.closest && t.closest('.pt-layer');
     if (layer) return onLayerClick(e, layer);
-    var acc = PT.auth === 'member' && window.PT_DRAWER && accIcon(t), ax = acc && (PT.acts || {})[acc.getAttribute('data-pt-sig')];
+    var tc = String(t.className && t.className.baseVal != null ? t.className.baseVal : t.className || '');
+    if (PT.stateSig && /__\w*(Overlay|Backdrop)\b|MuiBackdrop-root/.test(tc) && !/Tour|MyPageDrawer/.test(tc)) { e.preventDefault(); e.stopPropagation(); return post({ state: '' }) }   // 수집 화면 상태(바텀시트·메뉴)의 배경 = 닫기(실서비스와 같음 — 배경이 로고·메뉴를 덮고 있어 아무 반응이 없던 문제)
+    var acc =PT.auth === 'member' && window.PT_DRAWER && accIcon(t), ax = acc && (PT.acts || {})[acc.getAttribute('data-pt-sig')];
     if (acc && !(ax && ax.type === 'state')) { e.preventDefault(); e.stopPropagation(); navClose(); return PT_DRAWER.open() }   // 계정 아이콘 → 마이페이지 드로어를 지금 화면 위에(pt-drawer.js). 회원 홈 PC는 수집 화면 상태 그대로
     var ta = t.closest && t.closest('a[href]'), tk = ta && termsKind(ta.getAttribute('data-orig-href') || ta.getAttribute('href'));
     if (tk) { e.preventDefault(); e.stopPropagation(); return termsOpen(tk) }   // 푸터 Legal(Privacy Policy · Terms of Service) → 지금 화면 위 약관 모달(화면 이동 없음)
@@ -726,7 +728,20 @@
       'Get paid daily in USDT': 'Get paid in USDT',                                                     // 문구표 #44 — DEX 정산이 매일이 아니라 `daily`만 뺌
       'Link your exchange UID': 'Link your exchange account',                                           // Figma 랜딩 28960:128375
       'Link your exchange UID to TetherMax': 'Link your exchange account to TetherMax',
-      'Top Exchanges': 'Our Partners'                                                                   // Figma 랜딩 모바일 29386:140183
+      'Top Exchanges': 'Our Partners',                                                                  // Figma 랜딩 모바일 29386:140183
+      // 게스트 홈 FAQ — REQ-711 · 문구표 #127~#129(웹 원문 + DEX · 확정 정책 때문에 바뀌는 부분만)
+      '• Non-members': '• Guests',                                                                      // 용어 규칙(guest)
+      'Log in to the TetherMax website and select your linked UID to view the cashback timeline for each exchange.': 'Log in to the TetherMax website and select your linked account to view the cashback timeline for each exchange.',
+      'Search for your exchange and UID on the TetherMax homepage to check the cashback timeline.': 'Search for your exchange and UID or wallet address on the TetherMax homepage to check the cashback timeline.',
+      'Search for your exchange and UID to view your available cashback and total accumulated cashback.': 'Search for your exchange and UID or wallet address to view your available cashback and total accumulated cashback.',
+      'For a more detailed cashback history, we recommend creating a TetherMax account and linking your exchange UID.': 'For a more detailed cashback history, we recommend creating a TetherMax account and linking your exchange UID or wallet address.',
+      'On the TetherMax homepage → Select your exchange → Enter your UID → Click Withdraw': '',         // 게스트 출금 폐지(정책 6-5) — 앞의 `• Non-members` 머리 줄도 함께 지움
+      // 문구표 #130~#132 — 자동 지급과만 어긋나는 문장(`request … anytime` · `Click Withdraw`)은 그대로(사용자 2026-11-30), `Where can I find my UID?`(CEX 전용)도 그대로
+      'You can receive cashback on eligible net trading fees for as long as you continue trading. Simply register your exchange UID to use the cashback service safely and conveniently.': 'You can receive cashback on eligible net trading fees for as long as you continue trading. Simply register your exchange UID or wallet address to use the cashback service safely and conveniently.',
+      'Both TetherMax members and non-members can request a withdrawal when the combined balance of the remaining exchange cashback and event rewards for each UID is 10 USDT or more.': 'TetherMax members can request a withdrawal when the combined balance of the remaining exchange cashback and event rewards for each account is 10 USDT or more.',
+      'Please note that event rewards can only be withdrawn together when the exchange cashback for the same UID is at least equal to the event reward amount (1:1 ratio).': 'Please note that event rewards can only be withdrawn together when the exchange cashback for the same account is at least equal to the event reward amount (1:1 ratio).',
+      'After signing up, log in to TetherMax, go to the homepage, select Link Exchange UID, choose the exchange you want to link, and enter your UID.': 'After signing up, log in to TetherMax, go to the homepage, select Link Exchange UID, choose the exchange you want to link, and enter your UID or wallet address.',
+      "If you're unable to complete the UID linking process, please contact the TetherMax Customer Support Center. We'll review the issue and assist you promptly.": "If you're unable to complete the UID or wallet linking process, please contact the TetherMax Customer Support Center. We'll review the issue and assist you promptly."
     },
     'en__service-intro-new': {
       'With 24/7 real-time cashback, every cent you earn is paid out, instantly.': "Claim every cent you've earned",   // 문구표 #117 — 제목은 웹 그대로
@@ -740,7 +755,7 @@
     var map = COPY[PT.key]; if (!map) return;
     var w = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT), n, hit = [];
     while ((n = w.nextNode())) { var k = n.nodeValue.trim(); if (k && Object.prototype.hasOwnProperty.call(map, k)) hit.push(n) }
-    hit.forEach(function (x) { var v = map[x.nodeValue.trim()]; if (v === '') { var p = x.parentNode; x.remove(); if (p && !p.textContent.trim() && p.children.length === 0) p.style.display = 'none' } else x.nodeValue = v });
+    hit.forEach(function (x) { var v = map[x.nodeValue.trim()]; if (v === '') { var p = x.parentNode; for (var b = x.previousSibling, g = 0; b && g < 4 && (b.nodeName === 'BR' || (b.nodeType === 3 && /^\s*•/.test(b.nodeValue))); g++) { var pb = b.previousSibling; b.remove(); b = pb } x.remove(); if (p && !p.textContent.trim() && p.children.length === 0) p.style.display = 'none' } else x.nodeValue = v });   // 지운 줄 앞의 줄바꿈 · `•` 머리 줄까지
   }
   // ⑤ 랜딩 모바일 `Our Partners` 카드 — 칩 All · Exchanges · DEXs + 목록 끝 두 행 ApeX 30% · Lighter 20%(Figma 29386:140183 · PC 28960:128424)
   function dexPartnerSet(k) {

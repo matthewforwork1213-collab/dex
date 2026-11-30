@@ -17,8 +17,10 @@ const WAL={ // 표본 주소(대소문자 보존 REQ-063). 앞 6 · 뒤 4자리�
  aster:'0x5e0d7B3a9C1f4E6d2A8b5C3e7F9a1D4c6B82c2f4',
  edgex:'0x52908400098527886E0F7030069857D2E4169EE7',
  w2:'0xde709f2102306220921060314715629080e2fb77'};
-const CEXLOGO={Bitget:'logo-bitget.png',Bybit:'logo-bybit.png',Binance:'logo-binance.png',OKX:'logo-okx.png'};
-const mark=(name,s=32)=>CEXLOGO[name]?`<img src="${HA(CEXLOGO[name])}" style="width:${s}px;height:${s}px;border-radius:50%;flex:none;object-fit:cover" alt="${name}">`:C.dex(name,s);
+// CEX 로고 — `A:`로 시작하면 다른 묶음 에셋(연동 모달 · 허브 · 계산기 로고)을 그대로 씀
+const CEXLOGO={Bitget:'logo-bitget.png',Bybit:'logo-bybit.png',Binance:'logo-binance.png',OKX:'logo-okx.png',BloFin:'A:link-cex-blofin.png',MEXC:'A:link-cex-mexc.png',Zoomex:'A:link-cex-zoomex.png',HTX:'A:link-cex-htx.svg','WOO X Pro':'A:calc-wooxpro.png',BitMEX:'A:link-cex-bitmex.png',BitMart:'A:link-cex-bitmart.png',WOOX:'A:link-cex-woox.png',BVOX:'A:link-cex-bvox.png',CoinCatch:'A:hub-logo-coincatch.png'};
+const cexSrc=n=>/^A:/.test(CEXLOGO[n])?A(CEXLOGO[n].slice(2)):HA(CEXLOGO[n]);
+const mark=(name,s=32)=>CEXLOGO[name]?`<img src="${cexSrc(name)}" style="width:${s}px;height:${s}px;border-radius:50%;flex:none;object-fit:cover" alt="${name}">`:C.dex(name,s);
 const isCex=n=>!!CEXLOGO[n];
 
 // 행 상태(REQ-272) — Figma 29447:141189(기존 디자인 9401:87675 · MAX-561 계열): 칩 없음. 상태 점 색 = 초록 정상 · 빨강 이슈/실패 · 주황 연동 해제 · 분홍 확인 중(+시계) · 파랑 소유 확인 중(+시계 · 경과 시간)
@@ -234,6 +236,21 @@ let HOME_VIEW=null,HCUR=null;
 const R_BITGET={ex:'Bitget',id:'685432171',amt:14,st:'ok'};
 const R_LIGHTER={ex:'Lighter',id:WAL.lighter,amt:120,st:'ok'};
 const R_APEX={ex:'ApeX',id:WAL.apex,amt:14,st:'ok'};
+// 기본 회원 홈(S4) 표본 = 실제 동작판 회원 홈과 같은 구성(사용자 2026-11-30): 같은 거래소 · 묶음 개수 · 금액 · 상태 점(STG 연동 계정 목록 수집본 frags/member__en.pc.55bc12d8).
+//  UID는 수집본 실제 값이 아닌 같은 자릿수 표본. DEX 2곳 = 동작판 저장소(dex-state.js) 표본. 총액 = 행 합계 174.28(연동 완료 행만)
+//  수집본 상태: HTX 두 UID = 수동 연동 실패 배너 · Bybit 한 UID = 소유 확인 실패(View reason) · BitMEX · BitMart · WOOX · BVOX · CoinCatch = 빨간 점(금액 없음 → 이슈 처리, 결정 10차 오프보딩)
+const STG_ROWS=[R_LIGHTER,
+ {ex:'BloFin',id:'30418572260',amt:31.76,st:'ok'},{ex:'BloFin',id:'30418572291',amt:0,st:'ok'},
+ R_APEX,
+ {ex:'OKX',id:'512093847201936475',amt:2.51,st:'ok'},
+ {ex:'MEXC',id:'41827365',amt:2.15,st:'ok'},
+ {ex:'Zoomex',id:'702381946',amt:2.05,st:'ok'},
+ {ex:'HTX',id:'615204873',amt:1.76,st:'ok'},{ex:'HTX',id:'3307159',amt:null,st:'fail'},{ex:'HTX',id:'4871206',amt:null,st:'fail'},
+ {ex:'WOO X Pro',id:'64093127',amt:0.05,st:'ok'},
+ {ex:'Bitget',id:'2851904736',amt:0,st:'ok'},{ex:'Bitget',id:'6127380459',amt:0,st:'ok'},{ex:'Bitget',id:'8093147265',amt:0,st:'ok'},{ex:'Bitget',id:'3570628914',amt:0,st:'ok'},
+ {ex:'Bybit',id:'318472605',amt:0,st:'ok'},{ex:'Bybit',id:'940261378',amt:0,st:'ok'},{ex:'Bybit',id:'207593184',amt:null,st:'reclaimfail'},
+ {ex:'BitMEX',id:'5083716',amt:0,st:'issue'},{ex:'BitMart',id:'72914058',amt:0,st:'issue'},
+ {ex:'WOOX',id:'381527',amt:null,st:'issue'},{ex:'BVOX',id:'19475362',amt:null,st:'issue'},{ex:'CoinCatch',id:'4702938165521',amt:null,st:'issue'}];
 const sumLinked=rows=>rows.filter(r=>(ST[r.st]||ST.ok).linked&&r.amt!=null).reduce((s,r)=>s+r.amt,0); // 총액 = 매칭 전 합계, 연동 미완료 제외(REQ-268)
 
 // ---------- S3 홈 (FU-037) ----------
@@ -284,12 +301,7 @@ function guestHome(){
 // 웹 532 · 모바일 화면 폭 − 40(가운데 카드) · 안쪽 24 · 사이 16 · 최대 높이 80% · 제목 14/1.43 600 + 회색 원형 배지(거래소 수) · 오른쪽 `{n} Total`(계정 수) 12 회색
 // 거래소 묶음: 로고 30 · 이름 14 500 · 둘 이상이면 `{n} accounts`(12/20 500 회색) · 합계 14 600 / 계정 줄: 흰 테두리 점 12 · 식별자 12 회색 · 둘 이상이면 계정 금액 12/20 500 · 묶음 사이 구분선(위아래 16) · 상태 배너(아래 4) · 아래 Close(큰 파란 버튼)
 // 행 표기는 홈 행과 같게(CEX `UID` · DEX `Wallet` 축약, 툴팁 없음 — 결정 「축약 지갑 주소 전체 보기」)
-const SEE_ALL0=[
- {ex:'Bitget',id:'685432171',amt:14,st:'ok'},
- {ex:'Bybit',id:'512093847',amt:42.5,st:'ok'},{ex:'Bybit',id:'512093912',amt:8.1,st:'ok'},
- {ex:'Lighter',id:WAL.lighter,amt:120,st:'ok'},
- {ex:'ApeX',id:WAL.apex,amt:14,st:'ok'},
- {ex:'Aster',id:WAL.aster,amt:null,st:'pend'}];
+const SEE_ALL0=STG_ROWS;   // 정적 See All 상태 = 기본 회원 홈과 같은 계정(실제 동작판 See All과 같은 구성)
 let SEE_ALL=SEE_ALL0;   // 목록판 홈에서 See All을 누르면 잠시 그 홈의 행으로 바꿔 그림
 const seeRows=(src,f)=>src.filter(r=>ST[r.st]).filter(r=>!f||f==='All'||(isCex(r.ex)?'CEX':'DEX')===f);
 function seeList(rows){
@@ -351,7 +363,7 @@ const HOME_STATES=[
  {id:'inactive',label:'DEX 오프보딩 — 이슈 처리(빨간 점 → 문제 안내 모달)',note:'V2.2 link/HOME#inactive · REQ-121 · 결정 10차: `Inactive` 칩 없음, 오프보딩 계정은 이슈 처리'},
  {id:'multi',label:'같은 DEX 지갑 3개 · Aster 하위 계정',figma:{mo:'7633:92140'},note:'[기존 MAX-7] mWeb [2 or more UID per exchange] 7633:92140 · 7633:90865(거래소별 묶음 패턴). V2.2 link/HOME#multi · REQ-118·084 · G-087 확정: 하위 계정마다 따로 연동'},
  {id:'rejected',label:'확인 중 거절 — 행 제거',note:'V2.2 link/HOME#rejected · REQ-102 · G-069 확정: 거절되면 홈 행 제거(한도 점유 해제)'},
- {id:'faq',label:'홈 FAQ — 회원 답변',note:'V2.2 home/FAQ · FU-044 · REQ-711'},
+ {id:'faq',label:'게스트 홈 FAQ — 회원 · 게스트 답변',note:'게스트 홈(프리로그인 랜딩) FAQ(웹 수집본 guest__en.pc.html) · FU-044 · REQ-711 · 문구표 #13 · #127 · #128 · #129'},
  {id:'seeAll',label:'See All — 연동 계정 목록 모달',figma:null,note:'All · CEX · DEX 칩(사용자 결정 2026-11-26, 쿠폰 계정 선택과 같은 칩) · 근거: 기존 9401:160223 연동 UID 목록 모달(거래소별 묶음 · 계정 수 · 거래소 합계 · 계정별 금액 · 상태 점 · <code>Close</code>) — 표기는 Accounts(결정 Q3 · N5). 행 표기는 홈 Linked Accounts 행과 같게(CEX <code>UID</code> · DEX <code>Wallet</code> 축약). 모바일은 바텀시트. <b>Figma 미반영 — 승인 후 Figma에 추가</b>'},
 ];
 const hm=R.screen({id:'home.main',group:'home',title:'홈 (S3 · S4 · 게스트)',route:'/',fu:['FU-037','FU-038','FU-039','FU-029','FU-022','FU-011','FU-044'],shell:false,
@@ -389,6 +401,7 @@ const hm=R.screen({id:'home.main',group:'home',title:'홈 (S3 · S4 · 게스트
    if(st==='walletStates')rows=[R_LIGHTER,{ex:'EdgeX',id:WAL.edgex,amt:null,st:'fail'},{ex:'ApeX',id:WAL.apex,amt:null,st:'issue'},{ex:'Aster',id:WAL.aster,amt:null,st:'unlinked'},{ex:'Lighter',id:WAL.w2,amt:null,st:'ownfail'},{ex:'EdgeX',id:WAL.w2,amt:null,st:'reclaimfail'}];
    if(st==='multi')rows=[R_BITGET,...[[WAL.lighter,3.2],[WAL.w2,0],[WAL.edgex,11.05]].map(([w,a])=>({ex:'Lighter',id:w,amt:a,st:'ok'})),...[WAL.aster,WAL.apex].map(w=>({ex:'Aster',id:w,amt:0,st:'ok'}))];
    if(st==='rejected')rows=[R_BITGET,R_LIGHTER,R_APEX];
+   if(st==='normal')rows=STG_ROWS;
    left=card(rows,x)+linkedCard(rows,lc);
    HCUR={rows:rows.slice(),lc};
    if(st==='statuses')left+=C.note('상태 우선순위 = 기존 UID 순서(소유 확인 중 → 연동 해제). 표시는 칩 없이 점 색 · 시계 · 행 아래 배너(Figma 29447:141189). 반영 지연·오프보딩 표시는 두지 않음(결정 10차)');
@@ -397,10 +410,16 @@ const hm=R.screen({id:'home.main',group:'home',title:'홈 (S3 · S4 · 게스트
    if(st==='newRow'||st==='first')left+=C.note('새로고침 없이 새 행을 맨 아래에 추가. 금액 = 연동 시 이관된 금액(REQ-094). 사용자 셀프 해제 버튼 없음(REQ-113). DEX 첫 연동은 3 USDT 안내 없음(REQ-097)');
   }
   if(st==='faq'){
-   const faq=`<div style="background:#fff;border-radius:8px;padding:24px;width:${S.vp==='mo'?'100%':'749px'};box-sizing:border-box" class="col g16"><span style="font-size:24px;font-weight:700">FAQs</span>
-    <details open style="border-bottom:1px solid var(--divider);padding:12px 0"><summary class="b1 semi" style="cursor:pointer">${T('How do I get cashback?','캐시백은 어떻게 받나요?')}</summary><p class="b2 c2">${T('Go to Cashback Summary, then select your exchange, account, and cashback type to view your cashback history by date.','[캐시백 요약] 메뉴에서 거래소 / 거래 계정 / 캐시백 유형을 선택하면 날짜별 캐시백 적립 내역을 확인하실 수 있습니다.')}</p></details>
-    ${C.note('게스트 조회 안내 답변 2건(Search for your exchange and UID …)은 삭제 — REQ-711')}</div>`;
-   return hShell(homeLayout(balanceCard({amount:148})+linkedCard([R_BITGET,R_LIGHTER,R_APEX],{app}),{right:faq}),{moNav:'home'});
+   // 게스트 홈(프리로그인 랜딩) FAQ — 웹 원문(수집본 guest__en.pc.html) + DEX · 확정 정책 때문에 바뀌는 부분만(문구표 #13 · #127 · #128 · #129). 회원 홈에는 FAQ 섹션이 없음
+   const qa=(q,lines,open)=>`<details${open?' open':''} style="border-bottom:1px solid var(--divider);padding:12px 0"><summary class="b1 semi" style="cursor:pointer">${q}</summary><p class="b2 c2">${lines.join('<br>')}</p></details>`;
+   const faq=`<div style="background:#fff;border-radius:8px;padding:24px;width:${S.vp==='mo'?'100%':'749px'};box-sizing:border-box" class="col g16"><span style="font-size:24px;font-weight:700">${T('FAQs','자주 묻는 질문')}</span>
+    ${qa(T('What services does TetherMax provide?','테더맥스는 어떤 서비스인가요?'),[T('TetherMax provides cashback based on the net futures trading fees generated on our partner exchanges.','테더맥스는 제휴 거래소에서 발생하는 선물 거래의 순 수수료를 기준으로 캐시백을 제공합니다.'),'',T('You can receive cashback on eligible net trading fees for as long as you continue trading. Simply register your exchange UID or wallet address to use the cashback service safely and conveniently.','거래가 지속되는 동안 발생하는 순 수수료에 대해 무기한으로 캐시백 혜택을 받을 수 있으며, 거래소의 UID 또는 지갑 주소만 등록하면 간편하고 안전하게 캐시백 서비스를 이용할 수 있습니다.'),'',T('TetherMax is officially partnered with more than 19 global cryptocurrency exchanges and offers cashback benefits, along with various events and additional rewards.','현재 19개 이상의 글로벌 암호화폐 거래소와 공식 제휴를 맺고 있으며, 캐시백 혜택과 함께 다양한 이벤트 및 추가 리워드도 제공하고 있습니다.')])}
+    ${qa(T('When will I receive my cashback?','캐시백은 언제 업데이트 되나요?'),[T('Each exchange has its own cashback timeline and update schedule.','거래소별로 캐시백 타임라인 및 업데이트 시점이 상이합니다. 아래 방법을 참고하여 확인해 주세요.'),'',T('• TetherMax Members','• 테더맥스 회원'),T('Log in to the TetherMax website and select your linked account to view the cashback timeline for each exchange.','테더맥스 홈페이지에 로그인 후 연동된 거래 계정을 선택하시면 거래소별 캐시백 타임라인을 확인하실 수 있습니다.'),'',T('• Guests','• 게스트'),T('Search for your exchange and UID or wallet address on the TetherMax homepage to check the cashback timeline.','홈페이지 메인에서 이용 중인 거래소와 UID 또는 지갑 주소를 검색하시면 캐시백 타임라인을 확인하실 수 있습니다.')],true)}
+    ${qa(T('Where can I check my cashback history?','캐시백 내역은 어디에서 확인할 수 있나요?'),[T('• TetherMax Members','• 테더맥스 회원'),T('Go to Cashback Summary, then select your exchange, account, and cashback type to view your cashback history by date.','[캐시백 요약] 메뉴에서 거래소 / 거래 계정 / 캐시백 유형을 선택하면 날짜별 캐시백 적립 내역을 확인하실 수 있습니다.'),'',T('• Guests','• 게스트'),T('Search for your exchange and UID or wallet address to view your available cashback and total accumulated cashback.','이용 중인 거래소와 UID 또는 지갑 주소를 검색하면 신청 가능한 캐시백과 누적 캐시백을 확인하실 수 있습니다.'),'',T('For a more detailed cashback history, we recommend creating a TetherMax account and linking your exchange UID or wallet address.','보다 상세한 캐시백 내역을 확인하시려면 테더맥스 홈페이지에 회원가입한 후, 거래소 계정의 UID 또는 지갑 주소 연동을 권장합니다.')])}
+    ${qa(T('What is the minimum amount required to withdraw cashback?','캐시백은 얼마부터 출금할 수 있나요?'),[T('TetherMax members can request a withdrawal when the combined balance of the remaining exchange cashback and event rewards for each account is 10 USDT or more.','테더맥스 회원은 거래 계정별 남은 거래소 캐시백과 이벤트 리워드의 합산 금액이 10 USDT 이상인 경우 출금이 가능합니다.'),'',T('Please note that event rewards can only be withdrawn together when the exchange cashback for the same account is at least equal to the event reward amount (1:1 ratio).','단, 이벤트 리워드는 동일 거래 계정의 거래소 캐시백 금액과 1:1 비율 이상인 경우에만 함께 출금할 수 있습니다.')])}
+    ${qa(T('How do I link my exchange account?','거래소 계정은 어떻게 연동하나요?'),[T('Exchange account linking is available exclusively for TetherMax members. Please create a TetherMax account first.','거래소 계정 연동은 테더맥스 회원에게만 제공되는 서비스입니다. 먼저 테더맥스 회원가입을 진행해 주세요.'),'',T('After signing up, log in to TetherMax, go to the homepage, select Link Exchange UID, choose the exchange you want to link, and enter your UID or wallet address.',"회원가입 후 테더맥스 로그인 → 메인 화면 → '거래소 UID 연동하기' 메뉴로 이동하여, 연동을 원하는 거래소를 선택한 뒤 UID 또는 지갑 주소를 입력하여 연동을 진행할 수 있습니다."),'',T("If you're unable to complete the UID or wallet linking process, please contact the TetherMax Customer Support Center. We'll review the issue and assist you promptly.",'UID 또는 지갑 연동이 정상적으로 진행되지 않는 경우에는 24시간 운영되는 테더맥스 고객센터로 문의해 주세요. 확인 후 신속하게 안내해 드리겠습니다.')])}
+    ${C.note('게스트 홈 FAQ — 비회원 답변은 원문 유지, 조회 식별자 `UID` → `UID or wallet address`(REQ-175 · 문구표 #127). 회원 타임라인 답변 `linked UID` → `linked account`(#128). 출금 질문의 비회원 출금 경로는 게스트 출금 폐지로 없음(#129). 서비스 소개 · 최소 금액 · 연동 답변 #130~#132. 그 밖의 질문(출금 방법 · UID 찾기 · 기존 계정 등)은 원문 그대로 — 자동 지급과만 어긋나는 문장은 고치지 않음(사용자 2026-11-30) — REQ-711')}</div>`;
+   return hShell(`<div style="padding:${S.vp==='mo'?'16px':'40px 32px'};display:flex;justify-content:center">${faq}</div>`,{moNav:'home'});
   }
   return hShell(homeLayout(left,o),{moNav:'home',app:st==='app'||st==='s3App'});
  }});
