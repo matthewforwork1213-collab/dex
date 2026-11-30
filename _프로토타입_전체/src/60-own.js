@@ -123,7 +123,7 @@ function ownRows(st){
  const H=window.HOME_ROWS,mo=S.vp==='mo';
  const k={review:'own',approved:'ok',rejected:'ownfail',unlinked:'unlinked',reclaim:'unlinked',reclaimUid:'unlinked',reclaimRejected:'reclaimfail'}[st]||'ok';
  const me={ex:OWN_DEX,id:OWN_FULL,amt:k==='ok'?120:null,st:k};
- return H.linkedCard([H.R_BITGET,me,H.R_APEX,{ex:'Aster',id:H.WAL.aster,amt:3.2,st:'ok'}],{app:mo});
+ return H.linkedCard([H.R_BITGET,me,H.R_APEX,{ex:'Aster',id:H.WAL.aster,amt:3.2,st:'ok'}],{max:10});   // 심사 상태 행이 금액 '-'라 맨 아래로 가도 모바일에서 보이게(실서비스 모바일 3곳 제한은 홈 기본 상태에서) · 모바일 웹 표기 = 홈과 같음(STG)
 }
 // home.main:normal을 그리고 Linked Accounts 카드를 ownRows로 바꾼다(홈 모듈은 그대로)
 function ownHome(st){

@@ -9,7 +9,7 @@
 | C3 | 외곽선 기본 버튼 `src/00-core.css` `.btn.outlined.primary` | 테두리 `var(--blue)` 불투명 — 실서비스 `variant-outlined.style-primary`(`1px solid #0031c6`)와 Figma 모두 같음 |
 | C4 | 입력 칸 오류 `src/00-core.css` `.tf.err` | 라벨 `--error`(#d32f2f) · 도움말 `#f44336`(Figma PC 연동 주소 5상태 · 실서비스 토큰 text-error-main) · 테두리 `rgba(211,47,47,.5)`. 계정 입력(`150-cex.js`)도 오류 클래스 + 같은 색 |
 | C5 | 파랑 두 가지(`#2453f0` · `#0031c6`) | 웹에 있는 화면은 웹 색: **Brokers 강조 글자·단계·값 = `#2453f0`(수집본 측정)이라 프로토타입을 `#2453f0`으로**, Brokers 버튼 채움은 웹 `#0031c6` 유지. 웹에 없는 화면(DEX 개요 · DEX 상세 · 퀴즈 목록 칩)은 결정대로 `#0031c6` — 아래 「Figma 수정 필요」 |
-| C6 | 허브 CEX/DEX 탭 선택 | `dexBelowMin` PC → Figma `Hub H4-DEX`(29327:390594)로 재연결(정밀 문구·색 캐시 받음). 모바일 H4-DEX 프레임은 없어 H4(CEX 탭)로 대조 + 탭 칩 예외 EX-COL-H4. `dexError`는 허브 담당의 기존 결정(DEX 탭 잔액 로드 실패, H7 시안은 CEX 탭뿐 — 가장 가까운 프레임)대로 두고 탭 칩 색만 예외 EX-COL-H7 |
+| C6 | 허브 CEX/DEX 탭 선택 | `dexBelowMin` → Figma `Hub H4-DEX`(PC 29327:390594 · 모바일 29585:135008, DEX 탭)로 연결(정밀 문구·색 캐시 받음) — 탭 칩 예외 없음. `dexError`는 허브 담당의 기존 결정(DEX 탭 잔액 로드 실패, H7 시안은 CEX 탭뿐 — 가장 가까운 프레임)대로 두고 탭 칩 색만 예외 EX-COL-H7 |
 | C7 | 공통 배지 `.badge.green` · `.badge.orange` 글자 | Figma·실서비스 MUI 알림 토큰 `#1e4620` · `#663c00`(맥스보드 Confirmed · Pending) |
 | C8 | 계정 입력 안내 문구(placeholder) | 브라우저 기본 회색(#757575) → 웹 본문색(`--text-primary`, 웹 #212122) |
 

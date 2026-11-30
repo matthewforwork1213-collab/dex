@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T11:39",
+ "generated": "2026-11-30T11:54",
  "html": "C:\\Users\\oem\\Desktop\\tethermax_project\\DEX\\_프로토타입_전체\\_latest.html",
  "results": [
   {
@@ -34,7 +34,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
-   "color": null,
+   "color": {
+    "issues": [],
+    "pairs": 3,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -69,7 +74,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
-   "color": null,
+   "color": {
+    "issues": [],
+    "pairs": 3,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -104,7 +114,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
-   "color": null,
+   "color": {
+    "issues": [],
+    "pairs": 3,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   },
   {
@@ -139,7 +154,12 @@
    "diff": [],
    "excepted": [],
    "geom": null,
-   "color": null,
+   "color": {
+    "issues": [],
+    "pairs": 3,
+    "dark": false,
+    "excepted": []
+   },
    "scope_overlay": true
   }
  ],

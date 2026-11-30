@@ -192,6 +192,8 @@
     if (dis) { e.preventDefault(); e.stopPropagation(); return generic(dis) }
     var layer = t.closest && t.closest('.pt-layer');
     if (layer) return onLayerClick(e, layer);
+    var acc = PT.auth === 'member' && window.PT_DRAWER && accIcon(t), ax = acc && (PT.acts || {})[acc.getAttribute('data-pt-sig')];
+    if (acc && !(ax && ax.type === 'state')) { e.preventDefault(); e.stopPropagation(); navClose(); return PT_DRAWER.open() }   // 계정 아이콘 → 마이페이지 드로어를 지금 화면 위에(pt-drawer.js). 회원 홈 PC는 수집 화면 상태 그대로
     var ta = t.closest && t.closest('a[href]'), tk = ta && termsKind(ta.getAttribute('data-orig-href') || ta.getAttribute('href'));
     if (tk) { e.preventDefault(); e.stopPropagation(); return termsOpen(tk) }   // 푸터 Legal(Privacy Policy · Terms of Service) → 지금 화면 위 약관 모달(화면 이동 없음)
     var se = t.closest && t.closest('button[type=submit]');
@@ -283,6 +285,13 @@
   }
   // 보완표(pt-acts.js): 같은 요소의 다른 뷰포트 수집 결과 · 전 페이지에서 같은 라벨의 이동 대상
   (function () { var s = document.createElement('script'); s.src = '../pt-acts.js'; document.head.appendChild(s) })();
+  // 회원 마이페이지 드로어(pt-drawer.js) — 항목 → 실서비스 주소로 이동, 배경 · X · Esc = 닫기, Log out = 게스트 홈
+  if (PT.auth === 'member') (function () {
+    var s = document.createElement('script'); s.src = '../pt-drawer.js';
+    s.onload = function () { PT_DRAWER.init({ nav: nav, post: post, toast: toast, logout: function () { post({ auth: 'guest', nav: ORIGIN + '/en', toast: '로그아웃 (프로토타입)' }) } }) };
+    document.head.appendChild(s);
+  })();
+  function accIcon(t) { var c = t.closest && t.closest('header button, header [class*="MobileSide"] > svg'); return c && c.querySelector('path[d^="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10"]') ? c : null }   // 헤더 계정 아이콘(MUI AccountCircle)
 
   // ================= 입력 폼 (실사이트 OutlinedFloatingInput — 라이브 측정 2026-11-27) =================
   // 포커스: Field + focused · floated / 벗어남: 값 있으면 floated, 검증 실패면 error + HelperText / 라벨 이동 .15s(수집 CSS)

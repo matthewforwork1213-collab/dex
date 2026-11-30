@@ -53,6 +53,16 @@ function navReal(path) {
   const key = path.replace(/^\//, '').replace(/\//g, '__') || 'en';
   location.href = '../index.html#key=' + encodeURIComponent(key) + '&auth=' + SITE.auth;
 }
+// 계정 아이콘 → 회원 마이페이지 드로어(실서비스 MyPageDrawer, 지금 화면 위) — 수집 화면과 같은 파일(../pt-drawer.js)
+function myDrawer() {
+  if (!isMember()) return navReal('/en/login');
+  const run = () => PT_DRAWER.open({
+    nav: u => navReal(u.replace(ORIGIN, '')), toast: t => toast(t), post: () => { },
+    logout: () => { if (EMB) post({ auth: 'guest', nav: ORIGIN + '/en', toast: '로그아웃 (프로토타입)' }); else location.href = '../index.html#key=en&auth=guest' }
+  });
+  if (window.PT_DRAWER) return run();
+  const s = document.createElement('script'); s.src = '../pt-drawer.js'; s.onload = run; document.head.appendChild(s);
+}
 const REAL = {
   'home.main': '/en', 'landing.main': '/en', 'auth.login': '/en/login', 'auth.signup': '/en/signup',
   'events.list': '/en/events', 'benefits.list': '/en/benefits', 'quiz.list': '/en/beginner-guide', 'quiz.basics': '/en/beginner-guide/cashback-basics',
@@ -107,6 +117,7 @@ function siteGo(key) {
   const [id, st] = String(key).split(':');
   const inLayer = el && layer.contains(el);
   const isIcon = el && el.classList.contains('icon-btn');
+  if (inLayer && L.open && L.step === 'drawer' && /^(calc|tp)\./.test(id)) closeLayer(true);   // ☰ 드로어 → 계산기 · 포인트: 드로어를 닫고 그 화면으로(드로어가 남아 있던 문제)
   if (window.SITE2 && SITE2.go(id, st, el, inLayer)) return;
   if (id.startsWith('link.')) return linkGo(id, st, el);
   if (inLayer && L.open) {
@@ -135,7 +146,7 @@ function siteGo(key) {
   if (id === 'tp.main') { if (isMember()) return navReal('/en/tethermax-point'); closeLayer(true); return goRoute('/tp-intro') }   // 포인트 페이지 = 회원 전용, 게스트는 소개(dev 동작)
   if (id === 'invite.main') return navReal(isMember() ? '/en/mypage/invitefriend/invitefriend' : '/en/login');
   if (id === 'support.main') return window.ptSupport ? ptSupport() : toast('Live Chat');
-  if (id === 'my.main') return toast('마이 페이지는 실사이트 상단 프로필 메뉴 (프로토타입)');
+  if (id === 'my.main') return EMBED ? toast('마이 페이지는 실사이트 상단 프로필 메뉴 (프로토타입)') : myDrawer();
   if (id === 'cmn.header') return toast('알림 (프로토타입)');
   if (id === 'partner.apply') return window.open('https://tally.so/r/obEp4N', '_blank', 'noopener');
   if (id === 'cmn.drawer') return openDrawer();
@@ -227,6 +238,7 @@ function rightCard(o = {}) {
     const a = list[0], extra = list.length > 1 ? '+' + (list.length - 1) : '';
     SITEH.panel = { pid: H.pid.DEX, v: [a.a || 0, a.b || 0], extra };
     if (o.loading) return HUBX.panelCard('dexLoading');
+    if (EMBED && S.screen === 'hub.main' && S.state === 'dexPanel' && H.pid.DEX === 'edgex') return HUBX.panelCard('dexPanel');   // 목록판 상태 「EdgeX 지갑 연동 (H8)」 = H8 표본 그대로(계정 금액 대신)
     const w = fl2(a.a + Math.min(a.a, a.b));
     return HUBX.panelCard(w < 10 ? 'dexBelowMin' : 'site');
   }

@@ -2,21 +2,21 @@
 
 | 항목 | 내용 |
 |---|---|
-| 생성 | 2026-11-30 11:15 · `python -I _프로토타입_전체/tools/figma-diff.py` 전체 실행 (스크립트가 이 문서를 통째로 다시 씁니다) |
+| 생성 | 2026-11-30 11:58 · `python -I _프로토타입_전체/tools/figma-diff.py` 전체 실행 (스크립트가 이 문서를 통째로 다시 씁니다) |
 | 프로토타입 | `_프로토타입_전체/_latest.html` — 상태마다 디자인 보기로 렌더(문구 대조와 같은 화면 · 같은 범위) |
-| Figma 기준 | 색 캐시 `ref/figma_style.json` 435노드(2026-11-30T10:35 수신, `tools/figma-text-dump.js` STYLE 모드). 그중 254노드는 문구 캐시가 옛 덤프라 문구별 해시로 순서를 맞춤(캐시에 없는 새 문구는 색 대조에서 빠짐) |
+| Figma 기준 | 색 캐시 `ref/figma_style.json` 440노드(2026-11-30T11:53 수신, `tools/figma-text-dump.js` STYLE 모드). 그중 254노드는 문구 캐시가 옛 덤프라 문구별 해시로 순서를 맞춤(캐시에 없는 새 문구는 색 대조에서 빠짐) |
 | 비교 | 같은 문구끼리 짝(문구 대조와 같은 대조 키)지어 **글자색 · 바로 뒤 배경색 · 칩·버튼·입력 크기(높이 80 이하) 상자의 테두리색**을 비교. 색은 흰 바탕 위에 덮인 상자를 그리기 순서대로 합성한 **겉보기 색**(채움·요소 불투명도 반영) · 차이 = ΔE2000, **5 넘으면 「색 다름」** |
-| 예외 | `tools/figma-diff-exceptions.json`의 `type: "color"` 규칙(결정·REQ 근거가 있는 요소만) — 적용 27건 |
+| 예외 | `tools/figma-diff-exceptions.json`의 `type: "color"` 규칙(결정·REQ 근거가 있는 요소만) — 적용 25건 |
 
 ## 1. 요약
 
 | 항목 | 값 |
 |---|---|
-| 색 대조한 상태×뷰 | 466 (Figma 다크 프레임 2건은 프로토타입에 다크 모드가 없어 건너뜀) |
-| 짝지은 문구 | 10019 |
-| **색 다름** (같은 Figma 프레임·뷰·색 쌍은 한 줄) | **236** — 글자색 148 · 배경색 47 · 테두리 있음/없음 35 · 테두리색 6 |
-| 요소별 | 배지 1 · 칩 1 · 칩·배지 7 · 버튼 54 · 입력 18 · 컨트롤 51 · 문구 104 |
-| 뚜렷(ΔE 15 넘음) | 147 |
+| 색 대조한 상태×뷰 | 468 (Figma 다크 프레임 2건은 프로토타입에 다크 모드가 없어 건너뜀) |
+| 짝지은 문구 | 9740 |
+| **색 다름** (같은 Figma 프레임·뷰·색 쌍은 한 줄) | **253** — 글자색 160 · 배경색 52 · 테두리 있음/없음 35 · 테두리색 6 |
+| 요소별 | 배지 1 · 칩 1 · 칩·배지 7 · 버튼 69 · 입력 18 · 컨트롤 51 · 문구 106 |
+| 뚜렷(ΔE 15 넘음) | 163 |
 
 ### 읽는 법
 
@@ -28,7 +28,7 @@
 | 요소 | 프로토타입 요소 역할(배지 · 칩 · 버튼 · 탭 · 입력). 역할이 없으면 상자 크기로 칩·배지(높이 32·폭 240 이하) · 컨트롤(높이 64 이하) · 문구 |
 | 프로토타입 토큰 | 프로토타입 색과 같은 `src/00-core.css` 토큰. 비어 있으면 토큰 밖 하드코딩 색(공통 원인 찾기 힌트) |
 
-## 2. 공통 원인 후보 — 같은 색 쌍이 2개 화면 이상에 반복 (8)
+## 2. 공통 원인 후보 — 같은 색 쌍이 2개 화면 이상에 반복 (9)
 
 같은 Figma 색 → 같은 프로토타입 색이 여러 화면에서 나오면 공통 컴포넌트·토큰 한 곳이 원인일 가능성이 큽니다.
 
@@ -36,12 +36,13 @@
 |---|---|---|---|---|---|---|---|---|
 | 1 | 글자색 | `#212121` | `#666666` | `--text-secondary` | 7 | 17 | 문구 9 · 컨트롤 5 · 입력 3 | `Search` · `Search for an exchange` · `Trading conditions tailored to` · `Create a Web3 wallet` |
 | 2 | 테두리 있음/없음 | `없음` | `#e0e0e0` | `--divider` · `--action-disabled-bg` | 4 | 12 | 컨트롤 7 · 버튼 5 | `Browse by tag` · `Confirm` · `Close` · `Exchange Cashback` |
-| 3 | 글자색 | `#000000` | `#1f1f20` | (토큰 밖) | 2 | 9 | 버튼 9 | `Cancel` · `Remove Wallet` |
-| 4 | 글자색 | `#9e9e9e` | `#666666` | `--text-secondary` | 2 | 8 | 입력 8 | `Search for an exchange` · `Search exchanges` |
-| 5 | 글자색 | `#000000` | `#212121` | `--text-primary` | 2 | 4 | 버튼 2 · 문구 2 | `50% Total Savings` · `60% Total Savings` · `70% Total Savings` · `65% Total Savings` |
-| 6 | 테두리 있음/없음 | `없음` | `#c4c4c4` | `--input-border` | 2 | 2 | 버튼 1 · 컨트롤 1 | `All Exchanges` · `All Types` |
-| 7 | 글자색 | `#666666` | `#212121` | `--text-primary` | 2 | 2 | 입력 1 · 컨트롤 1 | `bit` · `Beginner’s Guide` |
-| 8 | 글자색 | `#636465` | `#212121` | `--text-primary` | 2 | 2 | 입력 1 · 컨트롤 1 | `7V9QmYpN Xszw7qpX2YkA6H3` · `HOW IT WORKS` · `WHY FX` |
+| 3 | 글자색 | `#0031c6` | `#666666` | `--text-secondary` | 3 | 8 | 버튼 7 · 문구 1 | `Using multiple platforms? Link` · `English` |
+| 4 | 글자색 | `#000000` | `#1f1f20` | (토큰 밖) | 2 | 9 | 버튼 9 | `Cancel` · `Remove Wallet` |
+| 5 | 글자색 | `#9e9e9e` | `#666666` | `--text-secondary` | 2 | 8 | 입력 8 | `Search for an exchange` · `Search exchanges` |
+| 6 | 글자색 | `#000000` | `#212121` | `--text-primary` | 2 | 4 | 버튼 2 · 문구 2 | `50% Total Savings` · `60% Total Savings` · `70% Total Savings` · `65% Total Savings` |
+| 7 | 테두리 있음/없음 | `없음` | `#c4c4c4` | `--input-border` | 2 | 2 | 버튼 1 · 컨트롤 1 | `All Exchanges` · `All Types` |
+| 8 | 글자색 | `#666666` | `#212121` | `--text-primary` | 2 | 2 | 입력 1 · 컨트롤 1 | `bit` · `Beginner’s Guide` |
+| 9 | 글자색 | `#636465` | `#212121` | `--text-primary` | 2 | 2 | 입력 1 · 컨트롤 1 | `7V9QmYpN Xszw7qpX2YkA6H3` · `HOW IT WORKS` · `WHY FX` |
 
 ### 2-1. 확인한 공통 원인과 처리 (`tools/figma-color-notes.md` — 사람이 적는 메모, 대조를 다시 돌려도 남음)
 
@@ -54,7 +55,7 @@
 | C3 | 외곽선 기본 버튼 `src/00-core.css` `.btn.outlined.primary` | 테두리 `var(--blue)` 불투명 — 실서비스 `variant-outlined.style-primary`(`1px solid #0031c6`)와 Figma 모두 같음 |
 | C4 | 입력 칸 오류 `src/00-core.css` `.tf.err` | 라벨 `--error`(#d32f2f) · 도움말 `#f44336`(Figma PC 연동 주소 5상태 · 실서비스 토큰 text-error-main) · 테두리 `rgba(211,47,47,.5)`. 계정 입력(`150-cex.js`)도 오류 클래스 + 같은 색 |
 | C5 | 파랑 두 가지(`#2453f0` · `#0031c6`) | 웹에 있는 화면은 웹 색: **Brokers 강조 글자·단계·값 = `#2453f0`(수집본 측정)이라 프로토타입을 `#2453f0`으로**, Brokers 버튼 채움은 웹 `#0031c6` 유지. 웹에 없는 화면(DEX 개요 · DEX 상세 · 퀴즈 목록 칩)은 결정대로 `#0031c6` — 아래 「Figma 수정 필요」 |
-| C6 | 허브 CEX/DEX 탭 선택 | `dexBelowMin` PC → Figma `Hub H4-DEX`(29327:390594)로 재연결(정밀 문구·색 캐시 받음). 모바일 H4-DEX 프레임은 없어 H4(CEX 탭)로 대조 + 탭 칩 예외 EX-COL-H4. `dexError`는 허브 담당의 기존 결정(DEX 탭 잔액 로드 실패, H7 시안은 CEX 탭뿐 — 가장 가까운 프레임)대로 두고 탭 칩 색만 예외 EX-COL-H7 |
+| C6 | 허브 CEX/DEX 탭 선택 | `dexBelowMin` → Figma `Hub H4-DEX`(PC 29327:390594 · 모바일 29585:135008, DEX 탭)로 연결(정밀 문구·색 캐시 받음) — 탭 칩 예외 없음. `dexError`는 허브 담당의 기존 결정(DEX 탭 잔액 로드 실패, H7 시안은 CEX 탭뿐 — 가장 가까운 프레임)대로 두고 탭 칩 색만 예외 EX-COL-H7 |
 | C7 | 공통 배지 `.badge.green` · `.badge.orange` 글자 | Figma·실서비스 MUI 알림 토큰 `#1e4620` · `#663c00`(맥스보드 Confirmed · Pending) |
 | C8 | 계정 입력 안내 문구(placeholder) | 브라우저 기본 회색(#757575) → 웹 본문색(`--text-primary`, 웹 #212122) |
 
@@ -84,7 +85,7 @@ Brokers 노드(28537:*)의 `#2453f0`은 실서비스와 같아 Figma 수정 대�
 | 같은 문구가 여러 곳·짝 모호 | `Start Earning Cashback with …`(배너·하단 두 곳) | 도구 한계 — 색 대조 키에 위치를 더하려면 좌표 캐시 필요 |
 | 다른 담당 진행 중 | 약관 모달 `Close` 채움 `#2453f0`(`00-core.css .tm-terms .tok`, 약관 모달 작업) | 약관 담당 |
 
-## 3. 색 다름 목록 (236) — 칩·배지 → 버튼 → 탭·입력 → 컨트롤 → 문구 순, 같은 순위는 ΔE 큰 순
+## 3. 색 다름 목록 (253) — 칩·배지 → 버튼 → 탭·입력 → 컨트롤 → 문구 순, 같은 순위는 ΔE 큰 순
 
 
 ### 배지
@@ -116,11 +117,15 @@ Brokers 노드(28537:*)의 `#2453f0`은 실서비스와 같아 Figma 수정 대�
 | 화면:상태 | 뷰 | Figma 노드 | 요소 문구 | 구분 | Figma | 프로토타입 | ΔE | 프로토타입 토큰 |
 |---|---|---|---|---|---|---|---|---|
 | `guest.modal:picker` | PC | [29035:98030](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29035-98030) | `DEX` | 배경색 | `#ffffff` | `#001963` | 83.8 뚜렷 |  |
+| `home.main:linkFail` | PC | [29447:143890](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29447-143890) | `UID Link` | 배경색 | `#0031c6` | `#ffffff` | 64.8 뚜렷 | `--blue-contrast` · `--bg` · `--paper` |
+| `home.main:linkFailWallet` | PC | [29447:144198](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29447-144198) | `Wallet Link` | 배경색 | `#0031c6` | `#ffffff` | 64.8 뚜렷 | `--blue-contrast` · `--bg` · `--paper` |
 | `guest.modal:none` | 모바일 | [29035:98933](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29035-98933) | `Log in` | 테두리 있음/없음 | `없음` | `#fefeff` | 64.3 뚜렷 |  |
 | `guest.modal:error` | 모바일 | [29035:99147](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29035-99147) | `Try again` | 테두리 있음/없음 | `없음` | `#fefeff` | 64.3 뚜렷 |  |
 | `guest.modal:none` | PC | [29035:98877](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29035-98877) | `Log in` | 테두리 있음/없음 | `없음` | `#fcfdfe` | 62.8 뚜렷 |  |
 | `guest.modal:error` | PC | [29035:99091](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29035-99091) | `Try again` | 테두리 있음/없음 | `없음` | `#fcfdfe` | 62.8 뚜렷 |  |
 | `guest.modal:limit` | PC | [29035:99200](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29035-99200) | `Back to search` | 테두리 있음/없음 | `없음` | `#fcfdfe` | 62.8 뚜렷 |  |
+| `home.main:linkFail` | PC | [29447:143890](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29447-143890) | `Remove UID` | 배경색 | `#f2f2f5` | `#0031c6` | 62.2 뚜렷 | `--blue` |
+| `home.main:linkFailWallet` | PC | [29447:144198](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29447-144198) | `Remove Wallet` | 배경색 | `#f2f2f5` | `#0031c6` | 62.2 뚜렷 | `--blue` |
 | `benefits.detail:monthly-prizewallet` | PC | [29547:143058](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29547-143058) | `Close` | 테두리 있음/없음 | `없음` | `#e0e0e0` | 60.2 뚜렷 | `--divider` · `--action-disabled-bg` |
 | `league.main:createPick` | PC | [29183:118054](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29183-118054) | `Confirm` | 테두리 있음/없음 | `없음` | `#e0e0e0` | 60.2 뚜렷 | `--divider` · `--action-disabled-bg` |
 | `league.main:createPick` | 모바일 | [29183:118079](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29183-118079) | `Confirm` | 배경색 | `#e0e0e0` | `#0031c6` | 60.2 뚜렷 | `--blue` |
@@ -150,6 +155,17 @@ Brokers 노드(28537:*)의 `#2453f0`은 실서비스와 같아 Figma 수정 대�
 | `brokers.learn:normal` | 모바일 | [28537:495560](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=28537-495560) | `Compare Brokers` | 배경색 | `#2453f0` | `#0031c6` | 11.0 | `--blue` |
 | `calc.p2:dexChip` | PC | [29064:934](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29064-934) | `30% Cashback` | 배경색 | `#e9f0ff` | `#f8fafc` | 6.1 | `--bg-accent` |
 | `calc.p2:dexChip` | 모바일 | [29064:1384](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29064-1384) | `30% Cashback` | 배경색 | `#e9f0ff` | `#f8fafc` | 6.1 | `--bg-accent` |
+| `home.main:linkFail` | PC | [29447:143890](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29447-143890) | `Remove UID` | 글자색 | `#1f1f20` | `#ffffff` | 82.4 뚜렷 | `--blue-contrast` · `--bg` · `--paper` |
+| `home.main:linkFailWallet` | PC | [29447:144198](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29447-144198) | `Remove Wallet` | 글자색 | `#1f1f20` | `#ffffff` | 82.4 뚜렷 | `--blue-contrast` · `--bg` · `--paper` |
+| `home.main:linkFail` | PC | [29447:143890](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29447-143890) | `UID Link` | 글자색 | `#ffffff` | `#666666` | 43.1 뚜렷 | `--text-secondary` |
+| `home.main:linkFailWallet` | PC | [29447:144198](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29447-144198) | `Wallet Link` | 글자색 | `#ffffff` | `#666666` | 43.1 뚜렷 | `--text-secondary` |
+| `home.main:auto` 외 1 | PC | [28960:127837](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=28960-127837) | `Using multiple platforms? Link more acco` | 글자색 | `#0031c6` | `#666666` | 31.9 뚜렷 | `--text-secondary` |
+| `home.main:hw1` | PC | [28960:126108](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=28960-126108) | `Using multiple platforms? Link more acco` | 글자색 | `#0031c6` | `#666666` | 31.9 뚜렷 | `--text-secondary` |
+| `home.main:statuses` | PC | [29447:141189](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29447-141189) | `Using multiple platforms? Link more acco` | 글자색 | `#0031c6` | `#666666` | 31.9 뚜렷 | `--text-secondary` |
+| `home.main:first` | PC | [28960:127795](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=28960-127795) | `Using multiple platforms? Link more acco` | 글자색 | `#0031c6` | `#666666` | 31.9 뚜렷 | `--text-secondary` |
+| `home.main:newRow` | PC | [28960:127867](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=28960-127867) | `Using multiple platforms? Link more acco` | 글자색 | `#0031c6` | `#666666` | 31.9 뚜렷 | `--text-secondary` |
+| `own.home:review` | PC | [29453:143874](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29453-143874) | `Using multiple platforms? Link more acco` | 글자색 | `#0031c6` | `#666666` | 31.9 뚜렷 | `--text-secondary` |
+| `own.home:unlinked` | PC | [28960:127727](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=28960-127727) | `Using multiple platforms? Link more acco` | 글자색 | `#0031c6` | `#666666` | 31.9 뚜렷 | `--text-secondary` |
 | `guest.modal:picker` | PC | [29035:98030](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29035-98030) | `DEX` | 글자색 | `#616161` | `#000a28` | 30.5 뚜렷 |  |
 | `league.main:createPick` | 모바일 | [29183:118079](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29183-118079) | `Confirm` | 글자색 | `#8b8b8b` | `#ffffff` | 29.5 뚜렷 | `--blue-contrast` · `--bg` · `--paper` |
 | `league.main:joinPick` | 모바일 | [29183:118141](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29183-118141) | `Confirm` | 글자색 | `#8b8b8b` | `#ffffff` | 29.5 뚜렷 | `--blue-contrast` · `--bg` · `--paper` |
@@ -268,6 +284,7 @@ Brokers 노드(28537:*)의 `#2453f0`은 실서비스와 같아 Figma 수정 대�
 | `dex.detail:step3` | 모바일 | [29360:142096](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29360-142096) | `AI review summary` · `Cashback reaches my TetherMax balance ev` · `(11 reviews)` 외 5 | 배경색 | `#0031c6` | `#f5f7fd` | 61.5 뚜렷 |  |
 | `dex.detail:faq2` | PC | [29367:138679](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29367-138679) | `AI review summary` · `Cashback reaches my TetherMax balance ev` · `(11 reviews)` 외 5 | 배경색 | `#0031c6` | `#f5f7fd` | 61.5 뚜렷 |  |
 | `quiz.basics:normal` | 모바일 | [29381:137153](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29381-137153) | `KEY TAKEAWAYS` | 배경색 | `#e5f2ff` | `#ffffff` | 7.5 | `--blue-contrast` · `--bg` · `--paper` |
+| `own.home:review` | PC | [29453:143874](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29453-143874) | `Ownership verification in progress · 06:` | 배경색 | `#e5f6fd` | `#ffffff` | 7.4 | `--blue-contrast` · `--bg` · `--paper` |
 | `maxboard.main:tally` | 모바일 | [29064:12826](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29064-12826) | `Calculating` · `The participation period has ended. Resu` | 배경색 | `#593e17` | `#5f3516` | 7.0 |  |
 | `maxboard.main:noEligible` | PC | [29064:8176](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29064-8176) | `You have no eligible EdgeX account` · `Only EdgeX accounts registered with Teth` | 배경색 | `#593e17` | `#5f3516` | 7.0 |  |
 | `maxboard.main:noEligible` | 모바일 | [29064:8531](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29064-8531) | `You have no eligible EdgeX account` · `Only EdgeX accounts registered with Teth` | 배경색 | `#593e17` | `#5f3516` | 7.0 |  |
@@ -319,6 +336,7 @@ Brokers 노드(28537:*)의 `#2453f0`은 실서비스와 같아 Figma 수정 대�
 | `guest.modal:picker` | PC | [29035:98030](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29035-98030) | `Select Exchange` | 글자색 | `#212121` | `#616265` | 21.6 뚜렷 |  |
 | `guest.modal:pickerDex` | PC | [29179:116130](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29179-116130) | `Select Exchange` | 글자색 | `#212121` | `#616265` | 21.6 뚜렷 |  |
 | `about.intro:normal` | PC | [28960:129521](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=28960-129521) | `rating` · `downloads` | 글자색 | `#9a9b9c` | `#636465` | 21.0 뚜렷 |  |
+| `own.home:review` | PC | [29453:143874](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29453-143874) | `Ownership verification in progress · 06:` | 글자색 | `#014361` | `#666666` | 21.0 뚜렷 | `--text-secondary` |
 | `about.intro:normal` | PC | [28960:129521](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=28960-129521) | `Returned to the customer` | 글자색 | `#2962ff` | `#0031c6` | 16.0 뚜렷 | `--blue` |
 | `link.captcha:normal` | PC | [28960:127287](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=28960-127287) | `Powered by GEETEST` | 글자색 | `#cacaca` | `#9e9e9e` | 12.1 | `--text-disabled` · `--action-disabled` |
 | `link.captcha:normal` | 모바일 | [28969:127016](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=28969-127016) | `Powered by GEETEST` | 글자색 | `#cacaca` | `#9e9e9e` | 12.1 | `--text-disabled` · `--action-disabled` |
@@ -365,9 +383,9 @@ Brokers 노드(28537:*)의 `#2453f0`은 실서비스와 같아 Figma 수정 대�
 | 1. 공통 · 셸 (헤더·푸터·공지·약관) | 1 | 글자색 1 |
 | 2. 랜딩 · 서비스 소개 | 3 | 글자색 3 |
 | 3. 비회원 캐시백 조회 | 30 | 테두리 있음/없음 15 · 글자색 12 · 배경색 3 |
-| 4. 홈 · 잔액 · 지갑 상세 | 2 | 배경색 1 · 글자색 1 |
+| 4. 홈 · 잔액 · 지갑 상세 | 15 | 글자색 10 · 배경색 5 |
 | 5. 거래 계정 연동 | 19 | 글자색 14 · 테두리색 3 · 테두리 있음/없음 2 |
-| 6. 소유권 인증 | 4 | 테두리 있음/없음 2 · 글자색 2 |
+| 6. 소유권 인증 | 8 | 글자색 5 · 테두리 있음/없음 2 · 배경색 1 |
 | 7. 캐시백 허브 | 3 | 글자색 2 · 배경색 1 |
 | 8. DEX 개요 · 상세 | 50 | 글자색 34 · 배경색 12 · 테두리 있음/없음 4 |
 | 9. 계산기 (/payback) | 2 | 배경색 2 |
@@ -392,8 +410,6 @@ Brokers 노드(28537:*)의 `#2453f0`은 실서비스와 같아 Figma 수정 대�
 | `quiz.list:guest` | PC | EX-COL-B2 | 글자색 | `Get up to 2 USDT` | `#2453f0` | `#0031c6` |
 | `quiz.list:guest` | 모바일 | EX-COL-B2 | 글자색 | `Get up to 2 USDT` | `#2453f0` | `#0031c6` |
 | `quiz.list:normal` | PC | EX-COL-B2 | 글자색 | `Get up to 2 USDT` | `#2453f0` | `#0031c6` |
-| `hub.main:dexBelowMin` | 모바일 | EX-COL-H4 | 글자색 | `CEXs` | `#212121` | `#626262` |
-| `hub.main:dexBelowMin` | 모바일 | EX-COL-H4 | 글자색 | `DEXs` | `#626262` | `#212121` |
 | `hub.main:dexBelowMin` | 모바일 | EX-COL-H4 | 배경색 | `CEX` | `#0031c6` | `#e4e6e8` |
 | `hub.main:dexBelowMin` | 모바일 | EX-COL-H4 | 글자색 | `CEX` | `#ffffff` | `#1e1e1e` |
 | `hub.main:dexBelowMin` | 모바일 | EX-COL-H4 | 배경색 | `DEX` | `#e4e6e8` | `#0031c6` |

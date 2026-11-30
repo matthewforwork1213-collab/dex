@@ -5658,7 +5658,7 @@ function ownRows(st){
  const H=window.HOME_ROWS,mo=S.vp==='mo';
  const k={review:'own',approved:'ok',rejected:'ownfail',unlinked:'unlinked',reclaim:'unlinked',reclaimUid:'unlinked',reclaimRejected:'reclaimfail'}[st]||'ok';
  const me={ex:OWN_DEX,id:OWN_FULL,amt:k==='ok'?120:null,st:k};
- return H.linkedCard([H.R_BITGET,me,H.R_APEX,{ex:'Aster',id:H.WAL.aster,amt:3.2,st:'ok'}],{app:mo});
+ return H.linkedCard([H.R_BITGET,me,H.R_APEX,{ex:'Aster',id:H.WAL.aster,amt:3.2,st:'ok'}],{max:10});   // 심사 상태 행이 금액 '-'라 맨 아래로 가도 모바일에서 보이게(실서비스 모바일 3곳 제한은 홈 기본 상태에서) · 모바일 웹 표기 = 홈과 같음(STG)
 }
 // home.main:normal을 그리고 Linked Accounts 카드를 ownRows로 바꾼다(홈 모듈은 그대로)
 function ownHome(st){
@@ -5768,7 +5768,7 @@ const upTo=r=>r==='Brokers'?84:Math.max(...routeList(r).map(p=>p.rate)); // Brok
 const lineKV=(k,sub,v,o={})=>`<div class="row between" style="align-items:flex-start;gap:12px"><div class="col" style="gap:2px"><span class="b1${o.kc?' '+o.kc:''}">${k}</span>${sub?`<span class="${o.subSize||'cap'} c2"${o.subSize==='b2'?' style="line-height:23px"':''}>${sub}</span>`:''}</div><span class="b1 tnum${o.vc?' '+o.vc:''}" style="white-space:nowrap">${v}</span></div>`;
 const bigLine=(k,v)=>mo()?`<div class="col" style="gap:4px"><span class="b1 semi">${k}</span><span class="h4 cb tnum">${v}</span></div>`
  :`<div class="row between" style="align-items:baseline;gap:12px"><span class="b1 semi">${k}</span><span class="h4 cb tnum" style="white-space:nowrap">${v}</span></div>`;
-const capRow=(a,b,o={})=>`<div class="row b2 c2" style="gap:${mo()?(o.blue?'4px 16px':'16px'):'24px'};flex-wrap:wrap"><span${o.blue?` class="cb"${mo()?' style="max-width:224px"':''}`:''}>${a}</span><span>${b}</span></div>`;   // 모바일 넛지: Figma H4 글상자 224 폭 · 아래 최소액 줄 4px
+const capRow=(a,b,o={})=>`<div class="row b2 c2" style="gap:${mo()?'4px 16px':'24px'};flex-wrap:wrap"><span${o.blue?` class="cb"${mo()?' style="max-width:224px"':''}`:''}>${a}</span><span>${b}</span></div>`;   // 모바일 넛지: Figma H4 글상자 224 폭 · 줄바꿈된 아래 줄 4px(H4 · H4-DEX · H8)
 const stars=r=>`<span class="col" style="gap:0;align-items:flex-end"><span class="row" style="gap:0">${[1,2,3,4,5].map(i=>`<img src="${A(i<=Math.floor(r[0]+.1)?'hub-star-on.svg':'hub-star-off.svg')}" alt="" style="width:18px;height:18px">`).join('')}</span><span class="cap"><b>${r[0]}</b> <span class="c2">(${r[1]})</span></span></span>`;
 
 // 라우트 세그먼트 탭 (CEX · DEX · Brokers) — 선택 = 흰 채움 + 그림자 + semibold. 모바일 라벨 CEXs · DEXs · Brokers(Figma 모바일)
@@ -5832,25 +5832,26 @@ function panelCard(c){
  const dest=`<p class="cap c2" style="margin:0">${T(`Cashback is sent automatically to your linked ${esc(p.name)} wallet.`,`캐시백은 연동한 ${esc(p.name)} 지갑으로 자동 지급돼요.`)}</p>`;
  const paid=capRow(T('Paid to your TetherMax balance','테더맥스 잔액으로 적립돼요'),'Minimum 10 USDT');
  if(c==='dexLoading')return receipt(`${head}<div class="col" style="gap:14px">${C.skel('60%',28)}${C.skel('100%',18)}${C.skel('100%',18)}${C.skel('40%',14)}</div>${autoClaim()}`)+C.note('로딩: 0 대신 스켈레톤(REQ-301). 근거: DEX(revision) 지갑 잔액 카드 메모(29026:97581) 「조회 중에는 스켈레톤」 — 같은 잔액 줄 자리에 코어 스켈레톤(C.skel). 로딩 화면 프레임 자체는 없음. V2.2 `hub/HUB#dexLoading`.');
- if(c==='dexPanel')return receipt(`${head}${bigLine(T('Paid to your TetherMax balance','테더맥스 잔액으로 적립돼요'),'3.10 USDT')}${rule()}${lineKV('Total exchange cashback','Paid records, reported by EdgeX','3.10 USDT')}${rule()}${paid}${autoClaim()}${dest}`)+
-  C.note('H8 EdgeX 지갑 연동 — Figma 그대로(표본 금액 3.10). 다음 날 반영 예정 줄은 두지 않음(G-100 · 반영 지연 표시 없음 원칙, 최신 모바일 H8 29515:144188에도 없음). 큰 숫자 라벨이 H5(`Total available cashback`)와 다르고, REQ-300 원문(`Withdrawable {amount} USDT` · `Total event reward` · 각주 `You withdraw on TetherMax, …`)과도 다름 → 질문_hub #3.');
  // H5 구성 재사용: Total available cashback · Total exchange cashback + Reported by · Total event reward · Claimable · Total claimed · Paid to / Minimum · Auto Claim · 각주
  const v=(SP&&SP.v)||{dexPartial:[3,8],dexBelowMin:[4,3],dexMulti:[12,0],aster:[18,0],totalClaimed:[100,20],lighterAccruing:[120,5]}[c]||[100,20];
- const [a,b]=v,w=fl2(a+Math.min(a,b));
+ const [a,b]=c==='dexPanel'?[3.1,0]:v,w=fl2(a+Math.min(a,b));
  const reported=c==='aster'||pid==='aster'?'Reported by Aster, USDT value at payout':`Reported by ${p.name}`;
  let n=0;if(c==='dexBelowMin')while(fl2(a+n+Math.min(b,a+n))<10&&n<10)n=fl2(n+.01);
- const lines=`${lineKV('Total exchange cashback',reported,amt(a))}${b>0?`${rule()}${lineKV('Total event reward',c==='dexBelowMin'?T('From events. Invitation rewards are separate.','이벤트에서 받은 리워드예요. 초대 리워드는 따로 쌓여요.'):'',amt(c==='dexPartial'?Math.min(a,b):b),c==='dexBelowMin'?{subSize:'b2'}:{})}`:''}`;
+ const lines=`${lineKV('Total exchange cashback',reported,amt(a))}${b>0?`${c==='dexBelowMin'&&mo()?'':rule()}${lineKV('Total event reward','',amt(c==='dexPartial'?Math.min(a,b):b))}`:''}`;
  let need=0;if(c==='dexPartial')while(fl2(a+need+Math.min(b,a+need))<10&&need<10)need=fl2(need+.01);
  const partial=c==='dexPartial'?`<div class="col" style="gap:0;font-size:12px;line-height:1.66;letter-spacing:.4px;color:var(--text-secondary)"><span>Matched ${amt(Math.min(a,b)).replace(' USDT','')} / ${amt(b)} in event rewards</span><span>Claimable ${amt(w)} · Minimum 10 USDT</span>${w<10?`<span>Additional exchange cashback needed: ${amt(need)}</span>`:''}</div>`:'';
- const claimable=c==='dexPartial'?'':`<span class="b1">${T(`Claimable ${amt(w)}`,`출금 가능 ${amt(w)}`)}</span>`;
+ const claimable=c==='dexPartial'||c==='dexBelowMin'?'':`<span class="b1">${T(`Claimable ${amt(w)}`,`출금 가능 ${amt(w)}`)}</span>`;
  const claimed=lineKV('Total claimed','',c==='totalClaimed'?'240.00 USDT':'0.00 USDT');
+ // H8 줄 구성(dexPanel · 실제 동작판 계정 데이터 'site' — 출금 가능액 10 이상): Total available cashback · 구분선 · 거래소 줄 · (이벤트 리워드가 있으면 구분선 + 이벤트 줄, 모바일은 H4-DEX처럼 선 없음) · 구분선 · Total claimed(G-053) · Paid to / Minimum · Auto Claim · 지급 지갑 각주. 10 미만은 dexBelowMin(H4-DEX)
+ if(c==='dexPanel'||c==='site')return receipt(`${head}${bigLine('Total available cashback',amt(w))}${rule()}${lineKV('Total exchange cashback',reported,amt(a))}${b>0?`${mo()?'':rule()}${lineKV('Total event reward','',amt(b))}`:''}${rule()}${claimed}${paid}${autoClaim()}${dest}`)+
+  (c==='dexPanel'?C.note('H8 EdgeX 지갑 연동 — Figma H8(PC 29354:139273 · 모바일 29515:144188) 줄 구성, 표본 금액 3.10. `Total claimed` 줄은 G-053으로 PC에도 둠(PC H8에는 없음). 다음 날 반영 예정 줄은 두지 않음(G-100 · 반영 지연 표시 없음 원칙). 실제 동작판은 연동 계정 금액으로 같은 줄 구성(출금 가능액 10 미만이면 H4-DEX 넛지). REQ-300 원문(`Withdrawable {amount} USDT` · 각주 `You withdraw on TetherMax, …`)과 다름 → 질문_hub #3.'):'');
  const multiNote=c==='dexMulti'?`<p class="b2 c2" style="margin:0">${T('Wallets: 12.00 (auto-paid next cycle) · 4.00 (not included)','지갑 12.00(다음 10분 주기 자동 지급) · 4.00(제외)')}</p>`:'';
  const accr='';
- const bottom=c==='dexBelowMin'?`${rule()}<span class="b2 cb"${mo()?' style="max-width:224px"':''}>${T(`You can claim cashback if you receive an additional ${amt(n).replace(' USDT','')} USDT in exchange Cashback.`,`거래소 캐시백을 ${amt(n).replace(' USDT','')} USDT 더 받으면 출금할 수 있어요.`)}</span>${paid}${autoClaim()}<p class="cap c2" style="margin:0">${T('Cashback is claimed automatically once your claimable amount reaches 10 USDT.','출금 가능액이 10 USDT가 되면 자동으로 출금돼요.')}</p>${dest}`
+ const bottom=c==='dexBelowMin'?`${mo()?rule():''}<span class="b2 cb">${T(`You can claim cashback if you receive an additional ${amt(n).replace(' USDT','')} USDT in exchange Cashback.`,`거래소 캐시백을 ${amt(n).replace(' USDT','')} USDT 더 받으면 출금할 수 있어요.`)}</span>${paid}${autoClaim()}<p class="cap c2" style="margin:0">${T('Cashback is claimed automatically once your claimable amount reaches 10 USDT.','출금 가능액이 10 USDT가 되면 자동으로 출금돼요.')}</p>`
   :`${paid}${autoClaim()}${dest}`;
  const notes={
   dexPartial:'A=3 · B=8 → 3 + MIN(8, 3) = 6.00. 패널은 H5(28960:126908) 구성, 매칭 설명 3줄은 DEX(revision) 지갑 잔액 카드 「부분 매칭 · 최소액 미만」(29026:97704) 문구·스타일 그대로(<code>Matched … in event rewards</code> · <code>Claimable … · Minimum 10 USDT</code> · <code>Additional exchange cashback needed</code>). Total event reward 줄 = 매칭된 금액 min(A,B). V2.2 `hub/HUB#dexPartial`(V2.2 안내 문장 대신 Figma 문구).',
-  dexBelowMin:'H4-DEX(29327:390594, DEX 탭) — 모바일은 H4-DEX 프레임이 없어 H4(CEX 탭) 프레임. DEX 탭 · H5 줄 구성으로 그림. 넛지 = G-139 확정 문구(DEX(revision) 지갑 카드의 `Additional exchange cashback needed: {n} USDT`와 다름 — 결정대로), 금액은 매칭 기준 부족분(A=4 · B=3 → 3.00) + `Minimum 10 USDT` + 각주(REQ-301). 버튼은 숨기지 않고 비활성.',
+  dexBelowMin:'H4-DEX(PC 29327:390594 · 모바일 29585:135008, DEX 탭) 줄 구성. 출금 가능 줄은 넛지로 교체(REQ-301). `Total claimed` 줄은 유지(G-053 — Figma H4-DEX에는 없음). 넛지 = G-139 확정 문구(DEX(revision) 지갑 카드의 `Additional exchange cashback needed: {n} USDT`와 다름 — 결정대로), 금액은 매칭 기준 부족분(A=4 · B=3 → 3.00) + `Minimum 10 USDT` + 각주(REQ-301). 버튼은 숨기지 않고 비활성.',
   dexMulti:'파트너 선택 `EdgeX   +1` 표기 = DEX(revision) 상태 정의 S4_18 `EdgeX   +1`(29002:128037, 전환 「선택한 패널 유지」). 같은 DEX 지갑 2개(12 · 4) → 12 USDT 지갑만 다음 10분 주기 자동 지급, 4 USDT 지갑 제외(REQ-302). 패널은 H5 구성 재사용(전용 프레임 없음). V2.2 `hub/HUB#dexMulti`.',
   aster:'Aster: `Reported by Aster, USDT value at payout`(REQ-300). H9·H10(귀속 만료)은 범위 밖 폐기안. 패널은 H5(28960:126908) 구성 재사용 — 이벤트 리워드 0이면 Total event reward 줄 숨김(DEX(revision) 상태 정의 S4_22 「이벤트 행 숨김」 29002:128137). `USDT value at payout` 줄 디자인은 어디에도 없음. V2.2 `hub/HUB#aster`.',
   totalClaimed:'`Total claimed` 유지(G-053 확정) — 테더맥스를 통해 지급한 누계, `Sent` 시 증가(REQ-307). H5 패널 줄(Figma 29352:145077, 기본 0.00 USDT) — 이 상태는 누계가 있는 표본(240.00). V2.2 `hub/HUB#totalClaimed`.',
@@ -5943,7 +5944,7 @@ function compare(chip,c){
   body=`<div class="col" style="gap:16px">${list.map(card).join('')}</div>`+
    C.note('[기존 MAX-1216] CMT-08 Exchange list — CARD view(22807:98684)의 exchange card(22807:99777) 값 그대로: 로고 24 · 이름 20 Bold · 파란 줄 + 정보 아이콘 · 구분선 · Final Taker/Maker · 오른쪽 contained 버튼. 버튼 문구는 허브 표의 <code>Join {partner}</code>(REQ-311, 기존 <code>View {exchange}</code>), 파란 줄은 <code>Up to {rate}% cashback</code>(기존 <code>{n}% Total Savings</code>). 부스트 칩·평점은 레코드 없음 → 생략(REQ-313). V2.2 <code>hub/HUB#cards</code>.');
  }else{
-  const HOFF={'Final Taker':17,'Final Maker':24,'Est. monthly cashback':8,'Rating':8};   // Figma 표 머리 글자는 열 오른쪽 끝보다 오른쪽(28960:126884 머리 x) — 그 자리로
+  const HOFF={'Cashback':6,'Final Taker':17,'Final Maker':24,'Est. monthly cashback':8,'Rating':8};   // Figma 표 머리 글자는 열 오른쪽 끝보다 오른쪽(28960:126884 머리 x · `Cashback`은 H8 29354:139273) — 그 자리로
   const TV=!brk;   // CEX·DEX 표 = Figma H1 표(28960:126884): 머리 56 · 행 76 · 열 폭 28/168/140/150/150/188/160(테두리 상자)
   const th=(l,w,al='right',u)=>`<th data-hub-sort style="cursor:pointer;background:#fff;border:0;padding:${TV?'16px 8px 20px':'16px 8px'};${TV?'line-height:20px;box-sizing:border-box;':''}width:${w};text-align:${al};font-weight:400;color:var(--text-secondary);white-space:nowrap">${TV&&HOFF[l]?`<span style="position:relative;left:${HOFF[l]}px">`:''}${u?`<span style="text-decoration:underline dotted">${l}</span>`:l}${sortIc}${TV&&HOFF[l]?'</span>':''}</th>`;
   const cols=brk?[['Cashback','130px',1],['Commission','140px'],['Discounted commission','190px'],['Est. monthly cashback','180px'],['Rating','140px']]:[['Cashback','140px',1],['Final Taker','150px'],['Final Maker','150px'],['Est. monthly cashback','188px'],['Rating','160px']];
@@ -5980,7 +5981,7 @@ R.screen({id:'hub.main',group:'hub',title:'캐시백 허브',route:'/cashback-hu
   {id:'cexBelowMin',label:'CEX 잔액 10 USDT 미만 (H4)',figma:{pc:'28960:126902',mo:'29515:140513'},note:'Figma에만 있는 상태 — 정책 B-5-4 유효 · 넛지 문구는 G-139'},
   {id:'dexPanel',label:'DEX 잔액 패널 — EdgeX 지갑 연동 (H8)',figma:{pc:'29354:139273',mo:'29515:144188'},note:'V2.2 hub/HUB#dexPanel'},
   {id:'dexPartial',label:'A=3 · B=8 — 일부만 출금',note:'V2.2 hub/HUB#dexPartial · 재사용: H5 패널 + 지갑 잔액 카드 「부분 매칭 · 최소액 미만」(29026:97704)'},
-  {id:'dexBelowMin',label:'최소액 미만 — 넛지 (H4-DEX)',figma:{pc:'29327:390594',mo:'29585:135008'},note:'V2.2 hub/HUB#dexBelowMin · PC = Figma `Hub H4-DEX DEX balance under 10 USDT`(29327:390594, DEX 탭). 모바일 H4-DEX 프레임은 없어 H4(CEX 탭) 프레임으로 대조 — 탭 칩 색은 예외 EX-COL-H4'},
+  {id:'dexBelowMin',label:'최소액 미만 — 넛지 (H4-DEX)',figma:{pc:'29327:390594',mo:'29585:135008'},note:'V2.2 hub/HUB#dexBelowMin · Figma `Hub H4-DEX DEX balance under 10 USDT`(PC 29327:390594 · 모바일 29585:135008, DEX 탭)'},
     {id:'dexLoading',label:'패널 로딩',note:'V2.2 hub/HUB#dexLoading · 재사용: H5 패널 + 코어 스켈레톤(지갑 카드 메모 29026:97581 「조회 중에는 스켈레톤」)'},
   {id:'dexError',label:'잔액 로드 실패 → 기본 카드 + 오류 토스트',figma:{pc:'28960:126920',mo:'29515:142500'},note:'V2.2 hub/HUB#dexError · 사용자 결정 2026-11-30: 실패 전용 카드·`Try again` 없음 → 기본 계산기(`CASHBACK ESTIMATE`) + 공통 오류 토스트 `Something went wrong`(Figma Error 6042:46857 · 29571:250601). H7 = Figma 17차(같은 ID, 토스트 PC 29574:143494 · 모바일 29574:143468 — 헤더 아래 16 가운데)'},
   {id:'dexMulti',label:'같은 DEX 복수 지갑 +N',note:'V2.2 hub/HUB#dexMulti · 재사용: H5 패널 · `EdgeX +1` 표기는 상태 정의 S4_18(29002:128037)'},
@@ -7091,6 +7092,16 @@ function navReal(path) {
   const key = path.replace(/^\//, '').replace(/\//g, '__') || 'en';
   location.href = '../index.html#key=' + encodeURIComponent(key) + '&auth=' + SITE.auth;
 }
+// 계정 아이콘 → 회원 마이페이지 드로어(실서비스 MyPageDrawer, 지금 화면 위) — 수집 화면과 같은 파일(../pt-drawer.js)
+function myDrawer() {
+  if (!isMember()) return navReal('/en/login');
+  const run = () => PT_DRAWER.open({
+    nav: u => navReal(u.replace(ORIGIN, '')), toast: t => toast(t), post: () => { },
+    logout: () => { if (EMB) post({ auth: 'guest', nav: ORIGIN + '/en', toast: '로그아웃 (프로토타입)' }); else location.href = '../index.html#key=en&auth=guest' }
+  });
+  if (window.PT_DRAWER) return run();
+  const s = document.createElement('script'); s.src = '../pt-drawer.js'; s.onload = run; document.head.appendChild(s);
+}
 const REAL = {
   'home.main': '/en', 'landing.main': '/en', 'auth.login': '/en/login', 'auth.signup': '/en/signup',
   'events.list': '/en/events', 'benefits.list': '/en/benefits', 'quiz.list': '/en/beginner-guide', 'quiz.basics': '/en/beginner-guide/cashback-basics',
@@ -7145,6 +7156,7 @@ function siteGo(key) {
   const [id, st] = String(key).split(':');
   const inLayer = el && layer.contains(el);
   const isIcon = el && el.classList.contains('icon-btn');
+  if (inLayer && L.open && L.step === 'drawer' && /^(calc|tp)\./.test(id)) closeLayer(true);   // ☰ 드로어 → 계산기 · 포인트: 드로어를 닫고 그 화면으로(드로어가 남아 있던 문제)
   if (window.SITE2 && SITE2.go(id, st, el, inLayer)) return;
   if (id.startsWith('link.')) return linkGo(id, st, el);
   if (inLayer && L.open) {
@@ -7173,7 +7185,7 @@ function siteGo(key) {
   if (id === 'tp.main') { if (isMember()) return navReal('/en/tethermax-point'); closeLayer(true); return goRoute('/tp-intro') }   // 포인트 페이지 = 회원 전용, 게스트는 소개(dev 동작)
   if (id === 'invite.main') return navReal(isMember() ? '/en/mypage/invitefriend/invitefriend' : '/en/login');
   if (id === 'support.main') return window.ptSupport ? ptSupport() : toast('Live Chat');
-  if (id === 'my.main') return toast('마이 페이지는 실사이트 상단 프로필 메뉴 (프로토타입)');
+  if (id === 'my.main') return EMBED ? toast('마이 페이지는 실사이트 상단 프로필 메뉴 (프로토타입)') : myDrawer();
   if (id === 'cmn.header') return toast('알림 (프로토타입)');
   if (id === 'partner.apply') return window.open('https://tally.so/r/obEp4N', '_blank', 'noopener');
   if (id === 'cmn.drawer') return openDrawer();
@@ -7265,6 +7277,7 @@ function rightCard(o = {}) {
     const a = list[0], extra = list.length > 1 ? '+' + (list.length - 1) : '';
     SITEH.panel = { pid: H.pid.DEX, v: [a.a || 0, a.b || 0], extra };
     if (o.loading) return HUBX.panelCard('dexLoading');
+    if (EMBED && S.screen === 'hub.main' && S.state === 'dexPanel' && H.pid.DEX === 'edgex') return HUBX.panelCard('dexPanel');   // 목록판 상태 「EdgeX 지갑 연동 (H8)」 = H8 표본 그대로(계정 금액 대신)
     const w = fl2(a.a + Math.min(a.a, a.b));
     return HUBX.panelCard(w < 10 ? 'dexBelowMin' : 'site');
   }
