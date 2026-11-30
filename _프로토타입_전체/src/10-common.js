@@ -160,12 +160,12 @@ window.TERMS_MODAL=termsModal;
 const termsBg=()=>S.auth==='guest'?'landing.main':'home.main:'+(S.auth==='s3'?'s3':'normal');
 const termsScreen=kind=>`<div style="position:relative">${renderInner(termsBg(),true)}${termsModal(kind,{static:true,bg:termsBg()})}</div>`;
 R.screen({id:'terms.use',group:'common',title:'이용약관 (모달)',route:'푸터 · 드로어 · 가입 동의 → 지금 화면 위 모달 (/en/terms/use)',fu:['FU-088'],shell:false,
- states:[{id:'normal',label:'모달 열림 — Terms of Use (배경 홈/랜딩)',figma:{pc:'12474:202799',mo:'11572:247028'},note:'실서비스 약관 모달(수집본 frags/guest__en__signup.*.2f4da091) · 이전 근거 [기존 MAX-426] Terms of Use 페이지'}],
+ states:[{id:'normal',label:'모달 열림 — Terms of Use (배경 홈/랜딩)',figma:{pc:'29590:135596',mo:'29590:136174'},note:'실서비스 약관 모달(수집본 frags/guest__en__signup.*.2f4da091) · 이전 근거 [기존 MAX-426] Terms of Use 페이지'}],
  render(){
   return termsScreen('use')+C.note('페이지가 아니라 지금 화면 위 모달(실서비스 · 사용자 결정 2026-11-30) — 푸터 Legal <code>Terms of Service</code> · 드로어 <code>Terms of Use</code> · 가입 동의 링크 · <code>/en/terms/use</code> 모두 같은 모달, 화면 이동·브라우저 기록 없음. X · Close · 배경 · Esc로 닫힘. 본문 6.8 현행 <code>Users who have their own user code can link multiple UIDs, but only their own UIDs can be bound.</code>을 거래 계정(UID · 지갑) 기준으로 개정 — 본인 지갑만 연동 가능(REQ-718 · ❓ G-425 🔴). 본문은 수집본 앞부분만 옮김.');
  }});
 R.screen({id:'terms.privacy',group:'common',title:'개인정보처리방침 (모달)',route:'푸터 · 드로어 · 가입 동의 → 지금 화면 위 모달 (/en/terms/privacy)',fu:['FU-088'],shell:false,
- states:[{id:'normal',label:'모달 열림 — Privacy Policy (배경 홈/랜딩)',figma:{pc:'12474:202970',mo:'11572:247029'},note:'실서비스 약관 모달(수집본 frags/guest__en__signup.*.8712b61f) · 이전 근거 [기존 MAX-426] Privacy Policy 페이지'}],
+ states:[{id:'normal',label:'모달 열림 — Privacy Policy (배경 홈/랜딩)',figma:{pc:'29590:135885',mo:'29590:136457'},note:'실서비스 약관 모달(수집본 frags/guest__en__signup.*.8712b61f) · 이전 근거 [기존 MAX-426] Privacy Policy 페이지'}],
  render(){
   return termsScreen('privacy')+C.note('페이지가 아니라 지금 화면 위 모달(실서비스 · 사용자 결정 2026-11-30) — 푸터 · 드로어 · 가입 동의 링크 · <code>/en/terms/privacy</code> 모두 같은 모달. 본문 개정: (b) 회원 수집 항목에 지갑 주소 · DEX 거래 기록(수수료 · 거래 시각 등) 추가, (c) 게스트 조회에 쓰는 거래소 · 식별자의 처리 범위(REQ-717 · ❓ G-425 🔴 법무). 본문은 수집본 앞부분만 옮김.');
  }});

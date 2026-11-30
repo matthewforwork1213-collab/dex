@@ -812,7 +812,7 @@
       st.view = { ex: nm0.textContent.trim(), type: 'CEX', id: sp[0], a: parseFloat(sp[1]) || 0, b: null, st: 'ok' }; st.viewLogo = img0 ? img0.getAttribute('src') : null;
     }
     else {
-      var num = r.querySelector('[class*="__LinkedUidNumber"]');
+      var num = r.querySelector(':scope > [class*="__LinkedUidBadgeRow"] [class*="__LinkedUidNumber"]');   // 펼친 계정 줄(data-dex-exp) 안 번호는 빼고
       if (!num) return rowExpand(r);
       var am = r.querySelector('[class*="__LinkedUidAmount"]'), nm = r.querySelector('[class*="__LinkedUidName"]'), img = r.querySelector('img');
       st.view = { ex: nm.textContent.trim(), type: 'CEX', id: num.textContent.replace(/^UID\s*/, '').trim(), a: am ? parseFloat(am.textContent) || 0 : 0, b: null, st: 'ok' };
@@ -993,7 +993,9 @@
       if (x.id === st.justLinked) mark = r;
     });
     var LIM = PT.vp === 'mo' ? 3 : 10;   // STG 회원 홈: 거래소 행 웹 10곳 · 모바일 3곳까지(수집본 행 수), 나머지는 See All
-    [].forEach.call(top.querySelectorAll('[class*="__LinkedUidRow"]'), function (e, i) { var hide = i >= LIM; e.style.display = hide ? 'none' : ''; for (var n = e.nextElementSibling; n && n.hasAttribute('data-dex-ban'); n = n.nextElementSibling) n.style.display = hide ? 'none' : '' });
+    // 테스트 계정(DEX 앱에서 연동한 행 · 상태 바꾼 행)은 항상 보이게 두고 나머지 자리를 수집본 행으로 채운다
+    var cap = Math.max(0, LIM - top.querySelectorAll('[data-dex-row]').length), k = 0;
+    [].forEach.call(top.querySelectorAll('[class*="__LinkedUidRow"]'), function (e) { var hide = !e.hasAttribute('data-dex-row') && k++ >= cap; e.style.display = hide ? 'none' : ''; for (var n = e.nextElementSibling; n && n.hasAttribute('data-dex-ban'); n = n.nextElementSibling) n.style.display = hide ? 'none' : '' });
     if (o && o.quiet) [].forEach.call(top.querySelectorAll('[data-dex-row],[data-dex-ban]'), function (e) { anim(e, [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], MT.std) });
     rowHelp(st.accounts);
     var bal = [].filter.call(document.querySelectorAll('p'), function (p) { return p.textContent.trim() === 'Total Cashback Balance' })[0];

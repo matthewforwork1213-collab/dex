@@ -102,6 +102,7 @@ document.addEventListener('click', e => {
 }, true);
 function siteGo(key) {
   if (!key) return;
+  if (/^back:/.test(key)) { goEl = null; return siteGo(String(key).slice(5)) }   // 화면 안 ←(data-go="back:{대체 화면}") — 동작판은 대체 화면으로(소유권 확인 · 지갑/UID 상세 ← = 홈)
   const el = goEl; goEl = null;
   const [id, st] = String(key).split(':');
   const inLayer = el && layer.contains(el);

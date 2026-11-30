@@ -371,7 +371,8 @@ const hm=R.screen({id:'home.main',group:'home',title:'홈 (S3 · S4 · 게스트
   const card=(rows,x={})=>balanceCard({amount:sumLinked(rows),...x});
   if(st==='s3'||st==='s3App')left=balanceCard({amount:0})+(S.vp==='mo'?s3Empty():s3Checklist()+s3Preview());   // 웹 = 체크리스트 · Cashback Preview, 앱·모바일웹 = 빈 홈 카드(REQ-267)
   else{
-   let rows=[R_BITGET,R_LIGHTER,R_APEX],x={},lc={app,expand:['statuses','walletStates','expanded','multi'].includes(st)};
+   const demo=['statuses','walletStates','expanded','multi'].includes(st);   // 상태 보기용 — 모든 묶음을 펼치고 모바일도 3곳 제한 없이(실서비스 모바일은 3곳까지 · 나머지 See All)
+   let rows=[R_BITGET,R_LIGHTER,R_APEX],x={},lc={app,expand:demo,max:demo?10:0};
    if(st==='s3Pending')rows=[{ex:'EdgeX',id:WAL.edgex,amt:null,st:'pend'}];
    if(st==='hw1')rows=[R_BITGET,R_LIGHTER,R_APEX,{ex:'Aster',id:WAL.aster,amt:0,st:'ok'}];
    if(st==='statuses')rows=Object.entries(ST).filter(([,v])=>v.pri).sort((a,b)=>a[1].pri-b[1].pri).map(([k],i)=>({ex:['Bitget','Bybit','Bitget','OKX','OKX','Bybit','Binance','Binance'][i],id:['685432171','512093847','685432179','734305240','734305277','512093855','40213377','40213391'][i],amt:k==='ok'?120:null,st:k}));

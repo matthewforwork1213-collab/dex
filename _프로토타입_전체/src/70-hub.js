@@ -261,7 +261,7 @@ R.screen({id:'hub.main',group:'hub',title:'캐시백 허브',route:'/cashback-hu
   {id:'cexBelowMin',label:'CEX 잔액 10 USDT 미만 (H4)',figma:{pc:'28960:126902',mo:'29515:140513'},note:'Figma에만 있는 상태 — 정책 B-5-4 유효 · 넛지 문구는 G-139'},
   {id:'dexPanel',label:'DEX 잔액 패널 — EdgeX 지갑 연동 (H8)',figma:{pc:'29354:139273',mo:'29515:144188'},note:'V2.2 hub/HUB#dexPanel'},
   {id:'dexPartial',label:'A=3 · B=8 — 일부만 출금',note:'V2.2 hub/HUB#dexPartial · 재사용: H5 패널 + 지갑 잔액 카드 「부분 매칭 · 최소액 미만」(29026:97704)'},
-  {id:'dexBelowMin',label:'최소액 미만 — 넛지 (H4-DEX)',figma:{pc:'29327:390594',mo:'29515:140513'},note:'V2.2 hub/HUB#dexBelowMin · PC = Figma `Hub H4-DEX DEX balance under 10 USDT`(29327:390594, DEX 탭). 모바일 H4-DEX 프레임은 없어 H4(CEX 탭) 프레임으로 대조 — 탭 칩 색은 예외 EX-COL-H4'},
+  {id:'dexBelowMin',label:'최소액 미만 — 넛지 (H4-DEX)',figma:{pc:'29327:390594',mo:'29585:135008'},note:'V2.2 hub/HUB#dexBelowMin · PC = Figma `Hub H4-DEX DEX balance under 10 USDT`(29327:390594, DEX 탭). 모바일 H4-DEX 프레임은 없어 H4(CEX 탭) 프레임으로 대조 — 탭 칩 색은 예외 EX-COL-H4'},
     {id:'dexLoading',label:'패널 로딩',note:'V2.2 hub/HUB#dexLoading · 재사용: H5 패널 + 코어 스켈레톤(지갑 카드 메모 29026:97581 「조회 중에는 스켈레톤」)'},
   {id:'dexError',label:'잔액 로드 실패 → 기본 카드 + 오류 토스트',figma:{pc:'28960:126920',mo:'29515:142500'},note:'V2.2 hub/HUB#dexError · 사용자 결정 2026-11-30: 실패 전용 카드·`Try again` 없음 → 기본 계산기(`CASHBACK ESTIMATE`) + 공통 오류 토스트 `Something went wrong`(Figma Error 6042:46857 · 29571:250601). H7 = Figma 17차(같은 ID, 토스트 PC 29574:143494 · 모바일 29574:143468 — 헤더 아래 16 가운데)'},
   {id:'dexMulti',label:'같은 DEX 복수 지갑 +N',note:'V2.2 hub/HUB#dexMulti · 재사용: H5 패널 · `EdgeX +1` 표기는 상태 정의 S4_18(29002:128037)'},

@@ -13,7 +13,7 @@ const IDS = [/* "28960:126884", ... */]; const GEO = false; const STYLE = false;
 const EXP = {/* 색 모드: "노드id": "문구 캐시 해시" — figma-fetch.py --style-ids가 채움. 다르면 문구도 함께 보냄 */};
 const LZ=(u)=>{const K="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";const bits=6;let i,v,dict={},create={},wc,w="",enl=2,dsz=3,nb=2,data=[],dv=0,dp=0;const out=(b)=>{dv=(dv<<1)|b;if(dp==bits-1){dp=0;data.push(K.charAt(dv));dv=0}else dp++};const outv=(val,n)=>{for(let j=0;j<n;j++){out(val&1);val>>=1}};for(let ii=0;ii<u.length;ii++){const c=u.charAt(ii);if(!Object.prototype.hasOwnProperty.call(dict,c)){dict[c]=dsz++;create[c]=true}wc=w+c;if(Object.prototype.hasOwnProperty.call(dict,wc))w=wc;else{if(Object.prototype.hasOwnProperty.call(create,w)){const cc=w.charCodeAt(0);if(cc<256){outv(0,nb);outv(cc,8)}else{outv(1,nb);outv(cc,16)}enl--;if(enl==0){enl=Math.pow(2,nb);nb++}delete create[w]}else outv(dict[w],nb);enl--;if(enl==0){enl=Math.pow(2,nb);nb++}dict[wc]=dsz++;w=String(c)}}if(w!==""){if(Object.prototype.hasOwnProperty.call(create,w)){const cc=w.charCodeAt(0);if(cc<256){outv(0,nb);outv(cc,8)}else{outv(1,nb);outv(cc,16)}enl--;if(enl==0){enl=Math.pow(2,nb);nb++}delete create[w]}else outv(dict[w],nb);enl--;if(enl==0){enl=Math.pow(2,nb);nb++}}outv(2,nb);while(true){dv=(dv<<1);if(dp==bits-1){data.push(K.charAt(dv));break}else dp++}return data.join('')};
 const KIND = [['b', /button|variant=|^cta/i], ['c', /chip/i], ['t', /\btabs?\b|<tab/i], ['i', /textfield|input|select|toggle|autocomplete|search/i]];
-const BD = /^(backdrop|scrim|dim|overlay)\b|\/ scrim$|\bbackdrop$|· 배경$/i;
+const BD = /^(backdrop|scrim|dim|overlay)\b|\/ scrim$|\bbackdrop$|· 배경$|^딤(\s|$)/i;
 // 설계 메모 레이어(화면 문구 아님): 프레임 이름 또는 글자 레이어 이름으로 판정 — 비교 대상에서 뺀다
 const MEMO = /SCREEN-LABEL|^API[- ]?\d|· 입력$|^(상태|판정) · |^(진입|금액 기준|행 기준|수정 내용·근거)$|개발 메모|정책 변경 메모|설계 메모|인계 메모/i;
 // 토스트(떴다 사라지는 알림 — 프로토타입은 화면 틀 밖 동작으로 그림): 화면 프레임 안에 겹쳐 그린 토스트 레이어는 빼고, 프레임 자체가 토스트인 경우(토스트 상태 프레임)만 대조한다
@@ -127,7 +127,9 @@ for (; i < IDS.length; i++) {
   };
   walk(node, [], 0);
   const kids = 'children' in node ? node.children : [];
-  const overlay = kids.some(c => BD.test(c.name) || ('children' in c && c.children.some(g => BD.test(g.name))));
+  // 배경 위 모달 프레임 = 프레임 폭을 덮고 프레임 맨 위에서 시작하는 배경(Backdrop). 히어로 안 장식 scrim(히어로 이미지 위 어둡게)은 모달 배경이 아님
+  const isBd = c => c.visible !== false && BD.test(c.name) && (() => { const a = c.absoluteBoundingBox; return !a || (a.width >= node.width - 2 && a.y <= bb.y + 1); })();
+  const overlay = kids.some(c => isBd(c) || ('children' in c && c.children.some(isBd)));
   if (STYLE) { const tx = X.map(x => typeof x === 'string' ? x : x[0]), h = djb(tx); parts.push(JSON.stringify(EXP[id] === h ? [id, 3, h, X.length, pal(rootBg), rle(TS)] : [id, 3, h, X.length, pal(rootBg), rle(TS), tx.map(t => (parseInt(djb([t]), 36) % 1296).toString(36).padStart(2, '0')).join('')])); continue; }   // 캐시와 다르면 문구별 2자 해시(순서 맞춤용)
   parts.push(JSON.stringify([id, 1, node.name, R(node.width), R(node.height), hidden ? 1 : 0, overlay ? 1 : 0, X, GEO ? E : 0]));
 }

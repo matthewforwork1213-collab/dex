@@ -1497,12 +1497,12 @@ window.TERMS_MODAL=termsModal;
 const termsBg=()=>S.auth==='guest'?'landing.main':'home.main:'+(S.auth==='s3'?'s3':'normal');
 const termsScreen=kind=>`<div style="position:relative">${renderInner(termsBg(),true)}${termsModal(kind,{static:true,bg:termsBg()})}</div>`;
 R.screen({id:'terms.use',group:'common',title:'이용약관 (모달)',route:'푸터 · 드로어 · 가입 동의 → 지금 화면 위 모달 (/en/terms/use)',fu:['FU-088'],shell:false,
- states:[{id:'normal',label:'모달 열림 — Terms of Use (배경 홈/랜딩)',figma:{pc:'12474:202799',mo:'11572:247028'},note:'실서비스 약관 모달(수집본 frags/guest__en__signup.*.2f4da091) · 이전 근거 [기존 MAX-426] Terms of Use 페이지'}],
+ states:[{id:'normal',label:'모달 열림 — Terms of Use (배경 홈/랜딩)',figma:{pc:'29590:135596',mo:'29590:136174'},note:'실서비스 약관 모달(수집본 frags/guest__en__signup.*.2f4da091) · 이전 근거 [기존 MAX-426] Terms of Use 페이지'}],
  render(){
   return termsScreen('use')+C.note('페이지가 아니라 지금 화면 위 모달(실서비스 · 사용자 결정 2026-11-30) — 푸터 Legal <code>Terms of Service</code> · 드로어 <code>Terms of Use</code> · 가입 동의 링크 · <code>/en/terms/use</code> 모두 같은 모달, 화면 이동·브라우저 기록 없음. X · Close · 배경 · Esc로 닫힘. 본문 6.8 현행 <code>Users who have their own user code can link multiple UIDs, but only their own UIDs can be bound.</code>을 거래 계정(UID · 지갑) 기준으로 개정 — 본인 지갑만 연동 가능(REQ-718 · ❓ G-425 🔴). 본문은 수집본 앞부분만 옮김.');
  }});
 R.screen({id:'terms.privacy',group:'common',title:'개인정보처리방침 (모달)',route:'푸터 · 드로어 · 가입 동의 → 지금 화면 위 모달 (/en/terms/privacy)',fu:['FU-088'],shell:false,
- states:[{id:'normal',label:'모달 열림 — Privacy Policy (배경 홈/랜딩)',figma:{pc:'12474:202970',mo:'11572:247029'},note:'실서비스 약관 모달(수집본 frags/guest__en__signup.*.8712b61f) · 이전 근거 [기존 MAX-426] Privacy Policy 페이지'}],
+ states:[{id:'normal',label:'모달 열림 — Privacy Policy (배경 홈/랜딩)',figma:{pc:'29590:135885',mo:'29590:136457'},note:'실서비스 약관 모달(수집본 frags/guest__en__signup.*.8712b61f) · 이전 근거 [기존 MAX-426] Privacy Policy 페이지'}],
  render(){
   return termsScreen('privacy')+C.note('페이지가 아니라 지금 화면 위 모달(실서비스 · 사용자 결정 2026-11-30) — 푸터 · 드로어 · 가입 동의 링크 · <code>/en/terms/privacy</code> 모두 같은 모달. 본문 개정: (b) 회원 수집 항목에 지갑 주소 · DEX 거래 기록(수수료 · 거래 시각 등) 추가, (c) 게스트 조회에 쓰는 거래소 · 식별자의 처리 범위(REQ-717 · ❓ G-425 🔴 법무). 본문은 수집본 앞부분만 옮김.');
  }});
@@ -4803,7 +4803,8 @@ const hm=R.screen({id:'home.main',group:'home',title:'홈 (S3 · S4 · 게스트
   const card=(rows,x={})=>balanceCard({amount:sumLinked(rows),...x});
   if(st==='s3'||st==='s3App')left=balanceCard({amount:0})+(S.vp==='mo'?s3Empty():s3Checklist()+s3Preview());   // 웹 = 체크리스트 · Cashback Preview, 앱·모바일웹 = 빈 홈 카드(REQ-267)
   else{
-   let rows=[R_BITGET,R_LIGHTER,R_APEX],x={},lc={app,expand:['statuses','walletStates','expanded','multi'].includes(st)};
+   const demo=['statuses','walletStates','expanded','multi'].includes(st);   // 상태 보기용 — 모든 묶음을 펼치고 모바일도 3곳 제한 없이(실서비스 모바일은 3곳까지 · 나머지 See All)
+   let rows=[R_BITGET,R_LIGHTER,R_APEX],x={},lc={app,expand:demo,max:demo?10:0};
    if(st==='s3Pending')rows=[{ex:'EdgeX',id:WAL.edgex,amt:null,st:'pend'}];
    if(st==='hw1')rows=[R_BITGET,R_LIGHTER,R_APEX,{ex:'Aster',id:WAL.aster,amt:0,st:'ok'}];
    if(st==='statuses')rows=Object.entries(ST).filter(([,v])=>v.pri).sort((a,b)=>a[1].pri-b[1].pri).map(([k],i)=>({ex:['Bitget','Bybit','Bitget','OKX','OKX','Bybit','Binance','Binance'][i],id:['685432171','512093847','685432179','734305240','734305277','512093855','40213377','40213391'][i],amt:k==='ok'?120:null,st:k}));
@@ -5979,7 +5980,7 @@ R.screen({id:'hub.main',group:'hub',title:'캐시백 허브',route:'/cashback-hu
   {id:'cexBelowMin',label:'CEX 잔액 10 USDT 미만 (H4)',figma:{pc:'28960:126902',mo:'29515:140513'},note:'Figma에만 있는 상태 — 정책 B-5-4 유효 · 넛지 문구는 G-139'},
   {id:'dexPanel',label:'DEX 잔액 패널 — EdgeX 지갑 연동 (H8)',figma:{pc:'29354:139273',mo:'29515:144188'},note:'V2.2 hub/HUB#dexPanel'},
   {id:'dexPartial',label:'A=3 · B=8 — 일부만 출금',note:'V2.2 hub/HUB#dexPartial · 재사용: H5 패널 + 지갑 잔액 카드 「부분 매칭 · 최소액 미만」(29026:97704)'},
-  {id:'dexBelowMin',label:'최소액 미만 — 넛지 (H4-DEX)',figma:{pc:'29327:390594',mo:'29515:140513'},note:'V2.2 hub/HUB#dexBelowMin · PC = Figma `Hub H4-DEX DEX balance under 10 USDT`(29327:390594, DEX 탭). 모바일 H4-DEX 프레임은 없어 H4(CEX 탭) 프레임으로 대조 — 탭 칩 색은 예외 EX-COL-H4'},
+  {id:'dexBelowMin',label:'최소액 미만 — 넛지 (H4-DEX)',figma:{pc:'29327:390594',mo:'29585:135008'},note:'V2.2 hub/HUB#dexBelowMin · PC = Figma `Hub H4-DEX DEX balance under 10 USDT`(29327:390594, DEX 탭). 모바일 H4-DEX 프레임은 없어 H4(CEX 탭) 프레임으로 대조 — 탭 칩 색은 예외 EX-COL-H4'},
     {id:'dexLoading',label:'패널 로딩',note:'V2.2 hub/HUB#dexLoading · 재사용: H5 패널 + 코어 스켈레톤(지갑 카드 메모 29026:97581 「조회 중에는 스켈레톤」)'},
   {id:'dexError',label:'잔액 로드 실패 → 기본 카드 + 오류 토스트',figma:{pc:'28960:126920',mo:'29515:142500'},note:'V2.2 hub/HUB#dexError · 사용자 결정 2026-11-30: 실패 전용 카드·`Try again` 없음 → 기본 계산기(`CASHBACK ESTIMATE`) + 공통 오류 토스트 `Something went wrong`(Figma Error 6042:46857 · 29571:250601). H7 = Figma 17차(같은 ID, 토스트 PC 29574:143494 · 모바일 29574:143468 — 헤더 아래 16 가운데)'},
   {id:'dexMulti',label:'같은 DEX 복수 지갑 +N',note:'V2.2 hub/HUB#dexMulti · 재사용: H5 패널 · `EdgeX +1` 표기는 상태 정의 S4_18(29002:128037)'},
@@ -7139,6 +7140,7 @@ document.addEventListener('click', e => {
 }, true);
 function siteGo(key) {
   if (!key) return;
+  if (/^back:/.test(key)) { goEl = null; return siteGo(String(key).slice(5)) }   // 화면 안 ←(data-go="back:{대체 화면}") — 동작판은 대체 화면으로(소유권 확인 · 지갑/UID 상세 ← = 홈)
   const el = goEl; goEl = null;
   const [id, st] = String(key).split(':');
   const inLayer = el && layer.contains(el);

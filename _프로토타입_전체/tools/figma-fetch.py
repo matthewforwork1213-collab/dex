@@ -98,15 +98,18 @@ def from_rest(doc):
 
     def walk(n, names):
         if n.get('visible') is False: return
-        if re.search(r'^(backdrop|scrim|dim|overlay)\b|/ scrim$|\bbackdrop$|· 배경$', n.get('name', ''), re.I) and names: return
+        if re.search(r'^(backdrop|scrim|dim|overlay)\b|/ scrim$|\bbackdrop$|· 배경$|^딤(\s|$)', n.get('name', ''), re.I) and names: return
         if n.get('type') == 'TEXT':
             texts.append({'t': n.get('characters', ''), 'kind': kind_of(names)}); return
         for c in n.get('children', []): walk(c, ([n.get('name', '')] + names)[:4])
     walk(doc, [])
     bb = doc.get('absoluteBoundingBox') or {}
-    bd = re.compile(r'^(backdrop|scrim|dim|overlay)\b|/ scrim$|\bbackdrop$|· 배경$', re.I)
+    bd = re.compile(r'^(backdrop|scrim|dim|overlay)\b|/ scrim$|\bbackdrop$|· 배경$|^딤(\s|$)', re.I)
     kids = doc.get('children', [])
-    overlay = any(bd.search(c.get('name', '')) for c in kids) or any(bd.search(g.get('name', '')) for c in kids for g in c.get('children', []))
+    def is_bd(c):   # 프레임 폭을 덮고 프레임 맨 위에서 시작하는 배경만 모달 배경(히어로 안 장식 scrim 제외) — figma-text-dump.js와 같음
+        a = c.get('absoluteBoundingBox') or {}
+        return c.get('visible') is not False and bool(bd.search(c.get('name', ''))) and (not a or (a.get('width', 0) >= bb.get('width', 0) - 2 and a.get('y', 0) <= bb.get('y', 0) + 1))
+    overlay = any(is_bd(c) for c in kids) or any(is_bd(g) for c in kids for g in c.get('children', []))
     return {'name': doc.get('name', ''), 'w': bb.get('width', 0), 'h': bb.get('height', 0), 'hidden': doc.get('visible') is False,
             'overlay': overlay, 'texts': texts}
 

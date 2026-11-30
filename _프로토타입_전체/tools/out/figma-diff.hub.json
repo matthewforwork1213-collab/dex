@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T11:13",
+ "generated": "2026-11-30T11:45",
  "html": "C:\\Users\\oem\\Desktop\\tethermax_project\\DEX\\_프로토타입_전체\\_latest.html",
  "results": [
   {
@@ -1016,7 +1016,7 @@
    "node_name": "DEX / Web / Hub H8 EdgeX wallet linked (S4) / Light",
    "found": true,
    "fig_hidden": false,
-   "full": false,
+   "full": true,
    "scoped": false,
    "lang": "en",
    "auth": "s4",
@@ -1024,25 +1024,238 @@
    "opaque": {},
    "generic": 12,
    "replaced": 0,
-   "allow_added": [],
+   "allow_added": [
+    "badge",
+    "button",
+    "chip",
+    "input",
+    "tab",
+    "text"
+   ],
    "nF": 36,
    "nP": 39,
    "matched": 36,
    "missing": [],
-   "added": [],
+   "added": [
+    {
+     "t": "Claimable 12.00 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Total claimed",
+     "kind": "text"
+    },
+    {
+     "t": "Highest payout",
+     "kind": "badge"
+    }
+   ],
    "below_frame": 0,
    "frame_cut": null,
-   "unverifiable": 3,
+   "unverifiable": 0,
    "diff": [],
    "excepted": [],
-   "geom": null,
+   "geom": {
+    "issues": [
+     {
+      "type": "카드 높이",
+      "label": "your cashback",
+      "figma": [
+       712,
+       136,
+       608,
+       628
+      ],
+      "proto": [
+       712,
+       136,
+       608,
+       700
+      ],
+      "d": 72,
+      "card": [
+       712,
+       136,
+       608,
+       628
+      ],
+      "pcard": [
+       712,
+       136,
+       608,
+       700
+      ]
+     },
+     {
+      "type": "안쪽 세로 위치(중심)",
+      "label": "paid to your % balance",
+      "figma": [
+       744,
+       602,
+       209,
+       20
+      ],
+      "proto": [
+       744,
+       676,
+       208,
+       16
+      ],
+      "d": 72,
+      "fv": 476,
+      "pv": 548,
+      "card": [
+       712,
+       136,
+       608,
+       628
+      ],
+      "pcard": [
+       712,
+       136,
+       608,
+       700
+      ]
+     },
+     {
+      "type": "안쪽 세로 위치(중심)",
+      "label": "minimum # usdt",
+      "figma": [
+       977,
+       602,
+       116,
+       20
+      ],
+      "proto": [
+       976,
+       676,
+       116,
+       16
+      ],
+      "d": 72,
+      "fv": 476,
+      "pv": 548,
+      "card": [
+       712,
+       136,
+       608,
+       628
+      ],
+      "pcard": [
+       712,
+       136,
+       608,
+       700
+      ]
+     },
+     {
+      "type": "안쪽 세로 위치(중심)",
+      "label": "cashback is sent automatically to your linked % wallet",
+      "figma": [
+       744,
+       712,
+       544,
+       20
+      ],
+      "proto": [
+       744,
+       786,
+       347,
+       14
+      ],
+      "d": 71,
+      "fv": 586,
+      "pv": 657,
+      "card": [
+       712,
+       136,
+       608,
+       628
+      ],
+      "pcard": [
+       712,
+       136,
+       608,
+       700
+      ]
+     },
+     {
+      "type": "안쪽 왼쪽 여백",
+      "label": "cashback",
+      "figma": [
+       394,
+       2060,
+       65,
+       20
+      ],
+      "proto": [
+       388,
+       2078,
+       65,
+       16
+      ],
+      "d": -6,
+      "fv": 274,
+      "pv": 268,
+      "card": [
+       120,
+       2044,
+       1200,
+       380
+      ],
+      "pcard": [
+       120,
+       2060,
+       1200,
+       380
+      ]
+     },
+     {
+      "type": "요소 간격",
+      "label": "reported by % → paid to your % balance",
+      "figma": [
+       744,
+       602,
+       209,
+       20
+      ],
+      "proto": [
+       744,
+       676,
+       208,
+       16
+      ],
+      "d": 73,
+      "fv": 68,
+      "pv": 141,
+      "card": [
+       712,
+       136,
+       608,
+       628
+      ],
+      "pcard": [
+       712,
+       136,
+       608,
+       700
+      ]
+     }
+    ],
+    "pairs": 58,
+    "cards": 5,
+    "fw": 1440,
+    "pw": 1440,
+    "scope": false,
+    "excepted": []
+   },
    "color": {
     "issues": [],
     "pairs": 49,
     "dark": false,
     "excepted": []
    },
-   "scope_overlay": true
+   "scope_overlay": false
   },
   {
    "screen": "hub.main",
@@ -1056,33 +1269,273 @@
    "node_name": "DEX / Mobile / Hub H8 EdgeX wallet linked (S4) / Light",
    "found": true,
    "fig_hidden": false,
-   "full": false,
+   "full": true,
    "scoped": false,
    "lang": "en",
    "auth": "s4",
    "render_err": null,
    "opaque": {},
-   "generic": 11,
+   "generic": 10,
    "replaced": 0,
-   "allow_added": [],
+   "allow_added": [
+    "badge",
+    "button",
+    "chip",
+    "input",
+    "tab",
+    "text"
+   ],
    "nF": 39,
    "nP": 41,
    "matched": 39,
    "missing": [],
-   "added": [],
+   "added": [
+    {
+     "t": "Claimable 12.00 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Highest payout",
+     "kind": "badge"
+    }
+   ],
    "below_frame": 0,
    "frame_cut": null,
-   "unverifiable": 2,
+   "unverifiable": 0,
    "diff": [],
    "excepted": [],
-   "geom": null,
+   "geom": {
+    "issues": [
+     {
+      "type": "카드 높이",
+      "label": "your cashback",
+      "figma": [
+       16,
+       522,
+       343,
+       688
+      ],
+      "proto": [
+       16,
+       474,
+       343,
+       724
+      ],
+      "d": 36,
+      "card": [
+       16,
+       522,
+       343,
+       688
+      ],
+      "pcard": [
+       16,
+       474,
+       343,
+       724
+      ]
+     },
+     {
+      "type": "안쪽 세로 위치(중심)",
+      "label": "total claimed",
+      "figma": [
+       36,
+       976,
+       224,
+       24
+      ],
+      "proto": [
+       36,
+       954,
+       100,
+       19
+      ],
+      "d": 24,
+      "fv": 466,
+      "pv": 490,
+      "card": [
+       16,
+       522,
+       343,
+       688
+      ],
+      "pcard": [
+       16,
+       474,
+       343,
+       724
+      ]
+     },
+     {
+      "type": "안쪽 세로 위치(중심)",
+      "label": "paid to your % balance",
+      "figma": [
+       36,
+       1020,
+       209,
+       20
+      ],
+      "proto": [
+       36,
+       998,
+       208,
+       16
+      ],
+      "d": 24,
+      "fv": 508,
+      "pv": 532,
+      "card": [
+       16,
+       522,
+       343,
+       688
+      ],
+      "pcard": [
+       16,
+       474,
+       343,
+       724
+      ]
+     },
+     {
+      "type": "안쪽 세로 위치(중심)",
+      "label": "minimum # usdt",
+      "figma": [
+       36,
+       1044,
+       116,
+       20
+      ],
+      "proto": [
+       36,
+       1034,
+       116,
+       16
+      ],
+      "d": 36,
+      "fv": 532,
+      "pv": 568,
+      "card": [
+       16,
+       522,
+       343,
+       688
+      ],
+      "pcard": [
+       16,
+       474,
+       343,
+       724
+      ]
+     },
+     {
+      "type": "안쪽 세로 위치(중심)",
+      "label": "cashback is sent automatically to your linked % wallet",
+      "figma": [
+       36,
+       1146,
+       303,
+       40
+      ],
+      "proto": [
+       36,
+       1136,
+       264,
+       34
+      ],
+      "d": 35,
+      "fv": 644,
+      "pv": 679,
+      "card": [
+       16,
+       522,
+       343,
+       688
+      ],
+      "pcard": [
+       16,
+       474,
+       343,
+       724
+      ]
+     },
+     {
+      "type": "요소 간격",
+      "label": "reported by % → total claimed",
+      "figma": [
+       36,
+       976,
+       224,
+       24
+      ],
+      "proto": [
+       36,
+       954,
+       100,
+       19
+      ],
+      "d": 24,
+      "fv": 62,
+      "pv": 86,
+      "card": [
+       16,
+       522,
+       343,
+       688
+      ],
+      "pcard": [
+       16,
+       474,
+       343,
+       724
+      ]
+     },
+     {
+      "type": "요소 간격",
+      "label": "paid to your % balance → minimum # usdt",
+      "figma": [
+       36,
+       1044,
+       116,
+       20
+      ],
+      "proto": [
+       36,
+       1034,
+       116,
+       16
+      ],
+      "d": 12,
+      "fv": 24,
+      "pv": 36,
+      "card": [
+       16,
+       522,
+       343,
+       688
+      ],
+      "pcard": [
+       16,
+       474,
+       343,
+       724
+      ]
+     }
+    ],
+    "pairs": 64,
+    "cards": 8,
+    "fw": 375,
+    "pw": 375,
+    "scope": false,
+    "excepted": []
+   },
    "color": {
     "issues": [],
     "pairs": 57,
     "dark": false,
     "excepted": []
    },
-   "scope_overlay": true
+   "scope_overlay": false
   },
   {
    "screen": "hub.main",
@@ -1171,9 +1624,9 @@
    "state": "dexBelowMin",
    "label": "최소액 미만 — 넛지 (H4-DEX)",
    "vp": "mo",
-   "node": "29515:140513",
+   "node": "29585:135008",
    "src": "정밀",
-   "node_name": "DEX / Mobile / Hub H4 Exchange balance under 10 USDT (S4) / Light",
+   "node_name": "DEX / Mobile / Hub H4-DEX DEX balance under 10 USDT (S4) / Light",
    "found": true,
    "fig_hidden": false,
    "full": true,
@@ -1182,7 +1635,7 @@
    "auth": "s4",
    "render_err": null,
    "opaque": {},
-   "generic": 11,
+   "generic": 10,
    "replaced": 0,
    "allow_added": [
     "badge",
@@ -1194,11 +1647,11 @@
    ],
    "nF": 42,
    "nP": 45,
-   "matched": 37,
+   "matched": 38,
    "missing": [],
    "added": [
     {
-     "t": "Reported by EdgeX",
+     "t": "From events. Invitation rewards are separate.",
      "kind": "text"
     },
     {
@@ -1207,10 +1660,6 @@
     },
     {
      "t": "Total claimed",
-     "kind": "text"
-    },
-    {
-     "t": "Paid to your TetherMax balance",
      "kind": "text"
     },
     {
@@ -1233,11 +1682,6 @@
    "excepted": [
     {
      "type": "missing",
-     "t": "From your Bybit trades",
-     "rule": "EX-A02"
-    },
-    {
-     "type": "missing",
      "t": "BVOX",
      "rule": "EX-A02"
     },
@@ -1258,8 +1702,133 @@
     }
    ],
    "geom": {
-    "issues": [],
-    "pairs": 42,
+    "issues": [
+     {
+      "type": "안쪽 세로 위치(중심)",
+      "label": "paid to your % balance",
+      "figma": [
+       36,
+       1080,
+       209,
+       20
+      ],
+      "proto": [
+       36,
+       1210,
+       208,
+       16
+      ],
+      "d": 176,
+      "fv": 568,
+      "pv": 744,
+      "card": [
+       16,
+       522,
+       343,
+       748
+      ],
+      "pcard": [
+       16,
+       474,
+       343,
+       996
+      ]
+     },
+     {
+      "type": "요소 간격",
+      "label": "reported by % → total event reward",
+      "figma": [
+       36,
+       956,
+       224,
+       24
+      ],
+      "proto": [
+       36,
+       930,
+       140,
+       19
+      ],
+      "d": 20,
+      "fv": 42,
+      "pv": 62,
+      "card": [
+       16,
+       522,
+       343,
+       748
+      ],
+      "pcard": [
+       16,
+       474,
+       343,
+       996
+      ]
+     },
+     {
+      "type": "요소 간격",
+      "label": "total event reward → you can claim cashback if you receive an additional # usdt in exchange cashback",
+      "figma": [
+       36,
+       1020,
+       303,
+       40
+      ],
+      "proto": [
+       36,
+       1130,
+       210,
+       56
+      ],
+      "d": 146,
+      "fv": 72,
+      "pv": 218,
+      "card": [
+       16,
+       522,
+       343,
+       748
+      ],
+      "pcard": [
+       16,
+       474,
+       343,
+       996
+      ]
+     },
+     {
+      "type": "요소 간격",
+      "label": "paid to your % balance → minimum # usdt",
+      "figma": [
+       36,
+       1104,
+       116,
+       20
+      ],
+      "proto": [
+       36,
+       1246,
+       116,
+       16
+      ],
+      "d": 12,
+      "fv": 24,
+      "pv": 36,
+      "card": [
+       16,
+       522,
+       343,
+       748
+      ],
+      "pcard": [
+       16,
+       474,
+       343,
+       996
+      ]
+     }
+    ],
+    "pairs": 43,
     "cards": 4,
     "fw": 375,
     "pw": 375,
@@ -1272,7 +1841,7 @@
        16,
        522,
        343,
-       776
+       748
       ],
       "proto": [
        16,
@@ -1280,12 +1849,12 @@
        343,
        996
       ],
-      "d": 220,
+      "d": 248,
       "card": [
        16,
        522,
        343,
-       776
+       748
       ],
       "pcard": [
        16,
@@ -1317,39 +1886,7 @@
        16,
        522,
        343,
-       776
-      ],
-      "pcard": [
-       16,
-       474,
-       343,
-       996
-      ],
-      "rule": "EX-A46"
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "from events. invitation rewards are separate",
-      "figma": [
-       36,
-       982,
-       224,
-       46
-      ],
-      "proto": [
-       36,
-       957,
-       204,
-       39
-      ],
-      "d": 19,
-      "fv": 483,
-      "pv": 502,
-      "card": [
-       16,
-       522,
-       343,
-       776
+       748
       ],
       "pcard": [
        16,
@@ -1364,9 +1901,9 @@
       "label": "you can claim cashback if you receive an additional # usdt in exchange cashback",
       "figma": [
        36,
-       1068,
-       224,
-       60
+       1020,
+       303,
+       40
       ],
       "proto": [
        36,
@@ -1374,14 +1911,14 @@
        210,
        56
       ],
-      "d": 108,
-      "fv": 576,
+      "d": 166,
+      "fv": 518,
       "pv": 684,
       "card": [
        16,
        522,
        343,
-       776
+       748
       ],
       "pcard": [
        16,
@@ -1396,7 +1933,7 @@
       "label": "minimum # usdt",
       "figma": [
        36,
-       1132,
+       1104,
        116,
        20
       ],
@@ -1406,14 +1943,14 @@
        116,
        16
       ],
-      "d": 160,
-      "fv": 620,
+      "d": 188,
+      "fv": 592,
       "pv": 780,
       "card": [
        16,
        522,
        343,
-       776
+       748
       ],
       "pcard": [
        16,
@@ -1428,7 +1965,7 @@
       "label": "cashback is claimed automatically once your claimable amount reaches # usdt",
       "figma": [
        36,
-       1234,
+       1206,
        303,
        40
       ],
@@ -1438,14 +1975,14 @@
        264,
        34
       ],
-      "d": 159,
-      "fv": 732,
+      "d": 187,
+      "fv": 704,
       "pv": 891,
       "card": [
        16,
        522,
        343,
-       776
+       748
       ],
       "pcard": [
        16,
@@ -1457,91 +1994,27 @@
      },
      {
       "type": "요소 간격",
-      "label": "total exchange cashback → total event reward",
+      "label": "you can claim cashback if you receive an additional # usdt in exchange cashback → paid to your % balance",
       "figma": [
        36,
-       956,
-       224,
-       24
-      ],
-      "proto": [
-       36,
-       930,
-       140,
-       19
-      ],
-      "d": 20,
-      "fv": 66,
-      "pv": 86,
-      "card": [
-       16,
-       522,
-       343,
-       776
-      ],
-      "pcard": [
-       16,
-       474,
-       343,
-       996
-      ],
-      "rule": "EX-A46"
-     },
-     {
-      "type": "요소 간격",
-      "label": "from events. invitation rewards are separate → you can claim cashback if you receive an additional # usdt in exchange cashback",
-      "figma": [
-       36,
-       1068,
-       224,
-       60
-      ],
-      "proto": [
-       36,
-       1130,
-       210,
-       56
-      ],
-      "d": 89,
-      "fv": 93,
-      "pv": 182,
-      "card": [
-       16,
-       522,
-       343,
-       776
-      ],
-      "pcard": [
-       16,
-       474,
-       343,
-       996
-      ],
-      "rule": "EX-A46"
-     },
-     {
-      "type": "요소 간격",
-      "label": "you can claim cashback if you receive an additional # usdt in exchange cashback → minimum # usdt",
-      "figma": [
-       36,
-       1132,
-       116,
+       1080,
+       209,
        20
       ],
       "proto": [
        36,
-       1246,
-       116,
+       1210,
+       208,
        16
       ],
-      "d": 52,
-      "fv": 44,
-      "pv": 96,
+      "d": 10,
+      "fv": 50,
+      "pv": 60,
       "card": [
        16,
        522,
        343,
-       776
+       748
       ],
       "pcard": [
        16,
@@ -1553,85 +2026,7 @@
      }
     ]
    },
-   "color": {
-    "issues": [],
-    "pairs": 51,
-    "dark": false,
-    "excepted": [
-     {
-      "type": "글자색",
-      "kind": "컨트롤",
-      "figma": "#212121",
-      "proto": "#626262",
-      "d": 21.6,
-      "label": "CEXs",
-      "labels": [
-       "CEXs"
-      ],
-      "rule": "EX-COL-H4"
-     },
-     {
-      "type": "글자색",
-      "kind": "컨트롤",
-      "figma": "#626262",
-      "proto": "#212121",
-      "d": 21.6,
-      "label": "DEXs",
-      "labels": [
-       "DEXs"
-      ],
-      "rule": "EX-COL-H4"
-     },
-     {
-      "type": "배경색",
-      "kind": "칩",
-      "figma": "#0031c6",
-      "proto": "#e4e6e8",
-      "d": 58.5,
-      "label": "CEX",
-      "labels": [
-       "CEX"
-      ],
-      "rule": "EX-COL-H4"
-     },
-     {
-      "type": "글자색",
-      "kind": "칩",
-      "figma": "#ffffff",
-      "proto": "#1e1e1e",
-      "d": 83.2,
-      "label": "CEX",
-      "labels": [
-       "CEX"
-      ],
-      "rule": "EX-COL-H4"
-     },
-     {
-      "type": "배경색",
-      "kind": "칩",
-      "figma": "#e4e6e8",
-      "proto": "#0031c6",
-      "d": 58.5,
-      "label": "DEX",
-      "labels": [
-       "DEX"
-      ],
-      "rule": "EX-COL-H4"
-     },
-     {
-      "type": "글자색",
-      "kind": "칩",
-      "figma": "#1e1e1e",
-      "proto": "#ffffff",
-      "d": 83.2,
-      "label": "DEX",
-      "labels": [
-       "DEX"
-      ],
-      "rule": "EX-COL-H4"
-     }
-    ]
-   },
+   "color": null,
    "scope_overlay": false
   },
   {
@@ -3345,6 +3740,51 @@
  "geom_top": [
   {
    "i": 1,
+   "node": "29354:139273",
+   "screen": "hub.main",
+   "state": "dexPanel",
+   "vp": "pc",
+   "type": "안쪽 왼쪽 여백",
+   "label": "cashback",
+   "crop": [
+    120,
+    2044,
+    1200,
+    380
+   ]
+  },
+  {
+   "i": 2,
+   "node": "29515:144188",
+   "screen": "hub.main",
+   "state": "dexPanel",
+   "vp": "mo",
+   "type": "요소 간격",
+   "label": "reported by % → total claimed",
+   "crop": [
+    16,
+    522,
+    343,
+    688
+   ]
+  },
+  {
+   "i": 3,
+   "node": "29585:135008",
+   "screen": "hub.main",
+   "state": "dexBelowMin",
+   "vp": "mo",
+   "type": "요소 간격",
+   "label": "reported by % → total event reward",
+   "crop": [
+    16,
+    522,
+    343,
+    748
+   ]
+  },
+  {
+   "i": 4,
    "node": "28960:126920",
    "screen": "hub.main",
    "state": "dexError",
@@ -3359,7 +3799,7 @@
    ]
   },
   {
-   "i": 2,
+   "i": 5,
    "node": "29515:142500",
    "screen": "hub.main",
    "state": "dexError",
