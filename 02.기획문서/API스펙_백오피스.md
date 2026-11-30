@@ -86,9 +86,7 @@
 | 422 | `REFERRAL_CODE_INVALID` | 파트너 검증 결과 무효 코드(ApeX `is_valid false`) |
 | 422 | `FILE_TOO_LARGE` · `FILE_TYPE_NOT_SUPPORTED` · `FILE_UNREADABLE` | 업로드 오류 → `File exceeds {limit}` · `File type not supported` · `File could not be read` |
 | 409 | `UPLOAD_INCOMPLETE` | 미완료 업로드를 참조한 저장 |
-| 422 | `ATTRIBUTION_NOT_CONFIRMED` | 귀속 원장에 없는 지갑의 수동 연동 승인 |
 | 409 | `ALREADY_ACTIONED` | 다른 운영자가 먼저 처리 → `Already actioned by {admin}` |
-| 409 | `NOT_ATTRIBUTION_PENDING` | 귀속 확인 대기가 아닌 연동(연동 전 잔액 송금 대기 등)에 승인·거절 요청(REQ-722) |
 | 409 | `POLL_IN_PROGRESS` | 같은 DEX 수집이 실행 중 |
 | 422 | `TEMPLATE_MISMATCH` | 가져오기 파일이 템플릿 형식이 아님(파일 전체 거부) |
 | 409 | `FILE_ALREADY_IMPORTED` | 같은 파일 재업로드 → `This file was already imported on {date} by {admin}` |
@@ -133,8 +131,8 @@
 | API-105 | POST | `/api/admin/exchanges/{exchangeNo}/partner-credentials/test` | 파트너 API 연결 테스트 — 제외(어드민 화면 없음) | — | 신규 | 제외 — 파트너 API 연결은 백엔드 설정(BA-068) |
 | API-106 | PUT | `/api/admin/exchanges/display-order` | 거래소 전역 순위 저장 | FA-027 · FA-033 · BA-058 · BA-064 | 기존·변경 ⚠경로 | 확정 |
 | API-107 | POST | `/api/admin/accounts/search` | Account List | FA-028 · FA-035 · FA-044 · FA-047 · BA-059 · BA-066 · BA-075 · BA-078 | 기존·변경 ⚠경로 | G-238 확정: 한 컬럼 `UID / Wallet address` |
-| API-108 | POST | `/api/admin/linking-applications/search` | Linking Management (DEX 확인 중 큐) | FA-010 · FA-028 · FA-045 · BA-010 · BA-059 · BA-076 | 기존·변경 ⚠경로 | G-337 확정: `Weekly CSV cut-off` 월요일 23:59 UTC · 2주 미등장 시 `Needs review` + 운영 알림 |
-| API-109 | POST | `/api/admin/linking-applications/{applicationId}/decision` | DEX 수동 연동 승인·거절 | FA-005 · FA-010 · FA-045 · FA-047 · BA-005 · BA-010 · BA-011 · BA-076 · BA-078 | 기존·변경 ⚠경로 | G-069 확정: 거절되면 홈 행 제거(한도 점유도 해제) · G-074 확정: `Not a TetherMax referral` · `Bound before program start` · `Ambiguous match not confirmed` · `Other`. `Bound before program start`는 Lighter에서만 허용 |
+| API-108 | POST | `/api/admin/linking-applications/search` | Linking Management DEX 확인 중 큐 — 제외(운영자 검토 없음) | — | 기존·변경 ⚠경로 | 제외 — DEX 연동은 자동 판정만(사용자 2026-11-30) |
+| API-109 | POST | `/api/admin/linking-applications/{applicationId}/decision` | DEX 수동 연동 승인·거절 — 제외(운영자 검토 없음) | — | 신규 | 제외 — DEX 연동은 자동 판정만(사용자 2026-11-30) |
 | API-110 | POST | `/api/admin/linking-audit-logs/search` | 연동 감사 로그 조회 — 제외(어드민 화면 없음) | — | 신규 | 제외 — 연동 감사 로그는 백엔드 기록(BA-077) |
 | API-111 | POST | `/api/admin/dex/cashback-records/search` | DEX Cashback Records | FA-050 · FA-051 · BA-021 · BA-023 · BA-081 · BA-082 | 신규 | 원장 필드 = 표준 요건 5필드(G-021) |
 | API-112 | POST | `/api/admin/dex/cashback-records/{recordId}/corrections` | 원장 정정 레코드 생성 | FA-050 · BA-024 · BA-081 | 신규 | G-331 확정: 확정 전 직접 수정 불가 · 정정의 정정 허용 · 파트너 음수 정정은 향후 적립에서 상계 · Lighter 정정 레코드 생성 차단 |
@@ -175,8 +173,8 @@
 | API-103 | 거래소 수정 (DEX 필드) | `/api/admin/exchanges/{exchangeNo}` | — |
 | API-106 | 거래소 전역 순위 저장 | `/api/admin/exchanges/display-order` | — |
 | API-107 | Account List | `/api/admin/accounts/search` | — |
-| API-108 | Linking Management (DEX 확인 중 큐) | `/api/admin/linking-applications/search` | — |
-| API-109 | DEX 수동 연동 승인·거절 | `/api/admin/linking-applications/{applicationId}/decision` | — |
+| API-108 | Linking Management DEX 확인 중 큐 — 제외 | `/api/admin/linking-applications/search` | — |
+| API-109 | DEX 수동 연동 승인·거절 — 제외 | `/api/admin/linking-applications/{applicationId}/decision` | — |
 | API-115 | Lighter 주간 CSV 가져오기 — 제외(G-428) | `/api/admin/excel/upload` | 기존 `Excel > Upload` 처리 경로 |
 | API-116 | 수집 상태 (Cashback History Status) | `/api/admin/dex/collection-status` | — |
 | API-121 | 캐시백 전체 내역 (출금·지급 포함) | `/api/admin/cashback/history/search` | — |
@@ -196,7 +194,7 @@
 | API-113 · API-114 | 미매칭 큐 조회 · 수동 매칭·해제 | 미매칭 큐를 두지 않음. 연동 전 레코드는 미연동 지갑 적립분으로 보관했다가 연동 신청 시 연동 전 잔액 처리(출금 후 연동 또는 이관, REQ-107)하고, 거부 레코드는 API-111에서 확인(REQ-196 · REQ-576) |
 | API-122 · API-123 | 지급 운영 현황 · 리밸런싱 기록 | 지급 운영 어드민 화면을 두지 않음 — 리밸런싱 · Wallet B · 가스는 운영팀이 직접 온체인으로 처리(G-218). Wallet B 부족은 운영 알림(JOB-D12) |
 | API-119 · API-120 · JOB-D11 | 월간 명세서 업로드 · 대사 결과 조회·차이 처리·월 확정 · Wallet A 일별 대사 | 대사를 두지 않음(사용자 2026-11-24, REQ-224 · REQ-250 · REQ-578). 파트너 원장은 그대로 수집·적립하고 정정 레코드는 API-112로 반영 |
-| JOB-D06 | 미매칭 재매칭 | 같은 이유. 연동 신청 시 API-007 · API-109 · JOB-D07이 연동 전 잔액 처리 |
+| JOB-D06 | 미매칭 재매칭 | 같은 이유. 연동 신청 시 API-007 · JOB-D07이 연동 전 잔액 처리 |
 
 ## API 상세
 
@@ -597,7 +595,9 @@
 |---|---|---|
 | 400 | `VALIDATION_ERROR` | 빈 검색어·공백·주소 형식 오류(전체 결과를 반환하지 않음) |
 
-#### API-108. Linking Management (DEX 확인 중 큐)
+#### API-108. Linking Management DEX 확인 중 큐 — 제외
+
+> **제외 — DEX 연동은 파트너 귀속 조회 자동 판정만이고 운영자 검토가 없다(사용자 2026-11-30). 자동 재확인 끝에 미확인이면 연동 실패(JOB-D07). 이 API는 만들지 않는다.**
 
 | 항목 | 내용 |
 |---|---|
@@ -606,7 +606,7 @@
 | 설명 | 기존 `Linking Management`·`Manual Linking Application`을 DEX 확인 중(`manual_link_pending`) 건까지 조회한다. Lighter 큐 = `processStatus = PENDING` + Lighter 저장 필터 |
 | 구분 | 기존·변경 ⚠경로 |
 | 권한 | 조회는 Master · Operator · PM · CS. 승인·거절은 API-109의 권한을 적용한다 |
-| 관련 기능 | FA-010 · FA-028 · FA-045 · BA-010 · BA-059 · BA-076 |
+| 관련 기능 | — |
 
 **Request**
 
@@ -631,7 +631,9 @@
 |---|---|---|
 | 403 | `FORBIDDEN` | 권한 없음 |
 
-#### API-109. DEX 수동 연동 승인·거절
+#### API-109. DEX 수동 연동 승인·거절 — 제외
+
+> **제외 — DEX 연동은 파트너 귀속 조회 자동 판정만이고 운영자 검토가 없다(사용자 2026-11-30). 자동 재확인 끝에 미확인이면 연동 실패(JOB-D07). 이 API는 만들지 않는다.**
 
 | 항목 | 내용 |
 |---|---|
@@ -640,7 +642,7 @@
 | 설명 | 확인 중 건을 귀속 원장 확인 후 승인하거나 사유와 함께 거절한다. 원장에 없으면 승인 불가(운영자 재량 없음). 결과 알림 1회(FCM 100/101 · EMAIL 30/31). CS 접수 해제·정정 처리도 이 API의 `UNLINK` 동작으로 한다(화면 여부는 결정 대기) |
 | 구분 | 기존·변경 ⚠경로 |
 | 권한 | Master · Operator만 실행 가능(G-223 · G-224). PM · CS는 조회만 가능 |
-| 관련 기능 | FA-005 · FA-010 · FA-045 · FA-047 · BA-005 · BA-010 · BA-011 · BA-076 · BA-078 |
+| 관련 기능 | — |
 
 **Request**
 
@@ -672,8 +674,6 @@
 | 상태 코드 | 에러 코드 | 조건 |
 |---|---|---|
 | 409 | `ALREADY_ACTIONED` | 다른 운영자가 먼저 처리(`Already actioned by {admin}`) |
-| 409 | `NOT_ATTRIBUTION_PENDING` | 귀속 확인 단계를 지난 신청(연동 전 잔액 송금 대기 등) |
-| 422 | `ATTRIBUTION_NOT_CONFIRMED` | 귀속 원장에 없는 지갑 승인 |
 
 #### API-110. 연동 감사 로그 조회 — 제외
 
@@ -1680,12 +1680,12 @@
 | JOB-D02 | ApeX 원장 수집 | 시간당(정산 후 1시간 내) + API-201 트리거 | 원장 조회 → `record_id` 멱등 저장 → JOB-D05 | ApeX 원장 레코드 | 표준 원장 5필드(G-021). 수신 실패 시 기존 CEX처럼 3회 · 5분 간격 재시도 → manual review(G-335) | BA-021 · BA-028 |
 | JOB-D03 | EdgeX 원장 수집 | 일 1회(01:00 UTC 이후) | 회원당 하루 1건 레코드 `id` 멱등 저장, `payoutId`·`transferId`·`collateralTransactionId` 대조 참조 저장, 0.01 USDC 미만·지급 실패 이월 처리 → JOB-D05 | EdgeX 원장 레코드 | 엔드포인트 ⏳ G-031. 03:00 UTC까지 미도착이면 지연(임계 G-348 확정: 예상 도착 + 2시간 — ApeX 2시간 · EdgeX 03:00 UTC · Aster 11:00 UTC(G-036 따라 조정) · Lighter 일일 원장(G-428) — 도착 시각 회신 후 같은 규칙 · 공통 24시간) | BA-021 · BA-029 |
 | JOB-D04 | Aster 원장 수집 | 일 1회(09:00 UTC 공개 후) | `tranId` 멱등 저장, `usdtValue`·`payoutPrice`·`priceTime` 보관, 월 상한 소진율 갱신 → JOB-D05 | Aster 원장 레코드, 소진율 | 🔴 엔드포인트·필드 ⏳ G-035·G-373. `usdtValue` 누락 행 거부 | BA-021 · BA-030 |
-| JOB-D05 | 캐시백 산정·적립 | 원장 저장 이벤트 | 행 검증(필수 키·주소·레퍼럴 코드) → 매칭(거래일에 주소 + DEX를 연동 완료로 보유한 회원, 주소 형식별 비교. 없으면 미연동 지갑 적립분으로 보관 — 그 지갑에 연동 신청이 들어오면 API-007 · API-109 · JOB-D07이 연동 전 잔액 처리. 이미 연동 완료된 지갑의 연동 신청 시각 이전 거래분이면 도착 시 늦게 온 연동 전 금액 판정 — REQ-721, 정책 5-6 ⑪. 거래 시각 없이 하루 1건인 원장(EdgeX)은 레코드 날짜 < 연동 신청 날짜(UTC)일 때만 연동 전, 신청 당일 레코드는 연동한 회원 몫 — G-436) → 산정식 적용 → 2자리 절삭 적립 → 늦은 레코드면 합계·요약·랭킹 재계산 → UID 예외 등록 지갑 제외 → 수집 상태 `LIVE` 갱신 · FCM 103 이벤트 · 맥스보드 원장 완료 상태(JOB-D14) | 회원 적립, 미연동 지갑 적립분, 거부 레코드(사유) | 산정식 = `총 커미션 × (1 − 마진율)`(G-046). 멱등 키(❓ G-332)로 1회 적립 보장 | BA-022 · BA-023 · BA-024 · BA-031 |
-| JOB-D07 | 확인 중 연동 자동 재확인 | 설정 주기 | **귀속 확인 대기**(`manual_link_pending` 중 `PARTNER_LOOKUP`) 건만 파트너 조회로 다시 판정 — 송금 대기 건은 대상 아님(REQ-722) → 확정이면 연동 전 잔액 처리(REQ-107 — 10 USDT 미만은 바로 `연동 완료`·이관, 이상은 그 지갑으로 출금 후 자동 연동)·알림 1회, 확정적 거절이면 실패·알림 1회, 15분마다 최대 4회 뒤에도 미확정이면 운영 Slack 알림(자동 만료 없음) | 상태 전이 | G-068 확정 | FA-005 · FA-010 · BA-005 · BA-010 |
+| JOB-D05 | 캐시백 산정·적립 | 원장 저장 이벤트 | 행 검증(필수 키·주소·레퍼럴 코드) → 매칭(거래일에 주소 + DEX를 연동 완료로 보유한 회원, 주소 형식별 비교. 없으면 미연동 지갑 적립분으로 보관 — 그 지갑에 연동 신청이 들어오면 API-007 · JOB-D07이 연동 전 잔액 처리. 이미 연동 완료된 지갑의 연동 신청 시각 이전 거래분이면 도착 시 늦게 온 연동 전 금액 판정 — REQ-721, 정책 5-6 ⑪. 거래 시각 없이 하루 1건인 원장(EdgeX)은 레코드 날짜 < 연동 신청 날짜(UTC)일 때만 연동 전, 신청 당일 레코드는 연동한 회원 몫 — G-436) → 산정식 적용 → 2자리 절삭 적립 → 늦은 레코드면 합계·요약·랭킹 재계산 → UID 예외 등록 지갑 제외 → 수집 상태 `LIVE` 갱신 · FCM 103 이벤트 · 맥스보드 원장 완료 상태(JOB-D14) | 회원 적립, 미연동 지갑 적립분, 거부 레코드(사유) | 산정식 = `총 커미션 × (1 − 마진율)`(G-046). 멱등 키(❓ G-332)로 1회 적립 보장 | BA-022 · BA-023 · BA-024 · BA-031 |
+| JOB-D07 | 확인 중 연동 자동 재확인 | 설정 주기 | **귀속 확인 대기**(`manual_link_pending` 중 `PARTNER_LOOKUP`) 건만 파트너 조회로 다시 판정 — 송금 대기 건은 대상 아님(REQ-722) → 확정이면 연동 전 잔액 처리(REQ-107 — 10 USDT 미만은 바로 `연동 완료`·이관, 이상은 그 지갑으로 출금 후 자동 연동)·알림 1회, 확정적 거절이면 실패·알림 1회, 15분마다 최대 4회 뒤에도 확인되지 않으면 연동 실패·알림 1회(운영자 검토 없음) | 상태 전이 | G-068 확정 | FA-005 · FA-010 · BA-005 · BA-010 |
 | JOB-D08 | 제한 지역 동기화 — 제외(제한 지역 기능 없음) | — | 만들지 않는다 — 국가·지역별 노출 제어는 현재 서비스에 없는 기능(REQ-514) | — | — | — |
 | JOB-D09 | DefiLlama 캐시 갱신 | 설정 주기(24시간 캐시) | TVL `api.llama.fi/tvl/{slug}` · 24H 거래량 `/summary/derivatives/{slug}`(slug `aster`·`lighter`·`edgex`·`apex-protocol`) | 지표 캐시 | 실패 시 24시간은 마지막 값(`stale`), 그 뒤 `null` | FA-014 · BA-040 |
-| JOB-D10 | 지급 실행 (Wallet B) | 자동 지급 신청 생성 이벤트(API-011 · API-018) · 연동 전 잔액 출금 요청(API-007 · API-109 · JOB-D07, REQ-107) + 재시도 스케줄 | **지급 구분 `payoutKind`** = `MEMBER_AUTO`(회원 자동 지급) / `PRELINK`(연동 전 출금, REQ-720 · REQ-721). 계정별 1건: 송금 직전 대조(레퍼럴 코드·지갑·DEX 계정 ID) → 네트워크 설정 확인 → Wallet B 잔액 확인(부족 = 지연, 다음 충전 후) → 송금(요청액 = 도착액, 가스 테더맥스 부담) → 확정 시 tx 해시 저장 `SENT` · 드롭·리버트·가스 급등·nonce 충돌·혼잡은 재시도 · RPC 타임아웃은 재전송 없이 결과 확인 · 재시도 소진 시 `FAILED` + 그 계정 금액만 **그 요청이 차감한 잔액**으로 전액 복원 — 지급 요청에 차감 잔액 종류 `debitSource`를 저장해 참조(`ACCOUNT_BALANCE` = 캐시백 자동 지급(API-011) → 그 계정의 회원 잔액 / `INVITATION_REWARD` = 초대 리워드(API-018) → 회원의 `Available Invitation Rewards`, 지갑 캐시백에 더하지 않음 / `PRELINK_BALANCE` = 연동 전 출금 → 그 계정의 연동 전 잔액, 연동 신청 중이면 연동 실패이고 송금 대기 중 따로 보관한 늦은 금액과 합쳐 미연동 보관 — 정책 5-6 ⑧·⑩) · 성공 후 `MEMBER_AUTO`만 TP·초대 리워드 실적·첫 출금 혜택 반영(자동 지급 완료 = 출금), `PRELINK`은 혜택 없이 연동 신청 중이면 연동 완료 1회(정책 5-6 ⑦) · 상태 변화마다 JOB-D16 | 지급 기록, 잔액 복원, 결과 알림 이벤트(JOB-D13) | 계정별 지급 최대 1회(모든 재시도에서). 재시도 값 G-117 확정(설정 필드) · G-118 확정(잘못된 주소 = 재시도 없이 `FAILED` + 복원 · 노드 오류 = 자동 재시도 · 가스 부족 = 처리 중 유지, 충전 후 재시도) · ❓ G-120, 계정별 송금 순서 = 기존 순서(금액 내림차순 → 거래소 → UID 내림차순, G-124), 대조 불일치 G-121·G-122 확정 | FA-005 · BA-005 · BA-018 · BA-032 · BA-034 · BA-035 · BA-050 · BA-051 · BA-104 |
-| JOB-D12 | 수집 상태 판정·운영 알림 | 수집 실행 후 + 주기 점검 | DEX별 `LIVE`/`DEGRADED` 판정(예정 시각 + 임계), 운영 알림 공통 규칙(조건 시 1건, 해소까지 최대 24시간에 1번, 해소 시 종료): 귀속 확인 대기 자동 재확인 4회 초과(운영 Slack) · `Degraded` · 수집 실패 · 확정 기한 · Lighter `Polling failing`·`Weekly CSV late` · ApeX `ledger delayed`·중복 지갑 신청 · 원장 D+1 미도착 · Wallet B 부족 · Aster 상한 초과 · 오프보딩 DEX 데이터 유입 | 수집 상태, 운영 메시지 | 알림에 지갑·UID·DEX 계정 ID 금지. 임계 G-348 확정: 예상 도착 + 2시간 — ApeX 2시간 · EdgeX 03:00 UTC · Aster 11:00 UTC(G-036 따라 조정) · Lighter 일일 원장(G-428) — 도착 시각 회신 후 같은 규칙 · 공통 24시간 | BA-025 · BA-107 |
+| JOB-D10 | 지급 실행 (Wallet B) | 자동 지급 신청 생성 이벤트(API-011 · API-018) · 연동 전 잔액 출금 요청(API-007 · JOB-D07, REQ-107) + 재시도 스케줄 | **지급 구분 `payoutKind`** = `MEMBER_AUTO`(회원 자동 지급) / `PRELINK`(연동 전 출금, REQ-720 · REQ-721). 계정별 1건: 송금 직전 대조(레퍼럴 코드·지갑·DEX 계정 ID) → 네트워크 설정 확인 → Wallet B 잔액 확인(부족 = 지연, 다음 충전 후) → 송금(요청액 = 도착액, 가스 테더맥스 부담) → 확정 시 tx 해시 저장 `SENT` · 드롭·리버트·가스 급등·nonce 충돌·혼잡은 재시도 · RPC 타임아웃은 재전송 없이 결과 확인 · 재시도 소진 시 `FAILED` + 그 계정 금액만 **그 요청이 차감한 잔액**으로 전액 복원 — 지급 요청에 차감 잔액 종류 `debitSource`를 저장해 참조(`ACCOUNT_BALANCE` = 캐시백 자동 지급(API-011) → 그 계정의 회원 잔액 / `INVITATION_REWARD` = 초대 리워드(API-018) → 회원의 `Available Invitation Rewards`, 지갑 캐시백에 더하지 않음 / `PRELINK_BALANCE` = 연동 전 출금 → 그 계정의 연동 전 잔액, 연동 신청 중이면 연동 실패이고 송금 대기 중 따로 보관한 늦은 금액과 합쳐 미연동 보관 — 정책 5-6 ⑧·⑩) · 성공 후 `MEMBER_AUTO`만 TP·초대 리워드 실적·첫 출금 혜택 반영(자동 지급 완료 = 출금), `PRELINK`은 혜택 없이 연동 신청 중이면 연동 완료 1회(정책 5-6 ⑦) · 상태 변화마다 JOB-D16 | 지급 기록, 잔액 복원, 결과 알림 이벤트(JOB-D13) | 계정별 지급 최대 1회(모든 재시도에서). 재시도 값 G-117 확정(설정 필드) · G-118 확정(잘못된 주소 = 재시도 없이 `FAILED` + 복원 · 노드 오류 = 자동 재시도 · 가스 부족 = 처리 중 유지, 충전 후 재시도) · ❓ G-120, 계정별 송금 순서 = 기존 순서(금액 내림차순 → 거래소 → UID 내림차순, G-124), 대조 불일치 G-121·G-122 확정 | FA-005 · BA-005 · BA-018 · BA-032 · BA-034 · BA-035 · BA-050 · BA-051 · BA-104 |
+| JOB-D12 | 수집 상태 판정·운영 알림 | 수집 실행 후 + 주기 점검 | DEX별 `LIVE`/`DEGRADED` 판정(예정 시각 + 임계), 운영 알림 공통 규칙(조건 시 1건, 해소까지 최대 24시간에 1번, 해소 시 종료): `Degraded` · 수집 실패 · 확정 기한 · Lighter `Polling failing`·`Weekly CSV late` · ApeX `ledger delayed`·중복 지갑 신청 · 원장 D+1 미도착 · Wallet B 부족 · Aster 상한 초과 · 오프보딩 DEX 데이터 유입 | 수집 상태, 운영 메시지 | 알림에 지갑·UID·DEX 계정 ID 금지. 임계 G-348 확정: 예상 도착 + 2시간 — ApeX 2시간 · EdgeX 03:00 UTC · Aster 11:00 UTC(G-036 따라 조정) · Lighter 일일 원장(G-428) — 도착 시각 회신 후 같은 규칙 · 공통 24시간 | BA-025 · BA-107 |
 | JOB-D13 | 회원 알림 발송 | 상태 확정 이벤트 | 연동(FCM 100·101·102, EMAIL 30·31·32) · 적립(FCM 103 — ApeX는 회원별로 하루치를 모아 1회, 본문 금액 = 그날 적립 합계: 시간당 적립 24건 → 푸시 1건. UTC 일 경계, 그날 적립 합계로 다음 날 1건, G-427) · 보류(FCM 106) · 출금(발송 여부·단위는 현행 정책 — DEX 지갑 완료·실패 푸시는 FCM 104·105, 출금 메일) · EMAIL 28·29 · 기존 행 DEX 분기(FCM 26·27·29·31·32·36·37~41·63~67, EMAIL 16~20·24·25) · 맥스보드 95~99 | 발송 기록 | 이벤트·회원당 1회(이벤트 ID 멱등). 발송 실패해도 판정 유지 + 실패 기록, 수동 재발송 | BA-018 · BA-035 · BA-046 · BA-101 · BA-102 · BA-103 · BA-104 · BA-105 · BA-106 |
 | JOB-D14 | 맥스보드 원장 완료 연계 | 원장 저장·마감 | (거래소, 반영일)별 원장 완료/미완료 상태 생성 → 빙고 Batch(설정값 12:30 UTC)가 미완료 날짜를 끊김으로 판정하지 않고 다음 Batch로 넘김 → `batchDelayed` 판정(사용자 화면 표시 없음) | 반영일별 완료 상태 | 정정이 이미 반영된 날짜에 생겨도 게이지는 그대로, 연속 판정은 상계 전 총액 기준(G-390) | FA-018 · BA-044 |
 | JOB-D15 | 10분 주기 자동 지급 | **10분마다** | 회원의 계정별 출금 가능액을 잔액 서비스(API-010과 같은 계산)로 확인 → `A + MIN(B, A)` ≥ 10 USDT인 계정(확인 중 계정 제외, 회원의 CEX UID · DEX 지갑, 모든 CEX)이 하나라도 있는 회원마다 그 회원의 자격 계정을 묶어 **기존 출금 신청 API(API-011)를 1회 호출**(멱등 키 = 회원 · 주기) → 초대 리워드(파트너 허브 제휴사 포함)는 API-018 호출 → **연동 완료 계정 중 연동 전 잔액(늦게 온 연동 전 금액 · 연동 전 출금 실패 복원분)이 남은 계정을 다시 판정**: 10 USDT 이상이면 `PRELINK` 출금 요청(JOB-D10, API-011 아님), 미만이면 회원 잔액으로 이관(정책 5-6 ⑪). 회원 보안 제한(72h/24h)·인증 없음 | 출금 신청(계정별 요청 · 선차감) | 주기 겹침·타임아웃 재시도에도 신청 1건(멱등 + 선차감). 생성 실패는 차감 없이 다음 주기 재확인. 회원이 끄는 설정 없음(항상 자동). 이미 운영 중 — DEX 지갑은 배포 시점부터 대상 | BA-017 |

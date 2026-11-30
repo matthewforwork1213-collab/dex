@@ -577,7 +577,7 @@ DEX 조회 성공 예시. `breakdown`은 두 항목을 공개할 수 있을 때�
   - 매칭 출금 가능액 10 USDT 미만 → `result: "LINKED"`, 잔액을 같은 트랜잭션에서 이 회원에게 이관하고 감사 로그를 남긴다.
   - 10 USDT 이상 → 확정 금액을 **그 지갑으로 출금 요청**(JOB-D10이 Wallet B에서 송금)하고 `result: "PROCESSING"`, `processingReason: "PRELINK_PAYOUT"`, `prelinkPayoutAmount`를 준다. 그 지갑은 이 신청이 점유한다(다른 회원 신청은 `FAILED_ALREADY_INTEGRATION`). 출금이 성공하면 자동으로 `LINKED`가 되고 남은 금액(매칭에서 빠진 이벤트 리워드 · 10 USDT 미만 잔여)을 이관한다. 실패하면 연동 실패(`PRELINK_PAYOUT_FAILED`)이며 금액은 그 지갑의 연동 전 잔액으로 복원한다. 결과 전달은 확인 중 → 완료/실패 알림과 같은 경로(문구 G-426 확정: 문구표에서 확정 · 피드에는 미노출 · 요약에는 `연동 전 출금` 행 표시).
   - 이 출금은 회원 출금이 아니다 — TP · 초대 리워드 실적 · 첫 출금 혜택을 만들지 않는다(REQ-720).
-  - 파트너 귀속 확인 대기(`processingReason: "PARTNER_LOOKUP"`)로 접수된 연동은 승인 시점에 이 처리를 시작한다(API-109 · JOB-D07). 두 대기 사유는 따로 저장·조회한다(REQ-722). 금액 기준 시각은 이 요청 시각.
+  - 파트너 귀속 확인 대기(`processingReason: "PARTNER_LOOKUP"`)로 접수된 연동은 자동 재확인(JOB-D07)으로 귀속이 확정되는 시점에 이 처리를 시작한다. 두 대기 사유는 따로 저장·조회한다(REQ-722). 금액 기준 시각은 이 요청 시각.
 - `cashbackShownFrom`: 원장 수집 시작 전 기록이 파트너 조회 한도(180일)로 잘린 경우 그 날짜(`Cashback shown from {date}`), 아니면 `null`.
 - DEX 계정 ID(ApeX `AccountID` 등)는 저장만 하고 응답에 넣지 않는다.
 - 귀속 조회는 거래소별 경로를 쓴다: DEX 4곳 모두 표준 요건의 단건 귀속 조회(지갑 비마스킹, 표준 요건 수락 전제, G-001 · G-428). 부록 「파트너 API」 참조.

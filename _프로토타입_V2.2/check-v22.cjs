@@ -14,7 +14,7 @@ const ukeys=u.w.eval('P.flatMap(p=>p.states.map(s=>p.id+"/"+s.id))'),akeys=a.w.e
 check('사용자: 지운 화면이 목록에 없음',()=>{for(const k of ['home/EXP','link/E4','wd/DW2','wd/DW3','wd/NM','link/L0','link/L3','link/L7','link/L8','link/PENDING','wd/DW1','wd/DW0'])assert(!ukeys.includes(k),k)});
 check('사용자: 새 화면이 목록에 있음',()=>{for(const k of ['own/O2','own/O3','own/O10','own/O11','own/O14','link/SEL','link/SHEET','link/GRID','link/ADDR','link/CAPTCHA','link/PROC','link/RESULT','link/DONE','link/HOME','pbk/P1','pbk/P5'])assert(ukeys.includes(k),k)});
 check('백오피스: 새 화면이 목록에 있음',()=>{for(const k of ['dx/REC','dx/RPT','ac/BOOST','dx/CHS','dx/QZ'])assert(akeys.includes(k),k)});
-check('백오피스: 지운 화면이 목록에 없음',()=>{for(const k of ['ac/AUDIT','ac/UNLINK','ac/CAP','ex/ADDR','ex/API','ex/DEXSET','ex/RESTRICT','ex/COUNTRY'])assert(!akeys.includes(k),k)});
+check('백오피스: 지운 화면이 목록에 없음',()=>{for(const k of ['ac/AC-3','ac/AUDIT','ac/UNLINK','ac/CAP','ex/ADDR','ex/API','ex/DEXSET','ex/RESTRICT','ex/COUNTRY'])assert(!akeys.includes(k),k)});
 
 const banUser=[/페이백/,/\*\*\*\*(9EE7|fb77|51E9)/i,/회원가입 없이/,/CEX 전용 챌린지/,/귀속 기간/,/귀속 만료/,/참여 거래소/,/준비되지 않았습니다/,/신청이 완료되었어요/,/공유하기/,/전체 주소 보기/,/다른 회원에게 연동된 지갑입니다/];
 for(const k of ukeys)visit(u,k,(k,s)=>{
@@ -50,13 +50,13 @@ check('출금 피드는 지갑 전체 주소',()=>assert(/0x52908400098527886E0F
 check('백오피스 메뉴 Account',()=>{at(a,'ac/AC-1');assert(/Account/.test(txt(a))&&/계정 리스트/.test(txt(a)))});
 check('소유 확인 심사에 DEX 행',()=>assert(/EdgeX/.test(at(a,'ac/AC-2'))&&/10 ?(분|minutes)/.test(at(a,'ac/AC-2'))));
 check('소유 확인: 기존 승인·거절 모달',()=>{assert(/UID 소유권을 승인하시겠습니까/.test(at(a,'ac/AC-2','approve')));assert(/소유 확인 거절|Reject ownership verification/.test(at(a,'ac/AC-2','reject')))});
-check('수동 연동: 송금 대기 상태',()=>assert(/판정 대상이 아닙니다/.test(at(a,'ac/AC-3','prelink'))));
+
 check('전체 내역: 지급 구분',()=>assert(/연동 전 출금/.test(at(a,'pb/PB-1'))));
 // 변경점 표시
 const staleNote=/뒤 4자리|CEX 전용 챌린지|진행률에 포함하지 않으며|소유권 확인 심사는 CEX 전용|소유권 확인 가이드는 CEX 전용|고객센터로 안내합니다|공통 출금 버튼|신청 성공 상태|페이백|DEX 계정도 선택할 수 있습니다/;
 for(const [x,keys] of [[u,ukeys],[a,akeys]]){x.w.eval('S.notes=true');for(const k of keys){x.api.nav(k);const notes=x.api.getReviewNotes();check(`${x.mode} ${k} 변경점 표시`,()=>{for(const n of notes)assert(!staleNote.test(n.title+' '+n.body),n.body)});}x.w.eval('S.notes=false')}
 u.w.eval('S.notes=true');for(const k of ['own/O1','own/O3','link/PROC','link/ADDR','mb/BOARD','etc/BST']){u.api.nav(k);check(`user ${k} V2.2 변경점 있음`,()=>assert(u.api.getReviewNotes().length>0))}u.w.eval('S.notes=false');
-a.w.eval('S.notes=true');for(const k of ['ac/AC-2','ac/AC-3','pb/PB-1','dx/REC']){a.api.nav(k);check(`admin ${k} V2.2 변경점 있음`,()=>assert(a.api.getReviewNotes().length>0))}a.w.eval('S.notes=false');
+a.w.eval('S.notes=true');for(const k of ['ac/AC-2','pb/PB-1','dx/REC']){a.api.nav(k);check(`admin ${k} V2.2 변경점 있음`,()=>assert(a.api.getReviewNotes().length>0))}a.w.eval('S.notes=false');
 check('스크립트 오류 없음',()=>assert.equal(errors.length,0,errors.slice(0,5).join(' | ')));
 const fail=results.filter(r=>!r.pass);
 fs.writeFileSync(path.join(__dirname,'점검결과_V2.2.json'),JSON.stringify({files:FILES,total:results.length,pass:results.length-fail.length,fail},null,1));

@@ -64,7 +64,7 @@ function currentChangeNotes(root){
    case 'link/L8':
     one('.pg>.c,.v21-modal-content','레퍼럴 귀속 불일치','테더맥스 추천 코드로 귀속되지 않은 지갑은 연동하지 않습니다. 가입 경로 확인과 고객센터 안내를 제공합니다.');break;
    case 'link/PENDING':
-    one('.pg>.c,.v21-modal-content','연동 확인 중','조회 API 미지원·지연 시 확인 중으로 처리합니다. 귀속 원장 확인 후 승인하며, 회원의 확인 중 계정도 통합 한도를 점유합니다.');break;
+    one('.pg>.c,.v21-modal-content','연동 확인 중','조회 API 미지원·지연 시 확인 중으로 처리합니다. 자동 재확인(15분 × 최대 4회)으로도 확인되지 않으면 연동 실패로 끝나며(운영자 검토 없음), 확인 중 계정도 통합 한도를 점유합니다.');break;
    case 'link/GUIDE':
     one('.pg>.c,.v21-modal-content','지갑 주소 찾기','DEX는 UID 찾기 대신 거래소의 지갑 주소를 찾는 안내를 제공합니다. 거래소별 최종 가이드·미디어 원본은 기존 보류 항목입니다.','new');break;
    case 'own/O1':

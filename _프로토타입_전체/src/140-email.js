@@ -18,7 +18,7 @@ const VIEW_WALLET={link:['View linked wallet','연동 지갑 상세 보기']};
 const EMAILS={
  'email.link':{title:'지갑 연동 결과 메일 (30·31·32)',states:[
   {id:'e30',label:'30 · 지갑 연동 완료',pc:'29061:835',mo:'29064:2151',ko:'29062:118329',koMo:'29064:5380',
-   cond:'<b>29061:899 · 30 · 지갑 연동 완료</b><br>EN [TetherMax] Wallet Binding Success / KO [TetherMax] 지갑 연동이 완료됐어요<br>즉시 완료·운영자 승인 → FCM 100 + EMAIL 30. 지갑 상세 또는 홈 연동 계정 카드.',
+   cond:'<b>29061:899 · 30 · 지갑 연동 완료</b><br>EN [TetherMax] Wallet Binding Success / KO [TetherMax] 지갑 연동이 완료됐어요<br>즉시 완료 · 확인 중 자동 재확인 확정 → FCM 100 + EMAIL 30. 지갑 상세 또는 홈 연동 계정 카드.',
    body:[{h:['Wallet linkage completed','지갑 연동이 완료됐어요']},{p:['The wallet has been linked to TetherMax. Here are the details.','지갑이 테더맥스에 연동되었습니다. 아래에서 연동 정보를 확인하세요.']},...base('EdgeX'),{p:'SUP'},VIEW_WALLET]},
   {id:'e31ref',label:'31 · 레퍼럴 귀속 불일치',pc:'29061:902',mo:'29064:2214',ko:'29062:118396',koMo:'29064:5443',
    cond:'<b>29061:967 · 31 · 레퍼럴 귀속 불일치</b><br>EN [TetherMax] Wallet Binding Failed / KO [TetherMax] 지갑 연동에 실패했어요<br>레퍼럴 불일치 확정. 재시도 권유 없음. FCM 101 + EMAIL 31. 본문 문안 검토 G-296.',
@@ -29,9 +29,9 @@ const EMAILS={
   {id:'e31auto',label:'31 · 중복 자동 거절',pc:'29061:1038',mo:'29064:2340',ko:'29062:118532',koMo:'29064:5569',
    cond:'<b>29061:1103 · 31 · 중복 자동 거절</b><br>EN [TetherMax] Wallet Binding Failed / KO [TetherMax] 지갑 연동에 실패했어요<br>중복 신청 자동 거절 → 고객센터. FCM 101 + EMAIL 31. 본문 문안 검토 G-296.',
    body:fail31('Another linking request was approved. Your request was closed. Contact support if you need help.','다른 연동 요청이 먼저 승인되어 이번 요청이 종료되었습니다.','지갑 연동 요청이 자동으로 종료되었습니다.')},
-  {id:'e31op',label:'31 · 운영자 거절',pc:'29061:1106',mo:'29064:2403',ko:'29062:118600',koMo:'29064:5632',
-   cond:'<b>29061:1171 · 31 · 운영자 거절</b><br>EN [TetherMax] Wallet Binding Failed / KO [TetherMax] 지갑 연동에 실패했어요<br>확인 중 → 운영자 거절. FCM 101 + EMAIL 31. 선택한 사유 1개만 본문에 표시(G-074). 예시는 레퍼럴 불일치. 시작일 이전 귀속 사유는 Lighter 전용. 번역 검토 G-296.',
-   body:fail31('Not a TetherMax referral','테더맥스 레퍼럴로 가입한 지갑이 아닙니다.','지갑 연동 요청이 승인되지 않았습니다. 아래에서 사유를 확인하세요.')}
+  {id:'e31op',label:'31 · 확인 불가 (자동 재확인 끝)',pc:'29061:1106',mo:'29064:2403',ko:'29062:118600',koMo:'29064:5632',
+   cond:'<b>29061:1171 · 31 · 확인 불가</b><br>EN [TetherMax] Wallet Binding Failed / KO [TetherMax] 지갑 연동에 실패했어요<br>확인 중 → 자동 재확인(15분 × 최대 4회) 끝에 확인되지 않음 → 연동 실패. FCM 101 + EMAIL 31. 운영자 검토 없음(사용자 2026-11-30) — 사유 줄은 REQ-662 확인 불가 문구. Figma 프레임은 운영자 거절 시안이라 사유 줄 수정 필요. 번역 검토 G-296.',
+   body:fail31('We couldn’t verify this wallet. Please contact support.','지갑을 확인할 수 없어요. 고객센터로 문의해 주세요.')}
  ]},
  'email.dex':{title:'DEX 안내 메일 (28·29)',states:[
   {id:'e28',label:'28 · ApeX 연동 이전 미수령',pc:'29061:1241',mo:'29064:2529',ko:'29062:118735',koMo:'29064:5758',
