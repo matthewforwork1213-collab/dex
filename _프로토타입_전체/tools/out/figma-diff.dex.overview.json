@@ -1,0 +1,716 @@
+{
+ "generated": "2026-11-30T10:28",
+ "html": "C:\\Users\\oem\\Desktop\\tethermax_project\\DEX\\_프로토타입_전체\\_latest.html",
+ "results": [
+  {
+   "screen": "dex.overview",
+   "group": "dex",
+   "title": "DEX 개요 (랜딩)",
+   "state": "normal",
+   "label": "게스트 — 이유 카드 · 마지막 CTA 띠까지",
+   "vp": "pc",
+   "node": "29361:137628",
+   "src": "정밀",
+   "node_name": "DEX / Web / OA DEX overview, 3 partner DEXs / Light",
+   "found": true,
+   "fig_hidden": false,
+   "full": true,
+   "scoped": false,
+   "lang": "en",
+   "auth": "guest",
+   "render_err": null,
+   "opaque": {},
+   "generic": 15,
+   "replaced": 0,
+   "allow_added": [
+    "badge",
+    "button",
+    "chip",
+    "input",
+    "tab",
+    "text"
+   ],
+   "nF": 83,
+   "nP": 86,
+   "matched": 83,
+   "missing": [],
+   "added": [],
+   "below_frame": 0,
+   "frame_cut": null,
+   "unverifiable": 0,
+   "diff": [],
+   "excepted": [
+    {
+     "type": "added",
+     "t": "Bitget Trading Competition",
+     "rule": "EX-A25"
+    },
+    {
+     "type": "added",
+     "t": "Total 150,000 USDT Przie Pool",
+     "rule": "EX-A25"
+    }
+   ],
+   "geom": {
+    "issues": [],
+    "pairs": 126,
+    "cards": 33,
+    "fw": 1440,
+    "pw": 1440,
+    "scope": false,
+    "excepted": []
+   },
+   "scope_overlay": false
+  },
+  {
+   "screen": "dex.overview",
+   "group": "dex",
+   "title": "DEX 개요 (랜딩)",
+   "state": "normal",
+   "label": "게스트 — 이유 카드 · 마지막 CTA 띠까지",
+   "vp": "mo",
+   "node": "29363:135072",
+   "src": "정밀",
+   "node_name": "DEX / Mobile / OA DEX overview, keys concept / Light (main)",
+   "found": true,
+   "fig_hidden": false,
+   "full": true,
+   "scoped": false,
+   "lang": "en",
+   "auth": "guest",
+   "render_err": null,
+   "opaque": {},
+   "generic": 11,
+   "replaced": 0,
+   "allow_added": [
+    "badge",
+    "button",
+    "chip",
+    "input",
+    "tab",
+    "text"
+   ],
+   "nF": 83,
+   "nP": 86,
+   "matched": 83,
+   "missing": [],
+   "added": [],
+   "below_frame": 0,
+   "frame_cut": null,
+   "unverifiable": 0,
+   "diff": [],
+   "excepted": [
+    {
+     "type": "added",
+     "t": "Bitget Trading Competition",
+     "rule": "EX-A25"
+    },
+    {
+     "type": "added",
+     "t": "Total 150,000 USDT Przie Pool",
+     "rule": "EX-A25"
+    }
+   ],
+   "geom": {
+    "issues": [],
+    "pairs": 102,
+    "cards": 30,
+    "fw": 375,
+    "pw": 375,
+    "scope": false,
+    "excepted": [
+     {
+      "type": "카드 폭",
+      "label": "tvl",
+      "figma": [
+       16,
+       1998,
+       343,
+       274
+      ],
+      "proto": [
+       500,
+       968,
+       230,
+       276
+      ],
+      "d": -113,
+      "card": [
+       16,
+       1998,
+       343,
+       274
+      ],
+      "pcard": [
+       500,
+       968,
+       230,
+       276
+      ],
+      "rule": "EX-A24"
+     },
+     {
+      "type": "카드 폭",
+      "label": "tvl",
+      "figma": [
+       32,
+       2139,
+       152,
+       69
+      ],
+      "proto": [
+       525,
+       1073,
+       180,
+       69
+      ],
+      "d": 28,
+      "card": [
+       32,
+       2139,
+       152,
+       69
+      ],
+      "pcard": [
+       525,
+       1073,
+       180,
+       69
+      ],
+      "rule": "EX-A24"
+     },
+     {
+      "type": "카드 폭",
+      "label": "#h vol",
+      "figma": [
+       192,
+       2139,
+       152,
+       69
+      ],
+      "proto": [
+       525,
+       1150,
+       180,
+       69
+      ],
+      "d": 28,
+      "card": [
+       192,
+       2139,
+       152,
+       69
+      ],
+      "pcard": [
+       525,
+       1150,
+       180,
+       69
+      ],
+      "rule": "EX-A24"
+     }
+    ]
+   },
+   "scope_overlay": false
+  },
+  {
+   "screen": "dex.overview",
+   "group": "dex",
+   "title": "DEX 개요 (랜딩)",
+   "state": "member",
+   "label": "로그인 — Learn and Earn 띠로 끝",
+   "vp": "pc",
+   "node": "29361:136789",
+   "src": "정밀",
+   "node_name": "DEX / Web / OA DEX overview, keys concept / Light",
+   "found": true,
+   "fig_hidden": false,
+   "full": true,
+   "scoped": false,
+   "lang": "en",
+   "auth": "s4",
+   "render_err": null,
+   "opaque": {},
+   "generic": 13,
+   "replaced": 0,
+   "allow_added": [
+    "badge",
+    "button",
+    "chip",
+    "input",
+    "tab",
+    "text"
+   ],
+   "nF": 70,
+   "nP": 73,
+   "matched": 70,
+   "missing": [],
+   "added": [],
+   "below_frame": 0,
+   "frame_cut": null,
+   "unverifiable": 0,
+   "diff": [],
+   "excepted": [
+    {
+     "type": "added",
+     "t": "Bitget Trading Competition",
+     "rule": "EX-A25"
+    },
+    {
+     "type": "added",
+     "t": "Total 150,000 USDT Przie Pool",
+     "rule": "EX-A25"
+    }
+   ],
+   "geom": {
+    "issues": [],
+    "pairs": 76,
+    "cards": 9,
+    "fw": 1440,
+    "pw": 1440,
+    "scope": false,
+    "excepted": []
+   },
+   "scope_overlay": false
+  },
+  {
+   "screen": "dex.overview",
+   "group": "dex",
+   "title": "DEX 개요 (랜딩)",
+   "state": "member",
+   "label": "로그인 — Learn and Earn 띠로 끝",
+   "vp": "mo",
+   "node": "29363:136040",
+   "src": "정밀",
+   "node_name": "DEX / Mobile / OA DEX overview, keys concept / Light (OB signed in)",
+   "found": true,
+   "fig_hidden": false,
+   "full": true,
+   "scoped": false,
+   "lang": "en",
+   "auth": "s4",
+   "render_err": null,
+   "opaque": {},
+   "generic": 11,
+   "replaced": 0,
+   "allow_added": [
+    "badge",
+    "button",
+    "chip",
+    "input",
+    "tab",
+    "text"
+   ],
+   "nF": 70,
+   "nP": 73,
+   "matched": 70,
+   "missing": [],
+   "added": [],
+   "below_frame": 0,
+   "frame_cut": null,
+   "unverifiable": 0,
+   "diff": [],
+   "excepted": [
+    {
+     "type": "added",
+     "t": "Bitget Trading Competition",
+     "rule": "EX-A25"
+    },
+    {
+     "type": "added",
+     "t": "Total 150,000 USDT Przie Pool",
+     "rule": "EX-A25"
+    }
+   ],
+   "geom": {
+    "issues": [],
+    "pairs": 88,
+    "cards": 27,
+    "fw": 375,
+    "pw": 375,
+    "scope": false,
+    "excepted": [
+     {
+      "type": "카드 폭",
+      "label": "tvl",
+      "figma": [
+       16,
+       1998,
+       343,
+       274
+      ],
+      "proto": [
+       500,
+       984,
+       230,
+       276
+      ],
+      "d": -113,
+      "card": [
+       16,
+       1998,
+       343,
+       274
+      ],
+      "pcard": [
+       500,
+       984,
+       230,
+       276
+      ],
+      "rule": "EX-A24"
+     },
+     {
+      "type": "카드 폭",
+      "label": "tvl",
+      "figma": [
+       32,
+       2139,
+       152,
+       69
+      ],
+      "proto": [
+       525,
+       1089,
+       180,
+       69
+      ],
+      "d": 28,
+      "card": [
+       32,
+       2139,
+       152,
+       69
+      ],
+      "pcard": [
+       525,
+       1089,
+       180,
+       69
+      ],
+      "rule": "EX-A24"
+     },
+     {
+      "type": "카드 폭",
+      "label": "#h vol",
+      "figma": [
+       192,
+       2139,
+       152,
+       69
+      ],
+      "proto": [
+       525,
+       1166,
+       180,
+       69
+      ],
+      "d": 28,
+      "card": [
+       192,
+       2139,
+       152,
+       69
+      ],
+      "pcard": [
+       525,
+       1166,
+       180,
+       69
+      ],
+      "rule": "EX-A24"
+     }
+    ]
+   },
+   "scope_overlay": false
+  },
+  {
+   "screen": "dex.overview",
+   "group": "dex",
+   "title": "DEX 개요 (랜딩)",
+   "state": "list",
+   "label": "Venue 리스트 뷰",
+   "vp": "pc",
+   "node": "29361:138251",
+   "src": "정밀",
+   "node_name": "DEX / Web / OA DEX overview, keys concept / Light (list view)",
+   "found": true,
+   "fig_hidden": false,
+   "full": true,
+   "scoped": false,
+   "lang": "en",
+   "auth": "s4",
+   "render_err": null,
+   "opaque": {},
+   "generic": 15,
+   "replaced": 0,
+   "allow_added": [
+    "badge",
+    "button",
+    "chip",
+    "input",
+    "tab",
+    "text"
+   ],
+   "nF": 82,
+   "nP": 83,
+   "matched": 82,
+   "missing": [],
+   "added": [],
+   "below_frame": 0,
+   "frame_cut": null,
+   "unverifiable": 0,
+   "diff": [],
+   "excepted": [],
+   "geom": {
+    "issues": [],
+    "pairs": 92,
+    "cards": 12,
+    "fw": 1440,
+    "pw": 1440,
+    "scope": false,
+    "excepted": []
+   },
+   "scope_overlay": false
+  },
+  {
+   "screen": "dex.overview",
+   "group": "dex",
+   "title": "DEX 개요 (랜딩)",
+   "state": "list",
+   "label": "Venue 리스트 뷰",
+   "vp": "mo",
+   "node": "29363:136978",
+   "src": "정밀",
+   "node_name": "DEX / Mobile / OA DEX overview, keys concept / Light (list view)",
+   "found": true,
+   "fig_hidden": false,
+   "full": true,
+   "scoped": false,
+   "lang": "en",
+   "auth": "s4",
+   "render_err": null,
+   "opaque": {},
+   "generic": 11,
+   "replaced": 0,
+   "allow_added": [
+    "badge",
+    "button",
+    "chip",
+    "input",
+    "tab",
+    "text"
+   ],
+   "nF": 82,
+   "nP": 83,
+   "matched": 82,
+   "missing": [],
+   "added": [],
+   "below_frame": 0,
+   "frame_cut": null,
+   "unverifiable": 0,
+   "diff": [],
+   "excepted": [],
+   "geom": {
+    "issues": [],
+    "pairs": 92,
+    "cards": 12,
+    "fw": 375,
+    "pw": 375,
+    "scope": false,
+    "excepted": []
+   },
+   "scope_overlay": false
+  },
+  {
+   "screen": "dex.overview",
+   "group": "dex",
+   "title": "DEX 개요 (랜딩)",
+   "state": "lighter",
+   "label": "Lighter 카드 (온보딩 후 — 보류)",
+   "vp": "pc",
+   "node": "29361:136089",
+   "src": "정밀",
+   "node_name": "DEX / Web / OA DEX overview, keys concept / Light",
+   "found": true,
+   "fig_hidden": false,
+   "full": true,
+   "scoped": false,
+   "lang": "en",
+   "auth": "s4",
+   "render_err": null,
+   "opaque": {},
+   "generic": 15,
+   "replaced": 0,
+   "allow_added": [
+    "badge",
+    "button",
+    "chip",
+    "input",
+    "tab",
+    "text"
+   ],
+   "nF": 83,
+   "nP": 84,
+   "matched": 83,
+   "missing": [],
+   "added": [],
+   "below_frame": 0,
+   "frame_cut": null,
+   "unverifiable": 0,
+   "diff": [],
+   "excepted": [],
+   "geom": {
+    "issues": [],
+    "pairs": 140,
+    "cards": 32,
+    "fw": 1440,
+    "pw": 1440,
+    "scope": false,
+    "excepted": []
+   },
+   "scope_overlay": false
+  },
+  {
+   "screen": "dex.overview",
+   "group": "dex",
+   "title": "DEX 개요 (랜딩)",
+   "state": "lighter",
+   "label": "Lighter 카드 (온보딩 후 — 보류)",
+   "vp": "mo",
+   "node": "29363:135072",
+   "src": "정밀",
+   "node_name": "DEX / Mobile / OA DEX overview, keys concept / Light (main)",
+   "found": true,
+   "fig_hidden": false,
+   "full": true,
+   "scoped": false,
+   "lang": "en",
+   "auth": "s4",
+   "render_err": null,
+   "opaque": {},
+   "generic": 11,
+   "replaced": 0,
+   "allow_added": [
+    "badge",
+    "button",
+    "chip",
+    "input",
+    "tab",
+    "text"
+   ],
+   "nF": 83,
+   "nP": 84,
+   "matched": 83,
+   "missing": [],
+   "added": [],
+   "below_frame": 0,
+   "frame_cut": null,
+   "unverifiable": 0,
+   "diff": [],
+   "excepted": [],
+   "geom": {
+    "issues": [],
+    "pairs": 120,
+    "cards": 16,
+    "fw": 375,
+    "pw": 375,
+    "scope": false,
+    "excepted": []
+   },
+   "scope_overlay": false
+  },
+  {
+   "screen": "dex.overview",
+   "group": "dex",
+   "title": "DEX 개요 (랜딩)",
+   "state": "overflow",
+   "label": "파트너 8개 — glance 가로 넘침 (Figma 전용)",
+   "vp": "pc",
+   "node": "28960:125542",
+   "src": "정밀",
+   "node_name": "DEX / Web / OA DEX overview, 8 partner DEXs (overflow) / Light",
+   "found": true,
+   "fig_hidden": false,
+   "full": true,
+   "scoped": false,
+   "lang": "en",
+   "auth": "s4",
+   "render_err": null,
+   "opaque": {},
+   "generic": 0,
+   "replaced": 0,
+   "allow_added": [
+    "badge",
+    "button",
+    "chip",
+    "input",
+    "tab",
+    "text"
+   ],
+   "nF": 86,
+   "nP": 87,
+   "matched": 86,
+   "missing": [],
+   "added": [],
+   "below_frame": 0,
+   "frame_cut": 7491,
+   "unverifiable": 0,
+   "diff": [],
+   "excepted": [],
+   "geom": {
+    "issues": [],
+    "pairs": 122,
+    "cards": 27,
+    "fw": 1440,
+    "pw": 1440,
+    "scope": false,
+    "excepted": []
+   },
+   "scope_overlay": false
+  }
+ ],
+ "nodesign": [
+  {
+   "screen": "dex.overview",
+   "state": "defiStale",
+   "label": "DefiLlama 실패 — 마지막 캐시값 + 기준 시각",
+   "group": "dex"
+  },
+  {
+   "screen": "dex.overview",
+   "state": "defiHidden",
+   "label": "DefiLlama 24시간 넘게 실패 — 숨김",
+   "group": "dex"
+  },
+  {
+   "screen": "dex.overview",
+   "state": "noBanner",
+   "label": "게시 배너 없음 — 렌더 안 함",
+   "group": "dex"
+  },
+  {
+   "screen": "dex.overview",
+   "state": "empty",
+   "label": "노출 DEX 0개 — 영역 숨김 (G-160)",
+   "group": "dex"
+  },
+  {
+   "screen": "dex.overview",
+   "state": "maint",
+   "label": "특정 DEX 점검·일시 연동 불가 (G-162)",
+   "group": "dex"
+  }
+ ],
+ "oneside": [
+  {
+   "screen": "dex.overview",
+   "state": "overflow",
+   "label": "파트너 8개 — glance 가로 넘침 (Figma 전용)",
+   "missing_vp": "mo",
+   "has": "28960:125542",
+   "group": "dex"
+  }
+ ],
+ "geom_top": []
+}

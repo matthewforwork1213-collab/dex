@@ -263,7 +263,7 @@ R.screen({id:'hub.main',group:'hub',title:'캐시백 허브',route:'/cashback-hu
   {id:'dexPartial',label:'A=3 · B=8 — 일부만 출금',note:'V2.2 hub/HUB#dexPartial · 재사용: H5 패널 + 지갑 잔액 카드 「부분 매칭 · 최소액 미만」(29026:97704)'},
   {id:'dexBelowMin',label:'최소액 미만 — 넛지 (H4 · DEX & CEX)',figma:{pc:'28960:126902',mo:'29515:140513'},note:'V2.2 hub/HUB#dexBelowMin · H4 웹 라벨 `DEX & CEX balance under 10 USDT`(28960:126903)'},
     {id:'dexLoading',label:'패널 로딩',note:'V2.2 hub/HUB#dexLoading · 재사용: H5 패널 + 코어 스켈레톤(지갑 카드 메모 29026:97581 「조회 중에는 스켈레톤」)'},
-  {id:'dexError',label:'잔액 로드 실패 → 기본 카드 + 오류 토스트',figma:{pc:'28960:126920',mo:'29515:142500'},note:'V2.2 hub/HUB#dexError · 사용자 결정 2026-11-30: 실패 전용 카드·`Try again` 없음 → 기본 계산기(`CASHBACK ESTIMATE`) + 공통 오류 토스트 `Something went wrong`(Figma Error 6042:46857 · 29571:250601). figma 참조는 H7 프레임 수정 대기(옛 실패 카드 시안)'},
+  {id:'dexError',label:'잔액 로드 실패 → 기본 카드 + 오류 토스트',figma:{pc:'28960:126920',mo:'29515:142500'},note:'V2.2 hub/HUB#dexError · 사용자 결정 2026-11-30: 실패 전용 카드·`Try again` 없음 → 기본 계산기(`CASHBACK ESTIMATE`) + 공통 오류 토스트 `Something went wrong`(Figma Error 6042:46857 · 29571:250601). H7 = Figma 17차(같은 ID, 토스트 PC 29574:143494 · 모바일 29574:143468 — 헤더 아래 16 가운데)'},
   {id:'dexMulti',label:'같은 DEX 복수 지갑 +N',note:'V2.2 hub/HUB#dexMulti · 재사용: H5 패널 · `EdgeX +1` 표기는 상태 정의 S4_18(29002:128037)'},
   {id:'aster',label:'Aster — USDT value at payout',note:'V2.2 hub/HUB#aster · 재사용: H5 패널 · H9·H10은 숨김 폐기안이라 쓰지 않음'},
   {id:'totalClaimed',label:'Total claimed (G-053 유지)',note:'V2.2 hub/HUB#totalClaimed · 재사용: H5 패널 + 기존 `Total Claimed` 줄(29035:97792)'},

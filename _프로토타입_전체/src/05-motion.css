@@ -45,3 +45,14 @@
 [data-m-steps].st-play [data-step].on{opacity:1;transform:none}
 @keyframes st-pop{0%{transform:scale(.85)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
 @keyframes st-ring{0%{opacity:.45;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+
+/* 카드 포커스([data-m-focus]) — DEX 개요 벤토 타일 · Learn and Earn(사용자 2026-11-30): PC 호버 · 클릭(PC·모바일 탭) · 키보드 포커스 시 카드가 살짝 떠오르고 그림이 위로 움직임 */
+[data-m-focus]{transition:transform var(--m-focus,.3s) var(--e-io),box-shadow var(--m-focus,.3s) var(--e-io),border-color var(--m-focus,.3s) var(--e-io);outline:0;cursor:pointer}
+[data-m-focus] [data-m-focus-img],[data-m-focus]>[data-m-focus-img]{transition:transform .45s var(--e-io)}
+[data-m-focus].m-focus,[data-m-focus]:focus-visible{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,49,198,.12);border-color:rgba(0,49,198,.32)!important}
+[data-m-focus].m-focus [data-m-focus-img],[data-m-focus]:focus-visible [data-m-focus-img]{transform:translateY(-8px) scale(1.03)}
+@media (hover:hover) and (pointer:fine){
+ [data-m-focus]:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,49,198,.12);border-color:rgba(0,49,198,.32)!important}
+ [data-m-focus]:hover [data-m-focus-img]{transform:translateY(-8px) scale(1.03)}
+}
+@media (prefers-reduced-motion:reduce){[data-m-focus],[data-m-focus] [data-m-focus-img]{transition:none}}

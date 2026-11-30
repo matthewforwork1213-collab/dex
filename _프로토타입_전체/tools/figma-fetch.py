@@ -177,7 +177,7 @@ def merge_style(path):
         ln = ln.strip()
         if not ln.startswith('{'): continue
         d = json.loads(ln)
-        pk = json.loads(unlz(d['z']).encode('utf-16-le', 'surrogatepass').decode('utf-16-le'))
+        pk = (d['j'] if isinstance(d['j'], dict) else json.loads(d['j'])) if 'j' in d else json.loads(unlz(d['z']).encode('utf-16-le', 'surrogatepass').decode('utf-16-le'))
         if isinstance(pk, list): continue   # 한 노드도 못 담은 경우([id, 2])
         P = pk['p'].split(',') if pk['p'] else []
         U = [[int(v) for v in u.split('.')] for u in pk['u'].split(',')] if pk['u'] else []
@@ -185,7 +185,7 @@ def merge_style(path):
         for r in pk['r']:
             if r[1] != 3 or r[0] not in c: miss += 1; continue
             nid, _, h, cnt, bg = r[:5]
-            TS = [int(v) for v in r[5].split('.')] if r[5] else []
+            TS = [int(a) for v in r[5].split('.') for a, m in [(v.split('*') + ['1'])[:2]] for _ in range(int(m))] if r[5] else []   # 번호*개수 = 연속 반복
             cached = [x['t'] for x in c[nid]['texts']]
             if len(r) > 6:   # 문구 캐시와 다름 → 문구별 2자 해시로 캐시 문구에 순서 맞춤(캐시에 없는 새 문구는 문구를 몰라 뺌)
                 hs = [r[6][j:j + 2] for j in range(0, len(r[6]), 2)]

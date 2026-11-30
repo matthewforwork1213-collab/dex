@@ -28,7 +28,7 @@
 | 28960:130831(모바일 라이트) | 28960:130834 | 같음 |
 | 28960:130907(모바일 다크) | 28960:130910 | 같음 |
 
-- 라벨 설명 28960:126925 · 28960:130835 · 28960:130911: 「Error with Try again, never zeros (CH-10). Brokers always show the estimator, even signed in (CH-11a).」 → 「Balance load failed → estimate card + error toast "Something went wrong" (no Try again) · 결정 2026-11-30」.
+- 라벨 설명 28960:126925 · 28960:130835 · 28960:130911: 「Error with Try again, never zeros (CH-10). Brokers always show the estimator, even signed in (CH-11a).」 → 「Balance load failed → estimate card + error toast "Something went wrong" (no Try again) · decided 2026-11-30. Brokers always show the estimator, even signed in (CH-11a).」(CH-11a 규칙 유지, 라벨 글꼴에 맞춰 영문).
 
 ## 캡처
 

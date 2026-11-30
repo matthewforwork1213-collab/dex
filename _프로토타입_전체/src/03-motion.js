@@ -148,6 +148,13 @@ function stepsPlay(el) {
   }
 }
 
+// ---- 8) 카드 포커스([data-m-focus]) — 클릭·탭하면 그 카드만 포커스(다른 카드는 해제), 바깥을 누르면 해제. 카드 안 버튼·링크 동작은 그대로
+document.addEventListener('click', e => {
+  const c = e.target.closest && e.target.closest('[data-m-focus]');
+  document.querySelectorAll('[data-m-focus].m-focus').forEach(x => { if (x !== c) x.classList.remove('m-focus') });
+  if (c) c.classList.add('m-focus');
+}, true);
+
 // ---- 붙이기: 처음 + 화면이 바뀔 때마다
 function scan(root) { reveal(root); rollPrep(root); toastPrep(root); stepsPrep(root) }
 let pend = false;

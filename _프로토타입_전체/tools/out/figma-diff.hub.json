@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T12:21",
+ "generated": "2026-11-30T10:27",
  "html": "C:\\Users\\oem\\Desktop\\tethermax_project\\DEX\\_프로토타입_전체\\_latest.html",
  "results": [
   {
@@ -1446,7 +1446,7 @@
    "group": "hub",
    "title": "캐시백 허브",
    "state": "dexError",
-   "label": "패널 로드 실패 (H7 — CEX 탭 시안을 DEX로)",
+   "label": "잔액 로드 실패 → 기본 카드 + 오류 토스트",
    "vp": "pc",
    "node": "28960:126920",
    "src": "정밀",
@@ -1470,12 +1470,57 @@
     "text"
    ],
    "nF": 34,
-   "nP": 34,
-   "matched": 30,
-   "missing": [],
+   "nP": 41,
+   "matched": 26,
+   "missing": [
+    {
+     "t": "Cashback could not load",
+     "kind": "tab"
+    },
+    {
+     "t": "Try again",
+     "kind": "tab"
+    },
+    {
+     "t": "We could not load your cashback. Please try again.",
+     "kind": "tab"
+    }
+   ],
    "added": [
     {
-     "t": "Auto Claim",
+     "t": "CASHBACK ESTIMATE",
+     "kind": "text"
+    },
+    {
+     "t": "Lighter Premium taker, 0.0280%",
+     "kind": "text"
+    },
+    {
+     "t": "Paid to your TetherMax balance",
+     "kind": "text"
+    },
+    {
+     "t": "Trading fees after cashback",
+     "kind": "text"
+    },
+    {
+     "t": "Estimated monthly cashback",
+     "kind": "text"
+    },
+    {
+     "t": "Per day $0.18",
+     "kind": "text"
+    },
+    {
+     "t": "Per year $67.20",
+     "kind": "text"
+    },
+    {
+     "t": "Minimum 10 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Learn More",
      "kind": "button"
     },
     {
@@ -1490,7 +1535,14 @@
    "below_frame": 0,
    "frame_cut": 3828,
    "unverifiable": 0,
-   "diff": [],
+   "diff": [
+    {
+     "figma": "YOUR CASHBACK",
+     "proto": "Cashback, 20%",
+     "ratio": 0.64,
+     "kind": "tab"
+    }
+   ],
    "excepted": [
     {
      "type": "missing",
@@ -1514,14 +1566,17 @@
     }
    ],
    "geom": null,
-   "scope_overlay": false
+   "scope_overlay": false,
+   "same_node": [
+    "hub.main:dexError(모바일)"
+   ]
   },
   {
    "screen": "hub.main",
    "group": "hub",
    "title": "캐시백 허브",
    "state": "dexError",
-   "label": "패널 로드 실패 (H7 — CEX 탭 시안을 DEX로)",
+   "label": "잔액 로드 실패 → 기본 카드 + 오류 토스트",
    "vp": "mo",
    "node": "29515:142500",
    "src": "정밀",
@@ -1545,17 +1600,62 @@
     "text"
    ],
    "nF": 36,
-   "nP": 36,
-   "matched": 32,
-   "missing": [],
-   "added": [
+   "nP": 43,
+   "matched": 28,
+   "missing": [
     {
-     "t": "Auto Claim",
-     "kind": "button"
+     "t": "Cashback could not load",
+     "kind": "text"
     },
     {
-     "t": "Up to 30% cashback",
+     "t": "Try again",
      "kind": "text"
+    },
+    {
+     "t": "We could not load your cashback. Please try again.",
+     "kind": "text"
+    }
+   ],
+   "added": [
+    {
+     "t": "CASHBACK ESTIMATE",
+     "kind": "text"
+    },
+    {
+     "t": "Lighter Premium taker, 0.0280%",
+     "kind": "text"
+    },
+    {
+     "t": "Cashback, 20%",
+     "kind": "text"
+    },
+    {
+     "t": "Paid to your TetherMax balance",
+     "kind": "text"
+    },
+    {
+     "t": "Trading fees after cashback",
+     "kind": "text"
+    },
+    {
+     "t": "Estimated monthly cashback",
+     "kind": "text"
+    },
+    {
+     "t": "Per day $0.18",
+     "kind": "text"
+    },
+    {
+     "t": "Per year $67.20",
+     "kind": "text"
+    },
+    {
+     "t": "Minimum 10 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Learn More",
+     "kind": "button"
     },
     {
      "t": "Highest payout",
@@ -1565,7 +1665,14 @@
    "below_frame": 0,
    "frame_cut": null,
    "unverifiable": 0,
-   "diff": [],
+   "diff": [
+    {
+     "figma": "YOUR CASHBACK",
+     "proto": "Up to 30% cashback",
+     "ratio": 0.67,
+     "kind": "text"
+    }
+   ],
    "excepted": [
     {
      "type": "missing",
@@ -1589,108 +1696,43 @@
     }
    ],
    "geom": {
-    "issues": [],
-    "pairs": 37,
-    "cards": 4,
+    "issues": [
+     {
+      "type": "카드 높이",
+      "label": "cexs",
+      "figma": [
+       16,
+       522,
+       343,
+       408
+      ],
+      "proto": [
+       16,
+       474,
+       343,
+       898
+      ],
+      "d": 490,
+      "card": [
+       16,
+       522,
+       343,
+       408
+      ],
+      "pcard": [
+       16,
+       474,
+       343,
+       898
+      ]
+     }
+    ],
+    "pairs": 33,
+    "cards": 3,
     "fw": 375,
     "pw": 375,
     "scope": false,
-    "excepted": [
-     {
-      "type": "카드 높이",
-      "label": "your cashback",
-      "figma": [
-       16,
-       522,
-       343,
-       408
-      ],
-      "proto": [
-       16,
-       474,
-       343,
-       472
-      ],
-      "d": 64,
-      "card": [
-       16,
-       522,
-       343,
-       408
-      ],
-      "pcard": [
-       16,
-       474,
-       343,
-       472
-      ],
-      "rule": "EX-A47"
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "we could not load your cashback. please try again",
-      "figma": [
-       36,
-       886,
-       303,
-       20
-      ],
-      "proto": [
-       36,
-       904,
-       300,
-       14
-      ],
-      "d": 63,
-      "fv": 374,
-      "pv": 437,
-      "card": [
-       16,
-       522,
-       343,
-       408
-      ],
-      "pcard": [
-       16,
-       474,
-       343,
-       472
-      ],
-      "rule": "EX-A47"
-     },
-     {
-      "type": "요소 간격",
-      "label": "cashback could not load → we could not load your cashback. please try again",
-      "figma": [
-       36,
-       886,
-       303,
-       20
-      ],
-      "proto": [
-       36,
-       904,
-       300,
-       14
-      ],
-      "d": 64,
-      "fv": 104,
-      "pv": 168,
-      "card": [
-       16,
-       522,
-       343,
-       408
-      ],
-      "pcard": [
-       16,
-       474,
-       343,
-       472
-      ],
-      "rule": "EX-A47"
-     }
-    ]
+    "excepted": []
    },
    "scope_overlay": false
   },
@@ -2569,6 +2611,21 @@
     522,
     343,
     776
+   ]
+  },
+  {
+   "i": 2,
+   "node": "29515:142500",
+   "screen": "hub.main",
+   "state": "dexError",
+   "vp": "mo",
+   "type": "카드 높이",
+   "label": "cexs",
+   "crop": [
+    16,
+    522,
+    343,
+    408
    ]
   }
  ]

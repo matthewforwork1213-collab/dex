@@ -36,6 +36,7 @@ const PAL = [], PALI = {};
 const pal = c => { if (!c) return -1; const h = c.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join(''); if (!(h in PALI)) { PALI[h] = PAL.length; PAL.push(h); } return PALI[h]; };
 const over = (top, a, bot) => top.map((v, j) => v * a + bot[j] * (1 - a));
 const TUP = [], TUPI = {};
+const rle = a => { const o = []; for (let j = 0; j < a.length;) { let k = j; while (k < a.length && a[k] === a[j]) k++; o.push(k - j > 1 ? a[j] + '*' + (k - j) : '' + a[j]); j = k; } return o.join('.'); };   // 같은 조합 연속 = 번호*개수
 const tup = a => { const k = a.join('.'); if (!(k in TUPI)) { TUPI[k] = TUP.length; TUP.push(k); } return TUPI[k]; };
 const BOXT = new Set(['FRAME', 'INSTANCE', 'COMPONENT', 'COMPONENT_SET', 'RECTANGLE']);
 const solidMix = (paints, op) => {   // → {c:[r,g,b] 0~255, a} | 'unk' | null(칠 없음)
@@ -123,10 +124,11 @@ for (; i < IDS.length; i++) {
   walk(node, [], 0);
   const kids = 'children' in node ? node.children : [];
   const overlay = kids.some(c => BD.test(c.name) || ('children' in c && c.children.some(g => BD.test(g.name))));
-  if (STYLE) { const tx = X.map(x => typeof x === 'string' ? x : x[0]), h = djb(tx); parts.push(JSON.stringify(EXP[id] === h ? [id, 3, h, X.length, pal(rootBg), TS.join('.')] : [id, 3, h, X.length, pal(rootBg), TS.join('.'), tx.map(t => (parseInt(djb([t]), 36) % 1296).toString(36).padStart(2, '0')).join('')])); continue; }   // 캐시와 다르면 문구별 2자 해시(순서 맞춤용)
+  if (STYLE) { const tx = X.map(x => typeof x === 'string' ? x : x[0]), h = djb(tx); parts.push(JSON.stringify(EXP[id] === h ? [id, 3, h, X.length, pal(rootBg), rle(TS)] : [id, 3, h, X.length, pal(rootBg), rle(TS), tx.map(t => (parseInt(djb([t]), 36) % 1296).toString(36).padStart(2, '0')).join('')])); continue; }   // 캐시와 다르면 문구별 2자 해시(순서 맞춤용)
   parts.push(JSON.stringify([id, 1, node.name, R(node.width), R(node.height), hidden ? 1 : 0, overlay ? 1 : 0, X, GEO ? E : 0]));
 }
 let n = parts.length, z = '';
 const pack = k => STYLE ? '{"p":"' + PAL.join(',') + '","u":"' + TUP.join(',') + '","r":[' + parts.slice(0, k).join(',') + ']}' : '[' + parts.slice(0, k).join(',') + ']';   // 색 모드: 팔레트 p · 조합 표 u도 압축 안에
+if (STYLE) { while (n > 1 && pack(n).length > 46000) n = Math.max(1, Math.floor(n * 46000 / pack(n).length * 0.97)); return { s: START, n, next: START + n, done: i, total: IDS.length, j: JSON.parse(pack(n)) }; }   // 색 모드: 숫자 위주라 LZ가 오히려 커짐 → 평문 객체 그대로(j)
 while (n > 0) { z = LZ(pack(n)); if (z.length <= 46500) break; n = Math.max(1, Math.min(n - 1, Math.floor(n * 46500 / z.length * 0.92))); if (n === 1) { z = LZ(pack(1)); if (z.length > 46500) z = LZ('[' + JSON.stringify([IDS[START], 2]) + ']'); break; } }
 return { s: START, n, next: START + n, done: i, total: IDS.length, z };
