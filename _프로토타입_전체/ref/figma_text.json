@@ -1,6 +1,6 @@
 {
  "source": "use_figma",
- "fetched": "2026-11-30T22:25",
+ "fetched": "2026-11-30T22:43",
  "nodes": {
   "22442:219830": {
    "name": "MAX1216 / detail / S6 Empty — 0 reviews / light",
@@ -25351,7 +25351,7 @@
   "28982:126253": {
    "name": "Ownership / Review in progress / Light",
    "w": 375,
-   "h": 812,
+   "h": 1082,
    "hidden": false,
    "overlay": false,
    "texts": [
@@ -25376,22 +25376,6 @@
      "kind": "button"
     },
     {
-     "t": "Lighter",
-     "kind": "text"
-    },
-    {
-     "t": "-",
-     "kind": "text"
-    },
-    {
-     "t": "Wallet 0x7a3F…51e9",
-     "kind": "text"
-    },
-    {
-     "t": "Ownership verification in progress · 06:46",
-     "kind": "text"
-    },
-    {
      "t": "BloFin",
      "kind": "text"
     },
@@ -25413,6 +25397,106 @@
     },
     {
      "t": "Wallet 0x91c4…a07b",
+     "kind": "text"
+    },
+    {
+     "t": "OKX",
+     "kind": "text"
+    },
+    {
+     "t": "2.51 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "UID 512093847201936475",
+     "kind": "text"
+    },
+    {
+     "t": "MEXC",
+     "kind": "text"
+    },
+    {
+     "t": "2.15 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "UID 41827365",
+     "kind": "text"
+    },
+    {
+     "t": "Zoomex",
+     "kind": "text"
+    },
+    {
+     "t": "2.05 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "UID 702381946",
+     "kind": "text"
+    },
+    {
+     "t": "HTX",
+     "kind": "text"
+    },
+    {
+     "t": "3 UIDs",
+     "kind": "text"
+    },
+    {
+     "t": "1.76 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "WOO X Pro",
+     "kind": "text"
+    },
+    {
+     "t": "0.05 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "UID 64093127",
+     "kind": "text"
+    },
+    {
+     "t": "Bitget",
+     "kind": "text"
+    },
+    {
+     "t": "4 UIDs",
+     "kind": "text"
+    },
+    {
+     "t": "0.00 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Bybit",
+     "kind": "text"
+    },
+    {
+     "t": "3 UIDs",
+     "kind": "text"
+    },
+    {
+     "t": "0.00 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Lighter",
+     "kind": "text"
+    },
+    {
+     "t": "-",
+     "kind": "text"
+    },
+    {
+     "t": "Wallet 0x7a3F…51e9",
+     "kind": "text"
+    },
+    {
+     "t": "Ownership verification in progress · 06:46",
      "kind": "text"
     },
     {
@@ -62448,7 +62532,7 @@
   "29453:143874": {
    "name": "DEX / own / O11 Review in progress / light",
    "w": 1440,
-   "h": 900,
+   "h": 1523,
    "hidden": false,
    "overlay": false,
    "texts": [
@@ -62483,22 +62567,6 @@
     {
      "t": "See All",
      "kind": "button"
-    },
-    {
-     "t": "Lighter",
-     "kind": "text"
-    },
-    {
-     "t": "-",
-     "kind": "text"
-    },
-    {
-     "t": "Wallet 0x7a3F…51e9",
-     "kind": "text"
-    },
-    {
-     "t": "Ownership verification in progress · 06:46",
-     "kind": "text"
     },
     {
      "t": "BloFin",
@@ -62606,6 +62674,22 @@
     },
     {
      "t": "0.00 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Lighter",
+     "kind": "text"
+    },
+    {
+     "t": "-",
+     "kind": "text"
+    },
+    {
+     "t": "Wallet 0x7a3F…51e9",
+     "kind": "text"
+    },
+    {
+     "t": "Ownership verification in progress · 06:46",
      "kind": "text"
     },
     {
@@ -74495,7 +74579,7 @@
   "29606:143518": {
    "name": "DEX / own / O14 Wallet unlinked by another claim / light (원본 28960:127727)",
    "w": 1440,
-   "h": 900,
+   "h": 1551,
    "hidden": false,
    "overlay": false,
    "texts": [
@@ -74530,22 +74614,6 @@
     {
      "t": "See All",
      "kind": "button"
-    },
-    {
-     "t": "Lighter",
-     "kind": "text"
-    },
-    {
-     "t": "-",
-     "kind": "text"
-    },
-    {
-     "t": "Wallet 0x7a3F…51e9",
-     "kind": "text"
-    },
-    {
-     "t": "This wallet has been unlinked. Tap to verify ownership and reclaim it.",
-     "kind": "text"
     },
     {
      "t": "BloFin",
@@ -74653,6 +74721,22 @@
     },
     {
      "t": "0.00 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Lighter",
+     "kind": "text"
+    },
+    {
+     "t": "-",
+     "kind": "text"
+    },
+    {
+     "t": "Wallet 0x7a3F…51e9",
+     "kind": "text"
+    },
+    {
+     "t": "This wallet has been unlinked. Tap to verify ownership and reclaim it.",
      "kind": "text"
     },
     {

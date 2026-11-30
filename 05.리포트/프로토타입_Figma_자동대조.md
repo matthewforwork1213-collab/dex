@@ -2,10 +2,10 @@
 
 | 항목 | 내용 |
 |---|---|
-| 생성 | 2026-11-30 22:32 · `python -I _프로토타입_전체/tools/figma-diff.py` (스크립트가 이 문서를 통째로 다시 씁니다) |
+| 생성 | 2026-11-30 22:50 · `python -I _프로토타입_전체/tools/figma-diff.py` (스크립트가 이 문서를 통째로 다시 씁니다) |
 | 프로토타입 | `_프로토타입_전체/_latest.html` — 모든 화면 × 상태 × PC·모바일을 실제 브라우저로 렌더(디자인 보기 · 주석 숨김 · 상태에 맞는 로그인 상태) |
-| Figma 기준 | 상태의 `figma.pc` / `figma.mo` 노드. 문구 출처: 정밀 캐시 `ref/figma_text.json` 있음 496노드 → 오프라인 색인 `ref/figma_pages/*.xml`(2026-11-27 파일 기준) → 색인 이후 수정 `05.리포트/Figma수정결과_*.md` 24개(문구 교체 128 · 숨김 36 · 새 프레임 300) |
-| 예외 | `_프로토타입_전체/tools/figma-diff-exceptions.json` 규칙 114개 — 결정 기록으로 의도적으로 다르게 한 것. 결과에서 빼고 8장에 따로 적음 |
+| Figma 기준 | 상태의 `figma.pc` / `figma.mo` 노드. 문구 출처: 정밀 캐시 `ref/figma_text.json` 있음 496노드 → 오프라인 색인 `ref/figma_pages/*.xml`(2026-11-27 파일 기준) → 색인 이후 수정 `05.리포트/Figma수정결과_*.md` 25개(문구 교체 128 · 숨김 38 · 새 프레임 307) |
+| 예외 | `_프로토타입_전체/tools/figma-diff-exceptions.json` 규칙 116개 — 결정 기록으로 의도적으로 다르게 한 것. 결과에서 빼고 8장에 따로 적음 |
 
 ## 1. 요약
 
@@ -14,13 +14,13 @@
 | 화면 · 상태 (문서 화면 제외) | 80 화면 · 465 상태 |
 | 대조한 상태×뷰 | **591** (Figma 출처: 정밀 484 · 색인 106 · 보정 1) |
 | 디자인 없음 | 상태 108 (PC·모바일 모두 없음) · 한쪽 뷰만 있음 123 — 7장 |
-| **일치율** (Figma 문구 기준) | **99.6%** — Figma 문구 9163개 중 일치 8743 |
-| **누락** (Figma에만) | **24** |
+| **일치율** (Figma 문구 기준) | **99.6%** — Figma 문구 9163개 중 일치 8746 |
+| **누락** (Figma에만) | **21** |
 | **문구 다름** | **13** |
-| **추가** (프로토타입에만) | **1025** |
+| **추가** (프로토타입에만) | **1027** |
 | 문제 없는 상태×뷰 | 320 / 591 |
 | 예외로 뺀 건 | 495 |
-| 위치·크기 (기하 모드) | 대조한 상태×뷰 140 · 2px 넘게 어긋난 요소 70건(안쪽 왼쪽 여백 35 · 카드 높이 10 · 안쪽 세로 위치(중심) 9 · 요소 간격 8 · 버튼 폭 4 · 버튼 높이 4) — 5장 |
+| 위치·크기 (기하 모드) | 대조한 상태×뷰 140 · 2px 넘게 어긋난 요소 23건(안쪽 왼쪽 여백 23) — 5장 |
 | 색 (색 캐시 460노드) | 색 대조한 상태×뷰 482 · 색 다름 270건(상태×뷰 단위) — `05.리포트/프로토타입_Figma_색상대조.md` |
 | 확인 불가 | Figma 색인에서 내부가 안 보이는 인스턴스 163개(버튼 31 · 칩 0 · 탭 2 · 입력 3 · 블록 127) · 그래서 판정을 보류한 프로토타입 문구 2018개 |
 
@@ -34,7 +34,7 @@
 | 제외 | 숫자·금액·날짜·주소·마스킹 ID·거래소 이름 같은 표본 값, Figma의 이름뿐인 레이어(`Button`·`Label`·`Description`·`h6`·`headline (DX-1)` 등), GNB·푸터(공통 셸 화면 `cmn.*`에서만 대조 — 프로토타입은 `header.gnb`·`footer`·`.mo-top`·`.mo-nav`, Figma는 셸 레이어 하위 또는 좌표 캐시의 상단 GNB 띠(PC 64px · 모바일 56px, 상태 표시줄 있으면 +44px)·하단 푸터 영역. 문구·위치 대조 모두) | — |
 | 출처 | 정밀 = Figma 실제 문구 · 색인 = 텍스트 레이어 이름(자동 이름 = 문구라서 대부분 맞지만, 이름을 바꾼 레이어는 틀릴 수 있음) · 보정 = 색인 이후 새 프레임이라 수정결과 문서의 문구로만 대조(누락만 판정) | — |
 
-> 정밀 모드: Figma 쪽 문구는 정밀 캐시(2026-11-30T22:25 수신, 496노드 — 인스턴스 안 버튼·칩·탭 라벨까지 실제 문구)를 우선 쓰고, 캐시에 없는 노드만 색인(레이어 이름)으로 대조합니다. 출처별 수는 위 「대조한 상태×뷰」. 색인으로 남은 노드는 인스턴스 내부를 못 봐서 「확인 불가」로 셉니다.
+> 정밀 모드: Figma 쪽 문구는 정밀 캐시(2026-11-30T22:43 수신, 496노드 — 인스턴스 안 버튼·칩·탭 라벨까지 실제 문구)를 우선 쓰고, 캐시에 없는 노드만 색인(레이어 이름)으로 대조합니다. 출처별 수는 위 「대조한 상태×뷰」. 색인으로 남은 노드는 인스턴스 내부를 못 봐서 「확인 불가」로 셉니다.
 
 ## 2. 상위 문제 20건
 
@@ -55,13 +55,13 @@
 | 11 | `link.select:intro` STG 웹 진입 질문 | PC | [29422:138484](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29422-138484) | 0 | 0 | 16 | `Total Cashback Balance` · [버튼] `Auto Claim` · `Linked Accounts` · 외 13 |
 | 12 | `events.list:filterMoCex` 거래소 필터 · CEX 칩 (모바일) | 모바일 | [29190:123474](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29190-123474) | 0 | 0 | 15 | `Events` · `B BioFin` · `BioFin Cashback Boost` · 외 12 |
 | 13 | `benefits.list:normal` 회원 · 진행 중 | PC | [10954:228708](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=10954-228708) | 1 | 0 | 3 | `Bind your exchange UID` |
-| 14 | `own.home:review` 소유 확인중 (O11) | 모바일 | [28982:126253](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=28982-126253) | 1 | 0 | 3 | `2 UIDs` |
-| 15 | `cmn.lang:sheet` 언어 바텀시트 | 모바일 | [12085:400397](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=12085-400397) | 0 | 0 | 12 | `Cashback Hub` · `Events` · `Benefits` · 외 9 |
-| 16 | `league.main:joinPick` 팀 참가 지갑 선택 | 모바일 | [29183:118141](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29183-118141) | 0 | 0 | 12 | `Global League` · `Summary` · `Team League` · 외 9 |
-| 17 | `benefits.detail:first-before` FIRST CASHBACK · 회원 · 수행 전 (자동 지급 대기) | 모바일 | [29381:137277](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29381-137277) | 0 | 1 | 1 |  / 다름 `Total event reward`⇄`Event Reward` |
-| 18 | `dex.detail:faq2` FAQ 두 구역 펼침 — Withdrawals & Account Management | PC | [29367:138679](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29367-138679) | 0 | 0 | 10 | [버튼] `Auto Claim` · `My review` · `Key Features` · 외 7 |
-| 19 | `home.main:guest` 비로그인 — 공개 화면 (home/S4#guest) | 모바일 | [29037:113704](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29037-113704) | 0 | 0 | 10 | [버튼] `Live Chat` · `support@tethermax.io` · `Company` · 외 7 |
-| 20 | `partner.hub:normal` 대시보드 — Linked Accounts · 퍼널 (PH1) | PC | [28960:127182](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=28960-127182) | 0 | 1 | 0 |  / 다름 `Claimable Amount`⇄`Available for payout` |
+| 14 | `cmn.lang:sheet` 언어 바텀시트 | 모바일 | [12085:400397](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=12085-400397) | 0 | 0 | 12 | `Cashback Hub` · `Events` · `Benefits` · 외 9 |
+| 15 | `league.main:joinPick` 팀 참가 지갑 선택 | 모바일 | [29183:118141](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29183-118141) | 0 | 0 | 12 | `Global League` · `Summary` · `Team League` · 외 9 |
+| 16 | `benefits.detail:first-before` FIRST CASHBACK · 회원 · 수행 전 (자동 지급 대기) | 모바일 | [29381:137277](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29381-137277) | 0 | 1 | 1 |  / 다름 `Total event reward`⇄`Event Reward` |
+| 17 | `dex.detail:faq2` FAQ 두 구역 펼침 — Withdrawals & Account Management | PC | [29367:138679](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29367-138679) | 0 | 0 | 10 | [버튼] `Auto Claim` · `My review` · `Key Features` · 외 7 |
+| 18 | `home.main:guest` 비로그인 — 공개 화면 (home/S4#guest) | 모바일 | [29037:113704](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29037-113704) | 0 | 0 | 10 | [버튼] `Live Chat` · `support@tethermax.io` · `Company` · 외 7 |
+| 19 | `partner.hub:normal` 대시보드 — Linked Accounts · 퍼널 (PH1) | PC | [28960:127182](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=28960-127182) | 0 | 1 | 0 |  / 다름 `Claimable Amount`⇄`Available for payout` |
+| 20 | `cmn.footer:normal` Live Chat · 지원 메일 · Company · Legal · 소셜 | 모바일 | [29062:118042](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29062-118042) | 0 | 0 | 9 | [버튼] `Live Chat` · [버튼] `support@tethermax.io` · `Company` · 외 6 |
 
 ### 2.1 `benefits.detail:notif-member` · PC — NOTIFICATIONS · 웹 (회원)
 
@@ -201,18 +201,7 @@ Figma [10954:228708](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-D
 - 누락: `Bind your exchange UID`
 - 추가: [탭] `Ongoing 10` · `CASHBACK PREVIEW` · `Link a CEX UID to Get Cashback`
 
-### 2.14 `own.home:review` · 모바일 — 소유 확인중 (O11)
-
-Figma [28982:126253](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=28982-126253) `Ownership / Review in progress / Light` · 출처 정밀 · 같은 문제: `own.home:review(PC)`, `own.home:unlinked(PC)`
-
-| 프로토타입 | Figma |
-|---|---|
-| (캡처 생략) | Figma 캡처 필요(연결 후) |
-
-- 누락: `2 UIDs`
-- 추가: `WSOT Vol & PnL Trading Competition` · `Up to 3,200,000 USDT` · `Nov Vol & PnL Trading Competition`
-
-### 2.15 `cmn.lang:sheet` · 모바일 — 언어 바텀시트
+### 2.14 `cmn.lang:sheet` · 모바일 — 언어 바텀시트
 
 Figma [12085:400397](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=12085-400397) `bottomSheet` · 출처 정밀
 
@@ -222,7 +211,7 @@ Figma [12085:400397](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-D
 
 - 추가: `Cashback Hub` · `Events` · `Benefits` · `Cashback Calculator` · `Point` · `Theme` · `Terms of Use` · `Privacy Policy` · `About TetherMax` · `Beginner’s Guide` · `Notices` · `Affiliate Partner Inquiry`
 
-### 2.16 `league.main:joinPick` · 모바일 — 팀 참가 지갑 선택
+### 2.15 `league.main:joinPick` · 모바일 — 팀 참가 지갑 선택
 
 Figma [29183:118141](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29183-118141) `모바일 · 팀 참가 지갑 선택` · 출처 정밀
 
@@ -232,7 +221,7 @@ Figma [29183:118141](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-D
 
 - 추가: `Global League` · `Summary` · `Team League` · `TEAM PRIZE POOL (USDT)` · [버튼] `Create Team` · `All Teams` · `Next Update: 22:30` · `Search` · `Ranking` · `Total Score` · `Dragon Squad` · `Join team`
 
-### 2.17 `benefits.detail:first-before` · 모바일 — FIRST CASHBACK · 회원 · 수행 전 (자동 지급 대기)
+### 2.16 `benefits.detail:first-before` · 모바일 — FIRST CASHBACK · 회원 · 수행 전 (자동 지급 대기)
 
 Figma [29381:137277](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29381-137277) `혜택 · 첫 캐시백 상세 / 모바일 · 회원` · 출처 색인 · 같은 문제: `benefits.detail:preview-before(PC)`, `benefits.detail:preview-ready(PC)`, `benefits.detail:uid-before(PC)`, `benefits.detail:uid-before`, `benefits.detail:first-guest`, `benefits.detail:first-before(PC)`
 
@@ -243,7 +232,7 @@ Figma [29381:137277](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-D
 - 다름: `Total event reward` ⇄ `Event Reward`
 - 추가: [버튼] `Auto Claim`
 
-### 2.18 `dex.detail:faq2` · PC — FAQ 두 구역 펼침 — Withdrawals & Account Management
+### 2.17 `dex.detail:faq2` · PC — FAQ 두 구역 펼침 — Withdrawals & Account Management
 
 Figma [29367:138679](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29367-138679) `DEX / detail / D3 FAQ, reviews and terms / light · FAQ two sections open` · 출처 정밀
 
@@ -253,7 +242,7 @@ Figma [29367:138679](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-D
 
 - 추가: [버튼] `Auto Claim` · `My review` · `Key Features` · `Structure` · `Policy` · `Reviews (23)` · `A question about linking` · `Does it support ApeX too? I linked my Lighter wallet already and I am not sure whether a s` · `Translated from Korean` · `Show original`
 
-### 2.19 `home.main:guest` · 모바일 — 비로그인 — 공개 화면 (home/S4#guest)
+### 2.18 `home.main:guest` · 모바일 — 비로그인 — 공개 화면 (home/S4#guest)
 
 Figma [29037:113704](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29037-113704) `Mobile / Guest entry / Home` · 출처 정밀 · 같은 문제: `guest.entry:normal`
 
@@ -263,7 +252,7 @@ Figma [29037:113704](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-D
 
 - 추가: [버튼] `Live Chat` · `support@tethermax.io` · `Company` · `About TetherMax` · `Notices` · `Claim Cashback` · `Legal` · `Privacy Policy` · `Terms of Service` · `© 2026 TetherMax. All rights reserved.`
 
-### 2.20 `partner.hub:normal` · PC — 대시보드 — Linked Accounts · 퍼널 (PH1)
+### 2.19 `partner.hub:normal` · PC — 대시보드 — Linked Accounts · 퍼널 (PH1)
 
 Figma [28960:127182](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=28960-127182) `DEX / PH1 Dashboard / light` · 출처 정밀 · 같은 문제: `partner.hub:normal(모바일)`
 
@@ -272,6 +261,16 @@ Figma [28960:127182](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-D
 | (캡처 생략) | Figma 캡처 필요(연결 후) |
 
 - 다름: `Claimable Amount` ⇄ `Available for payout`
+
+### 2.20 `cmn.footer:normal` · 모바일 — Live Chat · 지원 메일 · Company · Legal · 소셜
+
+Figma [29062:118042](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29062-118042) `Footer/mWeb` · 출처 정밀
+
+| 프로토타입 | Figma |
+|---|---|
+| (캡처 생략) | Figma 캡처 필요(연결 후) |
+
+- 추가: [버튼] `Live Chat` · [버튼] `support@tethermax.io` · `Company` · `About TetherMax` · `Notices` · `Legal` · `Privacy Policy` · `Terms of Service` · `© 2026 TetherMax. All rights reserved.`
 
 ## 3. 화면별 불일치 표
 
@@ -336,10 +335,10 @@ Figma [28960:127182](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-D
 | `home.main:normal` S4 연동 있음 — CEX·DEX 한 목록 (S4-1) | PC | [29602:135801](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29602-135801) (정밀) | 추가 2 | [버튼] `BloFin 2 UIDs 31.76 USDT` · `Nov Vol & PnL Trading Competition` |
 | `home.main:normal` S4 연동 있음 — CEX·DEX 한 목록 (S4-1) | 모바일 | [29603:140285](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29603-140285) (정밀) | 추가 4 | [버튼] `BloFin 2 UIDs 31.76 USDT` · `WSOT Vol & PnL Trading Competition` · `Up to 3,200,000 USDT` · `Nov Vol & PnL Trading Competition` |
 | `home.main:statuses` 상태 행(CEX) — 점 색 · 시계(확인 중 · 소유 확인 중) · 배너(수동 연동 실패 · 소유 확인 실패 · 해제), 칩 없음 | PC | [29447:141189](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29447-141189) (정밀) | 추가 4 | [버튼] `OKX 2 UIDs 120.00 USDT` · [버튼] `Bitget 2 UIDs -` · `Ownership verification in progress · 06:46` · [버튼] `Ownership verification was unsuccessful. Please try again.` |
-| `home.main:many` 계정 여러 개 — 거래소별 묶음 · 금액 큰 순 · 웹 10곳 · 모바일 3곳까지 | PC | [29610:138214](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29610-138214) (정밀) | 추가 3 | [버튼] `Bitget 2 UIDs 24.00 USDT` · [버튼] `ApeX 2 Wallets 22.00 USDT` · `Nov Vol & PnL Trading Competition` |
-| `home.main:many` 계정 여러 개 — 거래소별 묶음 · 금액 큰 순 · 웹 10곳 · 모바일 3곳까지 | 모바일 | [29610:139286](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29610-139286) (정밀) | 추가 5 | [버튼] `Bitget 2 UIDs 24.00 USDT` · [버튼] `ApeX 2 Wallets 22.00 USDT` · `WSOT Vol & PnL Trading Competition` · `Up to 3,200,000 USDT` · `Nov Vol & PnL Trading Competition` |
-| `home.main:expanded` 여러 UID 거래소 펼침 — `2 UIDs` ▾ → 계정 줄 · 계정 금액 | PC | [29610:138745](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29610-138745) (정밀) | 추가 2 | [버튼] `Bybit 2 UIDs 50.60 USDT` · `Nov Vol & PnL Trading Competition` |
-| `home.main:expanded` 여러 UID 거래소 펼침 — `2 UIDs` ▾ → 계정 줄 · 계정 금액 | 모바일 | [29610:139712](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29610-139712) (정밀) | 추가 4 | [버튼] `Bybit 2 UIDs 50.60 USDT` · `WSOT Vol & PnL Trading Competition` · `Up to 3,200,000 USDT` · `Nov Vol & PnL Trading Competition` |
+| `home.main:many` 계정 여러 개 — 거래소별 묶음 · 금액 큰 순 · 웹 10곳 · 모바일 3곳까지 | PC | [29610:138214](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29610-138214) (정밀) | 추가 2 | [버튼] `BloFin 2 UIDs 31.76 USDT` · `Nov Vol & PnL Trading Competition` |
+| `home.main:many` 계정 여러 개 — 거래소별 묶음 · 금액 큰 순 · 웹 10곳 · 모바일 3곳까지 | 모바일 | [29610:139286](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29610-139286) (정밀) | 추가 4 | [버튼] `BloFin 2 UIDs 31.76 USDT` · `WSOT Vol & PnL Trading Competition` · `Up to 3,200,000 USDT` · `Nov Vol & PnL Trading Competition` |
+| `home.main:expanded` 여러 UID 거래소 펼침 — `2 UIDs` ▾ → 계정 줄 · 계정 금액 | PC | [29610:138745](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29610-138745) (정밀) | 추가 2 | [버튼] `BloFin 2 UIDs 31.76 USDT` · `Nov Vol & PnL Trading Competition` |
+| `home.main:expanded` 여러 UID 거래소 펼침 — `2 UIDs` ▾ → 계정 줄 · 계정 금액 | 모바일 | [29610:139712](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29610-139712) (정밀) | 추가 4 | [버튼] `BloFin 2 UIDs 31.76 USDT` · `WSOT Vol & PnL Trading Competition` · `Up to 3,200,000 USDT` · `Nov Vol & PnL Trading Competition` |
 | `home.main:app` 앱·모바일웹 — Wallet 라벨 없음 · 푸터 문구 | 모바일 | [8582:156599](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=8582-156599) (정밀) | 추가 1 | [버튼] `Auto Claim` |
 | `home.main:first` 첫 연동 — 체크리스트 없는 S4 + 토스트 (S3-7) | 모바일 | [29530:134341](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29530-134341) (정밀) | 추가 2 | `Wallet 0x7a3F…51e9` · `Up to 3,200,000 USDT` |
 | `home.main:newRow` 새 행 맨 아래 · 0.00 USDT (S4-6) | 모바일 | [29381:137457](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29381-137457) (정밀) | 추가 1 | `Wallet 0x91c4…a07b` |
@@ -413,13 +412,10 @@ Figma [28960:127182](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-D
 | `own.verify:s3` Step 3 (O5) | 모바일 | [28982:126151](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=28982-126151) (정밀) | 추가 1 | `Most requests are reviewed within 5 minutes.` |
 | `own.verify:uploaded` 업로드 완료 · 제출 가능 (O7) | PC | [28960:127682](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=28960-127682) (정밀) | 추가 2 | `3.2 MB • Complete` · `Most requests are reviewed within 5 minutes.` |
 | `own.verify:uploaded` 업로드 완료 · 제출 가능 (O7) | 모바일 | [28982:126199](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=28982-126199) (정밀) | 추가 2 | `3.2 MB • Complete` · `Most requests are reviewed within 5 minutes.` |
-| `own.home:review` 소유 확인중 (O11) | PC | [29453:143874](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29453-143874) (정밀) | 누락 1 | `2 UIDs` |
-| `own.home:review` 소유 확인중 (O11) | PC | [29453:143874](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29453-143874) (정밀) | 추가 1 | `Nov Vol & PnL Trading Competition` |
-| `own.home:review` 소유 확인중 (O11) | 모바일 | [28982:126253](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=28982-126253) (정밀) | 누락 1 | `2 UIDs` |
-| `own.home:review` 소유 확인중 (O11) | 모바일 | [28982:126253](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=28982-126253) (정밀) | 추가 3 | `WSOT Vol & PnL Trading Competition` · `Up to 3,200,000 USDT` · `Nov Vol & PnL Trading Competition` |
-| `own.home:unlinked` 이전 보유자 · 연동 해제 행 (O14) | PC | [29606:143518](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29606-143518) (정밀) | 누락 1 | `2 UIDs` |
-| `own.home:unlinked` 이전 보유자 · 연동 해제 행 (O14) | PC | [29606:143518](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29606-143518) (정밀) | 추가 1 | `Nov Vol & PnL Trading Competition` |
-| `own.home:unlinked` 이전 보유자 · 연동 해제 행 (O14) | 모바일 | [12783:404139](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=12783-404139) (정밀) | 추가 2 | [버튼] `Auto Claim` · `Wallet 0x91c4…a07b` |
+| `own.home:review` 소유 확인중 (O11) | PC | [29453:143874](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29453-143874) (정밀) | 추가 2 | [버튼] `BloFin 2 UIDs 31.76 USDT` · `Nov Vol & PnL Trading Competition` |
+| `own.home:review` 소유 확인중 (O11) | 모바일 | [28982:126253](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=28982-126253) (정밀) | 추가 4 | [버튼] `BloFin 2 UIDs 31.76 USDT` · `WSOT Vol & PnL Trading Competition` · `Up to 3,200,000 USDT` · `Nov Vol & PnL Trading Competition` |
+| `own.home:unlinked` 이전 보유자 · 연동 해제 행 (O14) | PC | [29606:143518](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29606-143518) (정밀) | 추가 2 | [버튼] `BloFin 2 UIDs 31.76 USDT` · `Nov Vol & PnL Trading Competition` |
+| `own.home:unlinked` 이전 보유자 · 연동 해제 행 (O14) | 모바일 | [12783:404139](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=12783-404139) (정밀) | 추가 3 | [버튼] `Auto Claim` · [버튼] `BloFin 2 UIDs 31.76 USDT` · `Wallet 0x91c4…a07b` |
 
 ### 7. 캐시백 허브
 
@@ -643,9 +639,9 @@ Figma [28960:127182](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-D
 | 1. 공통 · 셸 (헤더·푸터·공지·약관) | 32 | 30 | 100% | 0 | 0 | 21 | 20 |
 | 2. 랜딩 · 서비스 소개 | 3 | 1 | 100% | 0 | 0 | 14 | 0 |
 | 3. 비회원 캐시백 조회 | 38 | 9 | 100% | 0 | 0 | 48 | 0 |
-| 4. 홈 · 잔액 · 지갑 상세 | 55 | 37 | 99% | 3 | 0 | 56 | 1 |
+| 4. 홈 · 잔액 · 지갑 상세 | 55 | 37 | 99% | 3 | 0 | 54 | 1 |
 | 5. 거래 계정 연동 | 62 | 16 | 100% | 0 | 0 | 126 | 0 |
-| 6. 소유권 인증 | 32 | 18 | 99% | 3 | 0 | 19 | 0 |
+| 6. 소유권 인증 | 32 | 18 | 100% | 0 | 0 | 23 | 0 |
 | 7. 캐시백 허브 | 23 | 1 | 100% | 0 | 0 | 70 | 1 |
 | 8. DEX 개요 · 상세 | 30 | 11 | 100% | 0 | 0 | 139 | 0 |
 | 9. 계산기 (/payback) | 19 | 19 | 100% | 0 | 0 | 0 | 33 |
@@ -672,9 +668,9 @@ Figma 좌표 캐시 `ref/figma_geom.json`(주요 흐름 대표 상태 159노드)
 | 항목 | 값 |
 |---|---|
 | 대조한 상태×뷰 | 140 |
-| 짝지은 요소 · 카드 | 5295 · 966 |
-| 어긋남(>2px) | **70** — 안쪽 왼쪽 여백 35 · 카드 높이 10 · 안쪽 세로 위치(중심) 9 · 요소 간격 8 · 버튼 폭 4 · 버튼 높이 4 |
-| 그중 40px 넘음 | 21 — 대개 여백이 아니라 배치 구조가 다름(다른 열·다른 카드 안에 있음). 표에 「배치 다름」으로 표시 |
+| 짝지은 요소 · 카드 | 5325 · 965 |
+| 어긋남(>2px) | **23** — 안쪽 왼쪽 여백 23 |
+| 그중 40px 넘음 | 0 — 대개 여백이 아니라 배치 구조가 다름(다른 열·다른 카드 안에 있음). 표에 「배치 다름」으로 표시 |
 
 ### 5.1 상위 문제 12건
 
@@ -682,20 +678,20 @@ Figma 좌표 캐시 `ref/figma_geom.json`(주요 흐름 대표 상태 159노드)
 
 | # | 화면:상태 | 뷰 | Figma | 폭(Figma/프로토) | 이슈 수 | 대표 이슈 |
 |---|---|---|---|---|---|---|
-| 1 | `own.home:review` 소유 확인중 (O11) | 모바일 | [28982:126253](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=28982-126253) | 375/375 | 6 | 안쪽 왼쪽 여백 `using multiple platforms? link more acco` 50→45px (Δ-5) |
-| 2 | `home.main:expanded` 여러 UID 거래소 펼침 — `2 UIDs` ▾ → 계정 줄 · 계정 금액 | PC | [29610:138745](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29610-138745) | 1440/1440 | 6 | 안쪽 왼쪽 여백 `up to # usdt` 172→176px (Δ+4) |
-| 3 | `home.main:expanded` 여러 UID 거래소 펼침 — `2 UIDs` ▾ → 계정 줄 · 계정 금액 | 모바일 | [29610:139712](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29610-139712) | 375/375 | 7 | 안쪽 왼쪽 여백 `using multiple platforms? link more acco` 50→45px (Δ-5) |
-| 4 | `home.main:many` 계정 여러 개 — 거래소별 묶음 · 금액 큰 순 · 웹 10곳 · 모바일 3곳까지 | 모바일 | [29610:139286](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29610-139286) | 375/375 | 6 | 요소 간격 `# uids → using multiple platforms? link ` 150→117px (Δ-33) |
-| 5 | `home.main:many` 계정 여러 개 — 거래소별 묶음 · 금액 큰 순 · 웹 10곳 · 모바일 3곳까지 | PC | [29610:138214](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29610-138214) | 1440/1440 | 4 | 안쪽 왼쪽 여백 `up to # usdt` 172→176px (Δ+4) |
-| 6 | `own.home:review` 소유 확인중 (O11) | PC | [29453:143874](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29453-143874) | 1440/1440 | 4 | 안쪽 왼쪽 여백 `up to # usdt` 172→176px (Δ+4) |
-| 7 | `own.home:unlinked` 이전 보유자 · 연동 해제 행 (O14) | PC | [29606:143518](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29606-143518) | 1440/1440 | 4 | 안쪽 왼쪽 여백 `this wallet has been unlinked. tap to ve` 48→38px (Δ-10) |
-| 8 | `home.main:auto` 기본 — 로그인 상태(게스트·S3·S4)를 따름 | 모바일 | [29603:140285](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29603-140285) | 375/375 | 3 | 안쪽 왼쪽 여백 `using multiple platforms? link more acco` 50→45px (Δ-5) |
-| 9 | `dex.detail:normal` 게스트 — EdgeX | 모바일 | [29360:144056](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29360-144056) | 375/375 | 3 | 안쪽 왼쪽 여백 `#cashback` 253→248px (Δ-5) |
-| 10 | `home.main:auto` 기본 — 로그인 상태(게스트·S3·S4)를 따름 | PC | [29602:135801](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29602-135801) | 1440/1440 | 2 | 안쪽 왼쪽 여백 `up to # usdt` 172→176px (Δ+4) |
-| 11 | `benefits.detail:invite-guest` INVITE FRIENDS & EARN · 게스트 | PC | [29547:139920](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29547-139920) | 1440/1440 | 2 | 안쪽 왼쪽 여백 `invitation reward` 812→815px (Δ+3) |
-| 12 | `benefits.detail:invite-code` INVITE FRIENDS & EARN · 회원 · 초대 코드 있음 | PC | [29547:139506](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29547-139506) | 1440/1440 | 2 | 안쪽 왼쪽 여백 `invitation reward` 812→815px (Δ+3) |
+| 1 | `dex.detail:normal` 게스트 — EdgeX | 모바일 | [29360:144056](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29360-144056) | 375/375 | 3 | 안쪽 왼쪽 여백 `#cashback` 253→248px (Δ-5) |
+| 2 | `benefits.detail:invite-guest` INVITE FRIENDS & EARN · 게스트 | PC | [29547:139920](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29547-139920) | 1440/1440 | 2 | 안쪽 왼쪽 여백 `invitation reward` 812→815px (Δ+3) |
+| 3 | `benefits.detail:invite-code` INVITE FRIENDS & EARN · 회원 · 초대 코드 있음 | PC | [29547:139506](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29547-139506) | 1440/1440 | 2 | 안쪽 왼쪽 여백 `invitation reward` 812→815px (Δ+3) |
+| 4 | `benefits.detail:invite-codecopied` INVITE FRIENDS & EARN · 회원 · 코드 복사 토스트 | PC | [29547:140364](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29547-140364) | 1440/1440 | 2 | 안쪽 왼쪽 여백 `invitation reward` 812→815px (Δ+3) |
+| 5 | `dex.detail:lighter` Lighter — Premium/Plus (온보딩 후 — 보류) | 모바일 | [29360:146954](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29360-146954) | 375/375 | 1 | 안쪽 왼쪽 여백 `#fee` 202→197px (Δ-5) |
+| 6 | `dex.detail:step3` 단계 가이드 Step 3 (Lighter) | 모바일 | [29360:142096](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29360-142096) | 375/375 | 1 | 안쪽 왼쪽 여백 `#fee` 202→197px (Δ-5) |
+| 7 | `benefits.detail:monthly-guest` MONTHLY CASHBACK · 게스트 | PC | [29547:136613](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29547-136613) | 1440/1440 | 1 | 안쪽 왼쪽 여백 `% account` 800→803px (Δ+3) |
+| 8 | `benefits.detail:monthly-noacct` MONTHLY CASHBACK · 회원 연동 계정 없음 | PC | [29547:137012](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29547-137012) | 1440/1440 | 1 | 안쪽 왼쪽 여백 `% account` 800→803px (Δ+3) |
+| 9 | `benefits.detail:monthly-unranked` MONTHLY CASHBACK · 회원 · 연동 · 순위 밖(–) | PC | [29547:137411](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29547-137411) | 1440/1440 | 1 | 안쪽 왼쪽 여백 `% account` 800→803px (Δ+3) |
+| 10 | `benefits.detail:invite-guest` INVITE FRIENDS & EARN · 게스트 | 모바일 | [29547:141073](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29547-141073) | 375/375 | 1 | 안쪽 왼쪽 여백 `invitation reward` 227→230px (Δ+3) |
+| 11 | `benefits.detail:invite-nocode` INVITE FRIENDS & EARN · 회원 · 초대 코드 없음 | 모바일 | [29547:141496](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29547-141496) | 375/375 | 1 | 안쪽 왼쪽 여백 `invitation reward` 227→230px (Δ+3) |
+| 12 | `benefits.detail:invite-issued` INVITE FRIENDS & EARN · 회원 · 코드 발급 토스트 | 모바일 | [29547:141938](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29547-141938) | 375/375 | 1 | 안쪽 왼쪽 여백 `invitation reward` 227→230px (Δ+3) |
 
-#### 5.1.1 `own.home:review` · 모바일 — 안쪽 왼쪽 여백 `using multiple platforms? link more accounts`
+#### 5.1.1 `dex.detail:normal` · 모바일 — 안쪽 왼쪽 여백 `#cashback`
 
 | 프로토타입 | Figma |
 |---|---|
@@ -703,14 +699,11 @@ Figma 좌표 캐시 `ref/figma_geom.json`(주요 흐름 대표 상태 159노드)
 
 | 구분 | 대상 | Figma | 프로토타입 | Δ |
 |---|---|---|---|---|
-| 안쪽 왼쪽 여백 | `using multiple platforms? link more accounts` | 50px | 45px | -5 |
-| 안쪽 세로 위치(중심) · 배치 다름 | `ownership verification in progress · #:#` | 156px | 408px | +252 |
-| 요소 간격 · 배치 다름 | `linked accounts → ownership verification in progre` | 126px | 378px | +252 |
-| 요소 간격 · 배치 다름 | `ownership verification in progress · #:# → using m` | 204px | 67px | -137 |
-| 카드 높이 · 배치 다름 | `linked accounts` | (16,202) 343×390 | (16,152) 343×506 | +116 |
-| 안쪽 세로 위치(중심) · 배치 다름 | `using multiple platforms? link more accounts` | 360px | 475px | +115 |
+| 안쪽 왼쪽 여백 | `#cashback` | 253px | 248px | -5 |
+| 안쪽 왼쪽 여백 | `#fee` | 200px | 196px | -4 |
+| 안쪽 왼쪽 여백 | `highest rated` | 189px | 186px | -3 |
 
-#### 5.1.2 `home.main:expanded` · PC — 안쪽 왼쪽 여백 `up to # usdt`
+#### 5.1.2 `benefits.detail:invite-guest` · PC — 안쪽 왼쪽 여백 `invitation reward`
 
 | 프로토타입 | Figma |
 |---|---|
@@ -718,14 +711,10 @@ Figma 좌표 캐시 `ref/figma_geom.json`(주요 흐름 대표 상태 159노드)
 
 | 구분 | 대상 | Figma | 프로토타입 | Δ |
 |---|---|---|---|---|
-| 안쪽 왼쪽 여백 | `up to # usdt` | 172px | 176px | +4 |
-| 요소 간격 · 배치 다름 | `wallet @ → using multiple platforms? link more acc` | 567px | 69px | -498 |
-| 안쪽 세로 위치(중심) · 배치 다름 | `using multiple platforms? link more accounts` | 911px | 497px | -414 |
-| 카드 높이 · 배치 다름 | `linked accounts` | (160,192) 347×937 | (160,192) 347×528 | -409 |
-| 요소 간격 · 배치 다름 | `wallet @ → wallet @` | 218px | 303px | +85 |
-| 안쪽 세로 위치(중심) · 배치 다름 | `wallet @` | 344px | 428px | +84 |
+| 안쪽 왼쪽 여백 | `invitation reward` | 812px | 815px | +3 |
+| 안쪽 왼쪽 여백 | `% account` | 800px | 803px | +3 |
 
-#### 5.1.3 `home.main:expanded` · 모바일 — 안쪽 왼쪽 여백 `using multiple platforms? link more accounts`
+#### 5.1.3 `benefits.detail:invite-code` · PC — 안쪽 왼쪽 여백 `invitation reward`
 
 | 프로토타입 | Figma |
 |---|---|
@@ -733,15 +722,10 @@ Figma 좌표 캐시 `ref/figma_geom.json`(주요 흐름 대표 상태 159노드)
 
 | 구분 | 대상 | Figma | 프로토타입 | Δ |
 |---|---|---|---|---|
-| 버튼 폭 | `see all` | (308,1051) 51×28 | (312,1163) 63×39 | +12 |
-| 버튼 높이 | `see all` | (308,1051) 51×28 | (312,1163) 63×39 | +11 |
-| 안쪽 왼쪽 여백 | `using multiple platforms? link more accounts` | 50px | 45px | -5 |
-| 카드 높이 · 배치 다름 | `see all` | (16,202) 343×442 | (16,152) 343×528 | +86 |
-| 요소 간격 · 배치 다름 | `# uids → wallet @` | 162px | 248px | +86 |
-| 안쪽 세로 위치(중심) · 배치 다름 | `using multiple platforms? link more accounts` | 412px | 497px | +85 |
-| 안쪽 세로 위치(중심) · 배치 다름 | `wallet @` | 344px | 428px | +84 |
+| 안쪽 왼쪽 여백 | `invitation reward` | 812px | 815px | +3 |
+| 안쪽 왼쪽 여백 | `% account` | 800px | 803px | +3 |
 
-#### 5.1.4 `home.main:many` · 모바일 — 요소 간격 `# uids → using multiple platforms? link more accou`
+#### 5.1.4 `benefits.detail:invite-codecopied` · PC — 안쪽 왼쪽 여백 `invitation reward`
 
 | 프로토타입 | Figma |
 |---|---|
@@ -749,14 +733,10 @@ Figma 좌표 캐시 `ref/figma_geom.json`(주요 흐름 대표 상태 159노드)
 
 | 구분 | 대상 | Figma | 프로토타입 | Δ |
 |---|---|---|---|---|
-| 안쪽 세로 위치(중심) | `using multiple platforms? link more accounts` | 332px | 297px | -35 |
-| 카드 높이 | `see all` | (16,202) 343×362 | (16,152) 343×328 | -34 |
-| 요소 간격 | `# uids → using multiple platforms? link more accou` | 150px | 117px | -33 |
-| 버튼 폭 | `see all` | (308,971) 51×28 | (312,963) 63×39 | +12 |
-| 버튼 높이 | `see all` | (308,971) 51×28 | (312,963) 63×39 | +11 |
-| 안쪽 왼쪽 여백 | `using multiple platforms? link more accounts` | 50px | 45px | -5 |
+| 안쪽 왼쪽 여백 | `invitation reward` | 812px | 815px | +3 |
+| 안쪽 왼쪽 여백 | `% account` | 800px | 803px | +3 |
 
-#### 5.1.5 `home.main:many` · PC — 안쪽 왼쪽 여백 `up to # usdt`
+#### 5.1.5 `dex.detail:lighter` · 모바일 — 안쪽 왼쪽 여백 `#fee`
 
 | 프로토타입 | Figma |
 |---|---|
@@ -764,12 +744,9 @@ Figma 좌표 캐시 `ref/figma_geom.json`(주요 흐름 대표 상태 159노드)
 
 | 구분 | 대상 | Figma | 프로토타입 | Δ |
 |---|---|---|---|---|
-| 안쪽 왼쪽 여백 | `up to # usdt` | 172px | 176px | +4 |
-| 안쪽 세로 위치(중심) · 배치 다름 | `using multiple platforms? link more accounts` | 831px | 625px | -206 |
-| 요소 간격 · 배치 다름 | `see all → using multiple platforms? link more acco` | 801px | 596px | -205 |
-| 카드 높이 · 배치 다름 | `linked accounts` | (160,192) 347×857 | (160,192) 347×656 | -201 |
+| 안쪽 왼쪽 여백 | `#fee` | 202px | 197px | -5 |
 
-#### 5.1.6 `own.home:review` · PC — 안쪽 왼쪽 여백 `up to # usdt`
+#### 5.1.6 `dex.detail:step3` · 모바일 — 안쪽 왼쪽 여백 `#fee`
 
 | 프로토타입 | Figma |
 |---|---|
@@ -777,12 +754,9 @@ Figma 좌표 캐시 `ref/figma_geom.json`(주요 흐름 대표 상태 159노드)
 
 | 구분 | 대상 | Figma | 프로토타입 | Δ |
 |---|---|---|---|---|
-| 안쪽 왼쪽 여백 | `up to # usdt` | 172px | 176px | +4 |
-| 카드 높이 · 배치 다름 | `linked accounts` | (160,192) 347×885 | (160,192) 347×506 | -379 |
-| 안쪽 세로 위치(중심) · 배치 다름 | `ownership verification in progress · #:#` | 156px | 408px | +252 |
-| 요소 간격 · 배치 다름 | `see all → ownership verification in progress · #:#` | 126px | 378px | +252 |
+| 안쪽 왼쪽 여백 | `#fee` | 202px | 197px | -5 |
 
-#### 5.1.7 `own.home:unlinked` · PC — 안쪽 왼쪽 여백 `this wallet has been unlinked. tap to verify owner`
+#### 5.1.7 `benefits.detail:monthly-guest` · PC — 안쪽 왼쪽 여백 `% account`
 
 | 프로토타입 | Figma |
 |---|---|
@@ -790,12 +764,9 @@ Figma 좌표 캐시 `ref/figma_geom.json`(주요 흐름 대표 상태 159노드)
 
 | 구분 | 대상 | Figma | 프로토타입 | Δ |
 |---|---|---|---|---|
-| 카드 높이 | `this wallet has been unlinked. tap to verify owner` | (176,338) 315×68 | (176,595) 315×48 | -20 |
-| 안쪽 왼쪽 여백 | `this wallet has been unlinked. tap to verify owner` | 48px | 38px | -10 |
-| 안쪽 왼쪽 여백 | `up to # usdt` | 172px | 176px | +4 |
-| 카드 높이 · 배치 다름 | `linked accounts` | (160,192) 347×925 | (160,192) 347×538 | -387 |
+| 안쪽 왼쪽 여백 | `% account` | 800px | 803px | +3 |
 
-#### 5.1.8 `home.main:auto` · 모바일 — 안쪽 왼쪽 여백 `using multiple platforms? link more accounts`
+#### 5.1.8 `benefits.detail:monthly-noacct` · PC — 안쪽 왼쪽 여백 `% account`
 
 | 프로토타입 | Figma |
 |---|---|
@@ -803,11 +774,9 @@ Figma 좌표 캐시 `ref/figma_geom.json`(주요 흐름 대표 상태 159노드)
 
 | 구분 | 대상 | Figma | 프로토타입 | Δ |
 |---|---|---|---|---|
-| 버튼 폭 | `see all` | (308,993) 51×28 | (312,997) 63×39 | +12 |
-| 버튼 높이 | `see all` | (308,993) 51×28 | (312,997) 63×39 | +11 |
-| 안쪽 왼쪽 여백 | `using multiple platforms? link more accounts` | 50px | 45px | -5 |
+| 안쪽 왼쪽 여백 | `% account` | 800px | 803px | +3 |
 
-#### 5.1.9 `dex.detail:normal` · 모바일 — 안쪽 왼쪽 여백 `#cashback`
+#### 5.1.9 `benefits.detail:monthly-unranked` · PC — 안쪽 왼쪽 여백 `% account`
 
 | 프로토타입 | Figma |
 |---|---|
@@ -815,11 +784,9 @@ Figma 좌표 캐시 `ref/figma_geom.json`(주요 흐름 대표 상태 159노드)
 
 | 구분 | 대상 | Figma | 프로토타입 | Δ |
 |---|---|---|---|---|
-| 안쪽 왼쪽 여백 | `#cashback` | 253px | 248px | -5 |
-| 안쪽 왼쪽 여백 | `#fee` | 200px | 196px | -4 |
-| 안쪽 왼쪽 여백 | `highest rated` | 189px | 186px | -3 |
+| 안쪽 왼쪽 여백 | `% account` | 800px | 803px | +3 |
 
-#### 5.1.10 `home.main:auto` · PC — 안쪽 왼쪽 여백 `up to # usdt`
+#### 5.1.10 `benefits.detail:invite-guest` · 모바일 — 안쪽 왼쪽 여백 `invitation reward`
 
 | 프로토타입 | Figma |
 |---|---|
@@ -827,10 +794,9 @@ Figma 좌표 캐시 `ref/figma_geom.json`(주요 흐름 대표 상태 159노드)
 
 | 구분 | 대상 | Figma | 프로토타입 | Δ |
 |---|---|---|---|---|
-| 카드 높이 | `linked accounts` | (160,192) 347×857 | (160,192) 347×862 | +5 |
-| 안쪽 왼쪽 여백 | `up to # usdt` | 172px | 176px | +4 |
+| 안쪽 왼쪽 여백 | `invitation reward` | 227px | 230px | +3 |
 
-#### 5.1.11 `benefits.detail:invite-guest` · PC — 안쪽 왼쪽 여백 `invitation reward`
+#### 5.1.11 `benefits.detail:invite-nocode` · 모바일 — 안쪽 왼쪽 여백 `invitation reward`
 
 | 프로토타입 | Figma |
 |---|---|
@@ -838,10 +804,9 @@ Figma 좌표 캐시 `ref/figma_geom.json`(주요 흐름 대표 상태 159노드)
 
 | 구분 | 대상 | Figma | 프로토타입 | Δ |
 |---|---|---|---|---|
-| 안쪽 왼쪽 여백 | `invitation reward` | 812px | 815px | +3 |
-| 안쪽 왼쪽 여백 | `% account` | 800px | 803px | +3 |
+| 안쪽 왼쪽 여백 | `invitation reward` | 227px | 230px | +3 |
 
-#### 5.1.12 `benefits.detail:invite-code` · PC — 안쪽 왼쪽 여백 `invitation reward`
+#### 5.1.12 `benefits.detail:invite-issued` · 모바일 — 안쪽 왼쪽 여백 `invitation reward`
 
 | 프로토타입 | Figma |
 |---|---|
@@ -849,8 +814,7 @@ Figma 좌표 캐시 `ref/figma_geom.json`(주요 흐름 대표 상태 159노드)
 
 | 구분 | 대상 | Figma | 프로토타입 | Δ |
 |---|---|---|---|---|
-| 안쪽 왼쪽 여백 | `invitation reward` | 812px | 815px | +3 |
-| 안쪽 왼쪽 여백 | `% account` | 800px | 803px | +3 |
+| 안쪽 왼쪽 여백 | `invitation reward` | 227px | 230px | +3 |
 
 ### 5.2 상태×뷰별 어긋남
 
@@ -916,17 +880,17 @@ Figma 좌표 캐시 `ref/figma_geom.json`(주요 흐름 대표 상태 159노드)
 | `guest.modal:picker` | 모바일 | [29035:98094](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29035-98094) | 5 | 0 | — |
 | `guest.modal:pickerCex` | 모바일 | [29179:116351](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29179-116351) | 6 | 0 | — |
 | `guest.modal:pickerDex` | 모바일 | [29179:116630](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29179-116630) | 5 | 0 | — |
-| `home.main:auto` | 모바일 | [29603:140285](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29603-140285) | 17 | 3 | 안쪽 왼쪽 여백 1 · 버튼 폭 1 · 버튼 높이 1 |
-| `home.main:auto` | PC | [29602:135801](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29602-135801) | 23 | 2 | 카드 높이 1 · 안쪽 왼쪽 여백 1 |
-| `home.main:expanded` | 모바일 | [29610:139712](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29610-139712) | 17 | 7 | 안쪽 세로 위치(중심) 2 · 카드 높이 1 · 안쪽 왼쪽 여백 1 · 버튼 폭 1 · 버튼 높이 1 · 요소 간격 1 |
-| `home.main:expanded` | PC | [29610:138745](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29610-138745) | 19 | 6 | 안쪽 세로 위치(중심) 2 · 요소 간격 2 · 카드 높이 1 · 안쪽 왼쪽 여백 1 |
+| `home.main:auto` | 모바일 | [29603:140285](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29603-140285) | 17 | 0 | — |
+| `home.main:auto` | PC | [29602:135801](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29602-135801) | 23 | 0 | — |
+| `home.main:expanded` | 모바일 | [29610:139712](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29610-139712) | 17 | 0 | — |
+| `home.main:expanded` | PC | [29610:138745](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29610-138745) | 23 | 0 | — |
 | `home.main:first` | 모바일 | [29530:134341](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29530-134341) | 9 | 0 | — |
 | `home.main:hw1` | PC | [28960:126108](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=28960-126108) | 11 | 0 | — |
-| `home.main:many` | 모바일 | [29610:139286](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29610-139286) | 15 | 6 | 카드 높이 1 · 안쪽 왼쪽 여백 1 · 안쪽 세로 위치(중심) 1 · 버튼 폭 1 · 버튼 높이 1 · 요소 간격 1 |
-| `home.main:many` | PC | [29610:138214](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29610-138214) | 17 | 4 | 카드 높이 1 · 안쪽 세로 위치(중심) 1 · 안쪽 왼쪽 여백 1 · 요소 간격 1 |
+| `home.main:many` | 모바일 | [29610:139286](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29610-139286) | 17 | 0 | — |
+| `home.main:many` | PC | [29610:138214](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29610-138214) | 23 | 0 | — |
 | `home.main:newRow` | 모바일 | [29381:137457](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29381-137457) | 9 | 0 | — |
-| `home.main:normal` | 모바일 | [29603:140285](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29603-140285) | 17 | 3 | 안쪽 왼쪽 여백 1 · 버튼 폭 1 · 버튼 높이 1 |
-| `home.main:normal` | PC | [29602:135801](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29602-135801) | 23 | 2 | 카드 높이 1 · 안쪽 왼쪽 여백 1 |
+| `home.main:normal` | 모바일 | [29603:140285](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29603-140285) | 17 | 0 | — |
+| `home.main:normal` | PC | [29602:135801](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29602-135801) | 23 | 0 | — |
 | `home.main:s3` | 모바일 | [29420:138295](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29420-138295) | 10 | 0 | — |
 | `home.main:s3App` | 모바일 | [29420:138295](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29420-138295) | 10 | 0 | — |
 | `home.timeline:normal` | 모바일 | [5947:87400](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=5947-87400) | 3 | 0 | — |
@@ -988,10 +952,10 @@ Figma 좌표 캐시 `ref/figma_geom.json`(주요 흐름 대표 상태 159노드)
 | `link.select:uidFilled` | 모바일 | [28969:126953](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=28969-126953) | 10 | 0 | — |
 | `link.uid:empty` | 모바일 | [29051:100488](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29051-100488) | 4 | 0 | — |
 | `link.uid:filled` | 모바일 | [9105:188659](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=9105-188659) | 5 | 0 | — |
-| `own.home:review` | 모바일 | [28982:126253](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=28982-126253) | 8 | 6 | 안쪽 세로 위치(중심) 2 · 요소 간격 2 · 카드 높이 1 · 안쪽 왼쪽 여백 1 |
-| `own.home:review` | PC | [29453:143874](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29453-143874) | 17 | 4 | 카드 높이 1 · 안쪽 세로 위치(중심) 1 · 안쪽 왼쪽 여백 1 · 요소 간격 1 |
+| `own.home:review` | 모바일 | [28982:126253](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=28982-126253) | 12 | 0 | — |
+| `own.home:review` | PC | [29453:143874](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29453-143874) | 24 | 0 | — |
 | `own.home:unlinked` | 모바일 | [12783:404139](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=12783-404139) | 7 | 0 | — |
-| `own.home:unlinked` | PC | [29606:143518](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29606-143518) | 17 | 4 | 카드 높이 2 · 안쪽 왼쪽 여백 2 |
+| `own.home:unlinked` | PC | [29606:143518](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29606-143518) | 24 | 0 | — |
 | `ranking.main:board` | PC | [26651:60616](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=26651-60616) | 6 | 0 | — |
 | `summary.main:normal` | 모바일 | [29065:6687](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29065-6687) | 15 | 0 | — |
 | `summary.main:normal` | PC | [28960:127133](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=28960-127133) | 20 | 0 | — |
@@ -1435,6 +1399,8 @@ Figma 좌표 캐시 `ref/figma_geom.json`(주요 흐름 대표 상태 159노드)
 | EX-H21 | `own.home`  | diff | `Top Partner Exchanges` | EX-H17과 같음(배경 = 회원 홈) (사용자 지시 2026-11-30 「홈 전부 실제 동작판대로」 + STG 회원 홈 기준(코디네이터 전달) — 실서비스 수집본 _프로토타입_실사이트/pages/member__en.pc·mo.html · 문구 기준 ①실제 웹(_Figma수정_결정.md 문구 기준)) | 1 |
 | EX-H22 | `own.home`  | added | `/^(exchange events／vol & roi trading competition／wsot vol & pnl trading competition／nov vol & pnl trading competition／total prize pool／wallet 0x7a3f…51e9／wallet 0x91c4…a07b)$/i` | EX-H18과 같음(배경 = 회원 홈) (사용자 지시 2026-11-30 「홈 전부 실제 동작판대로」 + STG 회원 홈 기준(코디네이터 전달) — 실서비스 수집본 _프로토타입_실사이트/pages/member__en.pc·mo.html · 문구 기준 ①실제 웹(_Figma수정_결정.md 문구 기준)) | 5 |
 | EX-H23 | `own.home`  | geom | `` | EX-H19와 같음 + 소유 확인 중 안내 = 실제 동작판(pt-runtime dexInject) 행 아래 한 줄(12px 회색 · 왼쪽 44)로 그림(Figma O11 29453:143874는 2줄 info 알림 40), 그 행은 금액 `-`라 STG 정렬(금액 큰 순)로 목록 맨 아래. 모바일 오른쪽 열 `See All`은 STG 13px 글자 버튼(63×39) — Figma 수정 필요 (사용자 지시 2026-11-30 「홈 전부 실제 동작판대로」 + STG 회원 홈 기준(코디네이터 전달) — 실서비스 수집본 _프로토타입_실사이트/pages/member__en.pc·mo.html · 문구 기준 ①실제 웹(_Figma수정_결정.md 문구 기준)) | 0 |
+| EX-H24 | `home.main`  | geom | `` | 이벤트 카드 `Up to # USDT` 왼쪽 +4 — 같은 오른쪽 정렬, 글꼴 폭 차이(Figma 글상자 147 · 프로토타입 143) (STG 수집본 재측정 2026-11-30(_프로토타입_실사이트/pages/member__en.pc·mo.html — 이벤트 카드 상금 줄 오른쪽 정렬)) | 0 |
+| EX-H25 | `own.home`  | geom | `` | EX-H24와 같음(배경 = 회원 홈) — 이벤트 카드 `Up to # USDT` 글꼴 폭 차이 (STG 수집본 재측정 2026-11-30(_프로토타입_실사이트/pages/member__en.pc·mo.html — 이벤트 카드 상금 줄 오른쪽 정렬)) | 0 |
 
 ## 9. 실행 방법
 

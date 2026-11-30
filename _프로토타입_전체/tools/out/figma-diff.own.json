@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T22:27",
+ "generated": "2026-11-30T22:46",
  "html": "C:\\Users\\oem\\Desktop\\tethermax_project\\DEX\\_프로토타입_전체\\_latest.html",
  "results": [
   {
@@ -1055,15 +1055,14 @@
     "text"
    ],
    "nF": 16,
-   "nP": 16,
-   "matched": 15,
-   "missing": [
-    {
-     "t": "2 UIDs",
-     "kind": "text"
-    }
-   ],
+   "nP": 17,
+   "matched": 16,
+   "missing": [],
    "added": [
+    {
+     "t": "BloFin 2 UIDs 31.76 USDT",
+     "kind": "button"
+    },
     {
      "t": "Nov Vol & PnL Trading Competition",
      "kind": "text"
@@ -1075,67 +1074,13 @@
    "diff": [],
    "excepted": [],
    "geom": {
-    "issues": [
-     {
-      "type": "카드 높이",
-      "label": "linked accounts",
-      "figma": [
-       160,
-       192,
-       347,
-       885
-      ],
-      "proto": [
-       160,
-       192,
-       347,
-       506
-      ],
-      "d": -379,
-      "card": [
-       160,
-       192,
-       347,
-       885
-      ],
-      "pcard": [
-       160,
-       192,
-       347,
-       506
-      ]
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "ownership verification in progress · #:#",
-      "figma": [
-       220,
-       338,
-       246,
-       20
-      ],
-      "proto": [
-       220,
-       593,
-       246,
-       14
-      ],
-      "d": 252,
-      "fv": 156,
-      "pv": 408,
-      "card": [
-       160,
-       192,
-       347,
-       885
-      ],
-      "pcard": [
-       160,
-       192,
-       347,
-       506
-      ]
-     },
+    "issues": [],
+    "pairs": 24,
+    "cards": 4,
+    "fw": 1440,
+    "pw": 1440,
+    "scope": false,
+    "excepted": [
      {
       "type": "안쪽 왼쪽 여백",
       "label": "up to # usdt",
@@ -1165,50 +1110,14 @@
        190,
        335,
        300
-      ]
-     },
-     {
-      "type": "요소 간격",
-      "label": "see all → ownership verification in progress · #:#",
-      "figma": [
-       220,
-       338,
-       246,
-       20
       ],
-      "proto": [
-       220,
-       593,
-       246,
-       14
-      ],
-      "d": 252,
-      "fv": 126,
-      "pv": 378,
-      "card": [
-       160,
-       192,
-       347,
-       885
-      ],
-      "pcard": [
-       160,
-       192,
-       347,
-       506
-      ]
+      "rule": "EX-H25"
      }
-    ],
-    "pairs": 17,
-    "cards": 4,
-    "fw": 1440,
-    "pw": 1440,
-    "scope": false,
-    "excepted": []
+    ]
    },
    "color": {
     "issues": [],
-    "pairs": 26,
+    "pairs": 29,
     "dark": false,
     "excepted": []
    },
@@ -1243,15 +1152,14 @@
     "text"
    ],
    "nF": 14,
-   "nP": 16,
-   "matched": 13,
-   "missing": [
-    {
-     "t": "2 UIDs",
-     "kind": "text"
-    }
-   ],
+   "nP": 17,
+   "matched": 14,
+   "missing": [],
    "added": [
+    {
+     "t": "BloFin 2 UIDs 31.76 USDT",
+     "kind": "button"
+    },
     {
      "t": "WSOT Vol & PnL Trading Competition",
      "kind": "text"
@@ -1271,194 +1179,9 @@
    "diff": [],
    "excepted": [],
    "geom": {
-    "issues": [
-     {
-      "type": "카드 높이",
-      "label": "linked accounts",
-      "figma": [
-       16,
-       202,
-       343,
-       390
-      ],
-      "proto": [
-       16,
-       152,
-       343,
-       506
-      ],
-      "d": 116,
-      "card": [
-       16,
-       202,
-       343,
-       390
-      ],
-      "pcard": [
-       16,
-       152,
-       343,
-       506
-      ]
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "ownership verification in progress · #:#",
-      "figma": [
-       76,
-       348,
-       246,
-       20
-      ],
-      "proto": [
-       76,
-       553,
-       246,
-       14
-      ],
-      "d": 252,
-      "fv": 156,
-      "pv": 408,
-      "card": [
-       16,
-       202,
-       343,
-       390
-      ],
-      "pcard": [
-       16,
-       152,
-       343,
-       506
-      ]
-     },
-     {
-      "type": "안쪽 왼쪽 여백",
-      "label": "using multiple platforms? link more accounts",
-      "figma": [
-       66,
-       553,
-       252,
-       17
-      ],
-      "proto": [
-       61,
-       620,
-       252,
-       14
-      ],
-      "d": -5,
-      "fv": 50,
-      "pv": 45,
-      "card": [
-       16,
-       202,
-       343,
-       390
-      ],
-      "pcard": [
-       16,
-       152,
-       343,
-       506
-      ]
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "using multiple platforms? link more accounts",
-      "figma": [
-       66,
-       553,
-       252,
-       17
-      ],
-      "proto": [
-       61,
-       620,
-       252,
-       14
-      ],
-      "d": 115,
-      "fv": 360,
-      "pv": 475,
-      "card": [
-       16,
-       202,
-       343,
-       390
-      ],
-      "pcard": [
-       16,
-       152,
-       343,
-       506
-      ]
-     },
-     {
-      "type": "요소 간격",
-      "label": "linked accounts → ownership verification in progress · #:#",
-      "figma": [
-       76,
-       348,
-       246,
-       20
-      ],
-      "proto": [
-       76,
-       553,
-       246,
-       14
-      ],
-      "d": 252,
-      "fv": 126,
-      "pv": 378,
-      "card": [
-       16,
-       202,
-       343,
-       390
-      ],
-      "pcard": [
-       16,
-       152,
-       343,
-       506
-      ]
-     },
-     {
-      "type": "요소 간격",
-      "label": "ownership verification in progress · #:# → using multiple platforms? link more accounts",
-      "figma": [
-       66,
-       553,
-       252,
-       17
-      ],
-      "proto": [
-       61,
-       620,
-       252,
-       14
-      ],
-      "d": -137,
-      "fv": 204,
-      "pv": 67,
-      "card": [
-       16,
-       202,
-       343,
-       390
-      ],
-      "pcard": [
-       16,
-       152,
-       343,
-       506
-      ]
-     }
-    ],
-    "pairs": 8,
-    "cards": 3,
+    "issues": [],
+    "pairs": 12,
+    "cards": 2,
     "fw": 375,
     "pw": 375,
     "scope": false,
@@ -1466,15 +1189,12 @@
    },
    "color": {
     "issues": [],
-    "pairs": 24,
+    "pairs": 27,
     "dark": false,
     "excepted": []
    },
    "scope_overlay": false,
-   "same_node": [
-    "own.home:review(PC)",
-    "own.home:unlinked(PC)"
-   ]
+   "same_node": []
   },
   {
    "screen": "own.home",
@@ -1693,15 +1413,14 @@
     "text"
    ],
    "nF": 16,
-   "nP": 16,
-   "matched": 15,
-   "missing": [
-    {
-     "t": "2 UIDs",
-     "kind": "text"
-    }
-   ],
+   "nP": 17,
+   "matched": 16,
+   "missing": [],
    "added": [
+    {
+     "t": "BloFin 2 UIDs 31.76 USDT",
+     "kind": "button"
+    },
     {
      "t": "Nov Vol & PnL Trading Competition",
      "kind": "text"
@@ -1713,96 +1432,13 @@
    "diff": [],
    "excepted": [],
    "geom": {
-    "issues": [
-     {
-      "type": "카드 높이",
-      "label": "linked accounts",
-      "figma": [
-       160,
-       192,
-       347,
-       925
-      ],
-      "proto": [
-       160,
-       192,
-       347,
-       538
-      ],
-      "d": -387,
-      "card": [
-       160,
-       192,
-       347,
-       925
-      ],
-      "pcard": [
-       160,
-       192,
-       347,
-       538
-      ]
-     },
-     {
-      "type": "카드 높이",
-      "label": "this wallet has been unlinked. tap to verify ownership and reclaim it",
-      "figma": [
-       176,
-       338,
-       315,
-       68
-      ],
-      "proto": [
-       176,
-       595,
-       315,
-       48
-      ],
-      "d": -20,
-      "card": [
-       176,
-       338,
-       315,
-       68
-      ],
-      "pcard": [
-       176,
-       595,
-       315,
-       48
-      ]
-     },
-     {
-      "type": "안쪽 왼쪽 여백",
-      "label": "this wallet has been unlinked. tap to verify ownership and reclaim it",
-      "figma": [
-       224,
-       352,
-       251,
-       40
-      ],
-      "proto": [
-       214,
-       603,
-       207,
-       30
-      ],
-      "d": -10,
-      "fv": 48,
-      "pv": 38,
-      "card": [
-       176,
-       338,
-       315,
-       68
-      ],
-      "pcard": [
-       176,
-       595,
-       315,
-       48
-      ]
-     },
+    "issues": [],
+    "pairs": 24,
+    "cards": 5,
+    "fw": 1440,
+    "pw": 1440,
+    "scope": false,
+    "excepted": [
      {
       "type": "안쪽 왼쪽 여백",
       "label": "up to # usdt",
@@ -1832,19 +1468,14 @@
        190,
        335,
        300
-      ]
+      ],
+      "rule": "EX-H25"
      }
-    ],
-    "pairs": 17,
-    "cards": 5,
-    "fw": 1440,
-    "pw": 1440,
-    "scope": false,
-    "excepted": []
+    ]
    },
    "color": {
     "issues": [],
-    "pairs": 26,
+    "pairs": 29,
     "dark": false,
     "excepted": []
    },
@@ -1879,12 +1510,16 @@
     "text"
    ],
    "nF": 18,
-   "nP": 16,
+   "nP": 17,
    "matched": 5,
    "missing": [],
    "added": [
     {
      "t": "Auto Claim",
+     "kind": "button"
+    },
+    {
+     "t": "BloFin 2 UIDs 31.76 USDT",
      "kind": "button"
     },
     {
@@ -2009,9 +1644,9 @@
        16,
        152,
        343,
-       538
+       921
       ],
-      "d": 274,
+      "d": 657,
       "card": [
        16,
        202,
@@ -2022,8 +1657,26 @@
        16,
        152,
        343,
-       538
+       921
       ],
+      "rule": "EX-H23"
+     },
+     {
+      "type": "버튼 높이",
+      "label": "see all",
+      "figma": [
+       291,
+       218,
+       52,
+       28
+      ],
+      "proto": [
+       293,
+       168,
+       50,
+       31
+      ],
+      "d": 3,
       "rule": "EX-H23"
      },
      {
@@ -2037,7 +1690,7 @@
       ],
       "proto": [
        296,
-       730,
+       1113,
        63,
        39
       ],
@@ -2055,7 +1708,7 @@
       ],
       "proto": [
        296,
-       730,
+       1113,
        63,
        39
       ],
@@ -2073,7 +1726,7 @@
       ],
       "proto": [
        312,
-       1173,
+       1556,
        63,
        39
       ],
@@ -2091,7 +1744,7 @@
       ],
       "proto": [
        312,
-       1173,
+       1556,
        63,
        39
       ],
@@ -2106,8 +1759,7 @@
     "dark": false,
     "excepted": []
    },
-   "scope_overlay": false,
-   "same_node": []
+   "scope_overlay": false
   },
   {
    "screen": "own.home",
@@ -2337,51 +1989,5 @@
   }
  ],
  "oneside": [],
- "geom_top": [
-  {
-   "i": 1,
-   "node": "28982:126253",
-   "screen": "own.home",
-   "state": "review",
-   "vp": "mo",
-   "type": "안쪽 왼쪽 여백",
-   "label": "using multiple platforms? link more accounts",
-   "crop": [
-    16,
-    202,
-    343,
-    390
-   ]
-  },
-  {
-   "i": 2,
-   "node": "29453:143874",
-   "screen": "own.home",
-   "state": "review",
-   "vp": "pc",
-   "type": "안쪽 왼쪽 여백",
-   "label": "up to # usdt",
-   "crop": [
-    918,
-    190,
-    335,
-    300
-   ]
-  },
-  {
-   "i": 3,
-   "node": "29606:143518",
-   "screen": "own.home",
-   "state": "unlinked",
-   "vp": "pc",
-   "type": "안쪽 왼쪽 여백",
-   "label": "this wallet has been unlinked. tap to verify ownership and reclaim it",
-   "crop": [
-    176,
-    338,
-    315,
-    68
-   ]
-  }
- ]
+ "geom_top": []
 }

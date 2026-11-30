@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T22:32",
+ "generated": "2026-11-30T22:50",
  "html": "C:\\Users\\oem\\Desktop\\tethermax_project\\DEX\\_프로토타입_전체\\_latest.html",
  "results": [
   {
@@ -624,7 +624,8 @@
     "dark": false,
     "excepted": []
    },
-   "scope_overlay": false
+   "scope_overlay": false,
+   "same_node": []
   },
   {
    "screen": "cmn.footer",
@@ -22592,36 +22593,13 @@
    "diff": [],
    "excepted": [],
    "geom": {
-    "issues": [
-     {
-      "type": "카드 높이",
-      "label": "linked accounts",
-      "figma": [
-       160,
-       192,
-       347,
-       857
-      ],
-      "proto": [
-       160,
-       192,
-       347,
-       862
-      ],
-      "d": 5,
-      "card": [
-       160,
-       192,
-       347,
-       857
-      ],
-      "pcard": [
-       160,
-       192,
-       347,
-       862
-      ]
-     },
+    "issues": [],
+    "pairs": 23,
+    "cards": 4,
+    "fw": 1440,
+    "pw": 1440,
+    "scope": false,
+    "excepted": [
      {
       "type": "안쪽 왼쪽 여백",
       "label": "up to # usdt",
@@ -22651,15 +22629,10 @@
        190,
        335,
        300
-      ]
+      ],
+      "rule": "EX-H24"
      }
-    ],
-    "pairs": 23,
-    "cards": 4,
-    "fw": 1440,
-    "pw": 1440,
-    "scope": false,
-    "excepted": []
+    ]
    },
    "color": {
     "issues": [],
@@ -22725,73 +22698,7 @@
    "diff": [],
    "excepted": [],
    "geom": {
-    "issues": [
-     {
-      "type": "안쪽 왼쪽 여백",
-      "label": "using multiple platforms? link more accounts",
-      "figma": [
-       66,
-       525,
-       252,
-       17
-      ],
-      "proto": [
-       61,
-       476,
-       252,
-       14
-      ],
-      "d": -5,
-      "fv": 50,
-      "pv": 45,
-      "card": [
-       16,
-       202,
-       343,
-       362
-      ],
-      "pcard": [
-       16,
-       152,
-       343,
-       362
-      ]
-     },
-     {
-      "type": "버튼 폭",
-      "label": "see all",
-      "figma": [
-       308,
-       993,
-       51,
-       28
-      ],
-      "proto": [
-       312,
-       997,
-       63,
-       39
-      ],
-      "d": 12
-     },
-     {
-      "type": "버튼 높이",
-      "label": "see all",
-      "figma": [
-       308,
-       993,
-       51,
-       28
-      ],
-      "proto": [
-       312,
-       997,
-       63,
-       39
-      ],
-      "d": 11
-     }
-    ],
+    "issues": [],
     "pairs": 17,
     "cards": 3,
     "fw": 375,
@@ -23489,36 +23396,13 @@
    "diff": [],
    "excepted": [],
    "geom": {
-    "issues": [
-     {
-      "type": "카드 높이",
-      "label": "linked accounts",
-      "figma": [
-       160,
-       192,
-       347,
-       857
-      ],
-      "proto": [
-       160,
-       192,
-       347,
-       862
-      ],
-      "d": 5,
-      "card": [
-       160,
-       192,
-       347,
-       857
-      ],
-      "pcard": [
-       160,
-       192,
-       347,
-       862
-      ]
-     },
+    "issues": [],
+    "pairs": 23,
+    "cards": 4,
+    "fw": 1440,
+    "pw": 1440,
+    "scope": false,
+    "excepted": [
      {
       "type": "안쪽 왼쪽 여백",
       "label": "up to # usdt",
@@ -23548,15 +23432,10 @@
        190,
        335,
        300
-      ]
+      ],
+      "rule": "EX-H24"
      }
-    ],
-    "pairs": 23,
-    "cards": 4,
-    "fw": 1440,
-    "pw": 1440,
-    "scope": false,
-    "excepted": []
+    ]
    },
    "color": {
     "issues": [],
@@ -23622,73 +23501,7 @@
    "diff": [],
    "excepted": [],
    "geom": {
-    "issues": [
-     {
-      "type": "안쪽 왼쪽 여백",
-      "label": "using multiple platforms? link more accounts",
-      "figma": [
-       66,
-       525,
-       252,
-       17
-      ],
-      "proto": [
-       61,
-       476,
-       252,
-       14
-      ],
-      "d": -5,
-      "fv": 50,
-      "pv": 45,
-      "card": [
-       16,
-       202,
-       343,
-       362
-      ],
-      "pcard": [
-       16,
-       152,
-       343,
-       362
-      ]
-     },
-     {
-      "type": "버튼 폭",
-      "label": "see all",
-      "figma": [
-       308,
-       993,
-       51,
-       28
-      ],
-      "proto": [
-       312,
-       997,
-       63,
-       39
-      ],
-      "d": 12
-     },
-     {
-      "type": "버튼 높이",
-      "label": "see all",
-      "figma": [
-       308,
-       993,
-       51,
-       28
-      ],
-      "proto": [
-       312,
-       997,
-       63,
-       39
-      ],
-      "d": 11
-     }
-    ],
+    "issues": [],
     "pairs": 17,
     "cards": 3,
     "fw": 375,
@@ -23849,9 +23662,9 @@
        160,
        192,
        347,
-       482
+       486
       ],
-      "d": 86,
+      "d": 90,
       "card": [
        176,
        192,
@@ -23862,7 +23675,7 @@
        160,
        192,
        347,
-       482
+       486
       ],
       "rule": "EX-H19"
      },
@@ -23877,7 +23690,7 @@
       ],
       "proto": [
        205,
-       636,
+       639,
        252,
        14
       ],
@@ -23894,7 +23707,7 @@
        160,
        192,
        347,
-       482
+       486
       ],
       "rule": "EX-H19"
      },
@@ -23909,13 +23722,13 @@
       ],
       "proto": [
        205,
-       636,
+       639,
        252,
        14
       ],
-      "d": 85,
+      "d": 88,
       "fv": 366,
-      "pv": 451,
+      "pv": 454,
       "card": [
        176,
        192,
@@ -23926,7 +23739,7 @@
        160,
        192,
        347,
-       482
+       486
       ],
       "rule": "EX-H19"
      },
@@ -23967,6 +23780,24 @@
       "rule": "EX-H19"
      },
      {
+      "type": "버튼 높이",
+      "label": "see all",
+      "figma": [
+       456,
+       208,
+       51,
+       28
+      ],
+      "proto": [
+       441,
+       208,
+       50,
+       31
+      ],
+      "d": 3,
+      "rule": "EX-H19"
+     },
+     {
       "type": "요소 간격",
       "label": "linked accounts → using multiple platforms? link more accounts",
       "figma": [
@@ -23977,13 +23808,13 @@
       ],
       "proto": [
        205,
-       636,
+       639,
        252,
        14
       ],
-      "d": 86,
+      "d": 88,
       "fv": 336,
-      "pv": 422,
+      "pv": 424,
       "card": [
        176,
        192,
@@ -23994,7 +23825,7 @@
        160,
        192,
        347,
-       482
+       486
       ],
       "rule": "EX-H19"
      }
@@ -24548,16 +24379,12 @@
     "text"
    ],
    "nF": 15,
-   "nP": 17,
+   "nP": 16,
    "matched": 15,
    "missing": [],
    "added": [
     {
-     "t": "Bitget 2 UIDs 24.00 USDT",
-     "kind": "button"
-    },
-    {
-     "t": "ApeX 2 Wallets 22.00 USDT",
+     "t": "BloFin 2 UIDs 31.76 USDT",
      "kind": "button"
     },
     {
@@ -24571,67 +24398,13 @@
    "diff": [],
    "excepted": [],
    "geom": {
-    "issues": [
-     {
-      "type": "카드 높이",
-      "label": "linked accounts",
-      "figma": [
-       160,
-       192,
-       347,
-       857
-      ],
-      "proto": [
-       160,
-       192,
-       347,
-       656
-      ],
-      "d": -201,
-      "card": [
-       160,
-       192,
-       347,
-       857
-      ],
-      "pcard": [
-       160,
-       192,
-       347,
-       656
-      ]
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "using multiple platforms? link more accounts",
-      "figma": [
-       204,
-       1013,
-       270,
-       20
-      ],
-      "proto": [
-       205,
-       810,
-       252,
-       14
-      ],
-      "d": -206,
-      "fv": 831,
-      "pv": 625,
-      "card": [
-       160,
-       192,
-       347,
-       857
-      ],
-      "pcard": [
-       160,
-       192,
-       347,
-       656
-      ]
-     },
+    "issues": [],
+    "pairs": 23,
+    "cards": 4,
+    "fw": 1440,
+    "pw": 1440,
+    "scope": false,
+    "excepted": [
      {
       "type": "안쪽 왼쪽 여백",
       "label": "up to # usdt",
@@ -24661,50 +24434,14 @@
        190,
        335,
        300
-      ]
-     },
-     {
-      "type": "요소 간격",
-      "label": "see all → using multiple platforms? link more accounts",
-      "figma": [
-       204,
-       1013,
-       270,
-       20
       ],
-      "proto": [
-       205,
-       810,
-       252,
-       14
-      ],
-      "d": -205,
-      "fv": 801,
-      "pv": 596,
-      "card": [
-       160,
-       192,
-       347,
-       857
-      ],
-      "pcard": [
-       160,
-       192,
-       347,
-       656
-      ]
+      "rule": "EX-H24"
      }
-    ],
-    "pairs": 17,
-    "cards": 4,
-    "fw": 1440,
-    "pw": 1440,
-    "scope": false,
-    "excepted": []
+    ]
    },
    "color": {
     "issues": [],
-    "pairs": 25,
+    "pairs": 28,
     "dark": false,
     "excepted": []
    },
@@ -24739,16 +24476,12 @@
     "text"
    ],
    "nF": 13,
-   "nP": 17,
+   "nP": 16,
    "matched": 13,
    "missing": [],
    "added": [
     {
-     "t": "Bitget 2 UIDs 24.00 USDT",
-     "kind": "button"
-    },
-    {
-     "t": "ApeX 2 Wallets 22.00 USDT",
+     "t": "BloFin 2 UIDs 31.76 USDT",
      "kind": "button"
     },
     {
@@ -24770,165 +24503,8 @@
    "diff": [],
    "excepted": [],
    "geom": {
-    "issues": [
-     {
-      "type": "카드 높이",
-      "label": "see all",
-      "figma": [
-       16,
-       202,
-       343,
-       362
-      ],
-      "proto": [
-       16,
-       152,
-       343,
-       328
-      ],
-      "d": -34,
-      "card": [
-       16,
-       202,
-       343,
-       362
-      ],
-      "pcard": [
-       16,
-       152,
-       343,
-       328
-      ]
-     },
-     {
-      "type": "안쪽 왼쪽 여백",
-      "label": "using multiple platforms? link more accounts",
-      "figma": [
-       66,
-       525,
-       252,
-       17
-      ],
-      "proto": [
-       61,
-       442,
-       252,
-       14
-      ],
-      "d": -5,
-      "fv": 50,
-      "pv": 45,
-      "card": [
-       16,
-       202,
-       343,
-       362
-      ],
-      "pcard": [
-       16,
-       152,
-       343,
-       328
-      ]
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "using multiple platforms? link more accounts",
-      "figma": [
-       66,
-       525,
-       252,
-       17
-      ],
-      "proto": [
-       61,
-       442,
-       252,
-       14
-      ],
-      "d": -35,
-      "fv": 332,
-      "pv": 297,
-      "card": [
-       16,
-       202,
-       343,
-       362
-      ],
-      "pcard": [
-       16,
-       152,
-       343,
-       328
-      ]
-     },
-     {
-      "type": "버튼 폭",
-      "label": "see all",
-      "figma": [
-       308,
-       971,
-       51,
-       28
-      ],
-      "proto": [
-       312,
-       963,
-       63,
-       39
-      ],
-      "d": 12
-     },
-     {
-      "type": "버튼 높이",
-      "label": "see all",
-      "figma": [
-       308,
-       971,
-       51,
-       28
-      ],
-      "proto": [
-       312,
-       963,
-       63,
-       39
-      ],
-      "d": 11
-     },
-     {
-      "type": "요소 간격",
-      "label": "# uids → using multiple platforms? link more accounts",
-      "figma": [
-       66,
-       525,
-       252,
-       17
-      ],
-      "proto": [
-       61,
-       442,
-       252,
-       14
-      ],
-      "d": -33,
-      "fv": 150,
-      "pv": 117,
-      "card": [
-       16,
-       202,
-       343,
-       362
-      ],
-      "pcard": [
-       16,
-       152,
-       343,
-       328
-      ]
-     }
-    ],
-    "pairs": 15,
+    "issues": [],
+    "pairs": 17,
     "cards": 3,
     "fw": 375,
     "pw": 375,
@@ -24937,7 +24513,7 @@
    },
    "color": {
     "issues": [],
-    "pairs": 22,
+    "pairs": 23,
     "dark": false,
     "excepted": []
    },
@@ -24977,7 +24553,7 @@
    "missing": [],
    "added": [
     {
-     "t": "Bybit 2 UIDs 50.60 USDT",
+     "t": "BloFin 2 UIDs 31.76 USDT",
      "kind": "button"
     },
     {
@@ -24991,98 +24567,13 @@
    "diff": [],
    "excepted": [],
    "geom": {
-    "issues": [
-     {
-      "type": "카드 높이",
-      "label": "linked accounts",
-      "figma": [
-       160,
-       192,
-       347,
-       937
-      ],
-      "proto": [
-       160,
-       192,
-       347,
-       528
-      ],
-      "d": -409,
-      "card": [
-       160,
-       192,
-       347,
-       937
-      ],
-      "pcard": [
-       160,
-       192,
-       347,
-       528
-      ]
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "wallet @",
-      "figma": [
-       200,
-       528,
-       283,
-       16
-      ],
-      "proto": [
-       200,
-       613,
-       118,
-       14
-      ],
-      "d": 84,
-      "fv": 344,
-      "pv": 428,
-      "card": [
-       160,
-       192,
-       347,
-       937
-      ],
-      "pcard": [
-       160,
-       192,
-       347,
-       528
-      ]
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "using multiple platforms? link more accounts",
-      "figma": [
-       204,
-       1093,
-       270,
-       20
-      ],
-      "proto": [
-       205,
-       682,
-       252,
-       14
-      ],
-      "d": -414,
-      "fv": 911,
-      "pv": 497,
-      "card": [
-       160,
-       192,
-       347,
-       937
-      ],
-      "pcard": [
-       160,
-       192,
-       347,
-       528
-      ]
-     },
+    "issues": [],
+    "pairs": 23,
+    "cards": 4,
+    "fw": 1440,
+    "pw": 1440,
+    "scope": false,
+    "excepted": [
      {
       "type": "안쪽 왼쪽 여백",
       "label": "up to # usdt",
@@ -25112,81 +24603,14 @@
        190,
        335,
        300
-      ]
-     },
-     {
-      "type": "요소 간격",
-      "label": "wallet @ → wallet @",
-      "figma": [
-       200,
-       528,
-       283,
-       16
       ],
-      "proto": [
-       200,
-       613,
-       118,
-       14
-      ],
-      "d": 85,
-      "fv": 218,
-      "pv": 303,
-      "card": [
-       160,
-       192,
-       347,
-       937
-      ],
-      "pcard": [
-       160,
-       192,
-       347,
-       528
-      ]
-     },
-     {
-      "type": "요소 간격",
-      "label": "wallet @ → using multiple platforms? link more accounts",
-      "figma": [
-       204,
-       1093,
-       270,
-       20
-      ],
-      "proto": [
-       205,
-       682,
-       252,
-       14
-      ],
-      "d": -498,
-      "fv": 567,
-      "pv": 69,
-      "card": [
-       160,
-       192,
-       347,
-       937
-      ],
-      "pcard": [
-       160,
-       192,
-       347,
-       528
-      ]
+      "rule": "EX-H24"
      }
-    ],
-    "pairs": 19,
-    "cards": 4,
-    "fw": 1440,
-    "pw": 1440,
-    "scope": false,
-    "excepted": []
+    ]
    },
    "color": {
     "issues": [],
-    "pairs": 25,
+    "pairs": 28,
     "dark": false,
     "excepted": []
    },
@@ -25226,7 +24650,7 @@
    "missing": [],
    "added": [
     {
-     "t": "Bybit 2 UIDs 50.60 USDT",
+     "t": "BloFin 2 UIDs 31.76 USDT",
      "kind": "button"
     },
     {
@@ -25248,195 +24672,7 @@
    "diff": [],
    "excepted": [],
    "geom": {
-    "issues": [
-     {
-      "type": "카드 높이",
-      "label": "see all",
-      "figma": [
-       16,
-       202,
-       343,
-       442
-      ],
-      "proto": [
-       16,
-       152,
-       343,
-       528
-      ],
-      "d": 86,
-      "card": [
-       16,
-       202,
-       343,
-       442
-      ],
-      "pcard": [
-       16,
-       152,
-       343,
-       528
-      ]
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "wallet @",
-      "figma": [
-       56,
-       538,
-       279,
-       16
-      ],
-      "proto": [
-       56,
-       573,
-       118,
-       14
-      ],
-      "d": 84,
-      "fv": 344,
-      "pv": 428,
-      "card": [
-       16,
-       202,
-       343,
-       442
-      ],
-      "pcard": [
-       16,
-       152,
-       343,
-       528
-      ]
-     },
-     {
-      "type": "안쪽 왼쪽 여백",
-      "label": "using multiple platforms? link more accounts",
-      "figma": [
-       66,
-       605,
-       252,
-       17
-      ],
-      "proto": [
-       61,
-       642,
-       252,
-       14
-      ],
-      "d": -5,
-      "fv": 50,
-      "pv": 45,
-      "card": [
-       16,
-       202,
-       343,
-       442
-      ],
-      "pcard": [
-       16,
-       152,
-       343,
-       528
-      ]
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "using multiple platforms? link more accounts",
-      "figma": [
-       66,
-       605,
-       252,
-       17
-      ],
-      "proto": [
-       61,
-       642,
-       252,
-       14
-      ],
-      "d": 85,
-      "fv": 412,
-      "pv": 497,
-      "card": [
-       16,
-       202,
-       343,
-       442
-      ],
-      "pcard": [
-       16,
-       152,
-       343,
-       528
-      ]
-     },
-     {
-      "type": "버튼 폭",
-      "label": "see all",
-      "figma": [
-       308,
-       1051,
-       51,
-       28
-      ],
-      "proto": [
-       312,
-       1163,
-       63,
-       39
-      ],
-      "d": 12
-     },
-     {
-      "type": "버튼 높이",
-      "label": "see all",
-      "figma": [
-       308,
-       1051,
-       51,
-       28
-      ],
-      "proto": [
-       312,
-       1163,
-       63,
-       39
-      ],
-      "d": 11
-     },
-     {
-      "type": "요소 간격",
-      "label": "# uids → wallet @",
-      "figma": [
-       56,
-       538,
-       279,
-       16
-      ],
-      "proto": [
-       56,
-       573,
-       118,
-       14
-      ],
-      "d": 86,
-      "fv": 162,
-      "pv": 248,
-      "card": [
-       16,
-       202,
-       343,
-       442
-      ],
-      "pcard": [
-       16,
-       152,
-       343,
-       528
-      ]
-     }
-    ],
+    "issues": [],
     "pairs": 17,
     "cards": 3,
     "fw": 375,
@@ -26156,9 +25392,9 @@
        16,
        152,
        343,
-       224
+       228
       ],
-      "d": 16,
+      "d": 20,
       "card": [
        16,
        202,
@@ -26169,7 +25405,7 @@
        16,
        152,
        343,
-       224
+       228
       ],
       "rule": "EX-H19"
      },
@@ -26532,9 +25768,9 @@
        16,
        152,
        343,
-       396
+       400
       ],
-      "d": 16,
+      "d": 20,
       "card": [
        16,
        202,
@@ -26545,7 +25781,7 @@
        16,
        152,
        343,
-       396
+       400
       ],
       "rule": "EX-H19"
      },
@@ -32989,15 +32225,14 @@
     "text"
    ],
    "nF": 16,
-   "nP": 16,
-   "matched": 15,
-   "missing": [
-    {
-     "t": "2 UIDs",
-     "kind": "text"
-    }
-   ],
+   "nP": 17,
+   "matched": 16,
+   "missing": [],
    "added": [
+    {
+     "t": "BloFin 2 UIDs 31.76 USDT",
+     "kind": "button"
+    },
     {
      "t": "Nov Vol & PnL Trading Competition",
      "kind": "text"
@@ -33009,67 +32244,13 @@
    "diff": [],
    "excepted": [],
    "geom": {
-    "issues": [
-     {
-      "type": "카드 높이",
-      "label": "linked accounts",
-      "figma": [
-       160,
-       192,
-       347,
-       885
-      ],
-      "proto": [
-       160,
-       192,
-       347,
-       506
-      ],
-      "d": -379,
-      "card": [
-       160,
-       192,
-       347,
-       885
-      ],
-      "pcard": [
-       160,
-       192,
-       347,
-       506
-      ]
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "ownership verification in progress · #:#",
-      "figma": [
-       220,
-       338,
-       246,
-       20
-      ],
-      "proto": [
-       220,
-       593,
-       246,
-       14
-      ],
-      "d": 252,
-      "fv": 156,
-      "pv": 408,
-      "card": [
-       160,
-       192,
-       347,
-       885
-      ],
-      "pcard": [
-       160,
-       192,
-       347,
-       506
-      ]
-     },
+    "issues": [],
+    "pairs": 24,
+    "cards": 4,
+    "fw": 1440,
+    "pw": 1440,
+    "scope": false,
+    "excepted": [
      {
       "type": "안쪽 왼쪽 여백",
       "label": "up to # usdt",
@@ -33099,50 +32280,14 @@
        190,
        335,
        300
-      ]
-     },
-     {
-      "type": "요소 간격",
-      "label": "see all → ownership verification in progress · #:#",
-      "figma": [
-       220,
-       338,
-       246,
-       20
       ],
-      "proto": [
-       220,
-       593,
-       246,
-       14
-      ],
-      "d": 252,
-      "fv": 126,
-      "pv": 378,
-      "card": [
-       160,
-       192,
-       347,
-       885
-      ],
-      "pcard": [
-       160,
-       192,
-       347,
-       506
-      ]
+      "rule": "EX-H25"
      }
-    ],
-    "pairs": 17,
-    "cards": 4,
-    "fw": 1440,
-    "pw": 1440,
-    "scope": false,
-    "excepted": []
+    ]
    },
    "color": {
     "issues": [],
-    "pairs": 26,
+    "pairs": 29,
     "dark": false,
     "excepted": []
    },
@@ -33177,15 +32322,14 @@
     "text"
    ],
    "nF": 14,
-   "nP": 16,
-   "matched": 13,
-   "missing": [
-    {
-     "t": "2 UIDs",
-     "kind": "text"
-    }
-   ],
+   "nP": 17,
+   "matched": 14,
+   "missing": [],
    "added": [
+    {
+     "t": "BloFin 2 UIDs 31.76 USDT",
+     "kind": "button"
+    },
     {
      "t": "WSOT Vol & PnL Trading Competition",
      "kind": "text"
@@ -33205,194 +32349,9 @@
    "diff": [],
    "excepted": [],
    "geom": {
-    "issues": [
-     {
-      "type": "카드 높이",
-      "label": "linked accounts",
-      "figma": [
-       16,
-       202,
-       343,
-       390
-      ],
-      "proto": [
-       16,
-       152,
-       343,
-       506
-      ],
-      "d": 116,
-      "card": [
-       16,
-       202,
-       343,
-       390
-      ],
-      "pcard": [
-       16,
-       152,
-       343,
-       506
-      ]
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "ownership verification in progress · #:#",
-      "figma": [
-       76,
-       348,
-       246,
-       20
-      ],
-      "proto": [
-       76,
-       553,
-       246,
-       14
-      ],
-      "d": 252,
-      "fv": 156,
-      "pv": 408,
-      "card": [
-       16,
-       202,
-       343,
-       390
-      ],
-      "pcard": [
-       16,
-       152,
-       343,
-       506
-      ]
-     },
-     {
-      "type": "안쪽 왼쪽 여백",
-      "label": "using multiple platforms? link more accounts",
-      "figma": [
-       66,
-       553,
-       252,
-       17
-      ],
-      "proto": [
-       61,
-       620,
-       252,
-       14
-      ],
-      "d": -5,
-      "fv": 50,
-      "pv": 45,
-      "card": [
-       16,
-       202,
-       343,
-       390
-      ],
-      "pcard": [
-       16,
-       152,
-       343,
-       506
-      ]
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "using multiple platforms? link more accounts",
-      "figma": [
-       66,
-       553,
-       252,
-       17
-      ],
-      "proto": [
-       61,
-       620,
-       252,
-       14
-      ],
-      "d": 115,
-      "fv": 360,
-      "pv": 475,
-      "card": [
-       16,
-       202,
-       343,
-       390
-      ],
-      "pcard": [
-       16,
-       152,
-       343,
-       506
-      ]
-     },
-     {
-      "type": "요소 간격",
-      "label": "linked accounts → ownership verification in progress · #:#",
-      "figma": [
-       76,
-       348,
-       246,
-       20
-      ],
-      "proto": [
-       76,
-       553,
-       246,
-       14
-      ],
-      "d": 252,
-      "fv": 126,
-      "pv": 378,
-      "card": [
-       16,
-       202,
-       343,
-       390
-      ],
-      "pcard": [
-       16,
-       152,
-       343,
-       506
-      ]
-     },
-     {
-      "type": "요소 간격",
-      "label": "ownership verification in progress · #:# → using multiple platforms? link more accounts",
-      "figma": [
-       66,
-       553,
-       252,
-       17
-      ],
-      "proto": [
-       61,
-       620,
-       252,
-       14
-      ],
-      "d": -137,
-      "fv": 204,
-      "pv": 67,
-      "card": [
-       16,
-       202,
-       343,
-       390
-      ],
-      "pcard": [
-       16,
-       152,
-       343,
-       506
-      ]
-     }
-    ],
-    "pairs": 8,
-    "cards": 3,
+    "issues": [],
+    "pairs": 12,
+    "cards": 2,
     "fw": 375,
     "pw": 375,
     "scope": false,
@@ -33400,15 +32359,11 @@
    },
    "color": {
     "issues": [],
-    "pairs": 24,
+    "pairs": 27,
     "dark": false,
     "excepted": []
    },
-   "scope_overlay": false,
-   "same_node": [
-    "own.home:review(PC)",
-    "own.home:unlinked(PC)"
-   ]
+   "scope_overlay": false
   },
   {
    "screen": "own.home",
@@ -33627,15 +32582,14 @@
     "text"
    ],
    "nF": 16,
-   "nP": 16,
-   "matched": 15,
-   "missing": [
-    {
-     "t": "2 UIDs",
-     "kind": "text"
-    }
-   ],
+   "nP": 17,
+   "matched": 16,
+   "missing": [],
    "added": [
+    {
+     "t": "BloFin 2 UIDs 31.76 USDT",
+     "kind": "button"
+    },
     {
      "t": "Nov Vol & PnL Trading Competition",
      "kind": "text"
@@ -33647,96 +32601,13 @@
    "diff": [],
    "excepted": [],
    "geom": {
-    "issues": [
-     {
-      "type": "카드 높이",
-      "label": "linked accounts",
-      "figma": [
-       160,
-       192,
-       347,
-       925
-      ],
-      "proto": [
-       160,
-       192,
-       347,
-       538
-      ],
-      "d": -387,
-      "card": [
-       160,
-       192,
-       347,
-       925
-      ],
-      "pcard": [
-       160,
-       192,
-       347,
-       538
-      ]
-     },
-     {
-      "type": "카드 높이",
-      "label": "this wallet has been unlinked. tap to verify ownership and reclaim it",
-      "figma": [
-       176,
-       338,
-       315,
-       68
-      ],
-      "proto": [
-       176,
-       595,
-       315,
-       48
-      ],
-      "d": -20,
-      "card": [
-       176,
-       338,
-       315,
-       68
-      ],
-      "pcard": [
-       176,
-       595,
-       315,
-       48
-      ]
-     },
-     {
-      "type": "안쪽 왼쪽 여백",
-      "label": "this wallet has been unlinked. tap to verify ownership and reclaim it",
-      "figma": [
-       224,
-       352,
-       251,
-       40
-      ],
-      "proto": [
-       214,
-       603,
-       207,
-       30
-      ],
-      "d": -10,
-      "fv": 48,
-      "pv": 38,
-      "card": [
-       176,
-       338,
-       315,
-       68
-      ],
-      "pcard": [
-       176,
-       595,
-       315,
-       48
-      ]
-     },
+    "issues": [],
+    "pairs": 24,
+    "cards": 5,
+    "fw": 1440,
+    "pw": 1440,
+    "scope": false,
+    "excepted": [
      {
       "type": "안쪽 왼쪽 여백",
       "label": "up to # usdt",
@@ -33766,19 +32637,14 @@
        190,
        335,
        300
-      ]
+      ],
+      "rule": "EX-H25"
      }
-    ],
-    "pairs": 17,
-    "cards": 5,
-    "fw": 1440,
-    "pw": 1440,
-    "scope": false,
-    "excepted": []
+    ]
    },
    "color": {
     "issues": [],
-    "pairs": 26,
+    "pairs": 29,
     "dark": false,
     "excepted": []
    },
@@ -33813,12 +32679,16 @@
     "text"
    ],
    "nF": 18,
-   "nP": 16,
+   "nP": 17,
    "matched": 5,
    "missing": [],
    "added": [
     {
      "t": "Auto Claim",
+     "kind": "button"
+    },
+    {
+     "t": "BloFin 2 UIDs 31.76 USDT",
      "kind": "button"
     },
     {
@@ -33943,9 +32813,9 @@
        16,
        152,
        343,
-       538
+       921
       ],
-      "d": 274,
+      "d": 657,
       "card": [
        16,
        202,
@@ -33956,8 +32826,26 @@
        16,
        152,
        343,
-       538
+       921
       ],
+      "rule": "EX-H23"
+     },
+     {
+      "type": "버튼 높이",
+      "label": "see all",
+      "figma": [
+       291,
+       218,
+       52,
+       28
+      ],
+      "proto": [
+       293,
+       168,
+       50,
+       31
+      ],
+      "d": 3,
       "rule": "EX-H23"
      },
      {
@@ -33971,7 +32859,7 @@
       ],
       "proto": [
        296,
-       730,
+       1113,
        63,
        39
       ],
@@ -33989,7 +32877,7 @@
       ],
       "proto": [
        296,
-       730,
+       1113,
        63,
        39
       ],
@@ -34007,7 +32895,7 @@
       ],
       "proto": [
        312,
-       1173,
+       1556,
        63,
        39
       ],
@@ -34025,7 +32913,7 @@
       ],
       "proto": [
        312,
-       1173,
+       1556,
        63,
        39
       ],
@@ -53242,126 +52130,6 @@
  "geom_top": [
   {
    "i": 1,
-   "node": "28982:126253",
-   "screen": "own.home",
-   "state": "review",
-   "vp": "mo",
-   "type": "안쪽 왼쪽 여백",
-   "label": "using multiple platforms? link more accounts",
-   "crop": [
-    16,
-    202,
-    343,
-    390
-   ]
-  },
-  {
-   "i": 2,
-   "node": "29610:138745",
-   "screen": "home.main",
-   "state": "expanded",
-   "vp": "pc",
-   "type": "안쪽 왼쪽 여백",
-   "label": "up to # usdt",
-   "crop": [
-    918,
-    190,
-    335,
-    300
-   ]
-  },
-  {
-   "i": 3,
-   "node": "29610:139712",
-   "screen": "home.main",
-   "state": "expanded",
-   "vp": "mo",
-   "type": "안쪽 왼쪽 여백",
-   "label": "using multiple platforms? link more accounts",
-   "crop": [
-    16,
-    202,
-    343,
-    442
-   ]
-  },
-  {
-   "i": 4,
-   "node": "29610:139286",
-   "screen": "home.main",
-   "state": "many",
-   "vp": "mo",
-   "type": "요소 간격",
-   "label": "# uids → using multiple platforms? link more accounts",
-   "crop": [
-    16,
-    202,
-    343,
-    362
-   ]
-  },
-  {
-   "i": 5,
-   "node": "29610:138214",
-   "screen": "home.main",
-   "state": "many",
-   "vp": "pc",
-   "type": "안쪽 왼쪽 여백",
-   "label": "up to # usdt",
-   "crop": [
-    918,
-    190,
-    335,
-    300
-   ]
-  },
-  {
-   "i": 6,
-   "node": "29453:143874",
-   "screen": "own.home",
-   "state": "review",
-   "vp": "pc",
-   "type": "안쪽 왼쪽 여백",
-   "label": "up to # usdt",
-   "crop": [
-    918,
-    190,
-    335,
-    300
-   ]
-  },
-  {
-   "i": 7,
-   "node": "29606:143518",
-   "screen": "own.home",
-   "state": "unlinked",
-   "vp": "pc",
-   "type": "안쪽 왼쪽 여백",
-   "label": "this wallet has been unlinked. tap to verify ownership and reclaim it",
-   "crop": [
-    176,
-    338,
-    315,
-    68
-   ]
-  },
-  {
-   "i": 8,
-   "node": "29603:140285",
-   "screen": "home.main",
-   "state": "auto",
-   "vp": "mo",
-   "type": "안쪽 왼쪽 여백",
-   "label": "using multiple platforms? link more accounts",
-   "crop": [
-    16,
-    202,
-    343,
-    362
-   ]
-  },
-  {
-   "i": 9,
    "node": "29360:144056",
    "screen": "dex.detail",
    "state": "normal",
@@ -53376,22 +52144,7 @@
    ]
   },
   {
-   "i": 10,
-   "node": "29602:135801",
-   "screen": "home.main",
-   "state": "auto",
-   "vp": "pc",
-   "type": "안쪽 왼쪽 여백",
-   "label": "up to # usdt",
-   "crop": [
-    918,
-    190,
-    335,
-    300
-   ]
-  },
-  {
-   "i": 11,
+   "i": 2,
    "node": "29547:139920",
    "screen": "benefits.detail",
    "state": "invite-guest",
@@ -53406,7 +52159,7 @@
    ]
   },
   {
-   "i": 12,
+   "i": 3,
    "node": "29547:139506",
    "screen": "benefits.detail",
    "state": "invite-code",
@@ -53417,6 +52170,141 @@
     256,
     714,
     928,
+    144
+   ]
+  },
+  {
+   "i": 4,
+   "node": "29547:140364",
+   "screen": "benefits.detail",
+   "state": "invite-codecopied",
+   "vp": "pc",
+   "type": "안쪽 왼쪽 여백",
+   "label": "invitation reward",
+   "crop": [
+    256,
+    714,
+    928,
+    144
+   ]
+  },
+  {
+   "i": 5,
+   "node": "29360:146954",
+   "screen": "dex.detail",
+   "state": "lighter",
+   "vp": "mo",
+   "type": "안쪽 왼쪽 여백",
+   "label": "#fee",
+   "crop": [
+    14,
+    6414,
+    347,
+    41
+   ]
+  },
+  {
+   "i": 6,
+   "node": "29360:142096",
+   "screen": "dex.detail",
+   "state": "step3",
+   "vp": "mo",
+   "type": "안쪽 왼쪽 여백",
+   "label": "#fee",
+   "crop": [
+    14,
+    6578,
+    347,
+    41
+   ]
+  },
+  {
+   "i": 7,
+   "node": "29547:136613",
+   "screen": "benefits.detail",
+   "state": "monthly-guest",
+   "vp": "pc",
+   "type": "안쪽 왼쪽 여백",
+   "label": "% account",
+   "crop": [
+    256,
+    994,
+    928,
+    144
+   ]
+  },
+  {
+   "i": 8,
+   "node": "29547:137012",
+   "screen": "benefits.detail",
+   "state": "monthly-noacct",
+   "vp": "pc",
+   "type": "안쪽 왼쪽 여백",
+   "label": "% account",
+   "crop": [
+    256,
+    994,
+    928,
+    144
+   ]
+  },
+  {
+   "i": 9,
+   "node": "29547:137411",
+   "screen": "benefits.detail",
+   "state": "monthly-unranked",
+   "vp": "pc",
+   "type": "안쪽 왼쪽 여백",
+   "label": "% account",
+   "crop": [
+    256,
+    844,
+    928,
+    144
+   ]
+  },
+  {
+   "i": 10,
+   "node": "29547:141073",
+   "screen": "benefits.detail",
+   "state": "invite-guest",
+   "vp": "mo",
+   "type": "안쪽 왼쪽 여백",
+   "label": "invitation reward",
+   "crop": [
+    16,
+    649,
+    343,
+    144
+   ]
+  },
+  {
+   "i": 11,
+   "node": "29547:141496",
+   "screen": "benefits.detail",
+   "state": "invite-nocode",
+   "vp": "mo",
+   "type": "안쪽 왼쪽 여백",
+   "label": "invitation reward",
+   "crop": [
+    16,
+    649,
+    343,
+    164
+   ]
+  },
+  {
+   "i": 12,
+   "node": "29547:141938",
+   "screen": "benefits.detail",
+   "state": "invite-issued",
+   "vp": "mo",
+   "type": "안쪽 왼쪽 여백",
+   "label": "invitation reward",
+   "crop": [
+    16,
+    649,
+    343,
     144
    ]
   }
