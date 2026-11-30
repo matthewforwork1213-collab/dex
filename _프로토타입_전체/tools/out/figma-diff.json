@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T11:58",
+ "generated": "2026-11-30T12:07",
  "html": "C:\\Users\\oem\\Desktop\\tethermax_project\\DEX\\_프로토타입_전체\\_latest.html",
  "results": [
   {
@@ -624,7 +624,8 @@
     "dark": false,
     "excepted": []
    },
-   "scope_overlay": false
+   "scope_overlay": false,
+   "same_node": []
   },
   {
    "screen": "cmn.footer",
@@ -3253,7 +3254,10 @@
     "dark": false,
     "excepted": []
    },
-   "scope_overlay": false
+   "scope_overlay": false,
+   "same_node": [
+    "partner.hub:normal(모바일)"
+   ]
   },
   {
    "screen": "partner.hub",
@@ -23158,7 +23162,10 @@
     "dark": false,
     "excepted": []
    },
-   "scope_overlay": false
+   "scope_overlay": false,
+   "same_node": [
+    "guest.entry:normal"
+   ]
   },
   {
    "screen": "home.main",
@@ -32120,88 +32127,107 @@
    "nF": 22,
    "nP": 16,
    "matched": 10,
-   "missing": [
-    {
-     "t": "Exclusive For Members",
-     "kind": "text"
-    },
-    {
-     "t": "Predict Bitcoin price and win up to 1,000.00 USDT",
-     "kind": "text"
-    },
-    {
-     "t": "Rewards",
-     "kind": "text"
-    },
-    {
-     "t": "Ongoing",
-     "kind": "text"
-    },
-    {
-     "t": "Earn More Cashback.  Earn Extra USDT",
-     "kind": "text"
-    },
-    {
-     "t": "Limited Time Offers",
-     "kind": "text"
-    },
-    {
-     "t": "Trade to win up to $100K prize pool",
-     "kind": "text"
-    },
-    {
-     "t": "Ends in",
-     "kind": "chip"
-    },
-    {
-     "t": "Become a VIP & enjoy the benefits.",
-     "kind": "text"
-    },
-    {
-     "t": "Voucher",
-     "kind": "text"
-    },
-    {
-     "t": "Claim VIP2 Trial",
-     "kind": "text"
-    }
-   ],
-   "added": [
-    {
-     "t": "Exchange Events",
-     "kind": "text"
-    },
-    {
-     "t": "Vol & ROI Trading Competition",
-     "kind": "text"
-    },
-    {
-     "t": "Total Prize Pool",
-     "kind": "text"
-    },
-    {
-     "t": "WSOT Vol & PnL Trading Competition",
-     "kind": "text"
-    },
-    {
-     "t": "Nov Vol & PnL Trading Competition",
-     "kind": "text"
-    }
-   ],
+   "missing": [],
+   "added": [],
    "below_frame": 0,
    "frame_cut": null,
    "unverifiable": 0,
-   "diff": [
+   "diff": [],
+   "excepted": [
     {
-     "figma": "Top Partner Exchanges",
-     "proto": "Top Popular Exchanges",
-     "ratio": 0.81,
-     "kind": "text"
+     "type": "missing",
+     "t": "Exclusive For Members",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Predict Bitcoin price and win up to 1,000.00 USDT",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Rewards",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Ongoing",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Earn More Cashback.  Earn Extra USDT",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Limited Time Offers",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Trade to win up to $100K prize pool",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Ends in",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Become a VIP & enjoy the benefits.",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Voucher",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Claim VIP2 Trial",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "added",
+     "t": "Exchange Events",
+     "rule": "EX-H22"
+    },
+    {
+     "type": "added",
+     "t": "Vol & ROI Trading Competition",
+     "rule": "EX-H22"
+    },
+    {
+     "type": "added",
+     "t": "Total Prize Pool",
+     "rule": "EX-H22"
+    },
+    {
+     "type": "added",
+     "t": "WSOT Vol & PnL Trading Competition",
+     "rule": "EX-H22"
+    },
+    {
+     "type": "added",
+     "t": "Nov Vol & PnL Trading Competition",
+     "rule": "EX-H22"
+    },
+    {
+     "type": "diff",
+     "t": "Top Partner Exchanges ⇄ Top Popular Exchanges",
+     "rule": "EX-H21"
     }
    ],
-   "excepted": [],
    "geom": {
-    "issues": [
+    "issues": [],
+    "pairs": 13,
+    "cards": 2,
+    "fw": 1440,
+    "pw": 1440,
+    "scope": false,
+    "excepted": [
      {
       "type": "카드 높이",
       "label": "see all",
@@ -32229,7 +32255,8 @@
        192,
        347,
        506
-      ]
+      ],
+      "rule": "EX-H23"
      },
      {
       "type": "안쪽 왼쪽 여백",
@@ -32260,7 +32287,8 @@
        192,
        347,
        506
-      ]
+      ],
+      "rule": "EX-H23"
      },
      {
       "type": "안쪽 세로 위치(중심)",
@@ -32291,7 +32319,8 @@
        192,
        347,
        506
-      ]
+      ],
+      "rule": "EX-H23"
      },
      {
       "type": "버튼 폭",
@@ -32308,7 +32337,8 @@
        102,
        37
       ],
-      "d": -17
+      "d": -17,
+      "rule": "EX-H23"
      },
      {
       "type": "버튼 높이",
@@ -32325,7 +32355,8 @@
        102,
        37
       ],
-      "d": -3
+      "d": -3,
+      "rule": "EX-H23"
      },
      {
       "type": "안쪽 왼쪽 여백",
@@ -32356,7 +32387,8 @@
        192,
        347,
        506
-      ]
+      ],
+      "rule": "EX-H23"
      },
      {
       "type": "안쪽 위 여백",
@@ -32387,7 +32419,8 @@
        192,
        347,
        506
-      ]
+      ],
+      "rule": "EX-H23"
      },
      {
       "type": "안쪽 오른쪽 여백",
@@ -32418,7 +32451,8 @@
        192,
        347,
        506
-      ]
+      ],
+      "rule": "EX-H23"
      },
      {
       "type": "요소 간격",
@@ -32449,7 +32483,8 @@
        192,
        347,
        506
-      ]
+      ],
+      "rule": "EX-H23"
      },
      {
       "type": "요소 간격",
@@ -32480,15 +32515,10 @@
        192,
        347,
        506
-      ]
+      ],
+      "rule": "EX-H23"
      }
-    ],
-    "pairs": 13,
-    "cards": 2,
-    "fw": 1440,
-    "pw": 1440,
-    "scope": false,
-    "excepted": []
+    ]
    },
    "color": {
     "issues": [
@@ -32530,10 +32560,7 @@
     "dark": false,
     "excepted": []
    },
-   "scope_overlay": false,
-   "same_node": [
-    "own.home:unlinked"
-   ]
+   "scope_overlay": false
   },
   {
    "screen": "own.home",
@@ -32564,100 +32591,94 @@
     "text"
    ],
    "nF": 19,
-   "nP": 14,
-   "matched": 7,
-   "missing": [
-    {
-     "t": "Ownership verification in progress",
-     "kind": "text"
-    },
-    {
-     "t": "Exclusive For Members",
-     "kind": "text"
-    },
-    {
-     "t": "Guess Bitcoin Price",
-     "kind": "text"
-    },
-    {
-     "t": "Earn More Cashback",
-     "kind": "text"
-    },
-    {
-     "t": "Earn extra USDT",
-     "kind": "text"
-    },
-    {
-     "t": "Limited Time Offers",
-     "kind": "text"
-    },
-    {
-     "t": "Trade to win up to $100K prize pool",
-     "kind": "text"
-    },
-    {
-     "t": "Rewards",
-     "kind": "text"
-    },
-    {
-     "t": "Ends in",
-     "kind": "chip"
-    }
-   ],
+   "nP": 16,
+   "matched": 10,
+   "missing": [],
    "added": [
     {
-     "t": "Exchange Events",
-     "kind": "text"
-    },
-    {
-     "t": "Vol & ROI Trading Competition",
-     "kind": "text"
-    },
-    {
-     "t": "Total Prize Pool",
-     "kind": "text"
-    },
-    {
-     "t": "WSOT Vol & PnL Trading Competition",
-     "kind": "text"
-    },
-    {
-     "t": "Nov Vol & PnL Trading Competition",
+     "t": "Ownership verification in progress · 06:46",
      "kind": "text"
     }
    ],
-   "below_frame": 0,
+   "below_frame": 1,
    "frame_cut": 852,
    "unverifiable": 0,
-   "diff": [
-    {
-     "figma": "Top Partner Exchanges",
-     "proto": "Top Popular Exchanges",
-     "ratio": 0.81,
-     "kind": "text"
-    }
-   ],
+   "diff": [],
    "excepted": [
     {
      "type": "missing",
-     "t": "Wallet 0x7a3f…51e9",
-     "rule": "EX-B22"
+     "t": "Exclusive For Members",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Guess Bitcoin Price",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Earn More Cashback",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Earn extra USDT",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Limited Time Offers",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Trade to win up to $100K prize pool",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Rewards",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Ends in",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "added",
+     "t": "Exchange Events",
+     "rule": "EX-H22"
+    },
+    {
+     "type": "added",
+     "t": "Vol & ROI Trading Competition",
+     "rule": "EX-H22"
+    },
+    {
+     "type": "added",
+     "t": "WSOT Vol & PnL Trading Competition",
+     "rule": "EX-H22"
+    },
+    {
+     "type": "added",
+     "t": "Nov Vol & PnL Trading Competition",
+     "rule": "EX-H22"
     },
     {
      "type": "diff",
-     "t": "Using multiple platforms? Link more accounts ⇄ Trading on multiple exchanges? Link more",
-     "rule": "EX-B5o"
+     "t": "Top Partner Exchanges ⇄ Top Popular Exchanges",
+     "rule": "EX-H21"
     }
    ],
    "geom": null,
    "color": {
     "issues": [],
-    "pairs": 10,
+    "pairs": 14,
     "dark": false,
     "excepted": []
    },
-   "scope_overlay": false,
-   "same_node": []
+   "scope_overlay": false
   },
   {
    "screen": "own.home",
@@ -32878,86 +32899,99 @@
    "nF": 22,
    "nP": 16,
    "matched": 10,
-   "missing": [
-    {
-     "t": "Exclusive For Members",
-     "kind": "text"
-    },
-    {
-     "t": "Predict Bitcoin price and win up to 1,000.00 USDT",
-     "kind": "text"
-    },
-    {
-     "t": "Rewards",
-     "kind": "text"
-    },
-    {
-     "t": "Ongoing",
-     "kind": "text"
-    },
-    {
-     "t": "Earn More Cashback.  Earn Extra USDT",
-     "kind": "text"
-    },
-    {
-     "t": "Limited Time Offers",
-     "kind": "text"
-    },
-    {
-     "t": "Trade to win up to $100K prize pool",
-     "kind": "text"
-    },
-    {
-     "t": "Ends in",
-     "kind": "chip"
-    },
-    {
-     "t": "Become a VIP & enjoy the benefits.",
-     "kind": "text"
-    },
-    {
-     "t": "Voucher",
-     "kind": "text"
-    },
-    {
-     "t": "Claim VIP2 Trial",
-     "kind": "text"
-    }
-   ],
-   "added": [
-    {
-     "t": "Exchange Events",
-     "kind": "text"
-    },
-    {
-     "t": "Vol & ROI Trading Competition",
-     "kind": "text"
-    },
-    {
-     "t": "Total Prize Pool",
-     "kind": "text"
-    },
-    {
-     "t": "WSOT Vol & PnL Trading Competition",
-     "kind": "text"
-    },
-    {
-     "t": "Nov Vol & PnL Trading Competition",
-     "kind": "text"
-    }
-   ],
+   "missing": [],
+   "added": [],
    "below_frame": 0,
    "frame_cut": 940,
    "unverifiable": 0,
-   "diff": [
+   "diff": [],
+   "excepted": [
     {
-     "figma": "Top Partner Exchanges",
-     "proto": "Top Popular Exchanges",
-     "ratio": 0.81,
-     "kind": "text"
+     "type": "missing",
+     "t": "Exclusive For Members",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Predict Bitcoin price and win up to 1,000.00 USDT",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Rewards",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Ongoing",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Earn More Cashback.  Earn Extra USDT",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Limited Time Offers",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Trade to win up to $100K prize pool",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Ends in",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Become a VIP & enjoy the benefits.",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Voucher",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Claim VIP2 Trial",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "added",
+     "t": "Exchange Events",
+     "rule": "EX-H22"
+    },
+    {
+     "type": "added",
+     "t": "Vol & ROI Trading Competition",
+     "rule": "EX-H22"
+    },
+    {
+     "type": "added",
+     "t": "Total Prize Pool",
+     "rule": "EX-H22"
+    },
+    {
+     "type": "added",
+     "t": "WSOT Vol & PnL Trading Competition",
+     "rule": "EX-H22"
+    },
+    {
+     "type": "added",
+     "t": "Nov Vol & PnL Trading Competition",
+     "rule": "EX-H22"
+    },
+    {
+     "type": "diff",
+     "t": "Top Partner Exchanges ⇄ Top Popular Exchanges",
+     "rule": "EX-H21"
     }
    ],
-   "excepted": [],
    "geom": null,
    "color": {
     "issues": [
@@ -33008,83 +33042,23 @@
     "text"
    ],
    "nF": 18,
-   "nP": 14,
+   "nP": 16,
    "matched": 5,
-   "missing": [
-    {
-     "t": "This UID has been unlinked. Tap to verify ownership and reclaim it.",
-     "kind": "text"
-    },
-    {
-     "t": "Exclusive For Members",
-     "kind": "text"
-    },
-    {
-     "t": "Guess Bitcoin Price",
-     "kind": "text"
-    },
-    {
-     "t": "Earn More Cashback",
-     "kind": "text"
-    },
-    {
-     "t": "Earn extra USDT",
-     "kind": "text"
-    },
-    {
-     "t": "Limited Time Offers",
-     "kind": "text"
-    },
-    {
-     "t": "Trade to win up to $100K prize pool",
-     "kind": "text"
-    },
-    {
-     "t": "Rewards",
-     "kind": "text"
-    },
-    {
-     "t": "Ends in",
-     "kind": "chip"
-    }
-   ],
+   "missing": [],
    "added": [
     {
      "t": "Auto Claim",
      "kind": "button"
     },
     {
-     "t": "Exchange Events",
-     "kind": "text"
-    },
-    {
-     "t": "Vol & ROI Trading Competition",
-     "kind": "text"
-    },
-    {
-     "t": "Total Prize Pool",
-     "kind": "text"
-    },
-    {
-     "t": "WSOT Vol & PnL Trading Competition",
-     "kind": "text"
-    },
-    {
-     "t": "Nov Vol & PnL Trading Competition",
+     "t": "Wallet 0x91c4…a07b",
      "kind": "text"
     }
    ],
    "below_frame": 0,
    "frame_cut": null,
    "unverifiable": 0,
-   "diff": [
-    {
-     "figma": "Top Partner Exchanges",
-     "proto": "Top Popular Exchanges",
-     "ratio": 0.81,
-     "kind": "text"
-    }
-   ],
+   "diff": [],
    "excepted": [
     {
      "type": "missing",
@@ -33092,9 +33066,84 @@
      "rule": "EX-B26"
     },
     {
+     "type": "missing",
+     "t": "Exclusive For Members",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Guess Bitcoin Price",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Earn More Cashback",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Earn extra USDT",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Limited Time Offers",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Trade to win up to $100K prize pool",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Rewards",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "missing",
+     "t": "Ends in",
+     "rule": "EX-H20"
+    },
+    {
+     "type": "added",
+     "t": "Exchange Events",
+     "rule": "EX-H22"
+    },
+    {
+     "type": "added",
+     "t": "Vol & ROI Trading Competition",
+     "rule": "EX-H22"
+    },
+    {
+     "type": "added",
+     "t": "Total Prize Pool",
+     "rule": "EX-H22"
+    },
+    {
+     "type": "added",
+     "t": "WSOT Vol & PnL Trading Competition",
+     "rule": "EX-H22"
+    },
+    {
+     "type": "added",
+     "t": "Nov Vol & PnL Trading Competition",
+     "rule": "EX-H22"
+    },
+    {
      "type": "diff",
-     "t": "Using multiple exchanges? Link more UIDs ⇄ Trading on multiple exchanges? Link more",
-     "rule": "EX-B5o"
+     "t": "This UID has been unlinked. Tap to verify ownership and reclaim it. ⇄ This wallet has been unlinked. Tap to verify ownership and reclaim it.",
+     "rule": "EX-B27"
+    },
+    {
+     "type": "diff",
+     "t": "Top Partner Exchanges ⇄ Top Popular Exchanges",
+     "rule": "EX-H21"
+    },
+    {
+     "type": "diff",
+     "t": "Using multiple exchanges? Link more UIDs ⇄ Using multiple platforms? Link more accounts",
+     "rule": "EX-03"
     },
     {
      "type": "diff",
@@ -33103,7 +33152,13 @@
     }
    ],
    "geom": {
-    "issues": [
+    "issues": [],
+    "pairs": 7,
+    "cards": 2,
+    "fw": 375,
+    "pw": 375,
+    "scope": false,
+    "excepted": [
      {
       "type": "카드 높이",
       "label": "see all",
@@ -33117,9 +33172,9 @@
        16,
        152,
        343,
-       396
+       538
       ],
-      "d": 132,
+      "d": 274,
       "card": [
        16,
        202,
@@ -33130,8 +33185,9 @@
        16,
        152,
        343,
-       396
-      ]
+       538
+      ],
+      "rule": "EX-H23"
      },
      {
       "type": "버튼 폭",
@@ -33144,11 +33200,12 @@
       ],
       "proto": [
        296,
-       588,
+       730,
        63,
        39
       ],
-      "d": 11
+      "d": 11,
+      "rule": "EX-H23"
      },
      {
       "type": "버튼 높이",
@@ -33161,11 +33218,12 @@
       ],
       "proto": [
        296,
-       588,
+       730,
        63,
        39
       ],
-      "d": 11
+      "d": 11,
+      "rule": "EX-H23"
      },
      {
       "type": "버튼 폭",
@@ -33178,11 +33236,12 @@
       ],
       "proto": [
        312,
-       1031,
+       1173,
        63,
        39
       ],
-      "d": 11
+      "d": 11,
+      "rule": "EX-H23"
      },
      {
       "type": "버튼 높이",
@@ -33195,19 +33254,14 @@
       ],
       "proto": [
        312,
-       1031,
+       1173,
        63,
        39
       ],
-      "d": 11
+      "d": 11,
+      "rule": "EX-H23"
      }
-    ],
-    "pairs": 7,
-    "cards": 2,
-    "fw": 375,
-    "pw": 375,
-    "scope": false,
-    "excepted": []
+    ]
    },
    "color": {
     "issues": [],
@@ -33215,8 +33269,7 @@
     "dark": false,
     "excepted": []
    },
-   "scope_overlay": false,
-   "same_node": []
+   "scope_overlay": false
   },
   {
    "screen": "own.home",
@@ -34461,14 +34514,10 @@
     "text"
    ],
    "nF": 36,
-   "nP": 39,
+   "nP": 38,
    "matched": 36,
    "missing": [],
    "added": [
-    {
-     "t": "Claimable 12.00 USDT",
-     "kind": "text"
-    },
     {
      "t": "Total claimed",
      "kind": "text"
@@ -34484,7 +34533,13 @@
    "diff": [],
    "excepted": [],
    "geom": {
-    "issues": [
+    "issues": [],
+    "pairs": 58,
+    "cards": 5,
+    "fw": 1440,
+    "pw": 1440,
+    "scope": false,
+    "excepted": [
      {
       "type": "카드 높이",
       "label": "your cashback",
@@ -34498,9 +34553,9 @@
        712,
        136,
        608,
-       700
+       676
       ],
-      "d": 72,
+      "d": 48,
       "card": [
        712,
        136,
@@ -34511,8 +34566,9 @@
        712,
        136,
        608,
-       700
-      ]
+       676
+      ],
+      "rule": "EX-A52"
      },
      {
       "type": "안쪽 세로 위치(중심)",
@@ -34525,13 +34581,13 @@
       ],
       "proto": [
        744,
-       676,
+       652,
        208,
        16
       ],
-      "d": 72,
+      "d": 48,
       "fv": 476,
-      "pv": 548,
+      "pv": 524,
       "card": [
        712,
        136,
@@ -34542,8 +34598,9 @@
        712,
        136,
        608,
-       700
-      ]
+       676
+      ],
+      "rule": "EX-A52"
      },
      {
       "type": "안쪽 세로 위치(중심)",
@@ -34556,13 +34613,13 @@
       ],
       "proto": [
        976,
-       676,
+       652,
        116,
        16
       ],
-      "d": 72,
+      "d": 48,
       "fv": 476,
-      "pv": 548,
+      "pv": 524,
       "card": [
        712,
        136,
@@ -34573,8 +34630,9 @@
        712,
        136,
        608,
-       700
-      ]
+       676
+      ],
+      "rule": "EX-A52"
      },
      {
       "type": "안쪽 세로 위치(중심)",
@@ -34587,13 +34645,13 @@
       ],
       "proto": [
        744,
-       786,
+       762,
        347,
        14
       ],
-      "d": 71,
+      "d": 47,
       "fv": 586,
-      "pv": 657,
+      "pv": 633,
       "card": [
        712,
        136,
@@ -34604,39 +34662,9 @@
        712,
        136,
        608,
-       700
-      ]
-     },
-     {
-      "type": "안쪽 왼쪽 여백",
-      "label": "cashback",
-      "figma": [
-       394,
-       2060,
-       65,
-       20
+       676
       ],
-      "proto": [
-       388,
-       2078,
-       65,
-       16
-      ],
-      "d": -6,
-      "fv": 274,
-      "pv": 268,
-      "card": [
-       120,
-       2044,
-       1200,
-       380
-      ],
-      "pcard": [
-       120,
-       2060,
-       1200,
-       380
-      ]
+      "rule": "EX-A52"
      },
      {
       "type": "요소 간격",
@@ -34649,13 +34677,13 @@
       ],
       "proto": [
        744,
-       676,
+       652,
        208,
        16
       ],
-      "d": 73,
+      "d": 49,
       "fv": 68,
-      "pv": 141,
+      "pv": 117,
       "card": [
        712,
        136,
@@ -34666,16 +34694,11 @@
        712,
        136,
        608,
-       700
-      ]
+       676
+      ],
+      "rule": "EX-A52"
      }
-    ],
-    "pairs": 58,
-    "cards": 5,
-    "fw": 1440,
-    "pw": 1440,
-    "scope": false,
-    "excepted": []
+    ]
    },
    "color": {
     "issues": [],
@@ -34714,14 +34737,10 @@
     "text"
    ],
    "nF": 39,
-   "nP": 41,
+   "nP": 40,
    "matched": 39,
    "missing": [],
    "added": [
-    {
-     "t": "Claimable 12.00 USDT",
-     "kind": "text"
-    },
     {
      "t": "Highest payout",
      "kind": "badge"
@@ -34733,192 +34752,7 @@
    "diff": [],
    "excepted": [],
    "geom": {
-    "issues": [
-     {
-      "type": "카드 높이",
-      "label": "your cashback",
-      "figma": [
-       16,
-       522,
-       343,
-       688
-      ],
-      "proto": [
-       16,
-       474,
-       343,
-       712
-      ],
-      "d": 24,
-      "card": [
-       16,
-       522,
-       343,
-       688
-      ],
-      "pcard": [
-       16,
-       474,
-       343,
-       712
-      ]
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "total claimed",
-      "figma": [
-       36,
-       976,
-       224,
-       24
-      ],
-      "proto": [
-       36,
-       954,
-       100,
-       19
-      ],
-      "d": 24,
-      "fv": 466,
-      "pv": 490,
-      "card": [
-       16,
-       522,
-       343,
-       688
-      ],
-      "pcard": [
-       16,
-       474,
-       343,
-       712
-      ]
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "paid to your % balance",
-      "figma": [
-       36,
-       1020,
-       209,
-       20
-      ],
-      "proto": [
-       36,
-       998,
-       208,
-       16
-      ],
-      "d": 24,
-      "fv": 508,
-      "pv": 532,
-      "card": [
-       16,
-       522,
-       343,
-       688
-      ],
-      "pcard": [
-       16,
-       474,
-       343,
-       712
-      ]
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "minimum # usdt",
-      "figma": [
-       36,
-       1044,
-       116,
-       20
-      ],
-      "proto": [
-       36,
-       1022,
-       116,
-       16
-      ],
-      "d": 24,
-      "fv": 532,
-      "pv": 556,
-      "card": [
-       16,
-       522,
-       343,
-       688
-      ],
-      "pcard": [
-       16,
-       474,
-       343,
-       712
-      ]
-     },
-     {
-      "type": "안쪽 세로 위치(중심)",
-      "label": "cashback is sent automatically to your linked % wallet",
-      "figma": [
-       36,
-       1146,
-       303,
-       40
-      ],
-      "proto": [
-       36,
-       1124,
-       264,
-       34
-      ],
-      "d": 23,
-      "fv": 644,
-      "pv": 667,
-      "card": [
-       16,
-       522,
-       343,
-       688
-      ],
-      "pcard": [
-       16,
-       474,
-       343,
-       712
-      ]
-     },
-     {
-      "type": "요소 간격",
-      "label": "reported by % → total claimed",
-      "figma": [
-       36,
-       976,
-       224,
-       24
-      ],
-      "proto": [
-       36,
-       954,
-       100,
-       19
-      ],
-      "d": 24,
-      "fv": 62,
-      "pv": 86,
-      "card": [
-       16,
-       522,
-       343,
-       688
-      ],
-      "pcard": [
-       16,
-       474,
-       343,
-       712
-      ]
-     }
-    ],
+    "issues": [],
     "pairs": 64,
     "cards": 8,
     "fw": 375,
@@ -35550,14 +35384,14 @@
        20
       ],
       "proto": [
-       388,
+       394,
        2078,
        65,
        16
       ],
-      "d": 5,
+      "d": 11,
       "fv": 263,
-      "pv": 268,
+      "pv": 274,
       "card": [
        120,
        2044,
@@ -53129,66 +52963,6 @@
  "geom_top": [
   {
    "i": 1,
-   "node": "29453:143874",
-   "screen": "own.home",
-   "state": "review",
-   "vp": "pc",
-   "type": "안쪽 위 여백",
-   "label": "using multiple platforms? link more acco",
-   "crop": [
-    176,
-    192,
-    347,
-    476
-   ]
-  },
-  {
-   "i": 2,
-   "node": "29354:139273",
-   "screen": "hub.main",
-   "state": "dexPanel",
-   "vp": "pc",
-   "type": "안쪽 왼쪽 여백",
-   "label": "cashback",
-   "crop": [
-    120,
-    2044,
-    1200,
-    380
-   ]
-  },
-  {
-   "i": 3,
-   "node": "29515:144188",
-   "screen": "hub.main",
-   "state": "dexPanel",
-   "vp": "mo",
-   "type": "요소 간격",
-   "label": "reported by % → total claimed",
-   "crop": [
-    16,
-    522,
-    343,
-    688
-   ]
-  },
-  {
-   "i": 4,
-   "node": "12783:404139",
-   "screen": "own.home",
-   "state": "unlinked",
-   "vp": "mo",
-   "type": "버튼 폭",
-   "label": "see all",
-   "crop": [
-    307,
-    498,
-    52,
-    28
-   ]
-  },
-  {
-   "i": 5,
    "node": "29360:144056",
    "screen": "dex.detail",
    "state": "normal",
@@ -53203,7 +52977,7 @@
    ]
   },
   {
-   "i": 6,
+   "i": 2,
    "node": "29547:139920",
    "screen": "benefits.detail",
    "state": "invite-guest",
@@ -53218,7 +52992,7 @@
    ]
   },
   {
-   "i": 7,
+   "i": 3,
    "node": "29547:139506",
    "screen": "benefits.detail",
    "state": "invite-code",
@@ -53233,7 +53007,7 @@
    ]
   },
   {
-   "i": 8,
+   "i": 4,
    "node": "29547:140364",
    "screen": "benefits.detail",
    "state": "invite-codecopied",
@@ -53248,7 +53022,7 @@
    ]
   },
   {
-   "i": 9,
+   "i": 5,
    "node": "29360:146954",
    "screen": "dex.detail",
    "state": "lighter",
@@ -53263,7 +53037,7 @@
    ]
   },
   {
-   "i": 10,
+   "i": 6,
    "node": "29360:142096",
    "screen": "dex.detail",
    "state": "step3",
@@ -53278,7 +53052,7 @@
    ]
   },
   {
-   "i": 11,
+   "i": 7,
    "node": "29547:136613",
    "screen": "benefits.detail",
    "state": "monthly-guest",
@@ -53293,7 +53067,7 @@
    ]
   },
   {
-   "i": 12,
+   "i": 8,
    "node": "29547:137012",
    "screen": "benefits.detail",
    "state": "monthly-noacct",
@@ -53304,6 +53078,66 @@
     256,
     994,
     928,
+    144
+   ]
+  },
+  {
+   "i": 9,
+   "node": "29547:137411",
+   "screen": "benefits.detail",
+   "state": "monthly-unranked",
+   "vp": "pc",
+   "type": "안쪽 왼쪽 여백",
+   "label": "% account",
+   "crop": [
+    256,
+    844,
+    928,
+    144
+   ]
+  },
+  {
+   "i": 10,
+   "node": "29547:141073",
+   "screen": "benefits.detail",
+   "state": "invite-guest",
+   "vp": "mo",
+   "type": "안쪽 왼쪽 여백",
+   "label": "invitation reward",
+   "crop": [
+    16,
+    649,
+    343,
+    144
+   ]
+  },
+  {
+   "i": 11,
+   "node": "29547:141496",
+   "screen": "benefits.detail",
+   "state": "invite-nocode",
+   "vp": "mo",
+   "type": "안쪽 왼쪽 여백",
+   "label": "invitation reward",
+   "crop": [
+    16,
+    649,
+    343,
+    164
+   ]
+  },
+  {
+   "i": 12,
+   "node": "29547:141938",
+   "screen": "benefits.detail",
+   "state": "invite-issued",
+   "vp": "mo",
+   "type": "안쪽 왼쪽 여백",
+   "label": "invitation reward",
+   "crop": [
+    16,
+    649,
+    343,
     144
    ]
   }
