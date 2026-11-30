@@ -2,7 +2,7 @@
 
 | 항목 | 내용 |
 |---|---|
-| 생성 | 2026-11-30 11:10 · `python -I _프로토타입_전체/tools/figma-diff.py` 전체 실행 (스크립트가 이 문서를 통째로 다시 씁니다) |
+| 생성 | 2026-11-30 11:15 · `python -I _프로토타입_전체/tools/figma-diff.py` 전체 실행 (스크립트가 이 문서를 통째로 다시 씁니다) |
 | 프로토타입 | `_프로토타입_전체/_latest.html` — 상태마다 디자인 보기로 렌더(문구 대조와 같은 화면 · 같은 범위) |
 | Figma 기준 | 색 캐시 `ref/figma_style.json` 435노드(2026-11-30T10:35 수신, `tools/figma-text-dump.js` STYLE 모드). 그중 254노드는 문구 캐시가 옛 덤프라 문구별 해시로 순서를 맞춤(캐시에 없는 새 문구는 색 대조에서 빠짐) |
 | 비교 | 같은 문구끼리 짝(문구 대조와 같은 대조 키)지어 **글자색 · 바로 뒤 배경색 · 칩·버튼·입력 크기(높이 80 이하) 상자의 테두리색**을 비교. 색은 흰 바탕 위에 덮인 상자를 그리기 순서대로 합성한 **겉보기 색**(채움·요소 불투명도 반영) · 차이 = ΔE2000, **5 넘으면 「색 다름」** |
@@ -13,9 +13,9 @@
 | 항목 | 값 |
 |---|---|
 | 색 대조한 상태×뷰 | 466 (Figma 다크 프레임 2건은 프로토타입에 다크 모드가 없어 건너뜀) |
-| 짝지은 문구 | 10018 |
-| **색 다름** (같은 Figma 프레임·뷰·색 쌍은 한 줄) | **238** — 글자색 148 · 배경색 49 · 테두리 있음/없음 35 · 테두리색 6 |
-| 요소별 | 배지 1 · 칩 1 · 칩·배지 7 · 버튼 56 · 입력 18 · 컨트롤 51 · 문구 104 |
+| 짝지은 문구 | 10019 |
+| **색 다름** (같은 Figma 프레임·뷰·색 쌍은 한 줄) | **236** — 글자색 148 · 배경색 47 · 테두리 있음/없음 35 · 테두리색 6 |
+| 요소별 | 배지 1 · 칩 1 · 칩·배지 7 · 버튼 54 · 입력 18 · 컨트롤 51 · 문구 104 |
 | 뚜렷(ΔE 15 넘음) | 147 |
 
 ### 읽는 법
@@ -28,7 +28,7 @@
 | 요소 | 프로토타입 요소 역할(배지 · 칩 · 버튼 · 탭 · 입력). 역할이 없으면 상자 크기로 칩·배지(높이 32·폭 240 이하) · 컨트롤(높이 64 이하) · 문구 |
 | 프로토타입 토큰 | 프로토타입 색과 같은 `src/00-core.css` 토큰. 비어 있으면 토큰 밖 하드코딩 색(공통 원인 찾기 힌트) |
 
-## 2. 공통 원인 후보 — 같은 색 쌍이 2개 화면 이상에 반복 (9)
+## 2. 공통 원인 후보 — 같은 색 쌍이 2개 화면 이상에 반복 (8)
 
 같은 Figma 색 → 같은 프로토타입 색이 여러 화면에서 나오면 공통 컴포넌트·토큰 한 곳이 원인일 가능성이 큽니다.
 
@@ -40,9 +40,8 @@
 | 4 | 글자색 | `#9e9e9e` | `#666666` | `--text-secondary` | 2 | 8 | 입력 8 | `Search for an exchange` · `Search exchanges` |
 | 5 | 글자색 | `#000000` | `#212121` | `--text-primary` | 2 | 4 | 버튼 2 · 문구 2 | `50% Total Savings` · `60% Total Savings` · `70% Total Savings` · `65% Total Savings` |
 | 6 | 테두리 있음/없음 | `없음` | `#c4c4c4` | `--input-border` | 2 | 2 | 버튼 1 · 컨트롤 1 | `All Exchanges` · `All Types` |
-| 7 | 배경색 | `#0031c6` | `#2453f0` | (토큰 밖) | 2 | 2 | 버튼 2 | `Close` |
-| 8 | 글자색 | `#666666` | `#212121` | `--text-primary` | 2 | 2 | 입력 1 · 컨트롤 1 | `bit` · `Beginner’s Guide` |
-| 9 | 글자색 | `#636465` | `#212121` | `--text-primary` | 2 | 2 | 입력 1 · 컨트롤 1 | `7V9QmYpN Xszw7qpX2YkA6H3` · `HOW IT WORKS` · `WHY FX` |
+| 7 | 글자색 | `#666666` | `#212121` | `--text-primary` | 2 | 2 | 입력 1 · 컨트롤 1 | `bit` · `Beginner’s Guide` |
+| 8 | 글자색 | `#636465` | `#212121` | `--text-primary` | 2 | 2 | 입력 1 · 컨트롤 1 | `7V9QmYpN Xszw7qpX2YkA6H3` · `HOW IT WORKS` · `WHY FX` |
 
 ### 2-1. 확인한 공통 원인과 처리 (`tools/figma-color-notes.md` — 사람이 적는 메모, 대조를 다시 돌려도 남음)
 
@@ -85,7 +84,7 @@ Brokers 노드(28537:*)의 `#2453f0`은 실서비스와 같아 Figma 수정 대�
 | 같은 문구가 여러 곳·짝 모호 | `Start Earning Cashback with …`(배너·하단 두 곳) | 도구 한계 — 색 대조 키에 위치를 더하려면 좌표 캐시 필요 |
 | 다른 담당 진행 중 | 약관 모달 `Close` 채움 `#2453f0`(`00-core.css .tm-terms .tok`, 약관 모달 작업) | 약관 담당 |
 
-## 3. 색 다름 목록 (238) — 칩·배지 → 버튼 → 탭·입력 → 컨트롤 → 문구 순, 같은 순위는 ΔE 큰 순
+## 3. 색 다름 목록 (236) — 칩·배지 → 버튼 → 탭·입력 → 컨트롤 → 문구 순, 같은 순위는 ΔE 큰 순
 
 
 ### 배지
@@ -149,8 +148,6 @@ Brokers 노드(28537:*)의 `#2453f0`은 실서비스와 같아 Figma 수정 대�
 | `brokers.detail:infinox` | PC | [28537:493813](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=28537-493813) | `Get Started` | 테두리색 | `#0031c6` | `#2453f0` | 11.0 |  |
 | `brokers.detail:infinox` | 모바일 | [28537:495010](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=28537-495010) | `Get Started` | 테두리색 | `#0031c6` | `#2453f0` | 11.0 |  |
 | `brokers.learn:normal` | 모바일 | [28537:495560](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=28537-495560) | `Compare Brokers` | 배경색 | `#2453f0` | `#0031c6` | 11.0 | `--blue` |
-| `terms.privacy:normal` | 모바일 | [11572:247029](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=11572-247029) | `Close` | 배경색 | `#0031c6` | `#2453f0` | 11.0 |  |
-| `terms.use:normal` | 모바일 | [11572:247028](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=11572-247028) | `Close` | 배경색 | `#0031c6` | `#2453f0` | 11.0 |  |
 | `calc.p2:dexChip` | PC | [29064:934](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29064-934) | `30% Cashback` | 배경색 | `#e9f0ff` | `#f8fafc` | 6.1 | `--bg-accent` |
 | `calc.p2:dexChip` | 모바일 | [29064:1384](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29064-1384) | `30% Cashback` | 배경색 | `#e9f0ff` | `#f8fafc` | 6.1 | `--bg-accent` |
 | `guest.modal:picker` | PC | [29035:98030](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=29035-98030) | `DEX` | 글자색 | `#616161` | `#000a28` | 30.5 뚜렷 |  |
@@ -365,7 +362,7 @@ Brokers 노드(28537:*)의 `#2453f0`은 실서비스와 같아 Figma 수정 대�
 
 | 묶음 | 색 다름 | 구분 |
 |---|---|---|
-| 1. 공통 · 셸 (헤더·푸터·공지·약관) | 3 | 배경색 2 · 글자색 1 |
+| 1. 공통 · 셸 (헤더·푸터·공지·약관) | 1 | 글자색 1 |
 | 2. 랜딩 · 서비스 소개 | 3 | 글자색 3 |
 | 3. 비회원 캐시백 조회 | 30 | 테두리 있음/없음 15 · 글자색 12 · 배경색 3 |
 | 4. 홈 · 잔액 · 지갑 상세 | 2 | 배경색 1 · 글자색 1 |

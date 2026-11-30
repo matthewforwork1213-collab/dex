@@ -46,7 +46,7 @@ const STEPS=[
 const stepIdx=st=>st==='s2'?1:['s3','uploading','failed','uploaded','confirm'].includes(st)?2:0;
 const NEXT={normal:'s2',s2:'s3',s3:'normal'};
 // 조각 — 기존 [MAX-561] 원본 `Web` 컴포넌트(웹 그리드 346.67 | 717.33)와 모바일이 같은 카드를 쓴다
-const vWallet=()=>`<div style="background:#fff;border-radius:8px;padding:12px 16px;display:flex;align-items:center;gap:8px">${C.dex(OWN_DEX,30)}<div class="col" style="gap:0"><span class="b2 semi">${OWN_DEX}</span><span class="row" style="gap:4px"><span style="font-size:12px;line-height:12px;color:var(--text-secondary)">${ownAddr()}</span><span data-copy="${esc(OWN_FULL)}" style="padding:2px;display:flex;cursor:pointer">${oic('copy',16)}</span></span></div></div>`;
+const vWallet=()=>`<div style="background:#fff;border-radius:8px;padding:12px 16px;display:flex;align-items:center;gap:8px">${window.HOME_MARK?HOME_MARK(OWN_DEX,30):C.dex(OWN_DEX,30)}<div class="col" style="gap:0"><span class="b2 semi">${OWN_DEX}</span><span class="row" style="gap:4px"><span style="font-size:12px;line-height:12px;color:var(--text-secondary)">${ownAddr()}</span><span data-copy="${esc(OWN_FULL)}" style="padding:2px;display:flex;cursor:pointer">${oic('copy',16)}</span></span></div></div>`;
 function vGuide(st){const i=stepIdx(st),s=STEPS[i];
  return `<div style="background:#fff;border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:16px"><span class="b1 semi">${T('Ownership Video Recording Guide')}</span>
   <div style="border-radius:8px;display:flex;flex-direction:column;gap:8px"><div style="position:relative;border-radius:8px 8px 0 0;overflow:hidden;cursor:pointer" data-go="own.verify:${NEXT[['normal','s2','s3'][i]]}"><img src="${A('own-guide-lighter.png')}" style="width:100%;aspect-ratio:1280/929;object-fit:cover"><span style="position:absolute;left:16px;top:16px;background:#0031c6;color:#fff;border-radius:100px;padding:2px 7px;font-size:11px;line-height:1.38;letter-spacing:.16px">${T(`Step ${i+1} of 3`)}</span></div>
@@ -131,7 +131,7 @@ function ownHome(st){
  if(typeof document==='undefined')return html;
  const t=document.createElement('template');t.innerHTML=html;
  const head=[...t.content.querySelectorAll('span')].find(s=>s.textContent.trim()==='Linked Accounts');
- const card=head&&head.parentElement&&head.parentElement.parentElement;
+ const card=head&&head.closest('[data-linked-card]');
  if(!card)return html+C.note('홈 Linked Accounts 카드를 찾지 못함 — home.main 구조 변경 확인');
  const box=document.createElement('div');box.innerHTML=ownRows(st);card.replaceWith(box.firstElementChild);
  const d=document.createElement('div');d.appendChild(t.content.cloneNode(true));return d.innerHTML;

@@ -204,7 +204,7 @@
     var lrow = PT.key === 'en' && PT.auth === 'member' && t.closest('[class*="__LinkedUidRow"]');
     var ban = PT.key === 'en' && PT.auth === 'member' && t.closest('[data-dex-ban]');
     if (ban) { e.preventDefault(); e.stopPropagation(); return rowBannerClick(ban.getAttribute('data-dex-ban')) }
-    if (lrow) { e.preventDefault(); e.stopPropagation(); return dexRowOpen(lrow) }
+    if (lrow) { e.preventDefault(); e.stopPropagation(); return dexRowOpen(lrow, t) }
     var nm = t.closest('[class*="__NavMenu"]');   // GNB 드롭다운(Cashback · Rewards Hub · Discover) — 모든 페이지·회원/게스트에서 펼침/접힘
     if (nm && navToggle(nm)) { e.preventDefault(); e.stopPropagation(); return }
     if (!t.closest('[class*="__Dropdown"]')) navClose();
@@ -509,7 +509,8 @@
   }
   // 아코디언 — 접힌 패널(style height:0 · FooterCollapsed)이 수집 HTML 안에 있다. 실사이트 FAQ는 하나만 펼침(나머지 접힘), .3s
   function accPanel(item) {
-    return item.querySelector(':scope > [style*="height: 0px"], :scope > [class*="__Answer"], :scope > [class*="Collapsed"], :scope > [class*="__FAQItemAnswer"], :scope > [class*="__AnswerWrap"]');
+    // 검색엔진용 숨김 글(text-indent:-9999px · height:0 — 실서비스 홈 SEO 블록)은 아코디언이 아님 — 펼치지 않는다
+    return item.querySelector(':scope > [style*="height: 0px"]:not([style*="text-indent"]), :scope > [class*="__Answer"], :scope > [class*="Collapsed"], :scope > [class*="__FAQItemAnswer"], :scope > [class*="__AnswerWrap"]');
   }
   function accSet(panel, open) {
     if (/Collapsed/.test(panel.className) && !/height/.test(panel.getAttribute('style') || '')) { var c = clsOf(panel, /Collapsed$/) || panel.getAttribute('data-pt-col'); if (c) { panel.setAttribute('data-pt-col', c); panel.classList.toggle(c, !open) } panel.setAttribute('data-pt-open', open ? '1' : ''); return }
@@ -801,19 +802,65 @@
       a.after(b);
     });
   }
-  // 홈 행 → 지갑/UID 상세. 거래소 묶음 행(여러 UID)은 연동 계정 목록 모달
-  function dexRowOpen(r) {
+  // 홈 행 → 지갑/UID 상세. 거래소 묶음 행(여러 UID, `n UIDs` ▾)은 STG처럼 그 자리에서 펼침(계정 줄 · 계정 금액), 펼친 계정 줄 = 그 UID 상세
+  function dexRowOpen(r, t) {
     var Sx = window.DEXSTATE; if (!Sx) return;
-    var st = Sx.load(), id = r.getAttribute('data-dex-row');
+    var st = Sx.load(), id = r.getAttribute('data-dex-row'), sub = t && t.closest && t.closest('[data-dex-sub]');
     if (id) { var a = st.accounts.filter(function (x) { return x.id === id })[0]; if (!a) return; if (a.st === 'issue') return rowIssue(a); if (a.st === 'unlinked') return rowBannerClick(a.id); if (a.st !== 'ok' && a.st !== 'zero') return; st.view = { ex: a.ex, type: a.type, id: a.id, a: a.a || 0, b: a.b || null, st: a.st }; st.viewLogo = null }
+    else if (sub) {
+      var nm0 = r.querySelector('[class*="__LinkedUidName"]'), img0 = r.querySelector('img'), sp = sub.getAttribute('data-dex-sub').split('|');
+      st.view = { ex: nm0.textContent.trim(), type: 'CEX', id: sp[0], a: parseFloat(sp[1]) || 0, b: null, st: 'ok' }; st.viewLogo = img0 ? img0.getAttribute('src') : null;
+    }
     else {
       var num = r.querySelector('[class*="__LinkedUidNumber"]');
-      if (!num) return post({ dexLink: { mode: 'seeAll' } });
+      if (!num) return rowExpand(r);
       var am = r.querySelector('[class*="__LinkedUidAmount"]'), nm = r.querySelector('[class*="__LinkedUidName"]'), img = r.querySelector('img');
       st.view = { ex: nm.textContent.trim(), type: 'CEX', id: num.textContent.replace(/^UID\s*/, '').trim(), a: am ? parseFloat(am.textContent) || 0 : 0, b: null, st: 'ok' };
       st.viewLogo = img ? img.getAttribute('src') : null;
     }
     Sx.save(st); post({ nav: ORIGIN + '/en/account' });
+  }
+  // 펼침: 계정 목록은 같은 회원의 연동 계정 목록 팝업 수집본(STG `Linked UIDs`, frags/member__en.pc.55bc12d8)에서 읽는다 — 줄 모양 = 홈 LinkedUidBadgeRow + LinkedUidIndividualAmount(실서비스 클래스)
+  var EXP = null;
+  function cexGroups(cb) {
+    if (EXP) return cb(EXP);
+    var prev = window.PT_FRAG;
+    window.PT_FRAG = function (fid, p) {
+      window.PT_FRAG = prev; var box = document.createElement('div'), g = {}, cur = null; box.innerHTML = p.html;
+      [].forEach.call(box.querySelectorAll('[class*="__ExchangeRow"],[class*="__UidRow"]'), function (el) {
+        if (/__ExchangeRow/.test(el.className)) { cur = ((el.querySelector('[class*="__ExchangeName"]') || {}).textContent || '').trim(); g[cur] = g[cur] || []; return }
+        if (!cur) return;
+        var n = ((el.querySelector('[class*="__UidNumber"]') || {}).textContent || '').trim(), am = el.querySelector('[class*="__UidAmount"]'), dot = el.querySelector('[class*="__UidDot"]:not([class*="Border"])');
+        g[cur].push({ num: n, amt: am ? am.textContent.trim() : '', err: !!(dot && /DotError/.test(dot.className)) });
+      });
+      EXP = g; cb(g);
+    };
+    var sc = document.createElement('script'); sc.src = '../frags/member__en.pc.55bc12d8.js'; sc.onerror = function () { window.PT_FRAG = prev; cb({}) }; document.head.appendChild(sc);
+  }
+  function rowExpand(r) {
+    var ic = r.querySelector('[class*="__ToggleIcon"]'), box = r.querySelector('[data-dex-exp]');
+    var colC = ic ? [].filter.call(ic.classList, function (c) { return /__collapsed$/.test(c) })[0] || (ic.getAttribute('data-col') || '') : '';
+    if (ic && colC) ic.setAttribute('data-col', colC);
+    var setOpen = function (open) {
+      if (ic && colC) ic.classList.toggle(colC, !open);
+      if (open) { box.hidden = false; anim(box, [{ height: '0px', opacity: 0 }, { height: box.scrollHeight + 'px', opacity: 1 }], 200) }
+      else { var a = anim(box, [{ height: box.offsetHeight + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], 200); if (a) a.onfinish = function () { box.hidden = true; a.cancel() }; else box.hidden = true }
+    };
+    if (box) return setOpen(box.hidden);
+    var nm = ((r.querySelector('[class*="__LinkedUidName"]') || {}).textContent || '').trim();
+    cexGroups(function (g) {
+      var list = g[nm] || [], tpl = document.querySelector('[class*="__LinkedUidRow"]:not([data-dex-row]) [class*="__LinkedUidBadgeRow"]'); if (!tpl || !list.length) return;
+      var P = (tpl.className.match(/(\S+__)LinkedUidBadgeRow/) || [])[1] || '';
+      box = document.createElement('div'); box.setAttribute('data-dex-exp', ''); box.style.overflow = 'hidden';
+      list.forEach(function (u) {
+        var b = tpl.cloneNode(true); b.setAttribute('data-dex-sub', u.num.replace(/^UID\s*/, '') + '|' + (parseFloat(u.amt) || 0));
+        b.querySelector('[class*="__LinkedUidNumber"]').textContent = u.num;
+        var d = b.querySelector('[class*="__LinkedUidDot"]'); if (d) { d.className = P + 'LinkedUidDot' + (u.err ? ' ' + P + 'LinkedUidDotError' : ''); d.removeAttribute('style') }
+        var ia = document.createElement('p'); ia.className = P + 'LinkedUidIndividualAmount'; ia.textContent = u.amt || '-'; b.appendChild(ia);
+        box.appendChild(b);
+      });
+      r.appendChild(box); setOpen(true);
+    });
   }
   // ③ 회원 홈 Linked Accounts: DEX 앱에서 연동한 계정 행 · 총액 · 라벨(Figma HW1) — dex/dex-state.js 공유 저장소
   // 행 상태 — 결정 기록 10차: 칩 없이 기존 실사이트 디자인(행 점 + 행 아래 StatusAlert 배너 · 모달). DEX 행은 `UID` 자리를 `Wallet`/`wallet`로
@@ -839,7 +886,7 @@
     var d = document.createElement('div'), txt = typeof RS.text === 'string' ? RS.text : RS.text[x.type === 'DEX' ? 'DEX' : 'CEX'];
     d.className = ALERT + 'StatusAlert ' + ALERT + 'StatusAlert' + RS.ban; d.setAttribute('data-dex-ban', x.id);
     d.style.margin = '0 0 8px';
-    d.innerHTML = '<div class="' + ALERT + 'StatusAlertIcon">' + ICO_ALERT + '</div><p class="' + ALERT + 'StatusAlertText">' + txt + '</p>' + (RS.ban === 'Info' ? '' : '<div class="' + ALERT + 'StatusAlertRight">' + ICO_NEXT + '</div>');
+    d.innerHTML = '<div class="' + ALERT + 'StatusAlertIcon" style="color:' + (RS.ban === 'Warning' ? '#ed6c02' : '#d32f2f') + '">' + ICO_ALERT.replace('<svg ', '<svg width="20" height="20" style="display:block;fill:currentColor" ') + '</div><p class="' + ALERT + 'StatusAlertText">' + txt + '</p>' + (RS.ban === 'Info' ? '' : '<div class="' + ALERT + 'StatusAlertRight">' + ICO_NEXT + '</div>');
     return d;
   }
   // 모달 — 실사이트 CenterPopup(수집본 `Contact Customer Support` 팝업 마크업·클래스)
@@ -867,8 +914,9 @@
     var Sx = window.DEXSTATE, st = Sx.load(), a = st.accounts.filter(function (y) { return y.id === id })[0]; if (!a) return;
     popAcc = a; var dex = a.type === 'DEX';
     if (a.st === 'fail') return centerPopup(dex ? 'Wallet Linking Unsuccessful' : 'UID Linking Unsuccessful', a.reason || (dex ? '{Reason provided by backend}' : 'UID is not found in the tetherMax database. Please contact customer service for assistance.'), [[dex ? 'Remove Wallet' : 'Remove UID', 'remove'], [dex ? 'Wallet Link' : 'UID Link', 'relink']]);
-    if (a.st === 'ownfail') return centerPopup('Ownership Verification Unsuccessful', 'We were unable to verify your wallet ownership. Please review your submission and try again.', [['OK', 'close']]);
-    if (a.st === 'reclaimfail') { st.own = { ex: a.ex, type: a.type, id: a.id }; Sx.save(st); return post({ dexLink: { mode: 'own', r: 'reclaimRejected' } }) }   // O16 — 심사 사유 · Remove Wallet · Apply for Ownership
+    // 소유 확인 실패: `Please try again.` = 결과 모달(REQ-728) `OK` → 소유권 확인 화면 · `View reason.` = 사유 모달(기존 MAX-561 Web 13060:147002 · DEX O16) `Apply for Ownership` → 소유권 확인 화면 · `Remove …` = 행 제거 (사용자 2026-11-30, 목록판 40-home과 같음)
+    if (a.st === 'ownfail') return centerPopup('Ownership Verification Unsuccessful', dex ? 'We were unable to verify your wallet ownership. Please review your submission and try again.' : 'We were unable to verify your UID ownership. Please review your submission and try again.', [['OK', 'reclaim']]);
+    if (a.st === 'reclaimfail') return centerPopup('Ownership Verification Unsuccessful', dex ? 'We were unable to verify your wallet ownership.<br><br>Reason from review: The full wallet address is not visible in the recording.' : '{Reason provided by backend}', [['Apply for Ownership', 'reclaim'], [dex ? 'Remove Wallet' : 'Remove UID', 'remove']]);
     if (a.st === 'unlinked') return dex ? centerPopup('Verify Ownership to Reclaim This Wallet', 'This wallet address was unlinked after another user verified ownership. If it belongs to you, submit a new claim.', [['Submit Wallet Ownership', 'reclaim'], ['Remove Wallet', 'remove']])
       : centerPopup('Verify Ownership to Reclaim This UID', 'This UID was unlinked after another user verified ownership. If it belongs to you, submit a new claim.', [['Submit UID Ownership', 'reclaim'], ['Remove UID', 'remove']]);   // O15(REQ-729)
   }
@@ -917,7 +965,7 @@
     var rows = [].slice.call(top.querySelectorAll('[class*="__LinkedUidRow"]'));
     var tpl = rows.filter(function (r) { return q('[class*="__LinkedUidBadgeRow"]', r) })[0]; if (!tpl) return;
     var t = q('[class*="__LinkedTitle"]'); if (t) t.textContent = 'Linked Accounts';
-    var ft = q('[class*="__LinkedFooterText"]'); if (ft) ft.textContent = PT.vp === 'mo' ? 'Trading on multiple exchanges? Link more' : 'Using multiple platforms? Link more accounts';
+    var ft = q('[class*="__LinkedFooterText"]'); if (ft) ft.textContent = 'Using multiple platforms? Link more accounts';   // STG 웹 · 모바일 웹 같은 문구에서 DEX 단어만(G-451)
     var errDot = q('[class*="__LinkedUidDotError"]'), errCls = errDot ? [].filter.call(errDot.classList, function (c) { return /DotError/.test(c) })[0] : '';
     var n2 = function (n) { return (Math.floor(n * 100 + 1e-6) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) };
     var amtOf = function (r) { var a = q('[class*="__LinkedUidAmount"]', r); return a ? parseFloat(a.textContent.replace(/[^\d.]/g, '')) || 0 : 0 };
@@ -934,7 +982,7 @@
       q('[class*="__LinkedUidNumber"]', r).textContent = x.type === 'DEX' ? 'Wallet ' + x.id.slice(0, 6) + '…' + x.id.slice(-4) : 'UID ' + x.id;
       var dot = q('[class*="__LinkedUidDot"]', r), RS = ROWST[x.st] || {};
       if (dot && RS.dot === 'err' && errCls) dot.classList.add(errCls);
-      if (dot && RS.dot === 'proc' && procCls) dot.classList.add(procCls);
+      if (dot && RS.dot === 'proc') dot.style.background = '#fecdd2';   // 확인 중 = 분홍(결정 10차 · Figma 29447:141189). 홈 LinkedUidDotProcessing 클래스는 파랑이라 쓰지 않음
       if (dot && RS.dot === 'own') dot.style.background = '#0031c6';
       if (dot && RS.dot === 'warn') dot.style.background = '#ef6c00';
       if (RS.clock) { var am = q('[class*="__LinkedUidAmount"]', r), ck = document.createElement('span'); ck.setAttribute('data-dex-clock', ''); ck.style.cssText = 'display:inline-flex;margin-left:8px;vertical-align:middle;flex:none'; ck.innerHTML = ICO_CLOCK; am.after(ck) }
@@ -944,6 +992,8 @@
       if (RS.line) { var ln = document.createElement('p'); ln.setAttribute('data-dex-ban', x.id); ln.setAttribute('data-own-elapsed', x.ts || ''); ln.style.cssText = 'margin:-4px 0 8px 44px;font-size:12px;line-height:1.66;letter-spacing:.4px;color:rgba(0,0,0,.6)'; ln.innerHTML = 'Ownership verification in progress · <span class="tnum">' + elapsed(x.ts) + '</span>'; r.after(ln) }
       if (x.id === st.justLinked) mark = r;
     });
+    var LIM = PT.vp === 'mo' ? 3 : 10;   // STG 회원 홈: 거래소 행 웹 10곳 · 모바일 3곳까지(수집본 행 수), 나머지는 See All
+    [].forEach.call(top.querySelectorAll('[class*="__LinkedUidRow"]'), function (e, i) { var hide = i >= LIM; e.style.display = hide ? 'none' : ''; for (var n = e.nextElementSibling; n && n.hasAttribute('data-dex-ban'); n = n.nextElementSibling) n.style.display = hide ? 'none' : '' });
     if (o && o.quiet) [].forEach.call(top.querySelectorAll('[data-dex-row],[data-dex-ban]'), function (e) { anim(e, [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], MT.std) });
     rowHelp(st.accounts);
     var bal = [].filter.call(document.querySelectorAll('p'), function (p) { return p.textContent.trim() === 'Total Cashback Balance' })[0];

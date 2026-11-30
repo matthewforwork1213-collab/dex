@@ -46,25 +46,45 @@ const SVG_ERR='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2
 // 소유 확인 중 행 아래 안내 — Figma O11 29453:143874 `ownership notice`(MUI Alert info: #e5f6fd · 글자 #014361 14px/1.43 · InfoRounded 20 #0288d1 · 안쪽 6×16)
 const ownBanner=a=>`<div data-own-elapsed="${a.ts||''}" style="display:flex;background:#e5f6fd;border-radius:4px;padding:6px 16px;color:#014361"><span style="flex:none;display:flex;padding:7px 12px 7px 0;color:#0288d1">${svgI('M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 15c-.55 0-1-.45-1-1v-4c0-.55.45-1 1-1s1 .45 1 1v4c0 .55-.45 1-1 1m1-8h-2V7h2z')}</span><p style="margin:0;padding:8px 0;font-size:14px;line-height:1.43;letter-spacing:.17px">${T('Ownership verification in progress')} · <span class="tnum">${ownElapsed(a)}</span></p></div>`;
 const svgI=(d,s=20)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true" style="display:block;fill:currentColor"><path d="${d}"/></svg>`;
-function rowBanner(a){
- const cex=isCex(a.ex);
- const b={fail:['err',cex?T('UID Linking was unsuccessful. View reason.'):T('Wallet Linking was unsuccessful. View reason.'),cex?'home.main:linkFail':'home.main:linkFailWallet'],
-  ownfail:['err',T('Ownership verification was unsuccessful. Please try again.'),'own.home:rejected'],
-  reclaimfail:['err',T('Ownership verification was unsuccessful. View reason.'),'own.home:reclaimRejected'],
-  unlinked:['warn',cex?T('This UID has been unlinked. Tap to verify ownership and reclaim it.'):T('This wallet has been unlinked. Tap to verify ownership and reclaim it.'),cex?'own.home:reclaimUid':'own.home:reclaim']}[a.st];
- if(!b)return '';
- const [bg,fg]=b[0]==='err'?['#fdeded','#5f2120']:['#fff4e5','#663c00'];
- return `<div data-row-banner="${a.st}" data-go="${b[2]}" style="display:flex;align-items:center;border-radius:4px;padding:0 10px;margin:0 0 8px;overflow:hidden;cursor:pointer;background:${bg};color:${fg}"><span style="flex:none;display:flex;align-self:flex-start;padding:8px 8px 7px 0;color:${b[0]==='err'?'#d32f2f':'#ed6c02'}">${svgI(b[0]==='err'?SVG_ERR:SVG_WARN)}</span><p style="margin:0;flex:1;min-width:0;font-size:12px;line-height:1.33;letter-spacing:.2px;padding:8px 0">${b[1]}</p><span style="flex:none;display:flex;margin-left:8px">${svgI(SVG_CHEV)}</span></div>`}
-// 행 모달(결정 10차) — MUI Dialog(웹 480 · 모바일 343). 이슈: 문제 안내 + Contact Support / 수동 연동 실패: 사유 + Remove · Link
-function rowDialog(title,body,actions,close){
+// 배너 문구(결정 10차 — CEX 행 `UID` · DEX 행 `Wallet`/`wallet`)와 누르면 가는 곳(data-go — 정적 상태 · 실제 동작판 공용).
+// 목록판 홈에서는 아래 홈 동작 처리기가 같은 화면 위 모달로 띄운다(기록에 안 쌓임 — 실제 동작판 pt-runtime rowBannerClick과 같음)
+//  수동 연동 실패 = 사유 모달 · 소유 확인 실패 `Please try again.` = 결과 모달(REQ-728, `OK` → 소유권 확인 화면) · `View reason.` = 사유 모달(기존 MAX-561 Web 13060:147002 · O16, `Apply for Ownership` → 소유권 확인 화면 · `Remove …` = 행 제거)
+//  연동 해제 = 재청구 모달(O15, `Submit … Ownership` → 소유권 확인 화면). 소유권 확인 화면은 그 거래소 · UID/지갑이 채워진 상태(사용자 2026-11-30)
+const BAN_TONE={fail:'err',ownfail:'err',reclaimfail:'err',unlinked:'warn'};
+const banText=a=>{const cex=isCex(a.ex);return {fail:cex?T('UID Linking was unsuccessful. View reason.'):T('Wallet Linking was unsuccessful. View reason.'),
+ ownfail:T('Ownership verification was unsuccessful. Please try again.'),reclaimfail:T('Ownership verification was unsuccessful. View reason.'),
+ unlinked:cex?T('This UID has been unlinked. Tap to verify ownership and reclaim it.'):T('This wallet has been unlinked. Tap to verify ownership and reclaim it.')}[a.st]};
+const banGo=a=>{const cex=isCex(a.ex);return {fail:cex?'home.main:linkFail':'home.main:linkFailWallet',ownfail:cex?'home.main:ownFailUid':'home.main:ownFail',reclaimfail:cex?'home.main:ownReasonUid':'home.main:ownReason',unlinked:cex?'home.main:reclaimPopUid':'home.main:reclaimPop'}[a.st]};
+const accKey=a=>esc(a.ex+'|'+a.id);
+function rowBanner(a,mb=8){
+ const tone=BAN_TONE[a.st];if(!tone)return '';
+ const [bg,fg]=tone==='err'?['#fdeded','#5f2120']:['#fff4e5','#663c00'];
+ return `<div data-row-banner="${a.st}" data-acc="${accKey(a)}" data-go="${banGo(a)}" role="button" tabindex="0" style="display:flex;align-items:center;border-radius:4px;padding:0 10px;margin:0 0 ${mb}px;overflow:hidden;cursor:pointer;background:${bg};color:${fg}"><span style="flex:none;display:flex;align-self:flex-start;padding:8px 8px 7px 0;color:${tone==='err'?'#d32f2f':'#ed6c02'}">${svgI(tone==='err'?SVG_ERR:SVG_WARN)}</span><p style="margin:0;flex:1;min-width:0;font-size:12px;line-height:1.33;letter-spacing:.2px;padding:8px 0">${banText(a)}</p><span style="flex:none;display:flex;margin-left:8px">${svgI(SVG_CHEV)}</span></div>`}
+// 소유 확인 중 행 아래 줄 — 실제 동작판(pt-runtime dexInject)과 같은 값: 12px/1.66 회색 · 왼쪽 44 · 위 −4 · 아래 8, 경과 시간은 1초마다
+const ownLineRow=a=>`<p data-own-elapsed="${a.ts||''}" style="margin:-4px 0 8px 44px;font-size:12px;line-height:1.66;letter-spacing:.4px;color:rgba(0,0,0,.6)">${T('Ownership verification in progress')} · <span class="tnum">${ownElapsed(a)}</span></p>`;
+// 행 · 계정 줄을 누르면(실제 동작판 dexRowOpen과 같음): 정상 = 지갑/UID 상세 · 이슈 = 문제 안내 모달 · 연동 해제 = 재청구 모달 · 그 밖(확인 중 · 소유 확인 중 · 실패)은 이동 없음
+const accGo=a=>{const cex=isCex(a.ex),s=a.st||'ok';return s==='ok'||s==='zero'?'home.wallet:normal':s==='issue'?(cex?'home.main:issue':'home.main:issueWallet'):s==='unlinked'?(cex?'home.main:reclaimPopUid':'home.main:reclaimPop'):''};
+// 행 모달 — 실서비스 CenterPopup(거래소 상세 `Contact Customer Support` 팝업 마크업 값 = 실제 동작판 pt-runtime centerPopup):
+//  웹 480 · 모바일 화면 폭 − 32 · 안쪽 24 · 모서리 4 · 제목 20/32 500 · 본문 14/21 회색 · 첫 버튼 파란 42(꽉 참) · 둘째 버튼 회색 글자 · 오른쪽 위 X 18 · 배경 rgba(0,0,0,.7)
+//  btns = [[문구, 동작, data-go]] — 동작: close · remove · relink · support · reclaim(홈 동작 처리기), data-go는 정적 상태 · 사이트 모드용
+function rowDialog(title,body,btns,close='home.main'){
  const mo=S.vp==='mo';
- return `<div role="dialog" aria-modal="true" style="background:var(--paper);border-radius:4px;box-shadow:0 6px 30px 5px rgba(0,0,0,.12),0 16px 24px 2px rgba(0,0,0,.14),0 8px 10px -5px rgba(0,0,0,.2);width:${mo?343:480}px;max-width:100%"><div style="padding:24px 24px 0;font-size:20px;font-weight:500;line-height:1.6;letter-spacing:.15px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px"><span>${title}</span>${close?`<button class="icon-btn" type="button" aria-label="Close" style="margin:-4px -8px 0 0" data-go="${close}">${ic('close')}</button>`:''}</div><div style="padding:16px 24px 0;font-size:14px;line-height:1.43;font-weight:500;letter-spacing:.17px;color:var(--text-secondary)">${body}</div><div style="padding:24px;display:flex;${mo?'flex-direction:column;':''}gap:8px">${actions}</div></div>`}
-const dBtn=(label,go,white)=>`<button class="btn lg" style="${white?'background:#f2f2f5;color:var(--text-primary)':'background:var(--blue);color:#fff'};${S.vp==='mo'?'width:100%':'flex:1;min-width:0'}" data-go="${go}">${label}</button>`;
-const issueDialog=dex=>rowDialog(dex?T('There is a problem with this wallet.'):T('There is a problem with this UID.'),T('Please contact our support team for assistance.'),dBtn(T('Contact Support'),'support.main'),'home.main:normal');
-// 사유 문구는 거래소 응답별 — CEX는 결정 기록 예시 문구, DEX 사유 원문은 아직 없음
-const failDialog=dex=>rowDialog(dex?T('Wallet Linking Unsuccessful'):T('UID Linking Unsuccessful'),dex?'{Reason provided by backend}':T('UID is not found in the tetherMax database. Please contact customer service for assistance.'),
- dBtn(dex?T('Remove Wallet'):T('Remove UID'),'home.main:normal',true)+dBtn(dex?T('Wallet Link'):T('UID Link'),dex?'link.addr:lighter':'link.uid:empty'));
-// 칩: Figma HW1(주의 = 채움 #e65100) · S4-6(진행 = 파랑 외곽선) · PW1(완료 = 연녹 채움). 실패/해제는 MUI 기본 칩
+ const b=(x,i)=>`<button type="button" data-pop-act="${x[1]}"${x[2]?` data-go="${x[2]}"`:''} style="display:flex;justify-content:center;align-items:center;width:100%;border:0;cursor:pointer;font:inherit;font-weight:500;${i?'padding:12px 0;margin:0;background:none;font-size:14px;line-height:14px;color:rgba(0,0,0,.6)':'padding:8px 24px;margin:0 0 8px;border-radius:4px;background:var(--blue);color:#fff;font-size:15px;line-height:26px;letter-spacing:-.15px'}">${x[0]}</button>`;
+ return `<div role="dialog" aria-modal="true" data-home-dlg style="position:relative;background:#fff;border-radius:4px;box-shadow:0 6px 30px 5px rgba(0,0,0,.12),0 16px 24px 2px rgba(0,0,0,.14),0 8px 10px -5px rgba(0,0,0,.2);width:${mo?'100%':'480px'};max-width:480px;box-sizing:border-box;padding:24px;text-align:left"><div style="margin-bottom:24px"><p style="margin:0 0 16px;padding-right:28px;font-size:20px;line-height:32px;font-weight:500;letter-spacing:.15px;color:rgba(0,0,0,.87)">${title}</p>${body?`<p style="margin:4px 0 24px;font-size:14px;line-height:21px;letter-spacing:.17px;color:rgba(0,0,0,.6)">${body}</p>`:''}${btns.map(b).join('')}</div><button type="button" aria-label="close" data-pop-act="close" data-go="${close}" style="position:absolute;right:24px;top:24px;width:18px;height:18px;padding:0;border:0;background:none;cursor:pointer;display:block"><svg viewBox="0 0 24 24" width="18" height="18" style="display:block"><path d="M20.094 5.72a1.282 1.282 0 1 0-1.813-1.814L12 10.187l-6.28-6.28a1.282 1.282 0 1 0-1.814 1.812L10.187 12l-6.28 6.28a1.282 1.282 0 0 0 1.812 1.814L12 13.813l6.28 6.28a1.282 1.282 0 0 0 1.814-1.812L13.813 12l6.28-6.28Z" fill="rgba(0,0,0,.56)"/></svg></button></div>`}
+const issueDialog=(dex,close)=>rowDialog(dex?T('There is a problem with this wallet.'):T('There is a problem with this UID.'),T('Please contact our support team for assistance.'),[[T('Contact Support'),'support','support.main']],close);
+// 사유 문구는 거래소 응답별 — CEX는 결정 기록 예시 문구, DEX 사유 원문은 아직 없음. 버튼 순서 = 실제 동작판(Remove 파란 버튼 · Link 글자 버튼)
+const failDialog=(dex,close)=>rowDialog(dex?T('Wallet Linking Unsuccessful'):T('UID Linking Unsuccessful'),dex?'{Reason provided by backend}':T('UID is not found in the tetherMax database. Please contact customer service for assistance.'),
+ [[dex?T('Remove Wallet'):T('Remove UID'),'remove','home.main:normal'],[dex?T('Wallet Link'):T('UID Link'),'relink',dex?'link.addr:empty':'link.uid:empty']],close);
+// 연동 해제 행(O15 재청구) — 실제 동작판 문구 · 순서(Submit 파란 버튼 · Remove 글자 버튼)
+const reclaimDialog=(dex,close)=>dex?rowDialog(T('Verify Ownership to Reclaim This Wallet'),T('This wallet address was unlinked after another user verified ownership. If it belongs to you, submit a new claim.'),[[T('Submit Wallet Ownership'),'reclaim','own.verify:normal'],[T('Remove Wallet'),'remove','home.main:normal']],close)
+ :rowDialog(T('Verify Ownership to Reclaim This UID'),T('This UID was unlinked after another user verified ownership. If it belongs to you, submit a new claim.'),[[T('Submit UID Ownership'),'reclaim','own.verify:normal'],[T('Remove UID'),'remove','home.main:normal']],close);
+// 소유 확인 실패 — 본인 신청 거절(`Please try again.`, REQ-728 · O13 문구): `OK` = 소유권 확인 화면(다시 인증, 사용자 2026-11-30). CEX 행은 `wallet` → `UID`(결정 「행 배너·모달 문구의 계정 표기」)
+const ownFailDialog=(dex,close)=>rowDialog(T('Ownership Verification Unsuccessful'),dex?T('We were unable to verify your wallet ownership. Please review your submission and try again.'):T('We were unable to verify your UID ownership. Please review your submission and try again.'),[[T('OK'),'reclaim','own.verify:normal']],close);
+// 소유 확인 실패 사유(`View reason.`) — 기존 MAX-561 Web 13060:147002(`{Reason provided by backend}` · `Remove UID` · `Apply for Ownership`) · DEX = O16 문구(REQ-729). 버튼 순서는 실제 동작판 팝업(파란 버튼 먼저)
+const ownReasonDialog=(dex,close)=>rowDialog(T('Ownership Verification Unsuccessful'),dex?`${T('We were unable to verify your wallet ownership.')}<br><br>${T('Reason from review')}: ${T('The full wallet address is not visible in the recording.')}`:'{Reason provided by backend}',[[T('Apply for Ownership'),'reclaim','own.verify:normal'],[dex?T('Remove Wallet'):T('Remove UID'),'remove','home.main:normal']],close);
+// 정적 상태용 덮개(배경 = 홈) — 실서비스 Dimmed rgba(0,0,0,.7). 사이트 모드에서는 C.overlay가 안쪽만 돌려준다
+const hOverlay=(bg,inner)=>C.overlay(bg,inner,{center:true}).replace('class="scrim pt-fixed center">','class="scrim pt-fixed center" style="background:rgba(0,0,0,.7);align-items:center">');
+// 칩: Figma HW1(주의 = 채움 #e65100) · S4-6(진행 = 파랑 외곽선) · PW1(완료 = 연녹 채움). 실패/해제는 MUI 기본 칩 — 지갑 상세 헤더에서 씀
 function hChip(label,tone){
  const base='display:inline-flex;align-items:center;max-height:24px;min-height:24px;border-radius:100px;font-size:13px;line-height:18px;letter-spacing:.16px;white-space:nowrap;padding:3px 10px;';
  const t={done:'background:#c8e6c9;color:#1b5e20;font-size:11px;min-height:20px;max-height:20px;padding:2px 7px;',
@@ -84,49 +104,61 @@ const toastErr=()=>{const mo=S.vp==='mo';return `<div role="alert" style="positi
 const toastLinked=()=>S.vp==='mo'?`<div style="position:absolute;left:16px;right:16px;top:560px;z-index:15;border-radius:8px;box-shadow:0 8px 10px rgba(0,0,0,.2),0 6px 30px rgba(0,0,0,.12),0 16px 24px rgba(0,0,0,.14);background:#1c1c1e;display:flex;align-items:center;gap:16px;padding:12px 16px;overflow:hidden"><span style="width:32px;height:32px;border-radius:50%;background:#303746;display:flex;align-items:center;justify-content:center;flex:none;color:#00df80">${svgI('M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2M9.29 16.29 5.7 12.7a.996.996 0 0 1 0-1.41c.39-.39 1.02-.39 1.41 0L10 14.17l6.88-6.88c.39-.39 1.02-.39 1.41 0s.39 1.02 0 1.41l-7.59 7.59c-.38.39-1.02.39-1.41 0')}</span><span style="color:#fff;font-size:13px;line-height:1.8">Account linked successfully</span></div>`
  :`<div style="position:absolute;left:50%;top:${S.vp==='mo'?72:88}px;transform:translateX(-50%);width:${S.vp==='mo'?343:360}px;z-index:15;border-radius:8px;box-shadow:0 3px 5px -1px rgba(0,0,0,.2),0 6px 10px rgba(0,0,0,.14),0 1px 18px rgba(0,0,0,.12);background:var(--blue);display:flex;align-items:center;padding:6px 16px"><span style="padding:7px 12px 7px 0;display:flex">${hic('toast-check',20)}</span><span class="b2 med" style="color:#fff;padding:8px 0;letter-spacing:.15px">Account linked successfully</span></div>`;
 
-// ---------- 홈 왼쪽 열: 총액 카드 · Linked Accounts (Figma HW1 · S4-1) ----------
+// ---------- 홈 왼쪽 열: 총액 카드 · Linked Accounts — STG 회원 홈 기준(사용자 2026-11-30) ----------
+// 실서비스 HomeLogin(BalanceCard · LinkedUidCard) 값 그대로. DEX 때문에 바뀌는 단어만 바꿈:
+//  제목 `Linked UID` → `Linked Accounts`(결정 Q3 · G-451) · 하단 `Using multiple exchanges? Link more UIDs` → `Using multiple platforms? Link more accounts`(G-451) · DEX 행은 `UID …` 줄 대신 `Wallet 0x7a3F…51e9`
+// 총액 카드: 높이 72 · 안쪽 0 16 0 58 · 그림자 0 4 10 .04 · 동전 그림 65(왼쪽 0 · 위 10) · 금액 16/24 600 · 라벨 12 회색 · 비활성 Auto Claim(중간 크기)
 function balanceCard(o={}){
- if(o.loading)return `<div style="background:#fff;border-radius:8px;height:72px;box-shadow:0 4px 10px rgba(0,0,0,.04);padding:16px 16px 16px 58px;display:flex;flex-direction:column;justify-content:center;gap:6px">${C.skel('40%',18)}${C.skel('55%',12)}</div>`;
+ const base='background:#fff;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,.04);position:relative;overflow:hidden;min-height:72px;display:flex;align-items:center;';
+ if(o.loading)return `<div style="${base}padding:16px 16px 16px 58px;flex-direction:column;align-items:stretch;justify-content:center;gap:6px">${C.skel('40%',18)}${C.skel('55%',12)}</div>`;
  if(o.error)return `<div style="background:#fff;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,.04);padding:12px 16px" class="col g12">${C.alert('warn','',"We can't load your balance right now.")}${C.btn('Try again',{v:'outlined',size:'sm'})}</div>`;
  const amt=o.amount==null?'0.00':n2(o.amount);
- return `<div style="background:#fff;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,.04);position:relative;overflow:hidden;min-height:72px;display:flex;align-items:center;gap:8px;padding:${o.sub?'12px':'0'} 0 ${o.sub?'12px':'0'} 58px">
-  <img src="${HA('tokens.png')}" style="position:absolute;left:-48px;top:-11px;width:106px;height:106px;object-fit:cover" alt="">
-  <div class="grow" style="min-width:0"><div class="b1 semi">${o.raw||amt+' USDT'}</div><div style="font-size:12px;line-height:1.33;letter-spacing:.2px;color:var(--text-secondary)">Total Cashback Balance</div>${o.sub||''}</div>
-  <button class="btn contained md" disabled style="flex:none;${S.vp==='mo'?'min-width:103px;height:36px;margin:0 9px 0 0;padding:6px 16px':'min-width:119px;height:40px;margin:4px -3px 0 0;padding:8px 24px'}">Auto Claim</button></div>`}
+ return `<div data-balance-card style="${base}padding:${o.sub?'12px':'0'} 16px ${o.sub?'12px':'0'} 58px">
+  <div style="position:absolute;left:0;top:10px;width:65px;height:72px"><img src="${HA('stg-tokens.webp')}" style="width:65px;height:65px;display:block" alt=""></div>
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column"><span data-balance-amt class="tnum" style="font-size:16px;line-height:24px;font-weight:600;color:rgba(0,0,0,.87)">${o.raw||amt+' USDT'}</span><span style="font-size:12px;line-height:1.33;color:rgba(0,0,0,.6)">Total Cashback Balance</span>${o.sub||''}</div>
+  <button class="btn contained md" disabled style="flex:none;height:36.5px;padding:6px 16px">Auto Claim</button></div>`}
 
-// 행: 로고 · 이름 · (상태 점 + 식별자) · 칩 · 금액. 웹은 `Wallet` 라벨, 앱·모바일웹은 주소만(REQ-271)
-function accRow(a,o={}){
- const st=ST[a.st||'ok'];const cex=isCex(a.ex);const app=o.app;
- const id=cex?`UID ${esc(a.id)}`:`${app?'':'Wallet '}${o.full?`<span style="word-break:break-all">${esc(a.id)}</span>`:short(a.id)}`;
- const amt=a.amt==null?'-':a.amt;
- if(S.vp==='mo'){
-  // 모바일 행 — DEX(revision) mWeb 홈 29330:208569: 로고 30 · 이름·금액 14 Medium · 둘째 줄 상태 점 8(왼쪽 10) + 식별자 12/16 · 행 70(위아래 8)
-  const go2=a.st==='issue'?`home.main:${cex?'issue':'issueWallet'}`:a.st==='unlinked'?(cex?'own.home:reclaimUid':'own.home:reclaim'):cex||a.st!=='ok'&&a.st!=null?'':'home.wallet:normal';
-  return `<div${go2?` data-go="${go2}"`:''} style="${go2?'cursor:pointer;':''}display:flex;flex-direction:column;gap:8px;padding:8px 0">
-   <div class="row" style="gap:8px;height:30px">${mark(a.ex,30)}<span class="grow" style="font-size:14px;line-height:20px;font-weight:500;color:rgba(0,0,0,.87)">${a.ex}</span><span class="tnum" style="font-size:14px;line-height:20px;font-weight:500;color:rgba(0,0,0,.87);white-space:nowrap">${amt==='-'?'-':n2(amt)+' USDT'}</span>${st.clock?CLOCK:''}</div>
-   <div class="row" style="gap:0;height:16px"><span style="width:28px;flex:none;display:flex;justify-content:center"><span style="width:8px;height:8px;border-radius:50%;background:${DOT[st.tone]}"></span></span><span style="font-size:12px;line-height:16px;color:rgba(0,0,0,.6);min-width:0">${id}</span></div></div>${a.st==='own'?ownBanner(a):''}${rowBanner(a)}`}
- const amtHtml=amt==='-'?`<span class="b1 semi">-</span>`:`<span class="row" style="gap:4px;align-items:baseline;white-space:nowrap"><span class="b1 semi">${n2(amt)}</span><span class="b2 c2">USDT</span></span>`;
- const go=a.st==='issue'?` data-go="home.main:${cex?'issue':'issueWallet'}" style="cursor:pointer;`:a.st==='unlinked'?` data-go="${cex?'own.home:reclaimUid':'own.home:reclaim'}" style="cursor:pointer;`:cex||a.st!=='ok'&&a.st!=null?'':` data-go="home.wallet:normal" style="cursor:pointer;`;
- return `<div class="row g12"${go||' style="'}display:flex;padding:10px 12px;border-radius:12px;align-items:center">
-  ${mark(a.ex,32)}
-  <div class="col grow" style="gap:2px;min-width:0"><span class="b2 semi">${a.ex}</span>
-   <span style="font-size:12px;line-height:1.66;letter-spacing:.4px;color:var(--text-secondary)"><span style="color:${DOT[st.tone]}">●</span>&nbsp; ${id}</span>
-   ${a.extra?`<span style="font-size:12px;line-height:1.5;color:var(--text-secondary)">${a.extra}</span>`:''}</div>
-  <div class="row" style="flex:none;gap:8px">${amtHtml}${st.clock?CLOCK:''}</div></div>${a.st==='own'?ownBanner(a):''}${rowBanner(a)}`}
+// 행 — 실서비스 LinkedUidRow: 거래소 머리(로고 30 · 이름 14/1.43 500 · 오른쪽 금액 14/1.43 500, 위아래 8) + 계정 줄(점 8 · 식별자 12/1.33 회색, 안쪽 12 8)
+//  같은 거래소 계정이 둘 이상이면 이름 아래 `{n} UIDs`(DEX는 `{n} Wallets`) + 합계 + ▾, 누르면 펼쳐 계정 줄마다 금액(12 회색). 거래소 묶음은 금액 큰 순(실서비스), 웹 10개 · 모바일 3개까지(나머지는 See All)
+//  상태 표시(결정 10차): 칩 없이 점 색 · 시계(확인 중 · 소유 확인 중, 금액 오른쪽) · 행 아래 배너 / 소유 확인 중 줄. 웹은 `Wallet` 라벨, 앱은 주소만(REQ-271)
+const HS={
+ name:'font-size:14px;line-height:1.43;font-weight:500;letter-spacing:.17px;color:rgba(0,0,0,.87);white-space:nowrap;overflow:hidden;text-overflow:ellipsis',
+ sub:'font-size:12px;line-height:1.33;letter-spacing:.2px;color:rgba(0,0,0,.6)',
+ amt:'font-size:14px;line-height:1.43;font-weight:500;letter-spacing:.17px;color:rgba(0,0,0,.87);white-space:nowrap;flex-shrink:0',
+ num:'font-size:12px;line-height:1.33;letter-spacing:.2px;color:rgba(0,0,0,.6);white-space:nowrap'};
+// ▾ = MUI ArrowDropUpRounded를 접힘일 때 180° 돌림(실서비스 ToggleIcon · .2s)
+const TOGGLE=open=>`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" data-acc-toggle style="display:block;flex:none;fill:rgba(0,0,0,.56);transition:transform .2s;transform:${open?'none':'rotate(180deg)'}"><path d="M8.71 12.29 11.3 9.7c.39-.39 1.02-.39 1.41 0l2.59 2.59c.63.63.18 1.71-.71 1.71H9.41c-.89 0-1.33-1.08-.7-1.71"/></svg>`;
+const ADDC='M12 7c-.55 0-1 .45-1 1v3H8c-.55 0-1 .45-1 1s.45 1 1 1h3v3c0 .55.45 1 1 1s1-.45 1-1v-3h3c.55 0 1-.45 1-1s-.45-1-1-1h-3V8c0-.55-.45-1-1-1m0-5C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8';
+const idOf=(a,app)=>isCex(a.ex)?`UID ${esc(a.id)}`:`${app?'':'Wallet '}${short(a.id)}`;
+const amtOf=a=>a.amt==null?'-':n2(a.amt)+' USDT';
+const clockR=`<span style="display:inline-flex;margin-left:8px;flex:none">${CLOCK}</span>`;
+// 거래소 묶음(금액 큰 순 — 연동 완료 계정 합계, 합계 없는 묶음은 맨 아래)
+function groupRows(rows){
+ const g=[];rows.forEach(r=>{let x=g.find(y=>y.ex===r.ex);if(!x)g.push(x={ex:r.ex,rows:[]});x.rows.push(r)});
+ g.forEach(x=>{const ok=x.rows.filter(r=>(ST[r.st]||ST.ok).linked&&r.amt!=null);x.linked=ok.length>0;x.sum=ok.reduce((s,r)=>s+r.amt,0)});
+ return g.sort((a,b)=>(b.linked?b.sum:-1)-(a.linked?a.sum:-1))}
+function badgeRow(a,o={}){
+ const st=(ST[a.st]||ST.ok),go=accGo(a);
+ return `<div data-acc-row="${accKey(a)}"${go?` data-go="${go}"`:''} style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 8px;cursor:pointer"><div style="display:flex;align-items:center;gap:8px;min-width:0"><span data-dot style="width:8px;height:8px;border-radius:50%;flex:none;background:${DOT[st.tone]}"></span><span style="${HS.num}">${idOf(a,o.app)}</span></div>${o.amt?`<span style="display:flex;align-items:center;flex:none"><span class="tnum" style="${HS.num}">${amtOf(a)}</span>${st.clock?clockR:''}</span>`:''}</div>${a.st==='own'?ownLineRow(a):''}${rowBanner(a)}`}
+function accGroup(g,o={}){
+ const multi=g.rows.length>1,a=g.rows[0],st=(ST[a.st]||ST.ok),open=multi&&!!o.expand;
+ const amtTxt=multi?(g.linked?n2(g.sum)+' USDT':'-'):amtOf(a);
+ const go=multi?'':accGo(a);
+ const attr=multi?`data-acc-group="${esc(g.ex)}" role="button" tabindex="0" aria-expanded="${open}"`:`data-acc-row="${accKey(a)}"${go?` data-go="${go}"`:''}`;
+ const head=`<div ${attr} style="display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer"><div style="flex:1;display:flex;align-items:center;gap:8px;min-width:0;padding:8px 0">${mark(g.ex,30)}<div style="display:flex;flex-direction:column;min-width:0"><span style="${HS.name}">${g.ex}</span>${multi?`<span style="${HS.sub}">${g.rows.length} ${isCex(g.ex)?'UIDs':'Wallets'}</span>`:''}</div></div><div style="flex-shrink:0;display:flex;align-items:center;gap:4px"><span class="tnum" style="${HS.amt}">${amtTxt}</span>${!multi&&st.clock?clockR:''}${multi?TOGGLE(open):''}</div></div>`;
+ const body=multi?`<div data-acc-list${open?'':' hidden'} style="overflow:hidden">${g.rows.map(r=>badgeRow(r,{app:o.app,amt:true})).join('')}</div>`:badgeRow(a,{app:o.app});
+ return `<div data-acc-ex="${esc(g.ex)}" style="display:flex;flex-direction:column">${head}${body}</div>`}
+// 카드: 흰 배경 · 모서리 8 · 안쪽 16 · 사이 16 / 머리 아래 16 · 제목 16/1.5 600 · See All(작은 글자 버튼) / 구분선 / ⊕ + 안내(12 500 회색, 왼쪽 −5)
 function linkedCard(rows,o={}){
- const app=o.app||S.vp==='mo';
+ const app=o.app,max=o.max||(S.vp==='mo'?3:10);
  const foot=app?'Trading on multiple exchanges? Link more':'Using multiple platforms? Link more accounts';
- const list=o.loading?[1,2,3].map(()=>`<div class="row g12" style="padding:10px 12px"><span class="skel" style="width:32px;height:32px;border-radius:50%"></span><div class="col grow" style="gap:6px">${C.skel('40%',12)}${C.skel('70%',10)}</div>${C.skel('64px',14)}</div>`).join('')
-  :rows.map((a,i)=>o.max&&i>=o.max?`<div data-more-row hidden>${accRow(a,{app,full:o.full})}</div>`:accRow(a,{app,full:o.full})).join('');
- const more=o.max&&rows.length>o.max?`<button class="btn text black sm full" data-more>${T('Show More','더보기')}</button>`:'';
- if(S.vp==='mo')return `<div data-no-addr-tip style="background:#fff;border-radius:8px;filter:drop-shadow(0 4px 5px rgba(0,0,0,.1));padding:16px;display:flex;flex-direction:column;gap:16px">
-  <div class="row between" style="height:28px"><span class="b1 semi">Linked Accounts</span><button class="btn text primary sm" style="padding:4px 5px" data-go="home.main:seeAll">See All</button></div>
-  ${o.top||''}<div class="col" style="gap:16px">${list}</div>${more}
-  <div class="row" style="border-top:1px solid var(--divider);padding-top:15px;gap:4px;cursor:pointer" data-go="link.select:all"><span style="width:30px;height:30px;flex:none;display:flex;align-items:center;justify-content:center;color:rgba(0,0,0,.6)">${svgI('M12 7c-.55 0-1 .45-1 1v3H8c-.55 0-1 .45-1 1s.45 1 1 1h3v3c0 .55.45 1 1 1s1-.45 1-1v-3h3c.55 0 1-.45 1-1s-.45-1-1-1h-3V8c0-.55-.45-1-1-1m0-5C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8')}</span><span style="font-size:12px;line-height:17px;font-weight:500;color:rgba(0,0,0,.6)">${foot}</span></div></div>`;
- return `<div data-no-addr-tip style="background:#fff;border-radius:8px;filter:drop-shadow(0 4px 5px rgba(0,0,0,.1));padding:16px;display:flex;flex-direction:column;gap:12px">
-  <div class="row between"><span class="b1 semi">Linked Accounts</span><button class="btn text primary sm" style="padding:4px 5px" data-go="home.main:seeAll">See All</button></div>
-  ${o.top||''}<div class="col" style="gap:12px">${list}</div>${more}
-  <button class="btn text primary sm full" style="padding:4px 5px" data-go="link.select:all">${foot}</button></div>`}
+ const head=`<div style="display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:16px"><span style="font-size:16px;line-height:1.5;font-weight:600;letter-spacing:.15px;color:rgba(0,0,0,.87)">Linked Accounts</span><button class="btn text primary sm" style="padding:4px 5px" data-go="home.main:seeAll">See All</button></div>`;
+ const list=o.loading?[1,2,3].map(()=>`<div class="row" style="gap:8px;padding:8px 0"><span class="skel" style="width:30px;height:30px;border-radius:50%"></span><div class="col grow" style="gap:6px">${C.skel('40%',12)}${C.skel('70%',10)}</div>${C.skel('64px',14)}</div>`).join('')
+  :groupRows(rows).slice(0,max).map(g=>accGroup(g,{app,expand:o.expand})).join('');
+ return `<div data-linked-card data-no-addr-tip style="background:#fff;border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:16px">
+  <div data-linked-top style="display:flex;flex-direction:column;width:100%;overflow:hidden">${head}${o.top||''}${list}</div>
+  <div style="height:1px;background:rgba(0,0,0,.12);flex-shrink:0"></div>
+  <div data-go="link.select:all" role="button" tabindex="0" style="display:flex;align-items:center;gap:4px;width:100%;margin-left:-5px;cursor:pointer"><span style="width:30px;height:30px;padding:5px;box-sizing:border-box;flex:none;display:flex;align-items:center;justify-content:center;color:rgba(0,0,0,.6)">${svgI(ADDC)}</span><span style="font-size:12px;line-height:1.4;font-weight:500;color:rgba(0,0,0,.6)">${foot}</span></div></div>`}
 // ---------- 홈 오른쪽 열: 기존 홈 콘텐츠 (Figma HW1 main) ----------
 const secHead=(t,go)=>`<div class="row" style="gap:16px;min-height:42px"><span style="font-size:24px;line-height:1.334;font-weight:700;white-space:nowrap">${t}</span><span class="grow"></span><button class="btn text primary md" style="padding:8px 11px;font-size:15px"${go?` data-go="${go}"`:''}>See All</button></div>`;
 function evBanner(img,title,tag){
@@ -152,49 +184,57 @@ function moMemberCards(tag='Bitget',title='Exclusive For Members'){
   <span style="position:absolute;left:8px;top:123px;background:${tag==='Bitget'?'#00f0ff':'#fff'};border-radius:4px;padding:2px 4px;display:flex;align-items:center;max-height:24px">${tg}<span style="font-size:11px;line-height:1.38;letter-spacing:.16px;padding:0 4px">${tag}</span></span></div>
   <div class="col" style="gap:0"><span class="b2 semi">${t}</span><span style="font-size:12px;line-height:1.66;letter-spacing:.4px;color:var(--text-secondary)">${s}</span></div></div>`;
  return `<div class="col" style="gap:16px">${moHead(title,'benefits.list')}<div class="row" style="gap:16px;align-items:stretch;overflow:hidden;margin-right:-16px">${card('mo-lotto.png','Guess Bitcoin Price','Win Up to 1,000 USDT')}${card('mo-piggy.png','Earn More Cashback','Earn extra USDT')}</div></div>`}
-function homeMainMo(tag='Bitget'){
- const head=moHead;
- const tg=tag==='Bitget'?`<img src="${HA('logo-bitget.png')}" style="width:24px;height:24px;border-radius:16px" alt="">`:C.dex(tag,24);
- const card=(img,t,s)=>`<div class="col" style="gap:8px;flex:0 0 180px;min-width:0" data-go="benefits.list"><div style="height:155px;border-radius:8px;background:#000;position:relative;overflow:hidden"><img src="${HA(img)}" style="position:absolute;left:50%;top:50%;width:120px;height:120px;transform:translate(-50%,-50%);object-fit:cover" alt="">
-  <span style="position:absolute;left:8px;top:123px;background:${tag==='Bitget'?'#00f0ff':'#fff'};border-radius:4px;padding:2px 4px;display:flex;align-items:center;max-height:24px">${tg}<span style="font-size:11px;line-height:1.38;letter-spacing:.16px;padding:0 4px">${tag}</span></span></div>
-  <div class="col" style="gap:0"><span class="b2 semi">${t}</span><span style="font-size:12px;line-height:1.66;letter-spacing:.4px;color:var(--text-secondary)">${s}</span></div></div>`;
- const cd=x=>`<span style="background:rgba(207,216,220,.2);border-radius:4px;padding:4px;font-size:12px;line-height:12px;font-weight:500">${x}</span>`;
- const cd2=(arr)=>arr.map((x,i)=>i%2?`<span style="padding:0 4px 0 2px">${x}</span>`:`<span style="background:rgba(255,224,178,.25);padding:0 4px;border-radius:4px">${x}</span>`).join('');
- const timer=`<span style="align-self:flex-start;border:1px solid #ef6c00;border-radius:999px;padding:2px 4px;display:inline-flex;align-items:center;font-size:11px;line-height:1.38;color:#ef6c00;letter-spacing:.16px">${hic('alarm',16)}<span style="padding:0 2px 0 4px">Ends in</span>${cd2(['45','M','37','S'])}</span>`;
- const comp=`<div style="background:#fff;filter:drop-shadow(0 4px 5px rgba(0,0,0,.1));border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:16px">${evBanner('ev-comp.jpg','Trade to win up to $100K prize pool','Bitget')}${evRow('trophy','Rewards','$100,000.00')}${timer}<button class="btn contained primary md full" data-go="events.list">Join Now</button></div>`;
- const parts=[['Bitget','#00f0ff','54%'],['Bybit','#15192a','55%'],['Binance','#181a20','50%'],['OKX','#000','65%']];
- return `<div class="col" style="gap:16px">
-  <div style="background:#fff;padding:16px;display:flex;flex-direction:column;gap:32px">
-   ${moMemberCards(tag)}
-   <div class="col" style="gap:16px;align-items:center">${`<div style="width:100%">${head('Limited Time Offers','events.list',true)}</div>`}<div style="width:100%">${comp}</div><img src="${HA('mo-dots.svg')}" style="width:44px;height:6px" alt=""></div></div>
-  <div style="background:var(--bg-accent);padding:16px" class="col g16">${head('Top Partner Exchanges','cex.list',true)}
-   <div class="row" style="gap:10px;overflow:hidden;align-items:flex-start;margin-right:-16px">${parts.map(([n,bg,p])=>`<div class="col" style="gap:4px;width:108px;flex:none"><div style="background:${bg};height:60px;border-radius:4px;display:flex;align-items:center;justify-content:center">${mark(n,48)}</div><span style="font-size:12px;line-height:1.4;color:var(--text-secondary);font-weight:500">${n}</span><span style="font-size:12px;line-height:20px;font-weight:500;letter-spacing:.14px">${p} Total Savings</span></div>`).join('')}</div></div></div>`}
-function homeMain(){
- if(S.vp==='mo')return homeMainMo();
- const cd=(arr)=>arr.map((x,i)=>i%2?`<span style="padding:0 4px 0 2px">${x}</span>`:`<span style="background:rgba(255,224,178,.25);padding:0 4px;border-radius:4px">${x}</span>`).join('');
- const ends=`<span style="align-self:flex-start;border:1px solid #ef6c00;border-radius:999px;padding:2px 4px;display:inline-flex;align-items:center;font-size:11px;line-height:1.38;color:#ef6c00;letter-spacing:.16px">${hic('alarm',16)}<span style="padding:0 2px 0 4px">Ends in</span>${cd(['45','M','37','S'])}</span>`;
- const timer=`<div class="row" style="gap:4px;min-height:20px;font-size:12px;color:var(--text-secondary)">${hic('time',16)}<span>--</span> D <b style="background:#f2f2f5;padding:0 3px;color:var(--text-primary);font-weight:500">16</b> H <b style="background:#f2f2f5;padding:0 3px;color:var(--text-primary);font-weight:500">00</b> M <b style="background:#f2f2f5;padding:0 3px;color:var(--text-primary);font-weight:500">30</b> S</div>`;
- const grid=S.vp==='mo'?'display:flex;flex-direction:column;gap:16px':'display:flex;gap:16px';
- const partners=[['Bitget','#00f0ff','54%'],['Bybit','#15192a','55%'],['Binance','#181a20','50%'],['OKX','#000','65%']];
- return `<div style="background:#fff;border-radius:8px;display:flex;flex-direction:column;gap:24px;width:${S.vp==='mo'?'100%':'717px'}">
-  <div class="col" style="padding:${S.vp==='mo'?16:24}px;gap:16px">${secHead('Exclusive For Members','benefits.list')}${memberEvents('Bitget',false)}</div>
-  <div class="col" style="padding:${S.vp==='mo'?16:24}px;gap:16px">${secHead('Limited Time Offers','events.list')}<div style="${grid}">
-   ${evCard(evBanner('ev-comp.jpg','Trade to win up to $100K prize pool','Bitget'),evRow('trophy','Rewards','$100,000.00')+ends,joinBtn(),317)}
-   ${evCard(evBanner('ev-vip.jpg','Become a VIP &amp; enjoy the benefits.','Bitget'),evRow('voucher','Voucher','Claim VIP2 Trial')+timer,joinBtn(),336)}</div></div>
-  <div class="col" style="padding:${S.vp==='mo'?16:24}px;gap:16px">${secHead('Top Partner Exchanges','cex.list')}<div style="display:grid;grid-template-columns:repeat(${S.vp==='mo'?2:4},minmax(0,1fr));gap:16px">
-   ${partners.map(([n,bg,p])=>`<div class="col" style="gap:4px"><div style="background:${bg};height:80px;border-radius:4px;display:flex;align-items:center;justify-content:center">${mark(n,48)}</div><span style="font-size:12px;line-height:1.4;color:var(--text-secondary);font-weight:500">${n}</span><span style="font-size:12px;line-height:20px;font-weight:500">${p} Total Savings</span></div>`).join('')}</div></div></div>`}
+// ---------- 홈 오른쪽 열 — STG 회원 홈 기준(사용자 2026-11-30): Exchange Events(캐러셀) · Top Popular Exchanges ----------
+// 실서비스 HomeLogin Right 측정값(수집본 member__en): 섹션 안쪽 24 · 모서리 8 · 그림자 0 4 10 .04(배경 없음) · 제목 24/32 700 · See All 15px
+//  이벤트 카드 335(슬라이드 343 · 사이 16, 웹 2장 보임) · 그림 140(모서리 4) · 거래소 칩(#1c1c1e · 오른쪽 아래 모서리 4) · 제목 16/24 600 흰색(폭 180)
+//  `Total Prize Pool` 14 회색 + 금액 · 남은 시간 상자(12/12 500 · 배경 rgba(207,216,220,.2)) · Join Now(꽉 참). 오른쪽 둥근 다음 버튼 42(웹) · 모바일 1장 + 점(현재 24×6 파랑)
+//  거래소 타일 155×92(모바일 108×72) 브랜드 배경 · 로고 48 · 이름 12 회색 · `n% Total Savings` 12 500
+// 표본 이벤트 · 거래소 = 수집본(실서비스 운영 데이터) 그대로. 이벤트 · 거래소 목록은 운영 입력이라 DEX 변경 없음
+const HEV=[{ex:'Bitget',logo:'stg-lg-bitget.webp',img:'stg-ev1.webp',title:'Vol &amp; ROI Trading Competition',v:'150,000 USDT',t:['22','09','23','19']},
+ {ex:'Bybit',logo:'stg-lg-bybit.png',img:'stg-ev2.webp',title:'WSOT Vol &amp; PnL Trading Competition',v:'Up to 3,200,000 USDT',t:['6','04','24','19']},
+ {ex:'OKX',logo:'stg-lg-okx.webp',img:'stg-ev3.webp',title:'Nov Vol &amp; PnL Trading Competition',v:'30,000 USDT',t:['4','18','23','19']}];
+const HTOP=[['Bitget','#00f0ff','stg-lg-bitget.webp','77%','bitget'],['WOO X Pro','#000','stg-lg-woox.png','93%','woox'],['Bybit','#15192a','stg-lg-bybit.png','52%','bybit'],['Toobit','#101319','stg-lg-toobit.webp','65%','toobit']];
+const CLK16='M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2M12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8m-.22-13h-.06c-.4 0-.72.32-.72.72v4.72c0 .35.18.68.49.86l4.15 2.49c.34.2.78.1.98-.24.21-.34.1-.79-.25-.99l-3.87-2.3V7.72c0-.4-.32-.72-.72-.72';
+function hevCard(e){
+ const box=x=>`<span class="tnum" style="padding:4px;border-radius:4px;background:rgba(207,216,220,.2);font-size:12px;line-height:12px;font-weight:500;color:rgba(0,0,0,.87)">${x}</span>`,u=x=>`<span style="font-size:12px;line-height:12px;color:rgba(0,0,0,.6)">${x}</span>`;
+ return `<div style="background:#fff;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,.1);padding:16px;display:flex;flex-direction:column;gap:16px">
+  <div style="position:relative;height:140px;border-radius:4px;overflow:hidden;background:#000"><img src="${HA(e.img)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" alt="">
+   <span style="position:absolute;left:0;top:0;display:flex;align-items:center;gap:4px;padding:4px 8px;background:#1c1c1e;border-radius:0 0 4px 0"><img src="${HA(e.logo)}" style="width:16px;height:16px;border-radius:50%;display:block" alt=""><span style="font-size:11px;line-height:1.38;color:#fff">${e.ex}</span></span>
+   <div style="position:absolute;left:0;top:0;width:212px;box-sizing:border-box;padding:24px 16px 16px"><p style="margin:0;width:180px;font-size:16px;line-height:24px;font-weight:600;color:#fff">${e.title}</p></div></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="display:flex;align-items:center;gap:4px"><img src="${HA('stg-trophy.svg')}" style="width:16px;height:16px;display:block" alt=""><span style="font-size:14px;line-height:1.43;color:rgba(0,0,0,.6)">Total Prize Pool</span></span><span style="font-size:14px;line-height:1.43;color:rgba(0,0,0,.87);white-space:nowrap">${e.v}</span></div>
+  <div style="display:flex;align-items:center;gap:4px;padding:2px 4px;border-radius:999px;align-self:flex-start"><span style="color:rgba(0,0,0,.56);display:flex">${svgI(CLK16,16)}</span>${box(e.t[0])}${u('D')}${box(e.t[1])}${u('H')}${box(e.t[2])}${u('M')}${box(e.t[3])}${u('S')}</div>
+  <button class="btn contained primary md full" data-go="events.list">Join Now</button></div>`}
+const NAVB=dir=>`<button type="button" data-hev-nav="${dir}" aria-label="${dir>0?'Next':'Previous'}" style="position:absolute;${dir>0?'right:-20px':'left:-20px'};top:134px;z-index:2;width:42px;height:42px;padding:8px;border:0;border-radius:50%;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.15);cursor:pointer;display:${dir>0?'flex':'none'};align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="24" height="24" style="display:block;fill:rgba(0,0,0,.56);${dir>0?'':'transform:scaleX(-1)'}"><path d="M9.29 6.71c-.39.39-.39 1.02 0 1.41L13.17 12l-3.88 3.88c-.39.39-.39 1.02 0 1.41s1.02.39 1.41 0l4.59-4.59c.39-.39.39-1.02 0-1.41L10.7 6.7c-.38-.38-1.02-.38-1.41.01"/></svg></button>`;
+function stgRight(){
+ const mo=S.vp==='mo';
+ const head=(t,go)=>mo?`<div style="display:flex;align-items:center;gap:16px"><span style="flex:1;font-size:16px;line-height:24px;font-weight:600;color:rgba(0,0,0,.87)">${t}</span><button class="btn text primary" style="padding:8px 11px;font-size:13px;line-height:22.75px;font-weight:500" data-go="${go}">See All</button></div>`
+  :`<div style="display:flex;align-items:center;gap:16px;min-height:42px"><span style="flex:1;font-size:24px;line-height:1.334;font-weight:700;color:rgba(0,0,0,.87)">${t}</span><button class="btn text primary" style="padding:8px 11px;font-size:15px;line-height:26.25px;font-weight:500" data-go="${go}">See All</button></div>`;
+ // 캐러셀: 웹 = 슬라이드 343(카드 둘레 4) · 사이 16 · 2장 · 둥근 이전/다음 버튼, 모바일 = 1장(꽉 참) · 아래 점
+ const slides=HEV.map(e=>`<div data-hev-slide style="flex:0 0 ${mo?'100%':'343px'};box-sizing:border-box;${mo?'':'padding:4px'}">${hevCard(e)}</div>`).join('');
+ const dots=mo?`<div data-hev-dots style="display:flex;justify-content:center;gap:4px;margin-top:18px">${HEV.map((_,i)=>`<span data-hev-dot="${i}" style="height:6px;width:${i?6:24}px;border-radius:${i?'50%':'8px'};background:${i?'#bcbfc3':'var(--blue)'};cursor:pointer;transition:width .3s,background .3s"></span>`).join('')}</div>`:'';
+ const events=`<div data-hev style="position:relative${mo?';padding-bottom:8px':''}"><div style="overflow:hidden${mo?'':';margin:0 -4px;padding:0 4px'}"><div data-hev-track style="display:flex;gap:${mo?0:16}px;transition:transform .3s cubic-bezier(.25,.1,.25,1);touch-action:pan-y">${slides}</div></div>${mo?dots:NAVB(-1)+NAVB(1)}</div>`;
+ const tile=([n,bg,logo,p,slug])=>`<div data-go="cexd:${slug}" style="flex:0 0 ${mo?108:155}px;display:flex;flex-direction:column;gap:4px;cursor:pointer"><div style="height:${mo?72:92}px;border-radius:${mo?4:8}px;background:${bg};padding:6px;box-sizing:border-box;display:flex;align-items:center;justify-content:center"><img src="${HA(logo)}" style="width:48px;height:48px;border-radius:50%;display:block" alt="${n}"></div><div style="display:flex;flex-direction:column"><span style="font-size:12px;line-height:1.4;font-weight:500;color:rgba(0,0,0,.6)">${n}</span><span style="font-size:12px;line-height:1.4;font-weight:500;color:rgba(0,0,0,.87)">${p} Total Savings</span></div></div>`;
+ const tiles=`<div style="display:flex;gap:${mo?12:16}px;${mo?'overflow-x:auto;scrollbar-width:none;padding-right:16px':''}">${HTOP.map(tile).join('')}</div>`;
+ if(mo)return `<div style="display:flex;flex-direction:column;gap:24px">
+  <div style="padding:16px;display:flex;flex-direction:column;gap:16px">${head('Exchange Events','events.list')}${events}</div>
+  <div style="padding:16px 0 16px 16px;display:flex;flex-direction:column;gap:16px"><div style="padding-right:0">${head('Top Popular Exchanges','cex.list')}</div>${tiles}</div></div>`;
+ const sec=b=>`<div style="padding:24px;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,.04)"><div style="display:flex;flex-direction:column;gap:16px">${b}</div></div>`;
+ return `<div style="width:749px;flex:none;display:flex;flex-direction:column;gap:24px">${sec(head('Exchange Events','events.list')+events)}${sec(head('Top Popular Exchanges','cex.list')+tiles)}</div>`}
 
-// 홈 2열 레이아웃(347 + 24 + 717) · 모바일 1열
+// 홈 2열 레이아웃 — STG: 안쪽 40 32 · 왼쪽 347(스크롤해도 위 64에 붙음) + 24 + 오른쪽 749 · 모바일 1열(좌우 16, 열 사이 24)
 function homeLayout(left,o={}){
- const right=o.right??homeMain();
- if(S.vp==='mo')return `<div style="position:relative;padding:8px 0 16px;display:flex;flex-direction:column;gap:16px">${o.toast?toastLinked():''}${o.errToast?toastErr():''}<div class="col" style="gap:16px;padding:0 16px">${left}</div>${right}</div>`;
- return `<div style="position:relative;padding:40px 0 80px;display:flex;justify-content:center">${o.toast?toastLinked():''}${o.errToast?toastErr():''}<div style="display:flex;gap:24px;align-items:flex-start"><div style="width:347px;display:flex;flex-direction:column;gap:16px;flex:none">${left}</div>${right}</div></div>`}
+ const right=o.right??stgRight();
+ const t=(o.toast?toastLinked():'')+(o.errToast?toastErr():'');
+ if(S.vp==='mo')return `<div style="position:relative;padding:8px 0 0;display:flex;flex-direction:column;gap:24px">${t}<div class="col" style="gap:16px;padding:0 16px">${left}</div>${right}</div>`;
+ return `<div style="position:relative;padding:40px 32px;display:flex;justify-content:center">${t}<div style="display:flex;gap:24px;align-items:flex-start"><div data-home-left style="width:347px;display:flex;flex-direction:column;gap:16px;flex:none;position:sticky;top:calc(var(--pt-bar-h,0px) + 64px)">${left}</div>${right}</div></div>`}
 
 // ---------- 표본 계정 ----------
+// 목록판 홈 동작용: 지금 그린 행(HCUR — 행 제거 후 다시 그림) · 누른 행(HOME_VIEW — 지갑/UID 상세가 그 계정으로 그림, 홈을 다시 그리면 비움)
+let HOME_VIEW=null,HCUR=null;
 const R_BITGET={ex:'Bitget',id:'685432171',amt:14,st:'ok'};
 const R_LIGHTER={ex:'Lighter',id:WAL.lighter,amt:120,st:'ok'};
 const R_APEX={ex:'ApeX',id:WAL.apex,amt:14,st:'ok'};
-const sumLinked=rows=>rows.filter(r=>ST[r.st||'ok'].linked&&r.amt!=null).reduce((s,r)=>s+r.amt,0); // 총액 = 매칭 전 합계, 연동 미완료 제외(REQ-268)
+const sumLinked=rows=>rows.filter(r=>(ST[r.st]||ST.ok).linked&&r.amt!=null).reduce((s,r)=>s+r.amt,0); // 총액 = 매칭 전 합계, 연동 미완료 제외(REQ-268)
 
 // ---------- S3 홈 (FU-037) ----------
 function s3Checklist(){
@@ -240,32 +280,40 @@ function guestHome(){
   <div class="row" style="gap:16px">${[1,2,3,4,5].map(i=>`<img src="${HA('sns-'+i+'.svg')}" style="width:${i===4?23:32}px;height:${i===4?24:i===5?28:32}px" alt="">`).join('')}</div>
   <span class="cap" style="line-height:12px">© 2026 TetherMax. All rights reserved.</span></div></div>`}
 
-// ---------- See All — 연동 계정 목록 모달 (기존 9401:160223 구성, 표기 Accounts — 결정 Q3) ----------
-// 제목 + 원형 배지(계정 수) · 오른쪽 {n} Total · 거래소별 묶음(로고 · 이름 · {n} accounts · 거래소 합계) · 계정 행(상태 점 · 식별자 · 금액) · 구분선 · 세로 스크롤 · 하단 Close
-const SEE_ALL=[
+// ---------- See All — 연동 계정 목록 모달: STG 실서비스 `Linked UIDs` 팝업(SelectMyExchangePopup, 기존 9401:160223) 값 그대로 + 결정 Q3(Accounts 표기 · All·CEX·DEX 칩) ----------
+// 웹 532 · 모바일 화면 폭 − 40(가운데 카드) · 안쪽 24 · 사이 16 · 최대 높이 80% · 제목 14/1.43 600 + 회색 원형 배지(거래소 수) · 오른쪽 `{n} Total`(계정 수) 12 회색
+// 거래소 묶음: 로고 30 · 이름 14 500 · 둘 이상이면 `{n} accounts`(12/20 500 회색) · 합계 14 600 / 계정 줄: 흰 테두리 점 12 · 식별자 12 회색 · 둘 이상이면 계정 금액 12/20 500 · 묶음 사이 구분선(위아래 16) · 상태 배너(아래 4) · 아래 Close(큰 파란 버튼)
+// 행 표기는 홈 행과 같게(CEX `UID` · DEX `Wallet` 축약, 툴팁 없음 — 결정 「축약 지갑 주소 전체 보기」)
+const SEE_ALL0=[
  {ex:'Bitget',id:'685432171',amt:14,st:'ok'},
  {ex:'Bybit',id:'512093847',amt:42.5,st:'ok'},{ex:'Bybit',id:'512093912',amt:8.1,st:'ok'},
  {ex:'Lighter',id:WAL.lighter,amt:120,st:'ok'},
  {ex:'ApeX',id:WAL.apex,amt:14,st:'ok'},
  {ex:'Aster',id:WAL.aster,amt:null,st:'pend'}];
-function seeAllModal(){
- const mob=S.vp==='mo';const rows=SEE_ALL.filter(r=>ST[r.st]);   // 연동 실패(fail)는 목록에 없음(결정 10차)
- const groups=[];rows.forEach(r=>{let g=groups.find(x=>x.ex===r.ex);if(!g)groups.push(g={ex:r.ex,rows:[]});g.rows.push(r)});
- const amt=v=>v==null?`<span class="b2 semi">-</span>`:`<span class="row" style="gap:4px;align-items:baseline;white-space:nowrap"><span class="b2 semi tnum">${n2(v)}</span><span class="cap c2">USDT</span></span>`;
+let SEE_ALL=SEE_ALL0;   // 목록판 홈에서 See All을 누르면 잠시 그 홈의 행으로 바꿔 그림
+const seeRows=(src,f)=>src.filter(r=>ST[r.st]).filter(r=>!f||f==='All'||(isCex(r.ex)?'CEX':'DEX')===f);
+function seeList(rows){
+ const groups=groupRows(rows);
  const idTxt=r=>isCex(r.ex)?`UID ${esc(r.id)}`:`Wallet ${short(r.id)}`;
- const seeGo=r=>{const c=isCex(r.ex);const g=r.st==='ok'?(c?'':'home.wallet:normal'):r.st==='issue'?`home.main:${c?'issue':'issueWallet'}`:r.st==='unlinked'?(c?'own.home:reclaimUid':'own.home:reclaim'):'';return g?` data-go="${g}"`:''};
- const grp=g=>{const sum=g.rows.reduce((a,r)=>a+(ST[r.st].linked&&r.amt?r.amt:0),0);
-  return `<div class="col" style="gap:4px;padding:12px 0">
-   <div class="row g12">${mark(g.ex,32)}<div class="col grow" style="gap:0;min-width:0"><span class="b2 semi">${g.ex}</span><span class="cap c2">${g.rows.length} ${g.rows.length===1?'account':'accounts'}</span></div>${g.rows.some(r=>ST[r.st].linked)?`<span class="row" style="gap:4px;align-items:baseline;white-space:nowrap"><span class="b1 semi tnum">${n2(sum)}</span><span class="b2 c2">USDT</span></span>`:`<span class="b1 semi">-</span>`}</div>
-   ${g.rows.map(r=>`<div class="row between"${seeGo(r)} style="${seeGo(r)?'cursor:pointer;':''}padding:6px 0 6px 44px;gap:12px"><span style="font-size:12px;line-height:1.66;letter-spacing:.4px;color:var(--text-secondary);min-width:0"><span style="color:${DOT[ST[r.st].tone]}">●</span>&nbsp; ${idTxt(r)}</span><span class="row" style="gap:8px">${amt(r.st==='ok'?r.amt:null)}${ST[r.st].clock?CLOCK:''}</span></div>${r.st==='own'?ownLine(r).replace('style="','style="padding:0 0 4px 44px;'):''}${rowBanner(r).replace('margin:0 12px 4px 56px','margin:0 0 4px 44px')}`).join('')}</div>`};
- const list=groups.map(grp).join('<hr class="divider" style="margin:0">');
- const box=`<div data-see-all style="background:#fff;border-radius:${mob?'0':'8px'};box-shadow:${mob?'none':'var(--elev24)'};width:${mob?'100%':'444px'};max-width:100%;display:flex;flex-direction:column;${mob?'height:100%;min-height:100vh;':''}max-height:${mob?'none':'680px'}">
-  <div class="row between" style="padding:${mob?'16px 16px 8px':'24px 24px 8px'}"><span class="row" style="gap:8px"><span class="h6">Linked Accounts</span><span style="min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--blue);color:#fff;font-size:12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center">${rows.length}</span></span><span class="b2 c2">${rows.length} Total</span></div>
-  <div class="row g8" style="padding:4px ${mob?16:24}px 8px">${C.chip('All',true,{sm:false})}${C.chip('CEX',false)}${C.chip('DEX',false)}</div>
-  <div style="overflow-y:auto;padding:0 ${mob?16:24}px;flex:1;min-height:0">${list}</div>
-  <div style="padding:${mob?'12px 16px 16px':'16px 24px 24px'}">${C.btn('Close',{full:true,go:'home.main:normal'})}</div></div>`;
- return C.overlay('home.main:normal',box,{center:!mob,clip:mob?812:900});
+ const seeGo=r=>{const g=accGo(r);return g?` data-go="${g}" data-acc="${accKey(r)}"`:''};
+ const grp=g=>{const multi=g.rows.length>1;
+  return `<div data-see-ex="${esc(g.ex)}"><div style="display:flex;align-items:center;padding:8px 0"><div style="flex-shrink:0;display:flex;align-items:center;gap:8px">${mark(g.ex,30)}<div style="display:flex;flex-direction:column"><span style="${HS.name}">${g.ex}</span>${multi?`<span style="font-size:12px;line-height:20px;font-weight:500;letter-spacing:.14px;color:rgba(0,0,0,.6)">${g.rows.length} accounts</span>`:''}</div></div><span class="tnum" style="flex:1 0 0;text-align:right;white-space:nowrap;font-size:14px;line-height:1.43;font-weight:600;letter-spacing:.17px;color:rgba(0,0,0,.87)">${g.linked?n2(g.sum)+' USDT':'-'}</span></div>
+   ${g.rows.map(r=>`<div class="row between"${seeGo(r)} style="${seeGo(r)?'cursor:pointer;':''}border-radius:8px;padding:12px 8px;gap:8px"><div style="display:flex;align-items:center;gap:8px;min-width:0"><span style="width:12px;height:12px;border-radius:50%;background:#fff;flex:none;display:flex;align-items:center;justify-content:center"><span style="width:8px;height:8px;border-radius:50%;background:${DOT[ST[r.st].tone]}"></span></span><span style="font-size:12px;line-height:1.33;letter-spacing:.2px;color:rgba(0,0,0,.6);white-space:nowrap">${idTxt(r)}</span></div><span class="row" style="gap:8px;flex:none">${multi?`<span class="tnum" style="font-size:12px;line-height:20px;font-weight:500;letter-spacing:.14px;white-space:nowrap;color:rgba(0,0,0,.87)">${r.st==='ok'&&r.amt!=null?n2(r.amt)+' USDT':'-'}</span>`:''}${ST[r.st].clock?CLOCK:''}</span></div>${r.st==='own'?ownLine(r).replace('style="','style="padding:0 0 4px 28px;'):''}${rowBanner(r,4)}`).join('')}</div>`};
+ return groups.length?groups.map(grp).join('<div style="height:1px;background:rgba(0,0,0,.12);margin:16px 0;flex-shrink:0"></div>'):`<p style="margin:24px 0;text-align:center;font-size:14px;color:rgba(0,0,0,.6)">-</p>`}
+function seeAllBox(){
+ const mob=S.vp==='mo';const rows=SEE_ALL.filter(r=>ST[r.st]);   // 연동 실패(fail)는 목록에 없음(결정 10차)
+ const all=window.SITEA?rows:seeRows(rows,SEE_F);
+ const nEx=groupRows(rows).length;
+ const chips=window.SITEA?`${C.chip('All',true,{sm:false})}${C.chip('CEX',false)}${C.chip('DEX',false)}`:['All','CEX','DEX'].map(k=>C.chip(k,SEE_F===k).replace('<span class="chip',`<span data-see-chip="${k}" role="button" tabindex="0" class="chip`)).join('');
+ const box=`<div data-see-all style="background:#fff;border-radius:8px;width:${mob?'100%':'532px'};max-width:100%;box-sizing:border-box;max-height:80vh;padding:24px;display:flex;flex-direction:column;gap:16px;text-align:left">
+  <div style="flex-shrink:0;display:flex;justify-content:space-between;align-items:center"><div style="display:flex;align-items:center;gap:8px"><span style="font-size:14px;line-height:1.43;font-weight:600;letter-spacing:.17px;color:rgba(0,0,0,.87)">Linked Accounts</span><span data-see-n style="background:#5d6067;color:#fff;letter-spacing:.14px;border-radius:100px;padding:0 6.5px;font-size:12px;font-weight:500;line-height:20px">${nEx}</span></div><span style="font-size:12px;line-height:1.33;letter-spacing:.2px;color:rgba(0,0,0,.6)">${rows.length} Total</span></div>
+  <div class="row g8" style="flex-shrink:0">${chips}</div>
+  <div data-see-list style="overflow-y:auto;flex:1;min-height:0">${seeList(all)}</div>
+  <button class="btn contained primary lg full" data-go="home.main:normal" data-pop-act="close" style="flex-shrink:0">Close</button></div>`;
+ return mob?box.replace('width:100%;','width:100%;margin:0 4px;'):box;
 }
+const seeAllModal=()=>hOverlay('home.main:normal',seeAllBox());
+let SEE_F='All';
 
 // ---------- home.main ----------
 const autoKey=()=>S.auth==='guest'?'guest':S.auth==='s3'?'s3':'normal';
@@ -287,7 +335,14 @@ const HOME_STATES=[
  {id:'errToast',label:'공통 오류 토스트 — Something went wrong. Please try again.',figma:{pc:'29449:145568'},note:'Figma 29449:145568([MAX-426, MAX-498] Error 토스트) · 429 · 중복 요청 · 잘못된 값 공통(결정 3차 #10 · G-459)'},
  {id:'loading',label:'로딩 — 스켈레톤',note:'V2.2 home/S4#loading · REQ-269·271'},
  {id:'error',label:'잔액 로드 실패',note:'V2.2 home/S4#error · REQ-269'},
- {id:'many',label:'계정 11개 이상 — 10개 + 더보기',note:'V2.2 home/S4#many · REQ-271'},
+ {id:'many',label:'계정 여러 개 — 거래소별 묶음 · 금액 큰 순 · 웹 10곳 · 모바일 3곳까지',note:'STG 회원 홈(사용자 2026-11-30): 거래소별 한 행, 금액 큰 순, 웹 10곳 · 모바일 3곳까지 보이고 나머지는 See All. `Show More` 없음(V2.2 home/S4#many · REQ-271의 「10개 + 더보기」 대신 실서비스 동작)'},
+ {id:'expanded',label:'여러 UID 거래소 펼침 — `2 UIDs` ▾ → 계정 줄 · 계정 금액',note:'STG 회원 홈(사용자 2026-11-30): 같은 거래소 계정이 둘 이상이면 이름 아래 `{n} UIDs`(DEX는 `{n} Wallets`) + 합계 + ▾, 누르면 계정 줄(점 · UID · 계정 금액 12 회색)이 펼쳐짐(▾ 180° 회전 .2s). 계정 줄 = 그 계정 상세'},
+ {id:'reclaimPop',label:'연동 해제 행(DEX) 탭 → Verify Ownership to Reclaim This Wallet',note:'실제 동작판(pt-runtime rowBannerClick)과 같은 CenterPopup — `Submit Wallet Ownership` = 소유권 확인 화면 · `Remove Wallet` = 행 제거(O15 · REQ-729)'},
+ {id:'reclaimPopUid',label:'연동 해제 행(CEX) 탭 → Verify Ownership to Reclaim This UID',note:'기존 MAX-561 문구 — `Submit UID Ownership` · `Remove UID`'},
+ {id:'ownFail',label:'소유 확인 실패 배너(DEX) `Please try again.` → 결과 모달 · OK',figma:null,note:'REQ-728 · O13 문구(Figma 29205:124663 — 지갑 카드 포함 MUI Dialog). 홈 배너에서는 실제 동작판 팝업 모양, `OK` = 소유권 확인 화면(그 지갑이 채워짐, 사용자 2026-11-30)'},
+ {id:'ownFailUid',label:'소유 확인 실패 배너(CEX) `Please try again.` → 결과 모달 · OK',figma:null,note:'CEX 행 = `wallet` 자리 `UID`(결정 「행 배너·모달 문구의 계정 표기」). `OK` = 소유권 확인 화면(그 UID가 채워짐)'},
+ {id:'ownReason',label:'소유 확인 실패 배너(DEX) `View reason.` → 사유 모달',figma:null,note:'O16 문구(Figma 29202:120644) · REQ-729 — `Apply for Ownership` = 소유권 확인 화면 · `Remove Wallet` = 행 제거 · X = 닫기'},
+ {id:'ownReasonUid',label:'소유 확인 실패 배너(CEX) `View reason.` → 사유 모달',figma:null,note:'기존 MAX-561 Web 13060:147002 — `Ownership Verification Unsuccessful` / `{Reason provided by backend}` / `Apply for Ownership` · `Remove UID`. STG 연동 계정 목록 수집본(Bybit 행)도 이 배너'},
  {id:'app',label:'앱·모바일웹 — Wallet 라벨 없음 · 푸터 문구',figma:{mo:'8582:156599'},note:'[기존 MAX-7] mAPP S4 8582:156599 — 하단 탭은 앱에서만. V2.2 home/S4#app · REQ-271. 모바일 보기에서는 모든 상태에 같은 규칙'},
  {id:'first',label:'첫 연동 — 체크리스트 없는 S4 + 토스트 (S3-7)',figma:{pc:'28960:127795',mo:'29530:134341'},note:'V2.2 link/HOME#first · REQ-096 · G-070. Figma 총액 5,137.70은 표본이라 행 합계 0.00으로 씀'},
  {id:'newRow',label:'새 행 맨 아래 · 0.00 USDT (S4-6)',figma:{pc:'28960:127867',mo:'29381:137457'},note:'모바일 = DEX(revision) Home / mWeb / S4 DEX · After first link (Lighter) 29381:137457(Figma 2차 「모바일 홈 첫 연동」 — 기존 계정이 있는 상태의 첫 DEX 연동, 새 행 맨 아래). V2.2 link/HOME#normal · REQ-094·273 · 결정 10차: 캐시백 0은 칩 없이 `0.00 USDT`'},
@@ -305,20 +360,25 @@ const hm=R.screen({id:'home.main',group:'home',title:'홈 (S3 · S4 · 게스트
   const st=st0==='auto'?autoKey():st0;
   if(st==='guest')return guestHome();
   if(st==='seeAll')return seeAllModal();
-  if(st==='issue'||st==='issueWallet')return C.overlay(st==='issue'?'home.main:statuses':'home.main:walletStates',issueDialog(st==='issueWallet'),{center:true});
-  if(st==='linkFail'||st==='linkFailWallet')return C.overlay(st==='linkFail'?'home.main:statuses':'home.main:walletStates',failDialog(st==='linkFailWallet'),{center:true});
-  const app=st==='app'||S.vp==='mo';
+  HOME_VIEW=null;
+  if(st==='issue'||st==='issueWallet'){const bg=st==='issue'?'home.main:statuses':'home.main:walletStates';return hOverlay(bg,issueDialog(st==='issueWallet',bg))}
+  if(st==='linkFail'||st==='linkFailWallet'){const bg=st==='linkFail'?'home.main:statuses':'home.main:walletStates';return hOverlay(bg,failDialog(st==='linkFailWallet',bg))}
+  if(st==='reclaimPop'||st==='reclaimPopUid'){const bg=st==='reclaimPop'?'home.main:walletStates':'home.main:statuses';return hOverlay(bg,reclaimDialog(st==='reclaimPop',bg))}
+  if(st==='ownFail'||st==='ownFailUid'){const bg=st==='ownFail'?'home.main:walletStates':'home.main:statuses';return hOverlay(bg,ownFailDialog(st==='ownFail',bg))}
+  if(st==='ownReason'||st==='ownReasonUid'){const bg=st==='ownReason'?'home.main:walletStates':'home.main:statuses';return hOverlay(bg,ownReasonDialog(st==='ownReason',bg))}
+  const app=st==='app'||st==='s3App';   // 앱만 `Wallet` 라벨 없음 · 앱 푸터 문구(REQ-271). 모바일 웹은 STG처럼 웹과 같은 표기
   let left='',o={};
   const card=(rows,x={})=>balanceCard({amount:sumLinked(rows),...x});
   if(st==='s3'||st==='s3App')left=balanceCard({amount:0})+(S.vp==='mo'?s3Empty():s3Checklist()+s3Preview());   // 웹 = 체크리스트 · Cashback Preview, 앱·모바일웹 = 빈 홈 카드(REQ-267)
   else{
-   let rows=[R_BITGET,R_LIGHTER,R_APEX],x={},lc={app};
+   let rows=[R_BITGET,R_LIGHTER,R_APEX],x={},lc={app,expand:['statuses','walletStates','expanded','multi'].includes(st)};
    if(st==='s3Pending')rows=[{ex:'EdgeX',id:WAL.edgex,amt:null,st:'pend'}];
    if(st==='hw1')rows=[R_BITGET,R_LIGHTER,R_APEX,{ex:'Aster',id:WAL.aster,amt:0,st:'ok'}];
    if(st==='statuses')rows=Object.entries(ST).filter(([,v])=>v.pri).sort((a,b)=>a[1].pri-b[1].pri).map(([k],i)=>({ex:['Bitget','Bybit','Bitget','OKX','OKX','Bybit','Binance','Binance'][i],id:['685432171','512093847','685432179','734305240','734305277','512093855','40213377','40213391'][i],amt:k==='ok'?120:null,st:k}));
    if(st==='loading'){x={loading:true};lc.loading=true}
    if(st==='error')x={error:true};
-   if(st==='many'){rows=[R_BITGET,R_LIGHTER,R_APEX,{ex:'Aster',id:WAL.aster,amt:3.2,st:'ok'},...['Bybit','OKX','EdgeX','ApeX','Aster','Bitget','EdgeX','OKX','Binance'].map((e,i)=>({ex:e,id:isCex(e)?String(70001230+i):[WAL.edgex,WAL.w2][i%2],amt:5+i,st:'ok'}))];lc.max=10}
+   if(st==='many')rows=[R_BITGET,R_LIGHTER,R_APEX,{ex:'Aster',id:WAL.aster,amt:3.2,st:'ok'},...['Bybit','OKX','EdgeX','ApeX','Aster','Bitget','EdgeX','OKX','Binance'].map((e,i)=>({ex:e,id:isCex(e)?String(70001230+i):[WAL.edgex,WAL.w2][i%2],amt:5+i,st:'ok'}))];
+   if(st==='expanded')rows=[R_LIGHTER,{ex:'Bybit',id:'512093847',amt:42.5,st:'ok'},{ex:'Bybit',id:'512093912',amt:8.1,st:'ok'},R_BITGET,R_APEX];
    if(st==='errToast')o.errToast=true;
    if(st==='first'){rows=[{ex:'Lighter',id:WAL.lighter,amt:0,st:'ok'}];o.toast=true}
    if(st==='newRow'){rows=S.vp==='mo'?[R_BITGET,R_APEX,{ex:'Lighter',id:WAL.lighter,amt:0,st:'ok'}]:[R_BITGET,R_LIGHTER,R_APEX,{ex:'Aster',id:WAL.aster,amt:0,st:'ok'}];o.toast=true}   // 모바일 = Figma 29381:137457(새로 연동한 Lighter가 맨 아래 0.00 USDT)
@@ -329,13 +389,14 @@ const hm=R.screen({id:'home.main',group:'home',title:'홈 (S3 · S4 · 게스트
    if(st==='multi')rows=[R_BITGET,...[[WAL.lighter,3.2],[WAL.w2,0],[WAL.edgex,11.05]].map(([w,a])=>({ex:'Lighter',id:w,amt:a,st:'ok'})),...[WAL.aster,WAL.apex].map(w=>({ex:'Aster',id:w,amt:0,st:'ok'}))];
    if(st==='rejected')rows=[R_BITGET,R_LIGHTER,R_APEX];
    left=card(rows,x)+linkedCard(rows,lc);
+   HCUR={rows:rows.slice(),lc};
    if(st==='statuses')left+=C.note('상태 우선순위 = 기존 UID 순서(소유 확인 중 → 연동 해제). 표시는 칩 없이 점 색 · 시계 · 행 아래 배너(Figma 29447:141189). 반영 지연·오프보딩 표시는 두지 않음(결정 10차)');
    if(st==='rejected')left+=C.note('거절된 확인 중 행(Aster)은 홈에서 사라짐 — G-069');
    if(st==='s3Pending')left+=C.note('확인 중 계정만 있어도 체크리스트(S3) 대신 S4 목록 — G-070');
    if(st==='newRow'||st==='first')left+=C.note('새로고침 없이 새 행을 맨 아래에 추가. 금액 = 연동 시 이관된 금액(REQ-094). 사용자 셀프 해제 버튼 없음(REQ-113). DEX 첫 연동은 3 USDT 안내 없음(REQ-097)');
   }
   if(st==='faq'){
-   const faq=`<div style="background:#fff;border-radius:8px;padding:24px;width:${S.vp==='mo'?'100%':'717px'}" class="col g16"><span style="font-size:24px;font-weight:700">FAQs</span>
+   const faq=`<div style="background:#fff;border-radius:8px;padding:24px;width:${S.vp==='mo'?'100%':'749px'};box-sizing:border-box" class="col g16"><span style="font-size:24px;font-weight:700">FAQs</span>
     <details open style="border-bottom:1px solid var(--divider);padding:12px 0"><summary class="b1 semi" style="cursor:pointer">${T('How do I get cashback?','캐시백은 어떻게 받나요?')}</summary><p class="b2 c2">${T('Go to Cashback Summary, then select your exchange, account, and cashback type to view your cashback history by date.','[캐시백 요약] 메뉴에서 거래소 / 거래 계정 / 캐시백 유형을 선택하면 날짜별 캐시백 적립 내역을 확인하실 수 있습니다.')}</p></details>
     ${C.note('게스트 조회 안내 답변 2건(Search for your exchange and UID …)은 삭제 — REQ-711')}</div>`;
    return hShell(homeLayout(balanceCard({amount:148})+linkedCard([R_BITGET,R_LIGHTER,R_APEX],{app}),{right:faq}),{moNav:'home'});
@@ -410,7 +471,7 @@ const WALLET_STATES=[
 R.screen({id:'home.wallet',group:'home',title:'DEX 지갑 상세',route:'/dex/wallet (지갑 상세)',fu:['FU-040'],shell:{accent:true,back:'back:home.main',moNav:'home'},
  states:WALLET_STATES,
  render(st,ctx){
-  const SW=window.SITEW;const [A0,B0]=SW?[SW.a,SW.b]:ctx.state.ab;const pending=SW?SW.st==='pend':st==='pending';
+  const SW=window.SITEW||HOME_VIEW;const [A0,B0]=SW?[SW.a,SW.b]:ctx.state.ab;const pending=SW?SW.st==='pend':st==='pending';
   const ex=SW?SW.ex:'Lighter',wid=SW?SW.id:WAL.lighter,cex=SW&&SW.type==='CEX';
   // 식별자: CEX = `UID …`(툴팁 없음) · DEX = 웹 `Wallet` + 축약 주소(모바일은 주소만, Figma 29474:136690). 축약 주소만 전체 주소 툴팁(결정 12차 「축약 지갑 주소 전체 보기」)
   const idTxt=cex?`UID ${esc(wid)}`:`${S.vp==='mo'?'':T('Wallet','지갑')+' '}<span data-addr="${esc(wid)}">${short(wid)}</span>`;
@@ -488,8 +549,125 @@ R.screen({id:'my.main',group:'home',title:'마이 (My Page)',route:'mypage (홈 
   if(S.vp==='mo')return `<div class="page accent">${panel}</div>`;
   return `<div style="position:relative;min-height:900px;overflow:hidden">${renderInner('home.main:normal',true)}<div style="position:absolute;inset:0;background:rgba(0,0,0,.5);z-index:20;display:flex;justify-content:flex-end">${panel}</div></div>`;
  }});
-// 소유권 홈(60-own.js)이 같은 Linked Accounts 행·카드를 쓴다(결정 10차 행 표시 — 칩 없이 점 · 시계 · 배너)
-window.HOME_ROWS={accRow,linkedCard,WAL,R_BITGET,R_APEX};
-// Linked Accounts `Show More`(계정 11개 이상, REQ-271): 숨긴 행을 펼치고 버튼은 사라짐. 행은 아래 8px에서 떠오름(모션 명세 공통 등장)
-document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-more]');if(!b)return;e.preventDefault();
- const card=b.parentElement;const rows=[...card.querySelectorAll('[data-more-row][hidden]')];rows.forEach((r,i)=>{r.hidden=false;if(r.animate&&!(window.UI&&UI.reduced&&UI.reduced()))r.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:300,delay:i*30,easing:'ease-out',fill:'backwards'})});b.remove()});
+// 소유권 홈(60-own.js)이 같은 Linked Accounts 카드를 쓴다(결정 10차 행 표시 — 칩 없이 점 · 시계 · 배너)
+window.HOME_ROWS={linkedCard,WAL,R_BITGET,R_APEX};
+window.HOME_MARK=mark;   // 소유권 확인 화면 거래소 로고(CEX도 실제 로고)
+
+// ---------- 홈 동작(목록판) — 실제 동작판(pt-runtime.js dexRowOpen · rowBannerClick · centerPopup · dexInject)과 같은 클릭 결과 ----------
+//  ▾ 여러 UID 거래소 = 펼침/접힘(.2s) · 행/계정 줄 = 지갑/UID 상세(정상) · 문제 안내(이슈) · 재청구(연동 해제) · 배너 = 사유 모달 / 소유권 확인 화면 / 심사 사유 / 재청구
+//  See All = 연동 계정 목록 모달(칩 All · CEX · DEX 거르기, 행 = 같은 동작) · 모달은 연 화면 위에 뜨고 기록에 안 쌓임 — X · 배경 · Esc로 닫힘(실서비스 PopupManager)
+//  전환 = 실서비스 팝업: 열림 불투명도 + 아래 30px → 제자리, 닫힘 불투명도 + 위로 30px(--m-modal). 모달 버튼: Remove = 그 행 제거(바로) · Link = 연동 모달 · Contact Support = 고객지원 · Submit … Ownership = 소유권 확인 화면
+if(!window.__homeBound&&typeof document!=='undefined'&&document.addEventListener){window.__homeBound=1;
+ const tok=(k,d)=>{try{const v=getComputedStyle(document.documentElement).getPropertyValue(k).trim();return v.endsWith('ms')?parseFloat(v):v.endsWith('s')?parseFloat(v)*1000:(parseFloat(v)||d)}catch(e){return d}};
+ const reduced=()=>!!(window.MOTION&&MOTION.reduced&&MOTION.reduced());
+ const fx=(el,kf,dur)=>{if(!el||reduced()||!el.animate)return null;try{return el.animate(kf,{duration:dur||tok('--m-modal',225),easing:'cubic-bezier(.4,0,.2,1)',fill:'both'})}catch(e){return null}};
+ const frame=()=>document.getElementById('pt-frame');
+ const onHome=()=>S.screen==='home.main'&&!(window.PT_EMBED&&PT_EMBED.on());
+ const inFrame=t=>{const f=frame();return !!(f&&f.contains(t))};
+ const findAcc=k=>{const src=(HCUR&&HCUR.rows||[]).concat(SEE_ALL0);return src.find(r=>r.ex+'|'+r.id===k)||null};
+ let POP=null;
+ function popOpen(html,acc){
+  const swap=!!POP;popClose(true);
+  const f=frame();if(!f)return;
+  const el=document.createElement('div');el.className='scrim pt-fixed center';el.setAttribute('data-home-pop','');el.setAttribute('role','presentation');
+  el.style.cssText='background:rgba(0,0,0,.7);align-items:center;z-index:40';el.innerHTML=html;f.appendChild(el);POP={el,acc};
+  if(!swap)fx(el,[{opacity:0},{opacity:1}]);
+  fx(el.firstElementChild,[{opacity:swap?0:1,transform:'translateY(30px)'},{opacity:1,transform:'none'}]);
+ }
+ function popClose(now){
+  if(!POP)return;const {el}=POP;POP=null;
+  if(now||reduced())return el.remove();
+  el.style.pointerEvents='none';
+  const a=fx(el,[{opacity:1},{opacity:0}]);fx(el.firstElementChild,[{transform:'none'},{transform:'translateY(-30px)'}]);
+  if(a)a.onfinish=()=>el.remove();else el.remove()}
+ window.HOME_POP_CLOSE=()=>popClose(true);
+ // 지갑/UID 상세(실제 동작판 openAccount): 누른 계정으로 상세를 그림. DEX 표본 금액은 동작판 저장소(dex-state.js) 표본과 같게
+ function openView(a){
+  const cex=isCex(a.ex),seed=window.DEXSTATE&&DEXSTATE.seed().accounts.find(x=>x.id===a.id);
+  HOME_VIEW={ex:a.ex,type:cex?'CEX':'DEX',id:a.id,a:seed?seed.a:(a.amt||0),b:seed?seed.b:null,st:'ok'};
+  popClose(true);go('home.wallet:normal')}
+ // 소유권 확인 화면(실제 동작판 #/ownership — 목록판 own.verify 기본 상태 = 같은 코드): 그 계정을 넘김(동작판 저장소 own)
+ function toOwn(a){
+  if(a&&window.DEXSTATE){const s=DEXSTATE.load();s.own={ex:a.ex,type:isCex(a.ex)?'CEX':'DEX',id:a.id};DEXSTATE.save(s)}
+  popClose(true);go('own.verify:normal')}
+ // 행 제거(Remove UID · Remove Wallet — 실제 동작판 rowAct remove): 행이 접히며 사라지고 목록 · 총액을 다시 그림
+ function removeAcc(a){
+  popClose();if(!a||!HCUR)return;
+  HCUR.rows=HCUR.rows.filter(r=>!(r.ex===a.ex&&r.id===a.id));
+  const card=document.querySelector('#pt-frame [data-linked-card]');if(!card)return;
+  const k=a.ex+'|'+a.id,row=[...card.querySelectorAll('[data-acc-row]')].find(x=>x.getAttribute('data-acc-row')===k);
+  const grp=row&&row.closest('[data-acc-ex]');
+  const target=grp&&grp.querySelectorAll('[data-acc-row]').length>1?row:grp;
+  const done=()=>{const box=document.createElement('div');box.innerHTML=linkedCard(HCUR.rows,HCUR.lc);const nc=box.firstElementChild;card.replaceWith(nc);
+   const amt=document.querySelector('#pt-frame [data-balance-amt]');if(amt)amt.textContent=n2(sumLinked(HCUR.rows))+' USDT'};
+  if(!target||reduced()||!target.animate)return done();
+  const h=target.offsetHeight;target.style.overflow='hidden';
+  const an=target.animate([{height:h+'px',opacity:1},{height:'0px',opacity:0}],{duration:250,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});an.onfinish=done}
+ function accAction(a,from){
+  if(!a)return false;const s=a.st||'ok',dex=!isCex(a.ex);
+  if(s==='ok'||s==='zero'){openView(a);return true}
+  if(s==='issue'){popOpen(issueDialog(dex),a);return true}
+  if(s==='unlinked'){popOpen(reclaimDialog(dex),a);return true}
+  return from==='banner'?banAction(a):true}
+ function banAction(a){
+  const dex=!isCex(a.ex);
+  if(a.st==='fail'){popOpen(failDialog(dex),a);return true}
+  if(a.st==='ownfail'){popOpen(ownFailDialog(dex),a);return true}
+  if(a.st==='unlinked'){popOpen(reclaimDialog(dex),a);return true}
+  if(a.st==='reclaimfail'){popOpen(ownReasonDialog(dex),a);return true}
+  return false}
+ function seeOpen(){
+  SEE_F='All';let html;SEE_ALL=HCUR?HCUR.rows:SEE_ALL0;try{html=seeAllBox()}finally{SEE_ALL=SEE_ALL0}
+  popOpen(html,null);POP.see=HCUR?HCUR.rows:SEE_ALL0}
+ function seeFilter(k){
+  if(!POP||!POP.see)return;SEE_F=k;const src=POP.see;let html;SEE_ALL=src;try{html=seeAllBox()}finally{SEE_ALL=SEE_ALL0}
+  const t=document.createElement('div');t.innerHTML=html;const nb=t.firstElementChild,ob=POP.el.firstElementChild;
+  ob.querySelector('.row.g8').replaceWith(nb.querySelector('.row.g8'));const L=ob.querySelector('[data-see-list]');L.innerHTML=nb.querySelector('[data-see-list]').innerHTML;
+  if(window.UI&&UI.swapFx)UI.swapFx(L);else fx(L,[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],200)}
+ // ▾ 펼침/접힘(실서비스 ToggleIcon .2s) — 높이가 열리며 계정 줄이 보임
+ function toggleGroup(g){
+  const list=g.nextElementSibling;if(!list||!list.hasAttribute('data-acc-list'))return;
+  const open=list.hidden,ic=g.querySelector('[data-acc-toggle]');
+  g.setAttribute('aria-expanded',String(open));if(ic)ic.style.transform=open?'none':'rotate(180deg)';
+  if(open){list.hidden=false;const h=list.scrollHeight;fx(list,[{height:'0px',opacity:0},{height:h+'px',opacity:1}],200);return}
+  const h=list.offsetHeight,an=fx(list,[{height:h+'px',opacity:1},{height:'0px',opacity:0}],200);if(an)an.onfinish=()=>{list.hidden=true;an.cancel()};else list.hidden=true}
+ // 이벤트 캐러셀(웹: 둥근 이전/다음 · 모바일: 점 · 밀기)
+ function hevShow(c,i){
+  const tr=c.querySelector('[data-hev-track]'),n=c.querySelectorAll('[data-hev-slide]').length,mo=!!c.querySelector('[data-hev-dots]');
+  const last=mo?n-1:Math.max(0,n-2);i=Math.max(0,Math.min(last,i));c.dataset.i=i;
+  tr.style.transform=mo?`translateX(${-100*i}%)`:`translateX(${-359*i}px)`;
+  c.querySelectorAll('[data-hev-nav]').forEach(b=>{b.style.display=(+b.dataset.hevNav<0?i>0:i<last)?'flex':'none'});
+  c.querySelectorAll('[data-hev-dot]').forEach((d,k)=>{d.style.width=k===i?'24px':'6px';d.style.borderRadius=k===i?'8px':'50%';d.style.background=k===i?'var(--blue)':'#bcbfc3'})}
+ let drag=null;
+ document.addEventListener('pointerdown',e=>{const tr=e.target.closest&&e.target.closest('[data-hev-track]');if(tr)drag={c:tr.closest('[data-hev]'),x:e.clientX}});
+ document.addEventListener('pointerup',e=>{if(!drag)return;const d=e.clientX-drag.x,c=drag.c;drag=null;if(Math.abs(d)>40)hevShow(c,(+c.dataset.i||0)+(d<0?1:-1))});
+ window.addEventListener('click',e=>{
+  const t=e.target;if(!t||!t.closest||!inFrame(t))return;
+  const stop=()=>{e.preventDefault();e.stopImmediatePropagation()};
+  const nav=t.closest('[data-hev-nav]');if(nav){stop();const c=nav.closest('[data-hev]');return hevShow(c,(+c.dataset.i||0)+(+nav.dataset.hevNav))}
+  const dot=t.closest('[data-hev-dot]');if(dot){stop();return hevShow(dot.closest('[data-hev]'),+dot.dataset.hevDot)}
+  const grp=t.closest('[data-acc-group]');if(grp&&!t.closest('[data-home-pop]')){stop();return toggleGroup(grp)}
+  if(!onHome())return;
+  // 모달 안
+  if(POP&&POP.el.contains(t)){
+   if(t===POP.el){stop();return popClose()}
+   const chip=t.closest('[data-see-chip]');if(chip){stop();return seeFilter(chip.dataset.seeChip)}
+   const act=t.closest('[data-pop-act]');
+   if(act){stop();const k=act.dataset.popAct,a=POP.acc;
+    if(k==='close')return popClose();
+    if(k==='remove')return removeAcc(a);
+    if(k==='reclaim')return toOwn(a);
+    if(k==='support'){popClose(true);return go('support.main')}
+    if(k==='relink'){popClose(true);return go(act.dataset.go)}
+    return}
+   const ban=t.closest('[data-row-banner]');if(ban){stop();const a=findAcc(ban.dataset.acc);return a&&banAction(a)}
+   const row=t.closest('[data-acc]');if(row){stop();return accAction(findAcc(row.dataset.acc))}
+   return}
+  const see=t.closest('[data-go="home.main:seeAll"]');if(see){stop();return seeOpen()}
+  const ban=t.closest('[data-row-banner]');if(ban){stop();const a=findAcc(ban.dataset.acc);return a&&banAction(a)}
+  const row=t.closest('[data-acc-row]');if(row){stop();return accAction(findAcc(row.dataset.accRow))}
+ },true);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&POP)popClose()});
+ // 화면이 바뀌면(상태 고르기 · 뒤로가기) 떠 있던 모달은 치운다
+ window.addEventListener('hashchange',()=>popClose(true));
+}

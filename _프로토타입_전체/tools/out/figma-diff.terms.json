@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T11:10",
+ "generated": "2026-11-30T11:18",
  "html": "C:\\Users\\oem\\Desktop\\tethermax_project\\DEX\\_프로토타입_전체\\_latest.html",
  "results": [
   {
@@ -133,19 +133,7 @@
    "excepted": [],
    "geom": null,
    "color": {
-    "issues": [
-     {
-      "type": "배경색",
-      "kind": "버튼",
-      "figma": "#0031c6",
-      "proto": "#2453f0",
-      "d": 11.0,
-      "label": "Close",
-      "labels": [
-       "Close"
-      ]
-     }
-    ],
+    "issues": [],
     "pairs": 1,
     "dark": false,
     "excepted": []
@@ -280,19 +268,7 @@
    "excepted": [],
    "geom": null,
    "color": {
-    "issues": [
-     {
-      "type": "배경색",
-      "kind": "버튼",
-      "figma": "#0031c6",
-      "proto": "#2453f0",
-      "d": 11.0,
-      "label": "Close",
-      "labels": [
-       "Close"
-      ]
-     }
-    ],
+    "issues": [],
     "pairs": 1,
     "dark": false,
     "excepted": []

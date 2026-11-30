@@ -75,6 +75,8 @@ const site2 = {
     if (/^calc./.test(id)) return calcGo(id, st);
     // 행 배너·이슈 모달(결정 10차): 수동 연동 실패 사유 · 문제 안내. 모달 안 Link 버튼 → 연동 모달
     if (id === 'home.main' && ['linkFail', 'linkFailWallet', 'issue', 'issueWallet'].includes(st)) { const dex = /Wallet$/.test(st); openCustom(() => /^link/.test(st) ? HOMEX.failDialog(dex) : HOMEX.issueDialog(dex), 'center'); return true }
+    // 소유 확인 실패 · 연동 해제 행 모달(목록판 40-home과 같은 문구 · 버튼). 계정을 아는 곳(See All 행 · 배너)은 rowPop으로 따로 연다
+    if (id === 'home.main' && ['ownFail', 'ownFailUid', 'ownReason', 'ownReasonUid', 'reclaimPop', 'reclaimPopUid'].includes(st)) { const dex = !/Uid$/.test(st); openCustom(() => /^ownFail/.test(st) ? HOMEX.ownFailDialog(dex) : /^ownReason/.test(st) ? HOMEX.ownReasonDialog(dex) : HOMEX.reclaimDialog(dex), 'center'); return true }
     if (id === 'home.main' && L.open && L.step === 'custom' && L.kind !== 'full') { closeLayer(); return true }
     if (/^link./.test(id) && L.open && L.step === 'custom') { closeLayer(true); setTimeout(() => API.openLink(id === 'link.addr' ? { ex: 'Lighter', type: 'DEX' } : {}), 230); return true }
     if (id === 'own.verify') return ownGo(st, inLayer);
@@ -330,7 +332,7 @@ function cexSnapshot(cb) {
       const amtEl = $('[class*="__UidAmount"]', el);
       const single = !amtEl && !curMulti && curAmt != null;
       const nx = el.nextElementSibling, alertT = nx && /StatusAlert/.test(nx.className) ? nx.textContent : '';
-      const st = /Ownership verification was unsuccessful/.test(alertT) ? 'ownfail' : /Linking was unsuccessful/.test(alertT) ? 'fail' : 'ok';   // 금액 없는 거래소 행(수집본)은 금액 '-'. 수동 연동 실패(fail)·소유 확인 실패는 행 아래 배너(결정 10차)
+      const st = /Ownership verification was unsuccessful/.test(alertT) ? (/View reason/.test(alertT) ? 'reclaimfail' : 'ownfail') : /Linking was unsuccessful/.test(alertT) ? 'fail' : 'ok';   // STG 원문 `… View reason.` = 사유 모달 행(기존 MAX-561 13060:147002)   // 금액 없는 거래소 행(수집본)은 금액 '-'. 수동 연동 실패(fail)·소유 확인 실패는 행 아래 배너(결정 10차)
       rows.push({ ex: cur, id: num.replace(/^UID\s*/, '').trim(), amt: amtEl ? parseFloat(amtEl.textContent) || 0 : single ? curAmt : null, st, type: 'CEX' });
     });
     SEE.rows = rows; cb();
@@ -346,25 +348,63 @@ function seeAllRows() {
 function openSeeAll() {
   cexSnapshot(() => {
     window.SITELOGO = Object.assign({}, SEE.logos);
-    openCustom(() => { window.SITEA = seeAllRows(); window.SITEAF = SEE.chip; try { return HOMEX.seeAllModal() } finally { window.SITEA = null } }, S.vp === 'mo' ? 'full' : 'center', {   // 모바일 = 꽉 찬 모달(Figma 29449:145601)
+    openCustom(() => { window.SITEA = seeAllRows(); window.SITEAF = SEE.chip; try { return HOMEX.seeAllModal() } finally { window.SITEA = null } }, 'center', {   // 모바일도 가운데 카드(STG 실서비스 `Linked UIDs` 팝업 — 화면 폭 − 40, 사용자 2026-11-30)
       bind(box) {
         $$('.chip', box).forEach(c => { const k = c.textContent.trim(); if (!['All', 'CEX', 'DEX'].includes(k)) return; c.dataset.site = 'chip'; c.onclick = e => { e.stopPropagation(); SEE.chip = k; API.renderLayer({ swap: '[data-see-all] [style*="overflow-y:auto"]' }); } });
         // 계정 행 → 지갑/UID 상세
         $$('.row.between', box).forEach(r => {
           const t = (r.firstElementChild || r).textContent; const m = t.match(/(UID (\S+)|Wallet (0x\w{4})…(\w{4}))/); if (!m) return;
           const h0 = seeAllRows().find(x => m[2] ? x.id === m[2] : x.id.startsWith(m[3]) && x.id.endsWith(m[4])); if (!h0 || !['ok', 'issue', 'unlinked'].includes(h0.st)) return;   // 진입 없는 행은 눌림 표시도 없음
+          r.removeAttribute('data-go');   // 아래 onclick이 계정을 알고 처리(정적 data-go와 겹치지 않게)
           r.style.cursor = 'pointer'; r.classList.add('site-hoverrow');
           r.onclick = e => {
             e.stopPropagation();
             const rows = seeAllRows(); const hit = rows.find(x => m[2] ? x.id === m[2] : x.id.startsWith(m[3]) && x.id.endsWith(m[4]));
             if (!hit) return; const dex = isDex(hit.ex);
             if (hit.st === 'ok') return openAccount(hit);
-            if (hit.st === 'issue') return openCustom(() => HOMEX.issueDialog(dex), 'center');
-            if (hit.st === 'unlinked') { API.ST.own = { ex: hit.ex, type: dex ? 'DEX' : 'CEX', id: hit.id }; API.persist(); OWNX.setOwn(hit.ex, dex ? short(hit.id) : 'UID ' + hit.id, hit.id); window.SITEO_DLG = 1; let h; try { h = R.byId['own.home'].render(dex ? 'reclaim' : 'reclaimUid', { asBg: false, state: {} }) } finally { window.SITEO_DLG = 0 } return openCustom(() => h, 'center') }
+            if (hit.st === 'issue') return rowPop(hit, HOMEX.issueDialog(dex));
+            if (hit.st === 'unlinked') return rowPop(hit, HOMEX.reclaimDialog(dex));
+          };
+        });
+        // 행 아래 배너 › (실서비스 StatusAlert) — 수동 연동 실패 사유 · 소유 확인 실패(결과 OK / 사유) · 연동 해제 재청구 모달. 모달 버튼 → 소유권 확인 화면(그 계정이 채워짐) · 행 제거 · 연동 모달
+        $$('[data-row-banner]', box).forEach(b => {
+          b.removeAttribute('data-go');
+          b.onclick = e => {
+            e.preventDefault(); e.stopPropagation();
+            const [ex, ...rest] = (b.dataset.acc || '').split('|'), id = rest.join('|'), hit = seeAllRows().find(x => x.ex === ex && x.id === id); if (!hit) return;
+            const dex = isDex(hit.ex), k = b.dataset.rowBanner;
+            if (k === 'fail') return rowPop(hit, HOMEX.failDialog(dex));
+            if (k === 'ownfail') return rowPop(hit, HOMEX.ownFailDialog(dex));
+            if (k === 'reclaimfail') return rowPop(hit, HOMEX.ownReasonDialog(dex));
+            if (k === 'unlinked') return rowPop(hit, HOMEX.reclaimDialog(dex));
           };
         });
       }
     });
+  });
+}
+// 행 모달(목록판 40-home 홈 동작 처리기와 같은 결과) — 버튼 data-pop-act: close 닫기 · remove 그 행 제거 · reclaim 소유권 확인 화면(그 거래소 · UID/지갑) · relink 연동 모달 · support 고객지원
+function rowPop(hit, html) {
+  const dex = isDex(hit.ex);
+  openCustom(() => html, 'center', {
+    bind(box) {
+      $$('[data-pop-act]', box).forEach(b => {
+        b.removeAttribute('data-go');
+        b.onclick = e => {
+          e.preventDefault(); e.stopPropagation();
+          const k = b.dataset.popAct;
+          if (k === 'close') return closeLayer();
+          if (k === 'remove') {
+            if (dex) { API.ST.accounts = API.ST.accounts.filter(a => !(a.ex === hit.ex && a.id === hit.id)); API.persist(); post({ dexChanged: 1 }) }
+            else if (SEE.rows) SEE.rows = SEE.rows.filter(r => !(r.ex === hit.ex && r.id === hit.id));
+            return closeLayer();
+          }
+          if (k === 'reclaim') { API.ST.own = { ex: hit.ex, type: dex ? 'DEX' : 'CEX', id: hit.id }; API.persist(); closeLayer(true); return go2('/ownership') }
+          if (k === 'relink') { closeLayer(true); return setTimeout(() => API.openLink({ ex: hit.ex, type: dex ? 'DEX' : 'CEX' }), 230) }
+          if (k === 'support') { closeLayer(true); return window.ptSupport ? ptSupport() : toast('Live Chat') }
+        };
+      });
+    }
   });
 }
 function openAccount(x) {

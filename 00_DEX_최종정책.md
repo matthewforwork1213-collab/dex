@@ -817,8 +817,8 @@ STG(`www-dev.tethermax.io`, 2026-11-16, 게스트·회원 · PC·390) 순회에�
 | 출금 화면 `/withdrawal-apply` | 제목 `Claim` · `Total Claimable Cashback` · 칩 `Unclaimable` · `You can claim cashback if you receive an additional {n} USDT in exchange Cashback.` · `No UIDs are eligible to claim.` · `Auto Claim` · `Back to Home` | 이 문서의 출금 화면 문구(`Available Cashback` · `Withdraw`)보다 STG가 나중 판. **영문 출금 용어는 `Claim` 계열로 통일**(G-418) — 이 문서의 `Withdraw` 문구는 재작성 대상(G-419 확정: ①②③ 모두 진행 — 문구표에서 확정). `No UIDs are eligible to claim.`은 UID만 가리키므로 CEX·DEX를 함께 가리키는 문구로(G-108 확정: 국문 짝: `No account can be claimed yet. You can claim once {n} USDT more cashback accrues.`). 언어팩(Final Ver. 5)에 이 `Claim` 계열 문구가 없음 — 최신 언어팩으로 한국어 확인 필요 | **삭제** — 회원 출금 화면을 두지 않음(G-448 (사용자 2026-11-26)) |
 | 두 번째 출금 화면 `/withdrawal` (출금 가능 계정이 없을 때) | 제목 `Trading just a bit more and you can claim.` · `Cashback can be claimed for UIDs with 10 USDT or more in cashback.` · UID별 금액 + `Trading just a bit more` · 합계 `Cashback to be Claimed` · `Go back` | ① UID → 거래 계정(DEX 행은 지갑 주소 전체) ② 안내 문장이 매칭 공식(4-1)을 「캐시백 10 USDT 이상」으로만 표현 — 매칭 기준으로 다시 씀 (G-419 확정: ①②③ 모두 진행 — 문구표에서 확정) ③ 용어는 `Claim` 계열(G-418) | **삭제** — 회원 출금 화면을 두지 않음(G-448 (사용자 2026-11-26)) |
 | 쿠폰함 약관 `/coupon` `Terms & Conditions` | `In order to use a coupon, ‘UID binding’ must be completed with at least one exchange.` · `• Coupon for UID binding` / `'Coupon for UID binding' is given after finishing binding exchanges' UID for the first time.` | 쿠폰 사용은 DEX 지갑 포함(8-14) → 사용 조건을 「거래 계정(UID 또는 지갑) 1개 이상 연동」으로. 첫 연동 쿠폰은 발급이 CEX 첫 연동만이므로 그대로 두되 「거래소 UID 첫 연동」임이 드러나게. 문구 (G-419 확정: ①②③ 모두 진행 — 문구표에서 확정) | S-07 |
-| 개인정보처리방침 `/terms/privacy` | (b) 회원 수집 항목 `exchange name, exchange UID, exchange futures transaction history (date, volume)` · (c) 비회원 수집 항목 같은 형식 | (b)에 **지갑 주소 · DEX 거래 기록(수수료·거래 시각 등)** 추가, (c) 비회원 조회 식별자 처리 범위는 개정 6-5를 반영해 법무 검토. 개정 문안·시행 절차 ❓ (G-425, 법무) | S-08 |
-| 이용약관 `/terms/use` 6.8 | `Users who have their own user code can link multiple UIDs, but only their own UIDs can be bound.` | 거래 계정(UID · 지갑) 기준으로 — 본인 지갑만 연동 가능. 문안 ❓ (G-425, 법무) | S-09 |
+| 개인정보처리방침(약관 모달) | (b) 회원 수집 항목 `exchange name, exchange UID, exchange futures transaction history (date, volume)` · (c) 비회원 수집 항목 같은 형식 | (b)에 **지갑 주소 · DEX 거래 기록(수수료·거래 시각 등)** 추가, (c) 비회원 조회 식별자 처리 범위는 개정 6-5를 반영해 법무 검토. 개정 문안·시행 절차 ❓ (G-425, 법무) | S-08 |
+| 이용약관(약관 모달) 6.8 | `Users who have their own user code can link multiple UIDs, but only their own UIDs can be bound.` | 거래 계정(UID · 지갑) 기준으로 — 본인 지갑만 연동 가능. 문안 ❓ (G-425, 법무) | S-09 |
 | Beginner's Guide `Cashback Basics` `/beginner-guide/cashback-basics` | `Minimum claim: … for a UID reaches 10 USDT` · `Event reward rule: … for the same UID, at a 1:1 ratio` · `How: Members log in and click Claim from the home screen. Guest can select their exchange, enter their UID, and claim cashback from the homepage.` · `Link your UID: 3 USDT` | UID → 거래 계정 · 「Claim을 눌러 받는다」 → 10 USDT 이상이면 자동 지급(6-1) · 게스트 조회 가능·연동 후 지급으로 수정(6-5) · `Link your UID: 3 USDT`는 CEX 첫 연동만이므로 그대로 · 소제목은 웹 현행 `Claim cashback and rewards` 그대로 · 요약 박스 `KEY TAKEAWAYS`는 웹 현행 3줄에서 3번째 줄의 `UID`만 거래 계정으로. 문구 (G-419 확정: ①②③ 모두 진행 — 문구표에서 확정) | S-10 |
 | 홈 FAQ `/` | 회원 답변 `select your exchange, UID, and cashback type` · 비회원 답변 `Search for your exchange and UID on the TetherMax homepage…` · `Search for your exchange and UID to view your available cashback…` | 회원 답변 UID → 거래 계정 · 비회원 답변 삭제(6-5). 문구 (G-419 확정: ①②③ 모두 진행 — 문구표에서 확정) | S-11 |
 | 서비스 소개 `/service-intro-new` · TP `/tethermax-point` | `Join an exchange with your TetherMax code and just enter your UID.` · `links a UID` · `UID linked` · `trade using the exchange UID linked to your TetherMax account` | **UID → 거래 계정으로 교체**(G-424). 문구 (G-419 확정: ①②③ 모두 진행 — 문구표에서 확정) | S-13 |
@@ -831,7 +831,8 @@ STG(`www-dev.tethermax.io`, 2026-11-16, 게스트·회원 · PC·390) 순회에�
 
 | 요소 | 동작 · 조건 · 피드백 | REQ |
 |---|---|---|
-| 이용약관·개인정보처리방침 모바일 `Close` | 닫고 직전 화면으로 돌아간다(가입 화면에서 연 약관 모달과 같음) | REQ-718 |
+| 이용약관·개인정보처리방침 표시 | 페이지가 아니라 지금 화면 위 모달이다(실서비스 동작) — 푸터 Legal · 모바일 드로어 법적 행 · 가입 동의 문장 모두 같은 모달, 화면 이동·브라우저 기록 없음. 모달 = 오른쪽 위 X · 제목 `Terms of Use` / `Privacy Policy` · 본문 스크롤 영역(첫 줄 `TetherMax Terms of Service` / `TetherMax Privacy Policy`) · 아래 전폭 `Close`(PC·모바일 같은 모양) | REQ-718 |
+| 약관 모달 X · `Close` · 배경 · Esc | 모달만 닫고 지금 화면을 그대로 둔다(가입 화면에서 연 약관 모달과 같음) | REQ-718 |
 | 홈 FAQ 질문 | 펼침/접힘이며 한 번에 하나만 펼친다(약 0.3초, 기존 동작) | REQ-711 |
 | Cashback Basics 브레드크럼 `Beginner's Guide` | 모듈 목록으로 이동한다(기존 동작) | REQ-714 |
 | Cashback Basics `Share` | 기존 가이드 `Share` 동작 그대로다 | REQ-714 |
@@ -3703,13 +3704,14 @@ Cashback Landing(허브) → **Centralised Exchanges**(= 기존 CEX 거래소 �
 | `Language` 행 | 언어 바텀시트를 연다(기존 동작) | REQ-465 |
 | `Notices`(드로어·푸터) | 기존대로 Zendesk Help Center 공지를 새 탭으로 연다(사이트 안 공지 화면 신설 없음) | REQ-474 |
 | `Affiliate Partner Inquiry`(드로어) | Tally 제휴 문의 폼(`tally.so/r/obEp4N`)을 새 탭으로 연다(기존 동작) | REQ-474 |
+| 법적 행 `Terms of Use` · `Privacy Policy`(드로어) | 지금 화면 위에 약관 모달을 연다(화면 이동 없음 — REQ-718) | REQ-474 |
 | 떠 있는 고객지원 버튼(헤드셋) | Zendesk 상담 위젯을 연다(기존 동작) | REQ-474 |
 | 언어 시트 행 | 고른 언어 경로로 이동하고 시트를 닫으며, 현재 언어는 체크 표시이고 누르면 닫기만 한다(기존 동작) | REQ-465 |
 | 언어 시트 바깥(딤) | 시트를 닫는다(기존 동작) | REQ-465 |
 
 ### B-21-4 푸터
 
-지원 연락처 + **복사 컨트롤** · Company·Legal 링크 그룹 · 소셜 채널 행. infinity 로고마크 유지.
+지원 연락처 + **복사 컨트롤** · Company·Legal 링크 그룹 · 소셜 채널 행. infinity 로고마크 유지. Company = 게스트 `About TetherMax` · `Notices` · `Claim Cashback` / 회원 `About TetherMax` · `Notices`(실서비스 푸터 그대로 — `Affiliate Partner Inquiry` 없음). Legal = `Privacy Policy` · `Terms of Service`.
 
 **화면 요소 동작**
 
@@ -3717,8 +3719,7 @@ Cashback Landing(허브) → **Centralised Exchanges**(= 기존 CEX 거래소 �
 |---|---|---|
 | 푸터 `Live Chat` | Zendesk 상담 위젯을 연다(기존 동작) | REQ-472 |
 | 푸터 `Notices` | Zendesk Help Center 공지를 새 탭으로 연다(드로어 `Notices`와 같음) | REQ-472 |
-| 푸터 `Affiliate Partner Inquiry` | Tally 제휴 문의 폼을 새 탭으로 연다(기존 동작) | REQ-472 |
-| 푸터 Legal `Terms of Service` | 이용약관 화면으로 이동한다(기존 푸터 라벨 그대로, 드로어 법적 행은 `Terms of Use` — REQ-474) | REQ-472 |
+| 푸터 Legal `Privacy Policy` · `Terms of Service` | 지금 화면 위에 약관 모달을 연다(화면 이동 없음, 실서비스 동작 — REQ-718. 기존 푸터 라벨 그대로, 드로어 법적 행은 `Terms of Use` — REQ-474) | REQ-472 |
 | 푸터 소셜 아이콘 | 블로그(tistory)·YouTube·X·Telegram을 새 탭으로 연다(기존 4종) | REQ-472 |
 
 ### B-21-5 CEX 거래소 목록 페이지 (`LS-1`~`LS-3`, 기존 페이지 유지)

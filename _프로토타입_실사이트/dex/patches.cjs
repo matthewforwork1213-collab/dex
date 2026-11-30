@@ -93,7 +93,7 @@ const PATCH = [
 const EXPORT = {
   '70-hub.js': ";window.HUBX={calcCard,panelCard,hero,routes,compare,why,shell,routeList,HB_DEX,HB_CEX,HB_BRK,setVol:v=>{HB_VOL=v},get vol(){return HB_VOL}};",
   '80-dex.js': ";window.DEXX={DX,dtDrawer,ovPage,dtPage,offerBox,dtStructure,dtGuide,calc};",
-  '40-home.js': ";window.HOMEX={seeAllModal,ST,hChip,n2,short,mark,issueDialog,failDialog};",
+  '40-home.js': ";window.HOMEX={seeAllModal,ST,hChip,n2,short,mark,issueDialog,failDialog,reclaimDialog,ownFailDialog,ownReasonDialog};",
   '100-summary.js': ";window.SUMX={sel,menu,mItem,chk,logo,short,TY};",
   '60-own.js': ";window.OWNX={muiDialog,mBtn,oAlert,setOwn:(d,s,f)=>{OWN_DEX=d;OWN_SHORT=s;OWN_FULL=f||s}};",
   '50-link.js': ";window.LINKX={linkModal,moForm,splash,webExchangeField,moSheet,uidLinkForm,guide,ADDR_KO,DEXES,WEB_CEX,get addr(){return ADDR},setAddr:v=>{ADDR=v},setSel:v=>{selectedExchange=v}};",

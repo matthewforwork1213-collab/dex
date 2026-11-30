@@ -90,6 +90,7 @@
 | `Link UID` 버튼 · UID 연동 팝업 오버레이 · 홈 `Link more …` 줄 | 수집 팝업 대신 DEX 앱 연동 모달(거래소 상세 페이지면 그 CEX가 미리 선택됨) |
 | GNB `Cashback ▾` | 결정 D4: `Cashback Hub`(→ 허브) · `Cashback Calculator`(→ `/en/payback`). 실사이트 `Exchanges`를 `Cashback Hub`로 바꾸고 `Brokers` 항목을 뺀다. 회원 GNB `Cashback` 클릭 → 허브. 모바일 ☰ → DEX 앱 드로어(같은 D4 구성) |
 | 회원 홈 `See All` · 행 클릭 | `See All` → 연동 계정 목록 모달(결정 Q3, 수집본 모달 대신). 행 → 지갑/UID 상세(여러 UID 묶음 행은 목록 모달). DEX 행이 있으면 왼쪽 아래 「테스트 · 연동 계정 행 상태」(행마다 상태 선택 · 심사 중이면 승인/거절) |
+| 푸터 Legal `Privacy Policy` · `Terms of Service`(·레이어 안 `/en/terms/*` 링크) | 페이지 이동 대신 지금 화면 위 약관 모달 — 가입 화면에서 수집한 실서비스 약관 모달 조각(`frags/guest__en__signup.{pc\|mo}.2f4da091` · `8712b61f`)을 `TermsModal` 배경으로 띄움. X · `Close` · 배경 · Esc로 닫힘, 주소(화면 상태)·기록 변화 없음(사용자 결정 2026-11-30). DEX 앱 푸터 · 드로어 · 가입 동의 링크는 `04-behave.js` 같은 모양 모달 |
 | 회원 홈 | `Linked UID` → `Linked Accounts`, 푸터 `Using multiple platforms? Link more accounts`(Figma HW1), 연동한 계정 행을 금액순 위치에 추가(행 상태 표시는 「클릭 전수 점검」 절의 행 상태 표 — 결정 10차), 총액에 합산. 방금 연동한 행은 스크롤 + 강조 + `Account linked successfully` 토스트 |
 
 수집 도구(`tools/`)·스냅숏(`pages/`)은 고치지 않았다.
