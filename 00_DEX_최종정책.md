@@ -302,7 +302,7 @@ V2(트레이더 0% + 커미션 100%)에서는 **테더맥스가 원장 값으로
 
 ### 연동 전 잔액 처리 상태표
 
-API-007 · API-109 · API-115 · JOB-D05 · JOB-D07 · JOB-D10은 이 표를 기준으로 처리합니다. 「점유」 = 그 계정을 다른 회원이 연동 신청할 수 없게 잡고 있는 회원.
+API-007 · API-115 · JOB-D05 · JOB-D07 · JOB-D10은 이 표를 기준으로 처리합니다. 「점유」 = 그 계정을 다른 회원이 연동 신청할 수 없게 잡고 있는 회원.
 
 | # | 사건 | 현재 상태 | 돈이 있는 곳 | 점유 | 다음 상태 | 회원 알림 | TP · 초대 실적 · 첫 출금 혜택 |
 |---|---|---|---|---|---|---|---|
@@ -473,7 +473,6 @@ API-007 · API-109 · API-115 · JOB-D05 · JOB-D07 · JOB-D10은 이 표를 기
 | 포인트 (TP) | ✅ | DEX 실적도 적립. **사용자 화면 수정 없음**(거래소 축이 없음). 어드민 포인트 관리에 DEX 포함 |
 | 앱푸시 · 이메일 알림 | ✅ | 10장 |
 | 공지 · 이메일 수신거부 | ✅ | ➖ |
-| 국가별 거래소 노출 제어 | ⛔ | **없는 기능** — 현재 서비스에 거래소별 국가 노출 제어가 없고 DEX에도 만들지 않음. 거래소 노출은 기존 `노출` 필드로만 정함 (사용자 2026-11-30) |
 | 캐시백 요약 (히스토리) | ✅ | 8-9 |
 | 누적 캐시백 | ➖ | **이번 범위 제외** — 홈 누적 캐시백 블록(MAXOP-731)을 넣지 않음 |
 | 캐시백 타임라인 | ✅ | **지갑·UID 상세** 기능 — 회원 홈 행에서 들어가는 상세의 `Earning Timeline`(회원 홈에는 섹션 없음). DEX 전용 단계 없음, 거래 시작 → 마감 → 업데이트 시각이 거래소별로 다름. "최대 1시간 차이" 문구도 DEX 기준으로 재작성 |
@@ -916,8 +915,7 @@ DEX 행 포함. 계정별 기존 마진 수정 모달 유지. 마진율은 기�
 | 화면 | 정책 |
 |---|---|
 | **Account List (계정 리스트)** | 통합 필터 `전체 / CEX / DEX` · DEX 지갑 전체 주소 · 캐시백·이벤트 리워드·누적 출금에 DEX 포함. `소유권 Y/N` 필터는 DEX도 같은 규칙 |
-| **소유 확인 · 소유 확인 제한 내역** | **CEX · DEX 모두** — 기존 화면 그대로 같은 큐에 DEX 지갑 신청 포함 — DEX 행은 UID 열에 지갑 전체 주소만 다름. DEX 수동 연동 확인(확인 중 판정)과는 다른 메뉴 (5-10) |
-| **DEX 수동 연동** | **없음** — DEX 연동은 파트너 귀속 조회 자동 판정만. 자동 재확인(15분 × 최대 4회)으로도 확인되지 않으면 연동 실패로 끝나고 운영자 승인·거절 단계는 없음(G-068). 기존 CEX `Linking Management`·`Manual Linking Application`은 그대로 |
+| **소유 확인 · 소유 확인 제한 내역** | **CEX · DEX 모두** — 기존 화면 그대로 같은 큐에 DEX 지갑 신청 포함 — DEX 행은 UID 열에 지갑 전체 주소만 다름. (5-10) |
 | UID 예외 처리 | 기존 기능: 등록 UID는 API에 잡혀도 지급 제외, "하위의 하위"까지, 거래 커미션 규칙 적용. DEX 지갑에 어떻게 적용할지(이슈 지갑 개념) (G-077 확정: 지갑 단위 수동 등록(CEX와 같은 방식)·G-078 확정: 이슈 지갑을 별도 상태로 둔다(ApeX AID 미반환 · 제한 IP 거래). 맥스보드 REQ-114·115 적용) |
 
 ## 9-5. 캐시백
@@ -956,7 +954,7 @@ DEX 행 포함. 계정별 기존 마진 수정 모달 유지. 마진율은 기�
 
 ## 9-8. 연동 한도
 
-통합 한도·확인 중 점유는 확정이지만 **신규 한도 관리 화면의 승인은 아닙니다.** 수치는 거래소 레코드(노출)와 현행 산식에서 이미 나옴(G-479). 어드민에 회원별 사용량(`사용 / 한도`) 표시는 두지 않음 — 기존 그대로(G-221). 한도 규칙과 회원 한도 도달 문구는 기존 그대로.
+통합 한도·확인 중 점유는 확정이지만 **신규 한도 관리 화면의 승인은 아닙니다.** 수치는 거래소 레코드(노출)와 현행 산식에서 이미 나옴(G-479). 한도 규칙과 회원 한도 도달 문구는 기존 그대로.
 
 ## 9-9. Cashback Products (신규 최상위 메뉴, `NAV-1`)
 
@@ -1831,7 +1829,7 @@ Aster는 회원별 테더맥스 커미션 필드를 요청한 적이 없음(트�
 - **미매칭 큐는 두지 않는다.** 운영자 수동 매칭 · `Mark not TetherMax attributed` · 보류 · `Reopen` · 매일 자동 재매칭 작업이 없다.
 - 원장 수집 시작 전 기록이 파트너 조회 한도(180일)로 잘리면 성공 화면에 `Cashback shown from {date}`.
 
-### ApeX 접속 제한 지역 거래
+### ApeX 접속 차단 국가 거래
 - ApeX는 KYC·자체 국가 제한이 없지만 국가에 따라 접속을 막을 수 있다. 그런 IP의 거래는 원장에 커미션이 없어 카드가 오류 없이 `0.00`일 수 있음 — 별도 캡션 없음 (G-088).
 
 ### DEX 오프보딩 (연동자가 있는 상태)
@@ -2175,7 +2173,7 @@ Lighter 화면 어디에도 `Withdraw on Lighter`·인티그레이터 승인 상
 - Lighter 주중은 「집계 전」(G-100). 추정 줄은 두지 않으며 Lighter 온보딩(G-428) 때 재확인.
 - Lighter 등급(`account_tier`)을 못 받으면 상태를 추측하지 않고 `연동 완료`.
 - Lighter 화면 어디에도 `Withdraw on Lighter`·인티그레이터 승인 상태·서명 요청·지갑 연결 요청이 나오지 않음.
-- ApeX: 접속 제한 지역 IP의 거래는 원장에 커미션이 없어 오류 없이 `0.00`일 수 있음 — 별도 캡션 없음 (G-088).
+- ApeX: 접속 차단 국가 IP의 거래는 원장에 커미션이 없어 오류 없이 `0.00`일 수 있음 — 별도 캡션 없음 (G-088).
 - Figma에 DEX 정산 상태 라벨 세트(`Credited` · `Withheld`)가 없음.
 
 근거: 10.txt LK-9·LK-10 (p.41~43), 09.txt EC-DEX-6~18, 13.txt CS-6, 화면_수정_필요_목록:510-512
@@ -3954,7 +3952,7 @@ Cashback Landing(허브) → **Centralised Exchanges**(= 기존 CEX 거래소 �
 
 | PRD 제안 역할 | 맡는 일 |
 |---|---|
-| Backoffice administrator | 파트너 레코드 · Exchange Type · 파트너 API 키 설정·교체 · DEX별 설정 · 초대 설정 · ApeX `Re-key` |
+| Backoffice administrator | 파트너 레코드 · Exchange Type · 초대 설정 · ApeX `Re-key` |
 | Content operator | 순서 · 콘텐츠 에디터 · Spending Estimate (배포 없이) · 초대 문구 |
 | Cashback operations | Lighter CSV 가져오기 · 확인 중 연동 판정 · `Poll now` · 조회 |
 | Cashback operations lead | Lighter 같은 주 파일 교체 |
@@ -4346,17 +4344,13 @@ Cashback Landing(허브) → **Centralised Exchanges**(= 기존 CEX 거래소 �
 
 ### C-4-2. 연동 관리 (`Linking Management`) · 수동 연동 신청 (`Manual Linking Application`)
 
-**기존 CEX 화면 그대로 — DEX 수동 연동 검토 없음.** DEX 연동은 파트너 귀속 조회 자동 판정만이다(본문 5-4 · G-068). 확인 중 DEX 연동을 운영자가 승인·거절하는 상태·필터·검토 모달·큐·거절 사유 코드·접수 Slack 알림을 만들지 않는다. 자동 재확인(15분 × 최대 4회)으로도 확인되지 않으면 연동 실패(기존 연동 실패 처리·문구)로 끝난다 (사용자 2026-11-30).
+**기존 CEX 화면 그대로 — DEX 변경 없음.** DEX 연동은 파트너 귀속 조회 자동 판정만이고, 자동 재확인(15분 × 최대 4회)으로도 확인되지 않으면 연동 실패(기존 연동 실패 처리·문구)로 끝난다(본문 5-4 · G-068).
 
 | 항목 | 규칙 |
 |---|---|
 | ApeX | `is_partner_referral false` → 연동하지 않음(PRD `LNK-24`) |
 
 근거: 05.txt LNK-3·LNK-16·LNK-23·LNK-24, 사용자 결정 2026-11-30
-
-### C-4-3. DEX 수동 연동 거절 사유 코드 · Lighter 확인 중 큐
-
-**없음** — 운영자 검토가 없고(C-4-2) Lighter도 다른 DEX와 같은 표준 방식이다(G-428).
 
 ### C-4-4. 연동 감사 로그 (백엔드 기록, 어드민 화면 없음)
 
@@ -6233,7 +6227,6 @@ V2(트레이더 0%, 커미션 100% → 테더맥스)에서는 **테더맥스가 
 | 마스킹 | `userReferrals`의 referee 주소 = **`0x` + 앞 2 + 뒤 4 hex** (= 체크섬 주소의 앞 4자·뒤 4자, 예 `0x12…abcd`). 회원 주소를 **EIP-55 체크섬으로 변환 후 같은 방식으로 마스킹**해 비교(10-19 senya 확인: EIP-55 체크섬 기준, `0x` 포함 앞 4자). 전체 주소는 주간 CSV에만 |
 | 오류 | 공개 코드 검증 엔드포인트 없음(자기 코드는 `referral/get`으로 확인). 없는 코드는 `referral/use`가 `"referral code not found"`로 거부 |
 | 테스트넷 | `testnet.zklighter.elliot.ai`(chain ID 300), 앱 `testnet.app.lighter.xyz`. **주간 지급은 메인넷만** |
-| 제한 지역 | 이용약관 `lighter.xyz/terms`. 프로그램 규칙은 공개 레퍼럴 페이지, Lighter가 언제든 변경 가능 |
 | 요율 (미확정) | 테더맥스 **20% referral fee kickback** + referee **10% 수수료 할인(주차 이월)**, "전환 중". "we can calculate those as you see fit, e.g. rebate to the referee an higher % taken from your kickback" (10-10 Supertramp) |
 
 **엔드포인트 (✔)**
@@ -6329,7 +6322,7 @@ V2(트레이더 0%, 커미션 100% → 테더맥스)에서는 **테더맥스가 
 | 4 System Restrictions & Token | GET | — | `geo_restrictions` Array, `other_restrictions` Object(이벤트·trade-to-earn 기간 임시 수수료율 변경), `batch_token_lookup` Object(토큰 소수 자릿수·환산율) |
 | 5 Webhook | push | 수신 URL·화이트리스트는 어카운트 매니저 통해 설정 | 이벤트·payload "개발 완료 후" |
 
-- 테더맥스 처리(원본 제안): 귀속 API엔 **지갑 주소만** 보내고 `registration_date`·`current_eligibility` 저장, 필드명 `is_partner_referral`은 매핑·업로드·로그에서 그대로. 상품별 요율(perpetuals · prediction markets · special events) 중 **special events는 저장만 하고 `Held`, 회원 노출 안 함.** Restrictions API **하루 1회** 읽기 → `geo_restrictions`는 ApeX 레코드 `제한 지역`에 자동 반영(바뀌면 감사, 운영자는 추가만), `other_restrictions`는 ApeX 레코드에 공지, `batch_token_lookup`은 저장만. **Test accounts 목록**의 지갑 레코드는 회원 화면·합계·리포트에서 제외. 원장 조회 주기 1시간(G-336), 데이터 지연 임계 2시간(G-348).
+- 테더맥스 처리(원본 제안): 귀속 API엔 **지갑 주소만** 보내고 `registration_date`·`current_eligibility` 저장, 필드명 `is_partner_referral`은 매핑·업로드·로그에서 그대로. 상품별 요율(perpetuals · prediction markets · special events) 중 **special events는 저장만 하고 `Held`, 회원 노출 안 함.** Restrictions API **하루 1회** 읽기 → `other_restrictions`는 ApeX 레코드에 공지, `batch_token_lookup`은 저장만. **Test accounts 목록**의 지갑 레코드는 회원 화면·합계·리포트에서 제외. 원장 조회 주기 1시간(G-336), 데이터 지연 임계 2시간(G-348).
 - [확인필요] 구 API `api/clients`에 사용자별 `commissions`가 있는데 10-19 John은 "commission API에 커미션 금액·요율·user ID 없음"이라고 함 — 신규 API 3을 말한 것인지 정리 필요. 🔴 출시 차단 범위가 달라짐.
 
 **➜ 우리 요청**
@@ -6388,7 +6381,7 @@ V2(트레이더 0%, 커미션 100% → 테더맥스)에서는 **테더맥스가 
 - ➜(미발송) 대조 검사(06d 초안): `selfRebateAmount = feeBasis × rebateRate` · `rebateAmount = selfRebateAmount + downlineRewardAmount` · `payoutId` 공유 레코드 합 = 이체 · `totalPaidAmount` = Paid 합 · 일별 `partnerCommissionAmount` 합 = 그날 커미션 레코드 · 월 통화별 합 = 명세서. (트레이더 리베이트 검사는 두지 않음 — G-342)
 - ➜(미발송, 06d 초안) 테스트 계획(EdgeX용 6단계): 귀속 → 일별 레코드 01:00 UTC·레코드 `id` 멱등 → Pending→Paid와 `payoutId`·`transferId`·`collateralTransactionId` → 0.01 USDC 미만 이월 → `user.rate_changed` → 기간 합계 일치.
 
-**⏳ EdgeX 쪽 미회신**: 벌크 레퍼럴 목록 API · 실제 API 사양(엔드포인트·인증·파라미터) · V2 전체 · `partnerRate` 값 · 신규 귀속·Pending→Paid 웹훅 · 정정 표현 · 제한 지역(이 셋은 "Everything else … works"로 원칙 수락, 상세 사양 미수신).
+**⏳ EdgeX 쪽 미회신**: 벌크 레퍼럴 목록 API · 실제 API 사양(엔드포인트·인증·파라미터) · V2 전체 · `partnerRate` 값 · 신규 귀속·Pending→Paid 웹훅 · 정정 표현(이 항목들은 "Everything else … works"로 원칙 수락, 상세 사양 미수신).
 
 **요청 미발송이라 회신 대기가 아닌 것**: override 비활성화(06d D4).
 
@@ -6584,7 +6577,7 @@ EdgeX는 "확인을 받으면 엔드포인트·인증·서명·푸시 포맷·�
 | 대조 | 연동 지갑(+계정 ID)으로 매칭, **연동 전 지갑의 레코드는 버리지 않고 보관했다가 연동 시 적립** · 월말 통화별 레코드 합 = 월 명세서 · **명세서 후 30일 내** 레코드 ID 인용해 이견 제기 |
 | 서비스 수준 (4곳 공통) | 가용성 **월 99.5%** · 레코드 제공(ApeX 시간당 정산 후 1시간 내 / EdgeX 01:00 UTC / Aster 다음 날 09:00 UTC / Lighter T-1 일일(시각 ⏳)) · 호환성 깨지는 변경 고지 **30일** · 정산 통화·요율·제한 변경 고지 **14일**(Aster는 USDT 가격 출처·바인딩 기간 포함) · **P0 장애 1시간 내 확인, 24/7** · 공동 텔레그램 + 양측 담당 엔지니어 |
 | 공동 문구 | "TetherMax never asks a trader for a private key, a seed phrase or a wallet signature. Traders paste their public wallet address, and nothing else." — 파트너 공동 자료에도 기재 요청(4곳) |
-| 관할 지역 (P2) | ① 사용자 소개를 받지 않아야 하는 관할 ② 서비스 미제공 국가 목록 → 국가별 노출 제어 초기값. 회신: ApeX만(E-6-2), Lighter는 약관 참조 |
+| 관할 지역 (P2) | ① 사용자 소개를 받지 않아야 하는 관할 ② 서비스 미제공 국가 목록. 회신: ApeX만(E-6-2), Lighter는 약관 참조 |
 | 공통 협상 5항목 상세 | ① 원장 갱신 ↔ 지급 타이밍(결정 필수) ② 지갑 검증 = 서명 vs 허용 목록(allowlist)(결정 필수) ③ API 키 발급 + IP 허용 목록(논의) ④ 오류·지연 후 재집계 시점과 양측 통지 방법(결정 필수) ⑤ 발송본(10-20) = **거래량(symbol·volume) 제공 여부**(Lighter·ApeX·Aster·EdgeX 국문판. EdgeX 영문판엔 5항목 없음). ➜(미발송, 10-21 개정안) = 시간당 타임스탬프 · `account_tier` · `network` — 정정 요청서 발송 필요(E-0) |
 | 파트너 공통 API 4종 (ApeX v1.6·EdgeX v1.2·Aster v1.3) | 레퍼럴 검증 · 귀속 조회 · 커미션 원장 · 웹훅 + 월간 명세서 + 읽기 전용 파트너 키 + lookback 최대 180일. **P1 항목은 출시 후 유예 기간(E-6-0) 안에 필요** |
 
@@ -7300,7 +7293,7 @@ PRD 작성자가 Confluence 원문을 고칠 때 쓰는 표입니다. **유지**
 | `EXT-1`~`EXT-5` Exchange Type 필수·게이트·None 불가·변경 불가·백필 | 유지 | F-1-4 NFR-1 |
 | `EXT-6` Brokers 값 | 폐기 | C-5 |
 | `EXT-7`~`EXT-10`, `EXT-12`, `EXT-13`, `EXT-15`, `EXT-16` | 유지 (`EXT-12` 키 — 백엔드 비밀값, `EXT-15` as-at, `EXT-16` 비활성화) | — |
-| `EXT-14` 제한 지역 | 폐기 — 국가별 노출 제어 없음 | 본문 7장 |
+| `EXT-14` | 폐기 | 본문 7장 |
 | `EXT-11` DEX 보상 딥링크 | 폐기 | C-21 |
 | `EXT-17` 지갑 한도 | 폐기 | C-2 |
 | `EXT-18`~`EXT-20` 거래소별 연동 설정 | 유지 — 백엔드 설정(어드민 화면 없음, 부록 C-2-4 · E-10). Lighter는 표준 방식(G-428) | C-2-4 |

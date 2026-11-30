@@ -98,5 +98,5 @@ R('bd/LIST',{group:'맥스보드',label:'맥스보드 목록',states:[['normal',
 R('bd/LG-2',{label:'맥스보드 빙고판 생성',states:[['normal','DEX 거래소 선택','REQ-604 · G-317 · G-318 · G-325'],['streak','STREAK_DAYS_EXCEED_PERIOD','REQ-605 · G-391']],render:bdCreate,fu:['FA-061']});
 R('bd/BATCH',{label:'맥스보드 배치·복구',states:[['normal','배치 탭','REQ-605'],['recover','복구 팝업 — 파트너 원장 수신분','REQ-605'],['noSource','BATCH_SOURCE_NOT_FOUND','REQ-605'],['pending','원장 미완료 날','G-389']],render:bdBatch,fu:['FA-061']});
 R('dx/QZ',{label:'퀴즈 어드민',states:[['normal','Exchange에 DEX · 0/1/2 단계','REQ-606'],['edit','등록 후 — Exchange 수정 불가','REQ-606'],['cs','CS 조회','REQ-606']],render:qzAdmin,fu:['FA-062','FA-021']});
-R('ac/BSTX',{label:'부스트 적용 거래소 (DEX 범위 밖)',states:[['normal','기존 화면 그대로 — CEX만','N7']],render:bsAdmin,fu:['FA-063']});
+R('ac/BSTX',{label:'부스트 적용 거래소 (DEX 범위 밖)',states:[['normal','기존 화면 그대로 — CEX만','N7']],render:bsAdmin,fu:[]});
 }

@@ -20,7 +20,7 @@ function lkSelector(c){
  if(c==='intro')return v22Dlg(`<h3>Have you registered a trading account with the TetherMax referral code?</h3><p>You must link your UID to claim USDT from TetherMax.</p><p class="sb">${LK_TBD('UID → 거래 계정 · 지갑 문구 교체','REQ-712')}</p><div class="row2">${v22Btn('Yes, I have one!','','data-go="link/ADDR"')}${v22Btn('No, not yet!','sec')}</div>${LK_SIGNUP()}`,'v22-full');
  let list=lkLinkable().filter(p=>chip==='all'||p.type===chip.toUpperCase()).filter(p=>!q||p.name.toLowerCase().includes(q));
  const body=c==='fail'?`<div class="v22-empty">${LK_TBD('파트너 목록 로드 실패 처리 (오류 + Retry / 기존 CEX 캐시 우선)','G-097')}</div>`
-  :list.length?list.map(p=>lkRow(p,chip==='all',p.id===presel,c==='region'&&p.id==='aster'?`<span class="sb">${LK_TBD('지역 제한 사유','G-161')}</span>`:'')).join('')
+  :list.length?list.map(p=>lkRow(p,chip==='all',p.id===presel,'')).join('')
   :`<div class="v22-empty">No results found</div>`;
  const popular=q||c==='fail'?'':`<div class="ch"><h3>${T('Popular partners','인기 제휴 거래소')}</h3></div><div class="v22-tiles">${lkLinkable().slice(0,5).map(p=>`<div class="c flat ${p.id===presel?'selected':''}">${lkMark(p)}<b>${esc(p.name)}</b></div>`).join('')}</div>`;
  const none=false; // G-379: 선택 없음 상태 없음 — 체크리스트 진입도 목록 첫 거래소 기본 선택
@@ -114,7 +114,7 @@ function lkHome(c){
 }
 
 // ---------- 등록
-const SEL_STATES=[['normal','진입: 체크리스트 — 목록 첫 거래소 기본 선택(G-379)','REQ-051'],['homeFooter','진입: Linked Accounts 푸터 → DEX 목록','REQ-051'],['detail','진입: DEX 상세 → 그 DEX 선택','REQ-051'],['hub','진입: 허브 → 그 거래소 선택','REQ-051'],['cex','칩 Centralised Exchanges','REQ-055'],['dex','칩 Decentralised Exchanges (배지 없음)','REQ-055'],['one','검색 결과 1건','REQ-056'],['many','검색 결과 여러 건','REQ-056'],['none','검색 결과 없음 (No results found)','REQ-056'],['dexbit','DEX 칩에서 «bit» → 0건','REQ-056'],['region','지역 제한 DEX','REQ-120 · G-161'],['fail','파트너 목록 로드 실패','REQ-059 · G-097'],['intro','STG 웹 진입 질문','REQ-712']];
+const SEL_STATES=[['normal','진입: 체크리스트 — 목록 첫 거래소 기본 선택(G-379)','REQ-051'],['homeFooter','진입: Linked Accounts 푸터 → DEX 목록','REQ-051'],['detail','진입: DEX 상세 → 그 DEX 선택','REQ-051'],['hub','진입: 허브 → 그 거래소 선택','REQ-051'],['cex','칩 Centralised Exchanges','REQ-055'],['dex','칩 Decentralised Exchanges (배지 없음)','REQ-055'],['one','검색 결과 1건','REQ-056'],['many','검색 결과 여러 건','REQ-056'],['none','검색 결과 없음 (No results found)','REQ-056'],['dexbit','DEX 칩에서 «bit» → 0건','REQ-056'],['fail','파트너 목록 로드 실패','REQ-059 · G-097'],['intro','STG 웹 진입 질문','REQ-712']];
 v22Group2('link','지갑 연동');
 for(const k of ['L0','L1'])v22Retire('link/'+k,'link/SEL');
 for(const k of ['L3','L10','ERROR','GUIDE','E4'])v22Retire('link/'+k,'link/ADDR');
