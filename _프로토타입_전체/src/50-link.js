@@ -189,7 +189,7 @@ R.screen({id:'link.select',group:'link',title:'거래소 선택',route:'/link (�
   {id:'dexbit',label:'DEX 칩에서 «bit» → 0건',figma:{mo:'29051:104597'},note:'V2.2 <code>link/SEL#dexbit</code> — 검색은 선택된 칩 안에서만(REQ-056). 모바일 Figma DEX search no results(<code>No results found for “bit”</code>)'},
   {id:'region',label:'지역 제한 DEX — 목록에서 제외',figma:null,note:'V2.2 <code>link/SEL#region</code>. G-161 확정: 이유 표시 없음 — 서버가 제외(EX-05). 예시: Aster 제외'},
   {id:'fail',label:'파트너 목록 로드 실패 (캐시 없음)',figma:null,note:'V2.2 <code>link/SEL#fail</code>. G-097 확정: 캐시된 목록 우선, 캐시도 없을 때만 오류 + <code>Retry</code>, <code>Popular partners</code> 숨김. 오류 문구는 Figma API 상태 보드 S5_05 원문'},
-  {id:'intro',label:'STG 웹 진입 질문',figma:null,note:'V2.2 <code>link/SEL#intro</code> — 현행 <code>/uidlinking</code> 첫 질문(REQ-712)'},
+  {id:'intro',label:'STG 웹 진입 질문',figma:{pc:'29422:138484'},note:'V2.2 <code>link/SEL#intro</code> — 현행 <code>/uidlinking</code> 첫 질문(REQ-712)'},
  ],
  render(st){
   const mo=S.vp==='mo';

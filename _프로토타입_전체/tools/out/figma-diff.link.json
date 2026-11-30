@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-27T22:26",
+ "generated": "2026-11-30T09:51",
  "html": "C:\\Users\\oem\\Desktop\\tethermax_project\\DEX\\_프로토타입_전체\\_latest.html",
  "results": [
   {
@@ -194,12 +194,7 @@
    "diff": [],
    "excepted": [],
    "geom": null,
-   "scope_overlay": true,
-   "same_node": [
-    "link.select:dexlist",
-    "link.select:uid",
-    "link.select:uidFilled"
-   ]
+   "scope_overlay": true
   },
   {
    "screen": "link.select",
@@ -883,6 +878,135 @@
    "excepted": [],
    "geom": null,
    "scope_overlay": true
+  },
+  {
+   "screen": "link.select",
+   "group": "link",
+   "title": "거래소 선택",
+   "state": "intro",
+   "label": "STG 웹 진입 질문",
+   "vp": "pc",
+   "node": "29422:138484",
+   "src": "정밀",
+   "node_name": "Web / uidlinking · 진입 질문 (꽉 찬 모달)",
+   "found": true,
+   "fig_hidden": false,
+   "full": true,
+   "scoped": false,
+   "lang": "en",
+   "auth": "s4",
+   "render_err": null,
+   "opaque": {},
+   "generic": 0,
+   "replaced": 0,
+   "allow_added": [
+    "badge",
+    "button",
+    "chip",
+    "input",
+    "tab",
+    "text"
+   ],
+   "nF": 4,
+   "nP": 27,
+   "matched": 4,
+   "missing": [],
+   "added": [
+    {
+     "t": "Total Cashback Balance",
+     "kind": "text"
+    },
+    {
+     "t": "Auto Claim",
+     "kind": "button"
+    },
+    {
+     "t": "Linked Accounts",
+     "kind": "text"
+    },
+    {
+     "t": "See All",
+     "kind": "button"
+    },
+    {
+     "t": "● Wallet 0x7a3F…51e9",
+     "kind": "text"
+    },
+    {
+     "t": "Using multiple platforms? Link more accounts",
+     "kind": "button"
+    },
+    {
+     "t": "Exclusive For Members",
+     "kind": "text"
+    },
+    {
+     "t": "Predict Bitcoin price and win up to 1,000.00 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Rewards",
+     "kind": "text"
+    },
+    {
+     "t": "Up to 1,000.00 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Ongoing",
+     "kind": "text"
+    },
+    {
+     "t": "Join Now",
+     "kind": "button"
+    },
+    {
+     "t": "Earn More Cashback. Earn Extra USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Limited Time Offers",
+     "kind": "text"
+    },
+    {
+     "t": "Trade to win up to $100K prize pool",
+     "kind": "text"
+    },
+    {
+     "t": "Ends in",
+     "kind": "text"
+    },
+    {
+     "t": "Become a VIP & enjoy the benefits.",
+     "kind": "text"
+    },
+    {
+     "t": "Voucher",
+     "kind": "text"
+    },
+    {
+     "t": "Claim VIP2 Trial",
+     "kind": "text"
+    },
+    {
+     "t": "Link Account",
+     "kind": "text"
+    }
+   ],
+   "below_frame": 2,
+   "frame_cut": 940,
+   "unverifiable": 0,
+   "diff": [],
+   "excepted": [
+    {
+     "type": "added",
+     "t": "Don’t have an account yet? Register here",
+     "rule": "EX-07"
+    }
+   ],
+   "geom": null,
+   "scope_overlay": false,
+   "same_node": []
   },
   {
    "screen": "link.uid",
@@ -3176,12 +3300,6 @@
    "group": "link"
   },
   {
-   "screen": "link.select",
-   "state": "intro",
-   "label": "STG 웹 진입 질문",
-   "group": "link"
-  },
-  {
    "screen": "link.addr",
    "state": "kept",
    "label": "실패 후 주소 유지",
@@ -3259,6 +3377,14 @@
    "label": "DEX 칩에서 «bit» → 0건",
    "missing_vp": "pc",
    "has": "29051:104597",
+   "group": "link"
+  },
+  {
+   "screen": "link.select",
+   "state": "intro",
+   "label": "STG 웹 진입 질문",
+   "missing_vp": "mo",
+   "has": "29422:138484",
    "group": "link"
   },
   {

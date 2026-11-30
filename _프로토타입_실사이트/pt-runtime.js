@@ -701,7 +701,7 @@
     en: {
       'Get paid daily in USDT': 'Get paid in USDT',                                                     // 문구표 #44 — DEX 정산이 매일이 아니라 `daily`만 뺌
       'Link your exchange UID': 'Link your exchange account',                                           // Figma 랜딩 28960:128375
-      'Link your exchange UID to TetherMax': 'Link your exchange UID or wallet address to TetherMax',
+      'Link your exchange UID to TetherMax': 'Link your exchange account to TetherMax',
       'Top Exchanges': 'Our Partners'                                                                   // Figma 랜딩 모바일 29386:140183
     },
     'en__service-intro-new': {

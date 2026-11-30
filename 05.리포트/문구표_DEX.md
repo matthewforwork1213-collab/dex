@@ -9,9 +9,9 @@
 
 | 구분 | 행 수 | 설명 |
 |---|---|---|
-| 총 행 | **111** | 같은 뜻의 빈칸은 한 행으로 묶음 |
+| 총 행 | **113** | 같은 뜻의 빈칸은 한 행으로 묶음 |
 | 언어팩 재사용 | **11** | 키의 국문·영문을 그대로 씀(DEX 행은 계정 표기만 바꿈) |
-| 웹 · 기존 문구 재사용 | **38** | 실제 웹 · STG · 기존 Figma · 이메일 템플릿 · 맥스보드 목업 · 알림 시트 `FCM.xlsx`(DEX 행은 계정 표기 ✏️ · DEX 때문에 달라지는 부분만) |
+| 웹 · 기존 문구 재사용 | **40** | 실제 웹 · STG · 기존 Figma · 이메일 템플릿 · 맥스보드 목업 · 알림 시트 `FCM.xlsx`(DEX 행은 계정 표기 ✏️ · DEX 때문에 달라지는 부분만) |
 | 신규 작성 | **48** | 언어팩 키를 UID→Account 등으로 고친 것(출처 칸에 바탕 키 표기)과, 영문은 정책 원문이 있고 국문만 새로 쓴 것(G-367 등) · 국문은 정책 원문이 있고 영문만 새로 번역한 것(#116) 포함 |
 | 표시 없음(결정) | **9** | 사용자 결정으로 문구·상태를 두지 않음 |
 | 운영 입력값 | **3** | 어드민·레코드가 채우는 값 — 문구표 대상 아님(프로토타입은 표본) |
@@ -66,6 +66,7 @@
 | 42 | 피드 열 | 열 이름 | Withdrawal Time | 출금 시각 | EN 신규 · KO 기존 | balance #39 · D2 | 웹 `Withdrawal Time`(tethermax.io 랜딩 · 서비스 소개) · 언어팩 `withdrawal time`(`출금 시각`) |
 | 43 | 피드 · 빈 상태 / 로드 실패 | 본문 | No cashback activity yet. | 아직 캐시백 내역이 없습니다. | 웹 · 언어팩 `no cashback activity yet` | 결정 3차 #3 · G-137 | 웹 `No cashback activity yet.`(수집본 랜딩) · KO 언어팩 `아직 캐시백 내역이 없습니다.` 그대로 |
 | 44 | 랜딩 3단계 · 3번째 줄(라이트·다크 공통) | 제목 · 설명 | Get paid in USDT / Trade, and cashback accrues automatically | USDT로 캐시백 받기 / 거래하면 캐시백이 자동으로 쌓여요 | 웹 · 언어팩 — `daily`/`매일`만 뺌 | balance #28 | 웹 `Get paid daily in USDT` / `Trade, and cashback accrues automatically`(tethermax.io 랜딩) · 언어팩 `get paid daily in usdt`(`매일 USDT로 캐시백 받기`) · `trade and cashback accrues automatically`. DEX 정산이 매일이 아니라(Lighter 주간 등) `daily`/`매일`만 뺌 |
+| 118 | 랜딩 3단계 · 2번째 줄(라이트·다크 공통) | 제목 · 설명 | Link your exchange account / Link your exchange account to TetherMax | 거래소 거래 계정을 연동해요 / 가입한 거래소 거래 계정을 테더맥스에 연동하세요 | 웹 · 언어팩 UID→account 치환 | REQ-288 · N5 | 웹 `Link your exchange UID` / `Link your exchange UID to TetherMax`(tethermax.io · www-dev 랜딩, 2026-11-29) · 언어팩 `link your exchange uid`(`거래소 UID를 연동해요`) · `link your exchange uid to tethermax`(`가입한 거래소 UID를 테더맥스에 연동하세요`). CEX·DEX 공통 자리라 `UID` → `account`/`거래 계정`만. 같은 단락 1번째 줄 제목은 웹 `Sign up exchange with our code` 그대로 |
 | 45 | 게스트 조회 결과 · 10 USDT 이상 | 캡션 | 10 USDT minimum reached. Link this account to receive it. | 최소 금액 10 USDT를 넘었어요. 이 거래 계정을 연동하면 받을 수 있어요. | 신규 | 정책 6-5 · G-419 | |
 | 46 | 게스트 조회 결과 · 10 USDT 미만(DEX · CEX) | 캡션 | Below the 10 USDT minimum to claim. | 출금 최소 금액 10 USDT에 못 미쳐요. | 신규 | L-27 · G-419 | |
 | 47 | 허브 잔액 로드 실패 | 제목 · 본문 | Cashback could not load / We could not load your cashback. Please try again. | 캐시백을 불러오지 못했어요 / 캐시백을 불러오지 못했어요. 다시 시도해 주세요. | EN 정책 CH-10 · KO 신규 | G-367 | |
@@ -99,6 +100,7 @@
 | 69 | Cashback Basics · 입금 시점 문장 | 본문 | Once requirements are met, funds land in your account automatically. | 조건을 충족하면 거래 계정으로 자동으로 입금돼요. | 웹 · 언어팩 `beginner guide m3 s8 b1 i3` — 신청 전제 · 신청 후 소요 시간을 뺌 | R-06 · 정책 6-1 | 웹 `Once requirements are met, funds land in your exchange account roughly 5 minutes to 1 hour after you request the withdrawal.` · KO 언어팩 `조건을 충족하면 신청 후 약 5분~1시간 안에 거래소 계정으로 입금돼요.` — `exchange account` → `account`(DEX 지갑 포함) |
 | 70 | Cashback Basics · 방법(게스트 문장 삭제) | 본문 | How: Members log in and link their account. Cashback is then claimed automatically. | 방법: 회원은 로그인 후 거래 계정을 연동하면 돼요. 이후 자동으로 출금돼요. | 웹 · 언어팩 `beginner guide m3 s8 b1 i4` — `Claim` 누르기 → 연동 후 자동 출금, 게스트 문장 삭제 | R-06 · G-419 ③ | 웹 `How: Members log in and click Claim from the home screen. Guest can select their exchange, enter their UID, and claim cashback from the homepage.` · KO 언어팩 i4 |
 | 71 | Cashback Basics · 캐시백 내역 | 본문 | …by exchange, account, and reward type. | …거래소별, 거래 계정별, 리워드 유형별로 확인할 수 있어요. | 웹 · 언어팩 `beginner guide m3 s9 b1 text` UID→account 치환 | R-06 | 웹 `…by exchange, UID, and reward type.`(같은 페이지) · KO 언어팩 앞 문장의 `페이백` 2곳은 용어 통일로 `캐시백` |
+| 119 | Cashback Basics · 미션 목록(Task-based rewards) | 목록 | Link your UID: 3 USDT | UID 연동 — 3 USDT | 웹 · 언어팩 그대로 | REQ-714 · 정책 8-13 LINK UID | 웹 `Link your UID: 3 USDT`(tethermax.io · www-dev `/beginner-guide/cashback-basics`) · 언어팩 `beginner guide m3 s7 b2 i4`. LINK UID 3 USDT 보상은 CEX UID 첫 연동만 대상(DEX 지갑 연동은 대상 아님 — 정책 B-11 `DEX 지갑 연동은 이 보상 대상이 아닙니다.`)이라 바꿀 곳 없음 |
 | 72 | Cashback Basics · KEY TAKEAWAYS 1 | 요약 | TetherMax is a cashback service that returns up to 90% of your futures trading fees in USDT. | 테더맥스는 선물 거래 수수료를 최대 90%까지 USDT로 돌려주는 캐시백 서비스예요. | 웹 · 언어팩 `beginner guide m3 takeaway1` | Q8 · N12 | 웹 KEY TAKEAWAYS 1(tethermax.io `/beginner-guide/cashback-basics`) — 바꾸지 않음 |
 | 73 | Cashback Basics · KEY TAKEAWAYS 2 | 요약 | It is funded by official partner agreements with exchanges, with TP, event, and task rewards added on top. | 재원은 거래소와 맺은 공식 파트너 계약이고, 여기에 TP·이벤트·미션 리워드가 더해져요. | 웹 · 언어팩 `beginner guide m3 takeaway2` | Q8 · N12 | 웹 KEY TAKEAWAYS 2 — 바꾸지 않음 |
 | 74 | Cashback Basics · KEY TAKEAWAYS 3 | 요약 | Link your account once, and rewards accumulate automatically every time you trade. | 거래 계정 한 번만 연동해두면, 거래할 때마다 알아서 쌓여요. | 웹 · 언어팩 `beginner guide m3 takeaway3` UID→account 치환 | Q8 · N12 | 웹 `Link your UID once, and rewards accumulate automatically every time you trade.` · KO 언어팩 `UID 한 번만 연동해두면, …` |

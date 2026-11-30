@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-27T22:13",
+ "generated": "2026-11-30T09:52",
  "html": "C:\\Users\\oem\\Desktop\\tethermax_project\\DEX\\_프로토타입_전체\\_latest.html",
  "results": [
   {
@@ -1000,9 +1000,9 @@
    "state": "normal",
    "label": "본문 교체 (거래 계정 · 자동 지급)",
    "vp": "pc",
-   "node": "19604:32207",
-   "src": "색인",
-   "node_name": "Signed In, Module 3",
+   "node": "29328:132677",
+   "src": "정밀",
+   "node_name": "Cashback Basics / PC",
    "found": true,
    "fig_hidden": false,
    "full": true,
@@ -1010,65 +1010,102 @@
    "lang": "en",
    "auth": "s4",
    "render_err": null,
-   "opaque": {
-    "shell": 3,
-    "button": 3
-   },
-   "generic": 0,
-   "replaced": 1,
+   "opaque": {},
+   "generic": 13,
+   "replaced": 0,
    "allow_added": [
     "badge",
+    "button",
     "chip",
     "input",
     "tab",
     "text"
    ],
-   "nF": 25,
-   "nP": 39,
-   "matched": 21,
-   "missing": [],
-   "added": [
+   "nF": 29,
+   "nP": 41,
+   "matched": 26,
+   "missing": [
     {
-     "t": "Minimum claim: Once an account’s remaining cashback plus matched event rewards reaches 10 USDT or more, it is claimed automatically.",
-     "kind": "text"
+     "t": "Take the Quiz",
+     "kind": "button"
     },
     {
-     "t": "Event reward rule: Event rewards can only be withdrawn alongside exchange cashback for the same account, at a 1:1 ratio. Your cashback for that account must be at least equal to the event reward amount.",
-     "kind": "text"
-    },
-    {
-     "t": "Once requirements are met, TetherMax sends the amount to that account automatically. You don’t need to request it.",
-     "kind": "text"
-    },
-    {
-     "t": "How: Link your account. Each account is claimed automatically once it reaches 10 USDT, with nothing to press.",
+     "t": "Partner Exchanges Cashback Rates",
      "kind": "text"
     }
    ],
+   "added": [],
    "below_frame": 0,
-   "frame_cut": 3642.0,
+   "frame_cut": null,
    "unverifiable": 0,
    "diff": [],
    "excepted": [
     {
      "type": "missing",
-     "t": "$200 in fees → $160 back in USDT → your net cost $40 $500 in fees → $400 back in USDT → your net cost $100 $1,000 in fees → $800 back in USDT → your net cost $200",
+     "t": "$200 in fees   →   $160 back in USDT   →   your net cost $40  \n$500 in fees   →   $400 back in USDT   →   your net cost $100  \n$1,000 in fees   →   $800 back in USDT   →   your net cost $200",
      "rule": "EX-C13"
+    }
+   ],
+   "geom": null,
+   "scope_overlay": false,
+   "same_node": []
+  },
+  {
+   "screen": "quiz.basics",
+   "group": "quiz",
+   "title": "Cashback Basics 아티클 문구",
+   "state": "normal",
+   "label": "본문 교체 (거래 계정 · 자동 지급)",
+   "vp": "mo",
+   "node": "29381:137153",
+   "src": "정밀",
+   "node_name": "Mobile / Cashback Basics (Module 3) / Light",
+   "found": true,
+   "fig_hidden": false,
+   "full": true,
+   "scoped": false,
+   "lang": "en",
+   "auth": "s4",
+   "render_err": null,
+   "opaque": {},
+   "generic": 1,
+   "replaced": 0,
+   "allow_added": [
+    "badge",
+    "button",
+    "chip",
+    "input",
+    "tab",
+    "text"
+   ],
+   "nF": 26,
+   "nP": 41,
+   "matched": 24,
+   "missing": [
+    {
+     "t": "Take the Quiz",
+     "kind": "button"
+    }
+   ],
+   "added": [
+    {
+     "t": "Share Post",
+     "kind": "text"
     },
+    {
+     "t": "Share",
+     "kind": "button"
+    }
+   ],
+   "below_frame": 0,
+   "frame_cut": 4419,
+   "unverifiable": 0,
+   "diff": [],
+   "excepted": [
     {
      "type": "missing",
-     "t": "• Minimum withdrawal: You can request a withdrawal once the combined balance of remaining cashback plus event rewards for a UID reaches 10 USDT or more. • Event Reward Rules: Event rewards can be withdrawn combined with exchange cashback under the same UID up to a 1:1 ratio. The withdrawable event reward amount cannot exceed your available cashback balance. • Once requirements are met, funds land in your exchange account roughly 5 minutes to 1 hour after you request the withdrawal. • How: Members log in and click Withdraw from the home screen. Non-members can select their exchange, enter their UID, and withdraw from the homepage.",
-     "rule": "EX-C14"
-    },
-    {
-     "type": "diff",
-     "t": "Cashback timelines and update schedules differ by exchange, and you can view your full history in the Cashback Summary section by exchange, UID, and reward type. ⇄ Cashback timelines and update schedules differ by exchange, and you can view your full history in the Cashback Summary section by exchange, account, and reward type.",
-     "rule": "EX-02"
-    },
-    {
-     "type": "diff",
-     "t": "Withdraw cashback and rewards ⇄ Claim cashback and rewards",
-     "rule": "EX-09"
+     "t": "$200 in fees   →   $160 back in USDT   →   your net cost $40  \n$500 in fees   →   $400 back in USDT   →   your net cost $100  \n$1,000 in fees   →   $800 back in USDT   →   your net cost $200",
+     "rule": "EX-C13"
     }
    ],
    "geom": null,
@@ -1252,14 +1289,6 @@
    "label": "모듈 5 · 이미 완료",
    "missing_vp": "mo",
    "has": "28978:128442",
-   "group": "quiz"
-  },
-  {
-   "screen": "quiz.basics",
-   "state": "normal",
-   "label": "본문 교체 (거래 계정 · 자동 지급)",
-   "missing_vp": "mo",
-   "has": "19604:32207",
    "group": "quiz"
   }
  ],

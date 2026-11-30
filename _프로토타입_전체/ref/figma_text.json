@@ -1,6 +1,6 @@
 {
  "source": "use_figma",
- "fetched": "2026-11-29T11:50",
+ "fetched": "2026-11-30T09:47",
  "nodes": {
   "22442:219830": {
    "name": "MAX1216 / detail / S6 Empty — 0 reviews / light",
@@ -7030,6 +7030,10 @@
      "kind": "text"
     },
     {
+     "t": "Live support center",
+     "kind": "text"
+    },
+    {
      "t": "370,342 USDT",
      "kind": "text"
     },
@@ -7043,14 +7047,6 @@
     },
     {
      "t": "Cashback paid today (24h)",
-     "kind": "text"
-    },
-    {
-     "t": "24/7",
-     "kind": "text"
-    },
-    {
-     "t": "Live support center",
      "kind": "text"
     },
     {
@@ -7083,6 +7079,10 @@
     },
     {
      "t": "All",
+     "kind": "chip"
+    },
+    {
+     "t": "Exchanges",
      "kind": "chip"
     },
     {
@@ -7218,6 +7218,10 @@
      "kind": "text"
     },
     {
+     "t": "Cashback",
+     "kind": "text"
+    },
+    {
      "t": "352.34 USDT",
      "kind": "text"
     },
@@ -7299,6 +7303,10 @@
     },
     {
      "t": "Partner",
+     "kind": "text"
+    },
+    {
+     "t": "Cashback",
      "kind": "text"
     },
     {
@@ -7414,7 +7422,11 @@
      "kind": "text"
     },
     {
-     "t": "Sign up with our code",
+     "t": "1",
+     "kind": "text"
+    },
+    {
+     "t": "Sign up exchange with our code",
      "kind": "text"
     },
     {
@@ -7430,7 +7442,7 @@
      "kind": "text"
     },
     {
-     "t": "Link your exchange UID or wallet address to TetherMax",
+     "t": "Link your exchange account to TetherMax",
      "kind": "text"
     },
     {
@@ -7438,11 +7450,11 @@
      "kind": "text"
     },
     {
-     "t": "Get cashback in USDT automatically",
+     "t": "Get paid in USDT",
      "kind": "text"
     },
     {
-     "t": "Each linked account is paid automatically once its claimable balance reaches 10 USDT.",
+     "t": "Trade, and cashback accrues automatically",
      "kind": "text"
     },
     {
@@ -7606,26 +7618,6 @@
      "kind": "button"
     },
     {
-     "t": "Top",
-     "kind": "text"
-    },
-    {
-     "t": "R\ni\ng\nh\nt",
-     "kind": "text"
-    },
-    {
-     "t": "Bottom",
-     "kind": "text"
-    },
-    {
-     "t": "L\ne\nf\nt",
-     "kind": "text"
-    },
-    {
-     "t": "Center",
-     "kind": "text"
-    },
-    {
      "t": "Call the Bitcoin price, win up to 1,000 USDT",
      "kind": "text"
     },
@@ -7650,26 +7642,6 @@
      "kind": "button"
     },
     {
-     "t": "Top",
-     "kind": "text"
-    },
-    {
-     "t": "R\ni\ng\nh\nt",
-     "kind": "text"
-    },
-    {
-     "t": "Bottom",
-     "kind": "text"
-    },
-    {
-     "t": "L\ne\nf\nt",
-     "kind": "text"
-    },
-    {
-     "t": "Center",
-     "kind": "text"
-    },
-    {
      "t": "More cashback. Extra USDT.",
      "kind": "text"
     },
@@ -7692,46 +7664,6 @@
     {
      "t": "Join Now",
      "kind": "button"
-    },
-    {
-     "t": "Top",
-     "kind": "text"
-    },
-    {
-     "t": "R\ni\ng\nh\nt",
-     "kind": "text"
-    },
-    {
-     "t": "Bottom",
-     "kind": "text"
-    },
-    {
-     "t": "L\ne\nf\nt",
-     "kind": "text"
-    },
-    {
-     "t": "Center",
-     "kind": "text"
-    },
-    {
-     "t": "Top",
-     "kind": "text"
-    },
-    {
-     "t": "R\ni\ng\nh\nt",
-     "kind": "text"
-    },
-    {
-     "t": "Bottom",
-     "kind": "text"
-    },
-    {
-     "t": "L\ne\nf\nt",
-     "kind": "text"
-    },
-    {
-     "t": "Center",
-     "kind": "text"
     },
     {
      "t": "Sign up with the TetherMax code for an extra boost",
@@ -7763,27 +7695,87 @@
     },
     {
      "t": "How does TetherMax work?",
-     "kind": "text"
+     "kind": "shell"
     },
     {
      "t": "Who is TetherMax for?",
-     "kind": "text"
+     "kind": "shell"
     },
     {
      "t": "Can I switch to TetherMax if I already signed up through a YouTuber's link?",
-     "kind": "text"
+     "kind": "shell"
     },
     {
      "t": "Which exchanges does TetherMax support?",
-     "kind": "text"
+     "kind": "shell"
     },
     {
      "t": "How is TetherMax different from a referral code?",
-     "kind": "text"
+     "kind": "shell"
     },
     {
      "t": "What is the minimum payout?",
-     "kind": "text"
+     "kind": "shell"
+    },
+    {
+     "t": "Live Chat",
+     "kind": "shell"
+    },
+    {
+     "t": "support@tethermax.io",
+     "kind": "shell"
+    },
+    {
+     "t": "Company",
+     "kind": "shell"
+    },
+    {
+     "t": "About TetherMax",
+     "kind": "shell"
+    },
+    {
+     "t": "Notices",
+     "kind": "shell"
+    },
+    {
+     "t": "Claim Cashback",
+     "kind": "shell"
+    },
+    {
+     "t": "Legal",
+     "kind": "shell"
+    },
+    {
+     "t": "Privacy Policy",
+     "kind": "shell"
+    },
+    {
+     "t": "Terms of Use",
+     "kind": "shell"
+    },
+    {
+     "t": "© 2026 TetherMax. All rights reserved.",
+     "kind": "shell"
+    },
+    {
+     "t": "Cashback",
+     "kind": "shell"
+    },
+    {
+     "t": "Rewards Hub",
+     "kind": "shell"
+    },
+    {
+     "t": "Discover",
+     "kind": "shell"
+    },
+    {
+     "t": "Login",
+     "kind": "shell"
+    },
+    {
+     "t": "Sign Up",
+     "kind": "shell"
     }
    ]
   },
@@ -19311,7 +19303,7 @@
      "kind": "text"
     },
     {
-     "t": "₩171,286,418,361",
+     "t": "23+",
      "kind": "text"
     },
     {
@@ -19327,7 +19319,7 @@
      "kind": "text"
     },
     {
-     "t": "Someone is cashing out right now",
+     "t": "Someone just got paid.\nWatch it happen.",
      "kind": "text"
     },
     {
@@ -19343,6 +19335,10 @@
      "kind": "text"
     },
     {
+     "t": "Cashback",
+     "kind": "text"
+    },
+    {
      "t": "Withdrawal Time",
      "kind": "text"
     },
@@ -19351,7 +19347,31 @@
      "kind": "text"
     },
     {
+     "t": "*******8814",
+     "kind": "text"
+    },
+    {
+     "t": "197.27 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "07/24/2026, 18:18",
+     "kind": "text"
+    },
+    {
      "t": "Completed",
+     "kind": "text"
+    },
+    {
+     "t": "*****0465",
+     "kind": "text"
+    },
+    {
+     "t": "197.27 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "07/24/2026, 18:18",
      "kind": "text"
     },
     {
@@ -19363,7 +19383,27 @@
      "kind": "text"
     },
     {
+     "t": "14.46 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "07/24/2026, 18:18",
+     "kind": "text"
+    },
+    {
      "t": "Completed",
+     "kind": "text"
+    },
+    {
+     "t": "*************7941",
+     "kind": "text"
+    },
+    {
+     "t": "160.34 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "07/24/2026, 18:18",
      "kind": "text"
     },
     {
@@ -19372,6 +19412,14 @@
     },
     {
      "t": "Wallet ********…22f0",
+     "kind": "text"
+    },
+    {
+     "t": "526.34 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "07/24/2026, 18:18",
      "kind": "text"
     },
     {
@@ -19395,6 +19443,10 @@
      "kind": "text"
     },
     {
+     "t": "2",
+     "kind": "text"
+    },
+    {
      "t": "Referral revenue earned",
      "kind": "text"
     },
@@ -19403,11 +19455,19 @@
      "kind": "text"
     },
     {
+     "t": "1",
+     "kind": "text"
+    },
+    {
      "t": "Trading fee incurred",
      "kind": "text"
     },
     {
      "t": "A trader trades on a partner exchange and pays a trading fee.",
+     "kind": "text"
+    },
+    {
+     "t": "3",
      "kind": "text"
     },
     {
@@ -19507,7 +19567,27 @@
      "kind": "text"
     },
     {
+     "t": "10x",
+     "kind": "text"
+    },
+    {
+     "t": "1x",
+     "kind": "text"
+    },
+    {
+     "t": "100x",
+     "kind": "text"
+    },
+    {
      "t": "Account Balance",
+     "kind": "text"
+    },
+    {
+     "t": "1,000 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "500",
      "kind": "text"
     },
     {
@@ -19520,6 +19600,14 @@
     },
     {
      "t": "Taker 25%",
+     "kind": "text"
+    },
+    {
+     "t": "0%",
+     "kind": "text"
+    },
+    {
+     "t": "100%",
      "kind": "text"
     },
     {
@@ -19543,6 +19631,10 @@
      "kind": "text"
     },
     {
+     "t": "Benefits",
+     "kind": "text"
+    },
+    {
      "t": "More rewards, only with TetherMax",
      "kind": "text"
     },
@@ -19551,44 +19643,20 @@
      "kind": "text"
     },
     {
-     "t": "Top",
+     "t": "Sign up with TetherMax code to get extra boost!",
      "kind": "text"
     },
     {
-     "t": "R\ni\ng\nh\nt",
+     "t": "Sign up for an exchange",
      "kind": "text"
     },
     {
-     "t": "Bottom",
+     "t": "Ongoing",
      "kind": "text"
     },
     {
-     "t": "L\ne\nf\nt",
-     "kind": "text"
-    },
-    {
-     "t": "Center",
-     "kind": "text"
-    },
-    {
-     "t": "Top",
-     "kind": "text"
-    },
-    {
-     "t": "R\ni\ng\nh\nt",
-     "kind": "text"
-    },
-    {
-     "t": "Bottom",
-     "kind": "text"
-    },
-    {
-     "t": "L\ne\nf\nt",
-     "kind": "text"
-    },
-    {
-     "t": "Center",
-     "kind": "text"
+     "t": "Get extra cashback",
+     "kind": "button"
     },
     {
      "t": "Sign up with TetherMax code to get extra boost!",
@@ -19607,46 +19675,6 @@
      "kind": "button"
     },
     {
-     "t": "Top",
-     "kind": "text"
-    },
-    {
-     "t": "R\ni\ng\nh\nt",
-     "kind": "text"
-    },
-    {
-     "t": "Bottom",
-     "kind": "text"
-    },
-    {
-     "t": "L\ne\nf\nt",
-     "kind": "text"
-    },
-    {
-     "t": "Center",
-     "kind": "text"
-    },
-    {
-     "t": "Top",
-     "kind": "text"
-    },
-    {
-     "t": "R\ni\ng\nh\nt",
-     "kind": "text"
-    },
-    {
-     "t": "Bottom",
-     "kind": "text"
-    },
-    {
-     "t": "L\ne\nf\nt",
-     "kind": "text"
-    },
-    {
-     "t": "Center",
-     "kind": "text"
-    },
-    {
      "t": "Sign up with TetherMax code to get extra boost!",
      "kind": "text"
     },
@@ -19663,60 +19691,8 @@
      "kind": "button"
     },
     {
-     "t": "Top",
+     "t": "Events",
      "kind": "text"
-    },
-    {
-     "t": "R\ni\ng\nh\nt",
-     "kind": "text"
-    },
-    {
-     "t": "Bottom",
-     "kind": "text"
-    },
-    {
-     "t": "L\ne\nf\nt",
-     "kind": "text"
-    },
-    {
-     "t": "Center",
-     "kind": "text"
-    },
-    {
-     "t": "Top",
-     "kind": "text"
-    },
-    {
-     "t": "R\ni\ng\nh\nt",
-     "kind": "text"
-    },
-    {
-     "t": "Bottom",
-     "kind": "text"
-    },
-    {
-     "t": "L\ne\nf\nt",
-     "kind": "text"
-    },
-    {
-     "t": "Center",
-     "kind": "text"
-    },
-    {
-     "t": "Sign up with TetherMax code to get extra boost!",
-     "kind": "text"
-    },
-    {
-     "t": "Sign up for an exchange",
-     "kind": "text"
-    },
-    {
-     "t": "Ongoing",
-     "kind": "text"
-    },
-    {
-     "t": "Get extra cashback",
-     "kind": "button"
     },
     {
      "t": "A new competition every month",
@@ -19724,6 +19700,10 @@
     },
     {
      "t": "Trading contests ranked on volume and PnL. New traders included.",
+     "kind": "text"
+    },
+    {
+     "t": "$100,000.00",
      "kind": "text"
     },
     {
@@ -19747,7 +19727,15 @@
      "kind": "text"
     },
     {
+     "t": "$100,000.00",
+     "kind": "text"
+    },
+    {
      "t": "Ends in",
+     "kind": "chip"
+    },
+    {
+     "t": "37",
      "kind": "chip"
     },
     {
@@ -19783,6 +19771,10 @@
      "kind": "text"
     },
     {
+     "t": "1",
+     "kind": "text"
+    },
+    {
      "t": "User inflow",
      "kind": "text"
     },
@@ -19791,11 +19783,19 @@
      "kind": "text"
     },
     {
+     "t": "2",
+     "kind": "text"
+    },
+    {
      "t": "Account linked",
      "kind": "text"
     },
     {
      "t": "Traders you invite join an exchange with the TetherMax code and link their account.",
+     "kind": "text"
+    },
+    {
+     "t": "3",
      "kind": "text"
     },
     {
@@ -19808,6 +19808,10 @@
     },
     {
      "t": "Cashback accumulating",
+     "kind": "text"
+    },
+    {
+     "t": "20,021 USDT",
      "kind": "text"
     },
     {
@@ -19824,6 +19828,14 @@
     },
     {
      "t": "The creators already earning with us",
+     "kind": "text"
+    },
+    {
+     "t": "Crypto Jun",
+     "kind": "text"
+    },
+    {
+     "t": "Futures trading · 150K subs",
      "kind": "text"
     },
     {
@@ -19859,15 +19871,11 @@
      "kind": "text"
     },
     {
-     "t": "Crypto Jun",
-     "kind": "text"
-    },
-    {
-     "t": "Futures trading · 150K subs",
-     "kind": "text"
-    },
-    {
      "t": "Tens of thousands of traders\nare with TetherMax",
+     "kind": "text"
+    },
+    {
+     "t": "4.8",
      "kind": "text"
     },
     {
@@ -19883,11 +19891,7 @@
      "kind": "text"
     },
     {
-     "t": "The more I use it, the more I think the cashback is the best! I started small with no expectations, but after a month nearly ₩1M had piled up~",
-     "kind": "text"
-    },
-    {
-     "t": "App Store",
+     "t": "24/04/24",
      "kind": "text"
     },
     {
@@ -19903,15 +19907,7 @@
      "kind": "text"
     },
     {
-     "t": "The more I use it, the more I think the cashback is the best! I started small with no expectations, but after a month nearly ₩1M had piled up~",
-     "kind": "text"
-    },
-    {
-     "t": "****ng",
-     "kind": "text"
-    },
-    {
-     "t": "App Store",
+     "t": "24/04/24",
      "kind": "text"
     },
     {
@@ -19927,15 +19923,7 @@
      "kind": "text"
     },
     {
-     "t": "The more I use it, the more I think the cashback is the best! I started small with no expectations, but after a month nearly ₩1M had piled up~",
-     "kind": "text"
-    },
-    {
-     "t": "****ng",
-     "kind": "text"
-    },
-    {
-     "t": "App Store",
+     "t": "24/04/24",
      "kind": "text"
     },
     {
@@ -19951,15 +19939,7 @@
      "kind": "text"
     },
     {
-     "t": "The more I use it, the more I think the cashback is the best! I started small with no expectations, but after a month nearly ₩1M had piled up~",
-     "kind": "text"
-    },
-    {
-     "t": "****ng",
-     "kind": "text"
-    },
-    {
-     "t": "App Store",
+     "t": "24/04/24",
      "kind": "text"
     },
     {
@@ -19975,6 +19955,10 @@
      "kind": "text"
     },
     {
+     "t": "24/04/24",
+     "kind": "text"
+    },
+    {
      "t": "The more I use it, the more I think the cashback is the best! I started small with no expectations, but after a month nearly ₩1M had piled up~",
      "kind": "text"
     },
@@ -19984,6 +19968,70 @@
     },
     {
      "t": "App Store",
+     "kind": "text"
+    },
+    {
+     "t": "24/04/24",
+     "kind": "text"
+    },
+    {
+     "t": "The more I use it, the more I think the cashback is the best! I started small with no expectations, but after a month nearly ₩1M had piled up~",
+     "kind": "text"
+    },
+    {
+     "t": "App Store",
+     "kind": "text"
+    },
+    {
+     "t": "24/04/24",
+     "kind": "text"
+    },
+    {
+     "t": "The more I use it, the more I think the cashback is the best! I started small with no expectations, but after a month nearly ₩1M had piled up~",
+     "kind": "text"
+    },
+    {
+     "t": "****ng",
+     "kind": "text"
+    },
+    {
+     "t": "App Store",
+     "kind": "text"
+    },
+    {
+     "t": "24/04/24",
+     "kind": "text"
+    },
+    {
+     "t": "The more I use it, the more I think the cashback is the best! I started small with no expectations, but after a month nearly ₩1M had piled up~",
+     "kind": "text"
+    },
+    {
+     "t": "****ng",
+     "kind": "text"
+    },
+    {
+     "t": "App Store",
+     "kind": "text"
+    },
+    {
+     "t": "24/04/24",
+     "kind": "text"
+    },
+    {
+     "t": "The more I use it, the more I think the cashback is the best! I started small with no expectations, but after a month nearly ₩1M had piled up~",
+     "kind": "text"
+    },
+    {
+     "t": "****ng",
+     "kind": "text"
+    },
+    {
+     "t": "App Store",
+     "kind": "text"
+    },
+    {
+     "t": "24/04/24",
      "kind": "text"
     },
     {
@@ -20021,6 +20069,58 @@
     {
      "t": "Every payout, live, on your phone.",
      "kind": "text"
+    },
+    {
+     "t": "Live Chat",
+     "kind": "shell"
+    },
+    {
+     "t": "support@TetherMax.io",
+     "kind": "shell"
+    },
+    {
+     "t": "Company",
+     "kind": "shell"
+    },
+    {
+     "t": "About TetherMax",
+     "kind": "shell"
+    },
+    {
+     "t": "Notices",
+     "kind": "shell"
+    },
+    {
+     "t": "Affiliate Partner Inquiry",
+     "kind": "shell"
+    },
+    {
+     "t": "Legal",
+     "kind": "shell"
+    },
+    {
+     "t": "Privacy Policy",
+     "kind": "shell"
+    },
+    {
+     "t": "Terms of Use",
+     "kind": "shell"
+    },
+    {
+     "t": "© 2026 TetherMax. All rights reserved.",
+     "kind": "shell"
+    },
+    {
+     "t": "Cashback",
+     "kind": "shell"
+    },
+    {
+     "t": "Rewards Hub",
+     "kind": "shell"
+    },
+    {
+     "t": "Discover",
+     "kind": "shell"
     }
    ]
   },
@@ -70163,6 +70263,1969 @@
     },
     {
      "t": "https://tethermax.io",
+     "kind": "shell"
+    }
+   ]
+  },
+  "29447:141189": {
+   "name": "DEX / Web / DEX withdraw HW1 Home, Linked Accounts / Light · Row status (existing design)",
+   "w": 1440,
+   "h": 1200,
+   "hidden": false,
+   "overlay": false,
+   "texts": [
+    {
+     "t": "Cashback",
+     "kind": "shell"
+    },
+    {
+     "t": "Rewards Hub",
+     "kind": "shell"
+    },
+    {
+     "t": "Discover",
+     "kind": "shell"
+    },
+    {
+     "t": "136.40 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Total Cashback Balance",
+     "kind": "text"
+    },
+    {
+     "t": "Auto Claim",
+     "kind": "button"
+    },
+    {
+     "t": "Linked Accounts",
+     "kind": "text"
+    },
+    {
+     "t": "See All",
+     "kind": "button"
+    },
+    {
+     "t": "Bitget",
+     "kind": "text"
+    },
+    {
+     "t": "●  UID 685432171",
+     "kind": "text"
+    },
+    {
+     "t": "14.00",
+     "kind": "text"
+    },
+    {
+     "t": "USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Bitget",
+     "kind": "text"
+    },
+    {
+     "t": "●  UID 128112233",
+     "kind": "text"
+    },
+    {
+     "t": "-",
+     "kind": "text"
+    },
+    {
+     "t": "UID Linking was unsuccessful. View reason.",
+     "kind": "text"
+    },
+    {
+     "t": "Lighter",
+     "kind": "text"
+    },
+    {
+     "t": "●  Wallet 0x7a3f…51e9",
+     "kind": "text"
+    },
+    {
+     "t": "-",
+     "kind": "text"
+    },
+    {
+     "t": "Ownership verification was unsuccessful. View reason.",
+     "kind": "text"
+    },
+    {
+     "t": "Lighter",
+     "kind": "text"
+    },
+    {
+     "t": "●  Wallet 0x2b8e…91d0",
+     "kind": "text"
+    },
+    {
+     "t": "-",
+     "kind": "text"
+    },
+    {
+     "t": "Wallet Linking was unsuccessful. View reason.",
+     "kind": "text"
+    },
+    {
+     "t": "ApeX",
+     "kind": "text"
+    },
+    {
+     "t": "●  Wallet 0x91c4…a07b",
+     "kind": "text"
+    },
+    {
+     "t": "-",
+     "kind": "text"
+    },
+    {
+     "t": "This wallet has been unlinked. Tap to verify ownership and reclaim it.",
+     "kind": "text"
+    },
+    {
+     "t": "EdgeX",
+     "kind": "text"
+    },
+    {
+     "t": "●  Wallet 0x3c9d…e7a2",
+     "kind": "text"
+    },
+    {
+     "t": "2.40",
+     "kind": "text"
+    },
+    {
+     "t": "USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Aster",
+     "kind": "text"
+    },
+    {
+     "t": "●  Wallet 0x5e0d…c2f4",
+     "kind": "text"
+    },
+    {
+     "t": "0.00",
+     "kind": "text"
+    },
+    {
+     "t": "USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Using multiple platforms? Link more accounts",
+     "kind": "button"
+    },
+    {
+     "t": "Exclusive For Members",
+     "kind": "text"
+    },
+    {
+     "t": "See All",
+     "kind": "button"
+    },
+    {
+     "t": "Predict Bitcoin price and win up to 1,000.00 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Bitget",
+     "kind": "chip"
+    },
+    {
+     "t": "Rewards",
+     "kind": "text"
+    },
+    {
+     "t": "Up to 1,000.00 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Ongoing",
+     "kind": "text"
+    },
+    {
+     "t": "Join Now",
+     "kind": "button"
+    },
+    {
+     "t": "Earn More Cashback.  Earn Extra USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Bitget",
+     "kind": "chip"
+    },
+    {
+     "t": "Rewards",
+     "kind": "text"
+    },
+    {
+     "t": "Up to 37 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Ongoing",
+     "kind": "text"
+    },
+    {
+     "t": "Join Now",
+     "kind": "button"
+    },
+    {
+     "t": "Limited Time Offers",
+     "kind": "text"
+    },
+    {
+     "t": "See All",
+     "kind": "button"
+    },
+    {
+     "t": "Trade to win up to $100K prize pool",
+     "kind": "text"
+    },
+    {
+     "t": "Bitget",
+     "kind": "chip"
+    },
+    {
+     "t": "Rewards",
+     "kind": "text"
+    },
+    {
+     "t": "$100,000.00",
+     "kind": "text"
+    },
+    {
+     "t": "Ends in",
+     "kind": "chip"
+    },
+    {
+     "t": "45",
+     "kind": "chip"
+    },
+    {
+     "t": "M",
+     "kind": "chip"
+    },
+    {
+     "t": "37",
+     "kind": "chip"
+    },
+    {
+     "t": "S",
+     "kind": "chip"
+    },
+    {
+     "t": "Join Now",
+     "kind": "button"
+    },
+    {
+     "t": "Become a VIP & enjoy the benefits.",
+     "kind": "text"
+    },
+    {
+     "t": "Bitget",
+     "kind": "chip"
+    },
+    {
+     "t": "Voucher",
+     "kind": "text"
+    },
+    {
+     "t": "Claim VIP2 Trial",
+     "kind": "text"
+    },
+    {
+     "t": "--",
+     "kind": "text"
+    },
+    {
+     "t": "D",
+     "kind": "text"
+    },
+    {
+     "t": "16",
+     "kind": "text"
+    },
+    {
+     "t": "H",
+     "kind": "text"
+    },
+    {
+     "t": "00",
+     "kind": "text"
+    },
+    {
+     "t": "M",
+     "kind": "text"
+    },
+    {
+     "t": "30",
+     "kind": "text"
+    },
+    {
+     "t": "S",
+     "kind": "text"
+    },
+    {
+     "t": "Join Now",
+     "kind": "button"
+    },
+    {
+     "t": "Top Partner Exchanges",
+     "kind": "text"
+    },
+    {
+     "t": "See All",
+     "kind": "button"
+    },
+    {
+     "t": "Bitget",
+     "kind": "text"
+    },
+    {
+     "t": "54% Total Savings",
+     "kind": "text"
+    },
+    {
+     "t": "Bybit",
+     "kind": "text"
+    },
+    {
+     "t": "55% Total Savings",
+     "kind": "text"
+    },
+    {
+     "t": "Binance",
+     "kind": "text"
+    },
+    {
+     "t": "50% Total Savings",
+     "kind": "text"
+    },
+    {
+     "t": "OKX",
+     "kind": "text"
+    },
+    {
+     "t": "65% Total Savings",
+     "kind": "text"
+    },
+    {
+     "t": "Live Chat",
+     "kind": "shell"
+    },
+    {
+     "t": "support@TetherMax.io",
+     "kind": "shell"
+    },
+    {
+     "t": "Company",
+     "kind": "shell"
+    },
+    {
+     "t": "About TetherMax",
+     "kind": "shell"
+    },
+    {
+     "t": "Notices",
+     "kind": "shell"
+    },
+    {
+     "t": "Affiliate Partner Inquiry",
+     "kind": "shell"
+    },
+    {
+     "t": "Legal",
+     "kind": "shell"
+    },
+    {
+     "t": "Privacy Policy",
+     "kind": "shell"
+    },
+    {
+     "t": "Terms of Use",
+     "kind": "shell"
+    },
+    {
+     "t": "© 2026 TetherMax. All rights reserved.",
+     "kind": "shell"
+    }
+   ]
+  },
+  "29447:143890": {
+   "name": "DEX / Web / DEX withdraw HW1 Home, Linked Accounts / Light · Manual link failed modal (CEX)",
+   "w": 1440,
+   "h": 900,
+   "hidden": false,
+   "overlay": true,
+   "texts": [
+    {
+     "t": "UID Linking Unsuccessful",
+     "kind": "text"
+    },
+    {
+     "t": "UID is not found in the tetherMax database. Please contact customer service for assistance.",
+     "kind": "text"
+    },
+    {
+     "t": "Remove UID",
+     "kind": "text"
+    },
+    {
+     "t": "UID Link",
+     "kind": "text"
+    }
+   ]
+  },
+  "29447:144198": {
+   "name": "DEX / Web / DEX withdraw HW1 Home, Linked Accounts / Light · Manual link failed modal (DEX)",
+   "w": 1440,
+   "h": 900,
+   "hidden": false,
+   "overlay": true,
+   "texts": [
+    {
+     "t": "Wallet Linking Unsuccessful",
+     "kind": "text"
+    },
+    {
+     "t": "{Reason provided by backend}",
+     "kind": "text"
+    },
+    {
+     "t": "Remove Wallet",
+     "kind": "text"
+    },
+    {
+     "t": "Wallet Link",
+     "kind": "text"
+    }
+   ]
+  },
+  "29447:144506": {
+   "name": "DEX / Web / DEX withdraw HW1 Home, Linked Accounts / Light · Issue modal (CEX)",
+   "w": 1440,
+   "h": 900,
+   "hidden": false,
+   "overlay": true,
+   "texts": [
+    {
+     "t": "There is a problem \nwith this UID.",
+     "kind": "text"
+    },
+    {
+     "t": "Please contact our support team for assistance.",
+     "kind": "text"
+    },
+    {
+     "t": "Contact Support",
+     "kind": "text"
+    }
+   ]
+  },
+  "29447:144810": {
+   "name": "DEX / Web / DEX withdraw HW1 Home, Linked Accounts / Light · Issue modal (DEX)",
+   "w": 1440,
+   "h": 900,
+   "hidden": false,
+   "overlay": true,
+   "texts": [
+    {
+     "t": "There is a problem \nwith this wallet.",
+     "kind": "text"
+    },
+    {
+     "t": "Please contact our support team for assistance.",
+     "kind": "text"
+    },
+    {
+     "t": "Contact Support",
+     "kind": "text"
+    }
+   ]
+  },
+  "29422:138484": {
+   "name": "Web / uidlinking · 진입 질문 (꽉 찬 모달)",
+   "w": 1440,
+   "h": 900,
+   "hidden": false,
+   "overlay": false,
+   "texts": [
+    {
+     "t": "Have you registered a trading account with the TetherMax referral code?",
+     "kind": "text"
+    },
+    {
+     "t": "You must link your account to claim USDT from TetherMax.",
+     "kind": "text"
+    },
+    {
+     "t": "Yes, I have one!",
+     "kind": "button"
+    },
+    {
+     "t": "No, not yet!",
+     "kind": "button"
+    }
+   ]
+  },
+  "29328:132677": {
+   "name": "Cashback Basics / PC",
+   "w": 1440,
+   "h": 3602,
+   "hidden": false,
+   "overlay": false,
+   "texts": [
+    {
+     "t": "Beginner’s Guide",
+     "kind": "text"
+    },
+    {
+     "t": "How Rewards work in TetherMax",
+     "kind": "text"
+    },
+    {
+     "t": "Cashback Basics: How Rewards work in TetherMax",
+     "kind": "text"
+    },
+    {
+     "t": "5 min read",
+     "kind": "text"
+    },
+    {
+     "t": "Intro",
+     "kind": "text"
+    },
+    {
+     "t": "TetherMax is, at its heart, a trading fee cashback platform. It has official partnerships with 19+ exchanges like Binance, Bybit, Bitget, OKX, MEXC, Gate, and BingX. When you trade futures on a partner exchange linked to TetherMax tracks the fees your trades generate and returns up to 90% of them back to you in USDT, deposited to your exchange wallet.",
+     "kind": "text"
+    },
+    {
+     "t": "Where does the money come from? ",
+     "kind": "text"
+    },
+    {
+     "t": "Exchanges pay out a commission from the fees you generate to whoever referred you. If nobody referred you, that commission simply stays with the exchange. TetherMax holds an official, exchange-approved partner agreement that lets it access that same referral revenue pool and pass the majority of it back to the trader who actually generated it.",
+     "kind": "text"
+    },
+    {
+     "t": "What that looks like in real numbers  ",
+     "kind": "text"
+    },
+    {
+     "t": "$200 in fees   →   $160 back in USDT   →   your net cost $40  \n$500 in fees   →   $400 back in USDT   →   your net cost $100  \n$1,000 in fees   →   $800 back in USDT   →   your net cost $200",
+     "kind": "text"
+    },
+    {
+     "t": "Partner Exchange Total Savings",
+     "kind": "text"
+    },
+    {
+     "t": "The exact rate varies by exchange. For example, Bitget shows around 77% total savings and Bybit around 64%. The more you trade, the more comes back, and it compounds for as long as you keep trading.",
+     "kind": "text"
+    },
+    {
+     "t": "TetherMax Points (TP)  ",
+     "kind": "text"
+    },
+    {
+     "t": "TetherMax has introduced TetherMax Points (TP), a rewards layer that sits on top of your cashback without changing it. The cashback you already earn stays exactly the same; points accumulate as an extra benefit. The loop is simple: trade → get cashback → earn points. Link your account once, and points build up as you go. You can also grow your points balance by inviting friends, so your network becomes part of the value.",
+     "kind": "text"
+    },
+    {
+     "t": "Exchange events and competitions  ",
+     "kind": "text"
+    },
+    {
+     "t": "Beyond steady cashback, TetherMax runs a rotating slate of exchange events and trading competitions with sizeable prize pools. These are hosted with partner exchanges and typically reward trading volume, ROI, PnL, or new sign-ups. Recent examples:\n•\tOKX volume & PnL competitions with prize pools around 350,000 USDT\n•\tMEXC volume competitions up to 500,000 USDT\n•\tBitget monthly volume & ROI events around 150,000 USDT\n•\tNew-user and first-deposit bonuses, fee-free trading windows, and “cashback vault” events across Bybit, BingX, Bitunix, DeepCoin, and others",
+     "kind": "text"
+    },
+    {
+     "t": "Task-based rewards  ",
+     "kind": "text"
+    },
+    {
+     "t": "TetherMax also hands out task-based USDT rewards while you set up. These have included:\n•\tFirst visit to the site: up to 5 USDT\n•\tTurn on alerts: 1 USDT\n•\tCalculate your estimated cashback: 2 USDT\n•\tLink your UID: 3 USDT\n•\tClaim your first cashback: 10 USDT\n•\tClaim cashback monthly: up to 100 USDT\n•\tRefer a friend: up to 10 USDT per referral, plus ongoing invite bonuses",
+     "kind": "text"
+    },
+    {
+     "t": "Claim cashback and rewards  ",
+     "kind": "text"
+    },
+    {
+     "t": "•\tMinimum claim: Once the combined balance of remaining cashback plus event rewards for an account reaches 10 USDT or more, it is claimed automatically.\n•\tEvent reward rule: Event rewards can only be claimed alongside exchange cashback for the same account, at a 1:1 ratio. Your cashback for that account must be at least equal to the event reward amount.\n•\tOnce requirements are met, funds land in your account automatically.\n•\tHow: Members log in and link their account. Cashback is then claimed automatically.",
+     "kind": "text"
+    },
+    {
+     "t": "Cashback history ",
+     "kind": "text"
+    },
+    {
+     "t": "Cashback timelines and update schedules differ by exchange, and you can view your full history in the Cashback Summary section by exchange, account, and reward type.",
+     "kind": "text"
+    },
+    {
+     "t": "KEY TAKEAWAYS",
+     "kind": "text"
+    },
+    {
+     "t": "TetherMax is a cashback service that returns up to 90% of your futures trading fees in USDT.\nIt is funded by official partner agreements with exchanges, with TP, event, and task rewards added on top.\nLink your account once, and rewards accumulate automatically every time you trade.",
+     "kind": "text"
+    },
+    {
+     "t": "Back",
+     "kind": "button"
+    },
+    {
+     "t": "Take the Quiz",
+     "kind": "button"
+    },
+    {
+     "t": "Share Post",
+     "kind": "text"
+    },
+    {
+     "t": "Share",
+     "kind": "button"
+    },
+    {
+     "t": "Intro",
+     "kind": "text"
+    },
+    {
+     "t": "Where does the money come from?",
+     "kind": "text"
+    },
+    {
+     "t": "What that looks like in real numbers",
+     "kind": "text"
+    },
+    {
+     "t": "Partner Exchanges Cashback Rates",
+     "kind": "text"
+    },
+    {
+     "t": "TetherMax Points (TP)",
+     "kind": "text"
+    },
+    {
+     "t": "Exchange events and competitions",
+     "kind": "text"
+    },
+    {
+     "t": "Task-based rewards",
+     "kind": "text"
+    },
+    {
+     "t": "Claim cashback and rewards",
+     "kind": "text"
+    },
+    {
+     "t": "Cashback history",
+     "kind": "text"
+    },
+    {
+     "t": "Key Takeaways",
+     "kind": "text"
+    },
+    {
+     "t": "Live Chat",
+     "kind": "shell"
+    },
+    {
+     "t": "support@TetherMax.io",
+     "kind": "shell"
+    },
+    {
+     "t": "Company",
+     "kind": "shell"
+    },
+    {
+     "t": "About TetherMax",
+     "kind": "shell"
+    },
+    {
+     "t": "Notices",
+     "kind": "shell"
+    },
+    {
+     "t": "Affiliate Partner Inquiry",
+     "kind": "shell"
+    },
+    {
+     "t": "Legal",
+     "kind": "shell"
+    },
+    {
+     "t": "Privacy Policy",
+     "kind": "shell"
+    },
+    {
+     "t": "Terms of Service",
+     "kind": "shell"
+    },
+    {
+     "t": "© 2026 TetherMax. All rights reserved.",
+     "kind": "shell"
+    },
+    {
+     "t": "Cashback",
+     "kind": "shell"
+    },
+    {
+     "t": "Rewards Hub",
+     "kind": "shell"
+    },
+    {
+     "t": "Discover",
+     "kind": "shell"
+    }
+   ]
+  },
+  "29381:137153": {
+   "name": "Mobile / Cashback Basics (Module 3) / Light",
+   "w": 375,
+   "h": 4379,
+   "hidden": false,
+   "overlay": false,
+   "texts": [
+    {
+     "t": "9:41",
+     "kind": "shell"
+    },
+    {
+     "t": "Beginner’s Guide",
+     "kind": "text"
+    },
+    {
+     "t": "How Rewards work in TetherMax",
+     "kind": "text"
+    },
+    {
+     "t": "Cashback Basics: How Rewards work in TetherMax",
+     "kind": "text"
+    },
+    {
+     "t": "5 min read",
+     "kind": "text"
+    },
+    {
+     "t": "Intro",
+     "kind": "text"
+    },
+    {
+     "t": "TetherMax is, at its heart, a trading fee cashback platform. It has official partnerships with 19+ exchanges like Binance, Bybit, Bitget, OKX, MEXC, Gate, and BingX. When you trade futures on a partner exchange linked to TetherMax tracks the fees your trades generate and returns up to 90% of them back to you in USDT, deposited to your exchange wallet.",
+     "kind": "text"
+    },
+    {
+     "t": "Where does the money come from? ",
+     "kind": "text"
+    },
+    {
+     "t": "Exchanges pay out a commission from the fees you generate to whoever referred you. If nobody referred you, that commission simply stays with the exchange. TetherMax holds an official, exchange-approved partner agreement that lets it access that same referral revenue pool and pass the majority of it back to the trader who actually generated it.",
+     "kind": "text"
+    },
+    {
+     "t": "What that looks like in real numbers  ",
+     "kind": "text"
+    },
+    {
+     "t": "$200 in fees   →   $160 back in USDT   →   your net cost $40  \n$500 in fees   →   $400 back in USDT   →   your net cost $100  \n$1,000 in fees   →   $800 back in USDT   →   your net cost $200",
+     "kind": "text"
+    },
+    {
+     "t": "Partner Exchange Total Savings",
+     "kind": "text"
+    },
+    {
+     "t": "The exact rate varies by exchange. For example, Bitget shows around 77% total savings and Bybit around 64%. The more you trade, the more comes back, and it compounds for as long as you keep trading.",
+     "kind": "text"
+    },
+    {
+     "t": "TetherMax Points (TP)  ",
+     "kind": "text"
+    },
+    {
+     "t": "TetherMax has introduced TetherMax Points (TP), a rewards layer that sits on top of your cashback without changing it. The cashback you already earn stays exactly the same; points accumulate as an extra benefit. The loop is simple: trade → get cashback → earn points. Link your account once, and points build up as you go. You can also grow your points balance by inviting friends, so your network becomes part of the value.",
+     "kind": "text"
+    },
+    {
+     "t": "Exchange events and competitions  ",
+     "kind": "text"
+    },
+    {
+     "t": "Beyond steady cashback, TetherMax runs a rotating slate of exchange events and trading competitions with sizeable prize pools. These are hosted with partner exchanges and typically reward trading volume, ROI, PnL, or new sign-ups. Recent examples:\n•\tOKX volume & PnL competitions with prize pools around 350,000 USDT\n•\tMEXC volume competitions up to 500,000 USDT\n•\tBitget monthly volume & ROI events around 150,000 USDT\n•\tNew-user and first-deposit bonuses, fee-free trading windows, and “cashback vault” events across Bybit, BingX, Bitunix, DeepCoin, and others",
+     "kind": "text"
+    },
+    {
+     "t": "Task-based rewards  ",
+     "kind": "text"
+    },
+    {
+     "t": "TetherMax also hands out task-based USDT rewards while you set up. These have included:\n•\tFirst visit to the site: up to 5 USDT\n•\tTurn on alerts: 1 USDT\n•\tCalculate your estimated cashback: 2 USDT\n•\tLink your UID: 3 USDT\n•\tClaim your first cashback: 10 USDT\n•\tClaim cashback monthly: up to 100 USDT\n•\tRefer a friend: up to 10 USDT per referral, plus ongoing invite bonuses",
+     "kind": "text"
+    },
+    {
+     "t": "Claim cashback and rewards  ",
+     "kind": "text"
+    },
+    {
+     "t": "•\tMinimum claim: Once the combined balance of remaining cashback plus event rewards for an account reaches 10 USDT or more, it is claimed automatically.\n•\tEvent reward rule: Event rewards can only be claimed alongside exchange cashback for the same account, at a 1:1 ratio. Your cashback for that account must be at least equal to the event reward amount.\n•\tOnce requirements are met, funds land in your account automatically.\n•\tHow: Members log in and link their account. Cashback is then claimed automatically.",
+     "kind": "text"
+    },
+    {
+     "t": "Cashback history ",
+     "kind": "text"
+    },
+    {
+     "t": "Cashback timelines and update schedules differ by exchange, and you can view your full history in the Cashback Summary section by exchange, account, and reward type.",
+     "kind": "text"
+    },
+    {
+     "t": "KEY TAKEAWAYS",
+     "kind": "text"
+    },
+    {
+     "t": "TetherMax is a cashback service that returns up to 90% of your futures trading fees in USDT.\nIt is funded by official partner agreements with exchanges, with TP, event, and task rewards added on top.\nLink your account once, and rewards accumulate automatically every time you trade.",
+     "kind": "text"
+    },
+    {
+     "t": "Back",
+     "kind": "button"
+    },
+    {
+     "t": "Take the Quiz",
+     "kind": "button"
+    }
+   ]
+  },
+  "29365:135006": {
+   "name": "쿠폰 · 사용 / 만료 이력 / PC",
+   "w": 1440,
+   "h": 2421,
+   "hidden": false,
+   "overlay": false,
+   "texts": [
+    {
+     "t": "Coupons",
+     "kind": "tab"
+    },
+    {
+     "t": "Completed",
+     "kind": "tab"
+    },
+    {
+     "t": "100",
+     "kind": "text"
+    },
+    {
+     "t": "USDT",
+     "kind": "text"
+    },
+    {
+     "t": "MONTHLY CASHBACK",
+     "kind": "text"
+    },
+    {
+     "t": "26/06/13, 23:59:59",
+     "kind": "text"
+    },
+    {
+     "t": "5",
+     "kind": "text"
+    },
+    {
+     "t": "USDT",
+     "kind": "text"
+    },
+    {
+     "t": "WELCOME GIFT",
+     "kind": "text"
+    },
+    {
+     "t": "26/06/13, 23:59:59",
+     "kind": "text"
+    },
+    {
+     "t": "2",
+     "kind": "text"
+    },
+    {
+     "t": "USDT",
+     "kind": "text"
+    },
+    {
+     "t": "CASHBACK PREVIEW",
+     "kind": "text"
+    },
+    {
+     "t": "26/06/13, 23:59:59",
+     "kind": "text"
+    },
+    {
+     "t": "1",
+     "kind": "text"
+    },
+    {
+     "t": "USDT",
+     "kind": "text"
+    },
+    {
+     "t": "NOTIFICATIONS",
+     "kind": "text"
+    },
+    {
+     "t": "26/06/13, 23:59:59",
+     "kind": "text"
+    },
+    {
+     "t": "3",
+     "kind": "text"
+    },
+    {
+     "t": "USDT",
+     "kind": "text"
+    },
+    {
+     "t": "LINK UID",
+     "kind": "text"
+    },
+    {
+     "t": "26/06/13, 23:59:59",
+     "kind": "text"
+    },
+    {
+     "t": "10",
+     "kind": "text"
+    },
+    {
+     "t": "USDT",
+     "kind": "text"
+    },
+    {
+     "t": "FIRST CASHBACK",
+     "kind": "text"
+    },
+    {
+     "t": "26/06/13, 23:59:59",
+     "kind": "text"
+    },
+    {
+     "t": "10",
+     "kind": "text"
+    },
+    {
+     "t": "USDT",
+     "kind": "text"
+    },
+    {
+     "t": "INVITATION REWARD",
+     "kind": "text"
+    },
+    {
+     "t": "26/06/13, 23:59:59",
+     "kind": "text"
+    },
+    {
+     "t": "Terms & Conditions",
+     "kind": "text"
+    },
+    {
+     "t": "Coupon expiration date\nOur coupon expriation date is based on UTC and the reward will be given after applying coupon.\nCoupons without an expiration date can be used until deleting your account.\nIf you receive a coupon from TetherMax in an unusual way, the coupon may expire without notice.\nWhen you cancel your membership, the coupon will expire immediately and will not be restored.\nExpired coupons cannot be issued again. \nHow to use coupon\nThe amount from coupon use is added to the ‘event reward’.\nIn order to use a coupon, ‘UID or wallet binding’ must be completed with at least one exchange.\nCoupons once have beeon used cannot be used again.\nSame coupons provided as a benefit when signing up for an exchange UID that have been used once cannot be reused. (coupons provided as a benefit when signing up) \nReferral coupon\n'Referral coupon' will be issued to your account when you signing up by entering the friends' invitation code or through the friends' invitation link.\n\nWelcome coupon\nWelcome coupon' will be issued ro new accounts signing up wihtout friends' invitation code.\n\nCoupon for checking estimated cashback\n'Coupon for checking estimated cashback' is given to users who have finished the first cashback test after signing up.\n\nCoupon for UID binding\n'Coupon for UID binding' is given after finishing binding exchanges' UID for the first time. Linking a DEX wallet does not qualify.\n\nAlarm-on coupon\n'Alarm-on coupon' is issued to users who have turned on TetherMax app's notification and marketing notifications.\nYou can only be eligible after turning the alarm on through TetherMax mobile application.\n\nCoupon for your first cashback\n'Coupon for your first casback' is issued after receiving the first casback to your TetherMax account.\n\nCashback TOP Coupon (1st, 2nd, 3rd, top 10%)\n'Cashback TOP coupon' is issued depending on the cashback amount of each exchange.\nPlease check ‘Benefits’ for details.\n\nTetherMax Secret Coupon \n'TetherMax Secret coupon' is issued randomly to traders.\nUsers will only be eligible to receive 'TetherMax Secret coupon' if users have marketing notifications turned on.",
+     "kind": "text"
+    },
+    {
+     "t": "Cashback",
+     "kind": "shell"
+    },
+    {
+     "t": "Rewards Hub",
+     "kind": "shell"
+    },
+    {
+     "t": "Discover",
+     "kind": "shell"
+    },
+    {
+     "t": "Live Chat",
+     "kind": "shell"
+    },
+    {
+     "t": "support@TetherMax.io",
+     "kind": "shell"
+    },
+    {
+     "t": "Company",
+     "kind": "shell"
+    },
+    {
+     "t": "About TetherMax",
+     "kind": "shell"
+    },
+    {
+     "t": "Notices",
+     "kind": "shell"
+    },
+    {
+     "t": "Affiliate Partner Inquiry",
+     "kind": "shell"
+    },
+    {
+     "t": "Legal",
+     "kind": "shell"
+    },
+    {
+     "t": "Privacy Policy",
+     "kind": "shell"
+    },
+    {
+     "t": "Terms of Use",
+     "kind": "shell"
+    },
+    {
+     "t": "© 2026 TetherMax. All rights reserved.",
+     "kind": "shell"
+    }
+   ]
+  },
+  "29335:140206": {
+   "name": "쿠폰함 · 쿠폰 없음 / PC",
+   "w": 1440,
+   "h": 2374,
+   "hidden": false,
+   "overlay": false,
+   "texts": [
+    {
+     "t": "Coupons",
+     "kind": "tab"
+    },
+    {
+     "t": "0",
+     "kind": "tab"
+    },
+    {
+     "t": "Completed",
+     "kind": "tab"
+    },
+    {
+     "t": "No coupons available",
+     "kind": "text"
+    },
+    {
+     "t": "View Benefits",
+     "kind": "button"
+    },
+    {
+     "t": "Terms & Conditions",
+     "kind": "text"
+    },
+    {
+     "t": "Coupon expiration date\nOur coupon expriation date is based on UTC and the reward will be given after applying coupon.\nCoupons without an expiration date can be used until deleting your account.\nIf you receive a coupon from TetherMax in an unusual way, the coupon may expire without notice.\nWhen you cancel your membership, the coupon will expire immediately and will not be restored.\nExpired coupons cannot be issued again. \nHow to use coupon\nThe amount from coupon use is added to the ‘event reward’.\nIn order to use a coupon, ‘UID or wallet binding’ must be completed with at least one exchange.\nCoupons once have beeon used cannot be used again.\nSame coupons provided as a benefit when signing up for an exchange UID that have been used once cannot be reused. (coupons provided as a benefit when signing up) \nReferral coupon\n'Referral coupon' will be issued to your account when you signing up by entering the friends' invitation code or through the friends' invitation link.\n\nWelcome coupon\nWelcome coupon' will be issued ro new accounts signing up wihtout friends' invitation code.\n\nCoupon for checking estimated cashback\n'Coupon for checking estimated cashback' is given to users who have finished the first cashback test after signing up.\n\nCoupon for UID binding\n'Coupon for UID binding' is given after finishing binding exchanges' UID for the first time. Linking a DEX wallet does not qualify.\n\nAlarm-on coupon\n'Alarm-on coupon' is issued to users who have turned on TetherMax app's notification and marketing notifications.\nYou can only be eligible after turning the alarm on through TetherMax mobile application.\n\nCoupon for your first cashback\n'Coupon for your first casback' is issued after receiving the first casback to your TetherMax account.\n\nCashback TOP Coupon (1st, 2nd, 3rd, top 10%)\n'Cashback TOP coupon' is issued depending on the cashback amount of each exchange.\nPlease check ‘Benefits’ for details.\n\nTetherMax Secret Coupon \n'TetherMax Secret coupon' is issued randomly to traders.\nUsers will only be eligible to receive 'TetherMax Secret coupon' if users have marketing notifications turned on.",
+     "kind": "text"
+    },
+    {
+     "t": "Cashback",
+     "kind": "shell"
+    },
+    {
+     "t": "Rewards Hub",
+     "kind": "shell"
+    },
+    {
+     "t": "Discover",
+     "kind": "shell"
+    },
+    {
+     "t": "Live Chat",
+     "kind": "shell"
+    },
+    {
+     "t": "support@TetherMax.io",
+     "kind": "shell"
+    },
+    {
+     "t": "Company",
+     "kind": "shell"
+    },
+    {
+     "t": "About TetherMax",
+     "kind": "shell"
+    },
+    {
+     "t": "Notices",
+     "kind": "shell"
+    },
+    {
+     "t": "Affiliate Partner Inquiry",
+     "kind": "shell"
+    },
+    {
+     "t": "Legal",
+     "kind": "shell"
+    },
+    {
+     "t": "Privacy Policy",
+     "kind": "shell"
+    },
+    {
+     "t": "Terms of Service",
+     "kind": "shell"
+    },
+    {
+     "t": "© 2026 TetherMax. All rights reserved.",
+     "kind": "shell"
+    }
+   ]
+  },
+  "29386:139409": {
+   "name": "Service intro / mo / Light (DEX)",
+   "w": 375,
+   "h": 812,
+   "hidden": false,
+   "overlay": false,
+   "texts": [
+    {
+     "t": "TetherMax,\nYour Crypto\nCashback Partner",
+     "kind": "text"
+    },
+    {
+     "t": "Turn your wasted trading fees\r\ninto cashback with TetherMax.",
+     "kind": "text"
+    },
+    {
+     "t": "Cashback on the exchanges you already trade on",
+     "kind": "text"
+    },
+    {
+     "t": "Lighter",
+     "kind": "text"
+    },
+    {
+     "t": "EdgeX",
+     "kind": "text"
+    },
+    {
+     "t": "ApeX",
+     "kind": "text"
+    },
+    {
+     "t": "Aster",
+     "kind": "text"
+    },
+    {
+     "t": "Official Partner Exchanges",
+     "kind": "text"
+    },
+    {
+     "t": "19+",
+     "kind": "text"
+    },
+    {
+     "t": "Final cashback rate",
+     "kind": "text"
+    },
+    {
+     "t": "Up to 90%",
+     "kind": "text"
+    },
+    {
+     "t": "₩171,286,418,361",
+     "kind": "text"
+    },
+    {
+     "t": "24/7 Customer\nSupport",
+     "kind": "text"
+    },
+    {
+     "t": "Real humans, no bots. Every message you send helps us make TetherMax better.",
+     "kind": "text"
+    },
+    {
+     "t": "Real-time cashback",
+     "kind": "text"
+    },
+    {
+     "t": "Someone just got paid.\nWatch it happen.",
+     "kind": "text"
+    },
+    {
+     "t": "Claim every cent you've earned",
+     "kind": "text"
+    },
+    {
+     "t": "Member ID",
+     "kind": "text"
+    },
+    {
+     "t": "Exchange",
+     "kind": "text"
+    },
+    {
+     "t": "Cashback",
+     "kind": "text"
+    },
+    {
+     "t": "Withdrawal Time",
+     "kind": "text"
+    },
+    {
+     "t": "Status",
+     "kind": "text"
+    },
+    {
+     "t": "15****26",
+     "kind": "text"
+    },
+    {
+     "t": "14.46 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "07/24/2026, 18:18",
+     "kind": "text"
+    },
+    {
+     "t": "Completed",
+     "kind": "text"
+    },
+    {
+     "t": "25****89",
+     "kind": "text"
+    },
+    {
+     "t": "14.46 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "07/24/2026, 18:18",
+     "kind": "text"
+    },
+    {
+     "t": "Completed",
+     "kind": "text"
+    },
+    {
+     "t": "15****75",
+     "kind": "text"
+    },
+    {
+     "t": "14.46 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "07/24/2026, 18:18",
+     "kind": "text"
+    },
+    {
+     "t": "Completed",
+     "kind": "text"
+    },
+    {
+     "t": "47****26",
+     "kind": "text"
+    },
+    {
+     "t": "160.34 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "07/24/2026, 18:18",
+     "kind": "text"
+    },
+    {
+     "t": "Completed",
+     "kind": "text"
+    },
+    {
+     "t": "47****26",
+     "kind": "text"
+    },
+    {
+     "t": "160.34 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "07/24/2026, 18:18",
+     "kind": "text"
+    },
+    {
+     "t": "Completed",
+     "kind": "text"
+    },
+    {
+     "t": "Why traders don't go back.",
+     "kind": "text"
+    },
+    {
+     "t": "Highest Cashback\nRate Guarantee",
+     "kind": "text"
+    },
+    {
+     "t": "We guarantee the highest cashback rate in the industry, compared to any cashback service, KOL, or influencer.",
+     "kind": "text"
+    },
+    {
+     "t": "How is cashback even possible?",
+     "kind": "text"
+    },
+    {
+     "t": "1",
+     "kind": "text"
+    },
+    {
+     "t": "Trading fee incurred",
+     "kind": "text"
+    },
+    {
+     "t": "A trader trades on a partner exchange and pays a trading fee",
+     "kind": "text"
+    },
+    {
+     "t": "2",
+     "kind": "text"
+    },
+    {
+     "t": "Referral revenue earned",
+     "kind": "text"
+    },
+    {
+     "t": "The exchange pays referral revenue to the referrer (TetherMax)",
+     "kind": "text"
+    },
+    {
+     "t": "3",
+     "kind": "text"
+    },
+    {
+     "t": "Returned to the customer",
+     "kind": "text"
+    },
+    {
+     "t": "A trader trades on a partner exchange and pays a trading fee",
+     "kind": "text"
+    },
+    {
+     "t": "Get ready to earn cashback",
+     "kind": "text"
+    },
+    {
+     "t": "3 minutes from here to your first payout.",
+     "kind": "text"
+    },
+    {
+     "t": "Join an exchange with your TetherMax code and just link your account. Done, under 3 minutes!",
+     "kind": "text"
+    },
+    {
+     "t": "Referral Code",
+     "kind": "text"
+    },
+    {
+     "t": "TethereMax code",
+     "kind": "input"
+    },
+    {
+     "t": "You will receive a 20% discount for 90 days.",
+     "kind": "text"
+    },
+    {
+     "t": "Cashback boost for new customers",
+     "kind": "text"
+    },
+    {
+     "t": "New here? Take 90% of it back.",
+     "kind": "text"
+    },
+    {
+     "t": "We prepared a cashback boost event for customers new to TetherMax",
+     "kind": "text"
+    },
+    {
+     "t": "Total Savings 77%",
+     "kind": "text"
+    },
+    {
+     "t": "for new traders",
+     "kind": "text"
+    },
+    {
+     "t": "Total Savings 77%",
+     "kind": "text"
+    },
+    {
+     "t": "for new traders",
+     "kind": "text"
+    },
+    {
+     "t": "Cashback 90%",
+     "kind": "text"
+    },
+    {
+     "t": "for new traders",
+     "kind": "text"
+    },
+    {
+     "t": "Total Savings 77%",
+     "kind": "text"
+    },
+    {
+     "t": "for new traders",
+     "kind": "text"
+    },
+    {
+     "t": "Total Savings 77%",
+     "kind": "text"
+    },
+    {
+     "t": "for new traders",
+     "kind": "text"
+    },
+    {
+     "t": "Cashback Calculator",
+     "kind": "text"
+    },
+    {
+     "t": "See what your fees are actually worth.",
+     "kind": "text"
+    },
+    {
+     "t": "Spend just 10 seconds and we'll show how much you have wasted on fees, and how much you can get back!",
+     "kind": "text"
+    },
+    {
+     "t": "Select an Exchange",
+     "kind": "input"
+    },
+    {
+     "t": "Trade Frequency",
+     "kind": "input"
+    },
+    {
+     "t": "Leverage",
+     "kind": "text"
+    },
+    {
+     "t": "10x",
+     "kind": "text"
+    },
+    {
+     "t": "1x",
+     "kind": "text"
+    },
+    {
+     "t": "100x",
+     "kind": "text"
+    },
+    {
+     "t": "Account Balance",
+     "kind": "text"
+    },
+    {
+     "t": "1,000 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "500",
+     "kind": "text"
+    },
+    {
+     "t": "50K",
+     "kind": "text"
+    },
+    {
+     "t": "Maker / Taker Ratio",
+     "kind": "text"
+    },
+    {
+     "t": "Taker 25%",
+     "kind": "text"
+    },
+    {
+     "t": "0%",
+     "kind": "text"
+    },
+    {
+     "t": "100%",
+     "kind": "text"
+    },
+    {
+     "t": "Calculate",
+     "kind": "button"
+    },
+    {
+     "t": "Actual savings may vary depending on your maker/taker ratio.",
+     "kind": "text"
+    },
+    {
+     "t": "Benefits",
+     "kind": "text"
+    },
+    {
+     "t": "More rewards, only with TetherMax",
+     "kind": "text"
+    },
+    {
+     "t": "Check the ongoing benefits and earn extra rewards",
+     "kind": "text"
+    },
+    {
+     "t": "Sign up with TetherMax code to get extra boost!",
+     "kind": "text"
+    },
+    {
+     "t": "Sign up for an exchange",
+     "kind": "text"
+    },
+    {
+     "t": "Ongoing",
+     "kind": "text"
+    },
+    {
+     "t": "Get extra cashback",
+     "kind": "button"
+    },
+    {
+     "t": "Sign up with TetherMax code to get extra boost!",
+     "kind": "text"
+    },
+    {
+     "t": "Sign up for an exchange",
+     "kind": "text"
+    },
+    {
+     "t": "Ongoing",
+     "kind": "text"
+    },
+    {
+     "t": "Get extra cashback",
+     "kind": "button"
+    },
+    {
+     "t": "Sign up with TetherMax code to get extra boost!",
+     "kind": "text"
+    },
+    {
+     "t": "Sign up for an exchange",
+     "kind": "text"
+    },
+    {
+     "t": "Ongoing",
+     "kind": "text"
+    },
+    {
+     "t": "Get extra cashback",
+     "kind": "button"
+    },
+    {
+     "t": "Events",
+     "kind": "text"
+    },
+    {
+     "t": "A new competition every month",
+     "kind": "text"
+    },
+    {
+     "t": "Trading contests ranked by volume and PnL. New users, don’t miss out on the rewards!",
+     "kind": "text"
+    },
+    {
+     "t": "Join Now",
+     "kind": "button"
+    },
+    {
+     "t": "Trade to win up to $100K prize pool",
+     "kind": "text"
+    },
+    {
+     "t": "Bitget",
+     "kind": "chip"
+    },
+    {
+     "t": "Rewards",
+     "kind": "text"
+    },
+    {
+     "t": "$100,000.00",
+     "kind": "text"
+    },
+    {
+     "t": "Ends in",
+     "kind": "chip"
+    },
+    {
+     "t": "37",
+     "kind": "chip"
+    },
+    {
+     "t": "S",
+     "kind": "chip"
+    },
+    {
+     "t": "Join Now",
+     "kind": "button"
+    },
+    {
+     "t": "Earn Cashback While You\nLearn to Trade Smarter",
+     "kind": "text"
+    },
+    {
+     "t": "Learn how trading, fees, and cashback work, and earn USDT rewards as you complete each lesson.",
+     "kind": "text"
+    },
+    {
+     "t": "Beginner's Guide",
+     "kind": "button"
+    },
+    {
+     "t": "Revenue that grows as you bring traders",
+     "kind": "text"
+    },
+    {
+     "t": "Your audience trades. \nYou get paid.",
+     "kind": "text"
+    },
+    {
+     "t": "Every time a trader you invite links an account and trades, you earn rewards.",
+     "kind": "text"
+    },
+    {
+     "t": "1",
+     "kind": "text"
+    },
+    {
+     "t": "User inflow",
+     "kind": "text"
+    },
+    {
+     "t": "Bring traders via KOL channels",
+     "kind": "text"
+    },
+    {
+     "t": "2",
+     "kind": "text"
+    },
+    {
+     "t": "Referral revenue earned",
+     "kind": "text"
+    },
+    {
+     "t": "Traders you invite join an exchange with the TetherMax code and link their account.",
+     "kind": "text"
+    },
+    {
+     "t": "3",
+     "kind": "text"
+    },
+    {
+     "t": "Returned to the customer",
+     "kind": "text"
+    },
+    {
+     "t": "The cashback of traders you invite becomes KOL revenue",
+     "kind": "text"
+    },
+    {
+     "t": "Cashback accumulating",
+     "kind": "text"
+    },
+    {
+     "t": "20,021 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "As inflow → link → conversion repeats,\nrevenue keeps growing steadily",
+     "kind": "text"
+    },
+    {
+     "t": "The more users you bring, the more cashback revenue accumulates",
+     "kind": "text"
+    },
+    {
+     "t": "Contact for Partnership",
+     "kind": "button"
+    },
+    {
+     "t": "The creators already earning with us",
+     "kind": "text"
+    },
+    {
+     "t": "Coin Master",
+     "kind": "text"
+    },
+    {
+     "t": "On-chain analysis · Market briefing",
+     "kind": "text"
+    },
+    {
+     "t": "Coin Master",
+     "kind": "text"
+    },
+    {
+     "t": "On-chain analysis · Market briefing",
+     "kind": "text"
+    },
+    {
+     "t": "Coin Master",
+     "kind": "text"
+    },
+    {
+     "t": "On-chain analysis · Market briefing",
+     "kind": "text"
+    },
+    {
+     "t": "Tens of thousands of traders\nare with TetherMax",
+     "kind": "text"
+    },
+    {
+     "t": "4.8",
+     "kind": "text"
+    },
+    {
+     "t": "rating",
+     "kind": "text"
+    },
+    {
+     "t": "100k+",
+     "kind": "text"
+    },
+    {
+     "t": "downloads",
+     "kind": "text"
+    },
+    {
+     "t": "24/04/24",
+     "kind": "text"
+    },
+    {
+     "t": "The more I use it, the more I think the cashback is the best! I started small with no expectations, but after a month nearly ₩1M had piled up~",
+     "kind": "text"
+    },
+    {
+     "t": "****ng",
+     "kind": "text"
+    },
+    {
+     "t": "App Store",
+     "kind": "text"
+    },
+    {
+     "t": "24/04/24",
+     "kind": "text"
+    },
+    {
+     "t": "The more I use it, the more I think the cashback is the best! I started small with no expectations, but after a month nearly ₩1M had piled up~",
+     "kind": "text"
+    },
+    {
+     "t": "****ng",
+     "kind": "text"
+    },
+    {
+     "t": "App Store",
+     "kind": "text"
+    },
+    {
+     "t": "24/04/24",
+     "kind": "text"
+    },
+    {
+     "t": "The more I use it, the more I think the cashback is the best! I started small with no expectations, but after a month nearly ₩1M had piled up~",
+     "kind": "text"
+    },
+    {
+     "t": "****ng",
+     "kind": "text"
+    },
+    {
+     "t": "App Store",
+     "kind": "text"
+    },
+    {
+     "t": "24/04/24",
+     "kind": "text"
+    },
+    {
+     "t": "The more I use it, the more I think the cashback is the best! I started small with no expectations, but after a month nearly ₩1M had piled up~",
+     "kind": "text"
+    },
+    {
+     "t": "****ng",
+     "kind": "text"
+    },
+    {
+     "t": "App Store",
+     "kind": "text"
+    },
+    {
+     "t": "24/04/24",
+     "kind": "text"
+    },
+    {
+     "t": "The more I use it, the more I think the cashback is the best! I started small with no expectations, but after a month nearly ₩1M had piled up~",
+     "kind": "text"
+    },
+    {
+     "t": "****ng",
+     "kind": "text"
+    },
+    {
+     "t": "App Store",
+     "kind": "text"
+    },
+    {
+     "t": "24/04/24",
+     "kind": "text"
+    },
+    {
+     "t": "The more I use it, the more I think the cashback is the best! I started small with no expectations, but after a month nearly ₩1M had piled up~",
+     "kind": "text"
+    },
+    {
+     "t": "****ng",
+     "kind": "text"
+    },
+    {
+     "t": "App Store",
+     "kind": "text"
+    },
+    {
+     "t": "24/04/24",
+     "kind": "text"
+    },
+    {
+     "t": "The more I use it, the more I think the cashback is the best! I started small with no expectations, but after a month nearly ₩1M had piled up~",
+     "kind": "text"
+    },
+    {
+     "t": "****ng",
+     "kind": "text"
+    },
+    {
+     "t": "App Store",
+     "kind": "text"
+    },
+    {
+     "t": "24/04/24",
+     "kind": "text"
+    },
+    {
+     "t": "The more I use it, the more I think the cashback is the best! I started small with no expectations, but after a month nearly ₩1M had piled up~",
+     "kind": "text"
+    },
+    {
+     "t": "****ng",
+     "kind": "text"
+    },
+    {
+     "t": "App Store",
+     "kind": "text"
+    },
+    {
+     "t": "24/04/24",
+     "kind": "text"
+    },
+    {
+     "t": "The more I use it, the more I think the cashback is the best! I started small with no expectations, but after a month nearly ₩1M had piled up~",
+     "kind": "text"
+    },
+    {
+     "t": "****ng",
+     "kind": "text"
+    },
+    {
+     "t": "App Store",
+     "kind": "text"
+    },
+    {
+     "t": "24/04/24",
+     "kind": "text"
+    },
+    {
+     "t": "The more I use it, the more I think the cashback is the best! I started small with no expectations, but after a month nearly ₩1M had piled up~",
+     "kind": "text"
+    },
+    {
+     "t": "****ng",
+     "kind": "text"
+    },
+    {
+     "t": "App Store",
+     "kind": "text"
+    },
+    {
+     "t": "Highest Cashback Rate Guarantee",
+     "kind": "text"
+    },
+    {
+     "t": "Find a better rate. We'll beat it.",
+     "kind": "text"
+    },
+    {
+     "t": "We promise the best cashback rate to customers who report",
+     "kind": "text"
+    },
+    {
+     "t": "Report it",
+     "kind": "button"
+    },
+    {
+     "t": "Get the app. Get paid faster.",
+     "kind": "text"
+    },
+    {
+     "t": "Every payout, live, on your phone.",
+     "kind": "text"
+    },
+    {
+     "t": "Live Chat",
+     "kind": "shell"
+    },
+    {
+     "t": "support@tethermax.io",
+     "kind": "shell"
+    },
+    {
+     "t": "Company",
+     "kind": "shell"
+    },
+    {
+     "t": "About TetherMax",
+     "kind": "shell"
+    },
+    {
+     "t": "Notices",
+     "kind": "shell"
+    },
+    {
+     "t": "Affiliate Partner Inquiry",
+     "kind": "shell"
+    },
+    {
+     "t": "Legal",
+     "kind": "shell"
+    },
+    {
+     "t": "Privacy Policy",
+     "kind": "shell"
+    },
+    {
+     "t": "Terms of Service",
+     "kind": "shell"
+    },
+    {
+     "t": "© 2026 TetherMax. All rights reserved.",
+     "kind": "shell"
+    },
+    {
+     "t": "9:41",
      "kind": "shell"
     }
    ]

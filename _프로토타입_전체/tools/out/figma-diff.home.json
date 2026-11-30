@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-27T22:33",
+ "generated": "2026-11-30T09:51",
  "html": "C:\\Users\\oem\\Desktop\\tethermax_project\\DEX\\_프로토타입_전체\\_latest.html",
  "results": [
   {
@@ -473,6 +473,236 @@
     "excepted": []
    },
    "scope_overlay": false
+  },
+  {
+   "screen": "home.main",
+   "group": "home",
+   "title": "홈 (S3 · S4 · 게스트)",
+   "state": "statuses",
+   "label": "상태 행(CEX) — 점 색 · 시계(확인 중 · 소유 확인 중) · 배너(수동 연동 실패 · 소유 확인 실패 · 해제), 칩 없음",
+   "vp": "pc",
+   "node": "29447:141189",
+   "src": "정밀",
+   "node_name": "DEX / Web / DEX withdraw HW1 Home, Linked Accounts / Light · Row status (existing design)",
+   "found": true,
+   "fig_hidden": false,
+   "full": true,
+   "scoped": false,
+   "lang": "en",
+   "auth": "s4",
+   "render_err": null,
+   "opaque": {},
+   "generic": 13,
+   "replaced": 0,
+   "allow_added": [
+    "badge",
+    "button",
+    "chip",
+    "input",
+    "tab",
+    "text"
+   ],
+   "nF": 25,
+   "nP": 25,
+   "matched": 22,
+   "missing": [],
+   "added": [
+    {
+     "t": "Ownership verification in progress · 06:46",
+     "kind": "text"
+    },
+    {
+     "t": "Ownership verification was unsuccessful. Please try again.",
+     "kind": "text"
+    }
+   ],
+   "below_frame": 0,
+   "frame_cut": null,
+   "unverifiable": 0,
+   "diff": [],
+   "excepted": [
+    {
+     "type": "missing",
+     "t": "●  Wallet 0x7a3f…51e9",
+     "rule": "EX-H15"
+    },
+    {
+     "type": "missing",
+     "t": "Wallet Linking was unsuccessful. View reason.",
+     "rule": "EX-H15"
+    },
+    {
+     "type": "diff",
+     "t": "This wallet has been unlinked. Tap to verify ownership and reclaim it. ⇄ This UID has been unlinked. Tap to verify ownership and reclaim it.",
+     "rule": "EX-H15"
+    }
+   ],
+   "geom": null,
+   "scope_overlay": false
+  },
+  {
+   "screen": "home.main",
+   "group": "home",
+   "title": "홈 (S3 · S4 · 게스트)",
+   "state": "linkFail",
+   "label": "수동 연동 실패 배너 탭 → UID Linking Unsuccessful",
+   "vp": "pc",
+   "node": "29447:143890",
+   "src": "정밀",
+   "node_name": "DEX / Web / DEX withdraw HW1 Home, Linked Accounts / Light · Manual link failed modal (CEX)",
+   "found": true,
+   "fig_hidden": false,
+   "full": false,
+   "scoped": true,
+   "lang": "en",
+   "auth": "s4",
+   "render_err": null,
+   "opaque": {},
+   "generic": 0,
+   "replaced": 0,
+   "allow_added": [
+    "badge",
+    "button",
+    "chip",
+    "input",
+    "tab",
+    "text"
+   ],
+   "nF": 4,
+   "nP": 4,
+   "matched": 4,
+   "missing": [],
+   "added": [],
+   "below_frame": 0,
+   "frame_cut": null,
+   "unverifiable": 0,
+   "diff": [],
+   "excepted": [],
+   "geom": null,
+   "scope_overlay": true
+  },
+  {
+   "screen": "home.main",
+   "group": "home",
+   "title": "홈 (S3 · S4 · 게스트)",
+   "state": "linkFailWallet",
+   "label": "수동 연동 실패(DEX) → Wallet Linking Unsuccessful",
+   "vp": "pc",
+   "node": "29447:144198",
+   "src": "정밀",
+   "node_name": "DEX / Web / DEX withdraw HW1 Home, Linked Accounts / Light · Manual link failed modal (DEX)",
+   "found": true,
+   "fig_hidden": false,
+   "full": false,
+   "scoped": true,
+   "lang": "en",
+   "auth": "s4",
+   "render_err": null,
+   "opaque": {},
+   "generic": 0,
+   "replaced": 0,
+   "allow_added": [
+    "badge",
+    "button",
+    "chip",
+    "input",
+    "tab",
+    "text"
+   ],
+   "nF": 4,
+   "nP": 4,
+   "matched": 4,
+   "missing": [],
+   "added": [],
+   "below_frame": 0,
+   "frame_cut": null,
+   "unverifiable": 0,
+   "diff": [],
+   "excepted": [],
+   "geom": null,
+   "scope_overlay": true
+  },
+  {
+   "screen": "home.main",
+   "group": "home",
+   "title": "홈 (S3 · S4 · 게스트)",
+   "state": "issue",
+   "label": "이슈 행 탭 → 문제 안내 모달",
+   "vp": "pc",
+   "node": "29447:144506",
+   "src": "정밀",
+   "node_name": "DEX / Web / DEX withdraw HW1 Home, Linked Accounts / Light · Issue modal (CEX)",
+   "found": true,
+   "fig_hidden": false,
+   "full": false,
+   "scoped": true,
+   "lang": "en",
+   "auth": "s4",
+   "render_err": null,
+   "opaque": {},
+   "generic": 0,
+   "replaced": 0,
+   "allow_added": [
+    "badge",
+    "button",
+    "chip",
+    "input",
+    "tab",
+    "text"
+   ],
+   "nF": 3,
+   "nP": 3,
+   "matched": 3,
+   "missing": [],
+   "added": [],
+   "below_frame": 0,
+   "frame_cut": null,
+   "unverifiable": 0,
+   "diff": [],
+   "excepted": [],
+   "geom": null,
+   "scope_overlay": true
+  },
+  {
+   "screen": "home.main",
+   "group": "home",
+   "title": "홈 (S3 · S4 · 게스트)",
+   "state": "issueWallet",
+   "label": "이슈(DEX) → There is a problem with this wallet.",
+   "vp": "pc",
+   "node": "29447:144810",
+   "src": "정밀",
+   "node_name": "DEX / Web / DEX withdraw HW1 Home, Linked Accounts / Light · Issue modal (DEX)",
+   "found": true,
+   "fig_hidden": false,
+   "full": false,
+   "scoped": true,
+   "lang": "en",
+   "auth": "s4",
+   "render_err": null,
+   "opaque": {},
+   "generic": 0,
+   "replaced": 0,
+   "allow_added": [
+    "badge",
+    "button",
+    "chip",
+    "input",
+    "tab",
+    "text"
+   ],
+   "nF": 3,
+   "nP": 3,
+   "matched": 3,
+   "missing": [],
+   "added": [],
+   "below_frame": 0,
+   "frame_cut": null,
+   "unverifiable": 0,
+   "diff": [],
+   "excepted": [],
+   "geom": null,
+   "scope_overlay": true
   },
   {
    "screen": "home.main",
@@ -1518,38 +1748,8 @@
   },
   {
    "screen": "home.main",
-   "state": "statuses",
-   "label": "상태 행(CEX) — 점 색 · 시계(확인 중 · 소유 확인 중) · 배너(수동 연동 실패 · 소유 확인 실패 · 해제), 칩 없음",
-   "group": "home"
-  },
-  {
-   "screen": "home.main",
    "state": "walletStates",
    "label": "상태 행(DEX 지갑) — wallet 문구 분기",
-   "group": "home"
-  },
-  {
-   "screen": "home.main",
-   "state": "linkFail",
-   "label": "수동 연동 실패 배너 탭 → UID Linking Unsuccessful",
-   "group": "home"
-  },
-  {
-   "screen": "home.main",
-   "state": "linkFailWallet",
-   "label": "수동 연동 실패(DEX) → Wallet Linking Unsuccessful",
-   "group": "home"
-  },
-  {
-   "screen": "home.main",
-   "state": "issue",
-   "label": "이슈 행 탭 → 문제 안내 모달",
-   "group": "home"
-  },
-  {
-   "screen": "home.main",
-   "state": "issueWallet",
-   "label": "이슈(DEX) → There is a problem with this wallet.",
    "group": "home"
   },
   {
@@ -1660,6 +1860,46 @@
    "label": "총액 카드 · 4행 (HW1)",
    "missing_vp": "mo",
    "has": "28960:126108",
+   "group": "home"
+  },
+  {
+   "screen": "home.main",
+   "state": "statuses",
+   "label": "상태 행(CEX) — 점 색 · 시계(확인 중 · 소유 확인 중) · 배너(수동 연동 실패 · 소유 확인 실패 · 해제), 칩 없음",
+   "missing_vp": "mo",
+   "has": "29447:141189",
+   "group": "home"
+  },
+  {
+   "screen": "home.main",
+   "state": "linkFail",
+   "label": "수동 연동 실패 배너 탭 → UID Linking Unsuccessful",
+   "missing_vp": "mo",
+   "has": "29447:143890",
+   "group": "home"
+  },
+  {
+   "screen": "home.main",
+   "state": "linkFailWallet",
+   "label": "수동 연동 실패(DEX) → Wallet Linking Unsuccessful",
+   "missing_vp": "mo",
+   "has": "29447:144198",
+   "group": "home"
+  },
+  {
+   "screen": "home.main",
+   "state": "issue",
+   "label": "이슈 행 탭 → 문제 안내 모달",
+   "missing_vp": "mo",
+   "has": "29447:144506",
+   "group": "home"
+  },
+  {
+   "screen": "home.main",
+   "state": "issueWallet",
+   "label": "이슈(DEX) → There is a problem with this wallet.",
+   "missing_vp": "mo",
+   "has": "29447:144810",
    "group": "home"
   },
   {

@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-27T22:13",
+ "generated": "2026-11-30T09:52",
  "html": "C:\\Users\\oem\\Desktop\\tethermax_project\\DEX\\_프로토타입_전체\\_latest.html",
  "results": [
   {
@@ -20,7 +20,7 @@
    "auth": "s4",
    "render_err": null,
    "opaque": {},
-   "generic": 0,
+   "generic": 1,
    "replaced": 0,
    "allow_added": [
     "badge",
@@ -30,9 +30,9 @@
     "tab",
     "text"
    ],
-   "nF": 13,
+   "nF": 12,
    "nP": 42,
-   "matched": 13,
+   "matched": 12,
    "missing": [],
    "added": [
     {
@@ -40,11 +40,15 @@
      "kind": "tab"
     },
     {
-     "t": "To use a coupon, you must link at least one account (UID or wallet).",
+     "t": "CASHBACK PREVIEW",
      "kind": "text"
     },
     {
-     "t": "'Coupon for UID binding' is given the first time you link a UID from a centralised exchange. Linking a DEX wallet does not qualify.",
+     "t": "In order to use a coupon, ‘UID or wallet binding’ must be completed with at least one exchange.",
+     "kind": "text"
+    },
+    {
+     "t": "'Coupon for UID binding' is given after finishing binding exchanges' UID for the first time. Linking a DEX wallet does not qualify.",
      "kind": "text"
     }
    ],
@@ -54,7 +58,8 @@
    "diff": [],
    "excepted": [],
    "geom": null,
-   "scope_overlay": false
+   "scope_overlay": false,
+   "same_node": []
   },
   {
    "screen": "coupon.box",
@@ -74,7 +79,7 @@
    "auth": "s4",
    "render_err": null,
    "opaque": {},
-   "generic": 0,
+   "generic": 1,
    "replaced": 0,
    "allow_added": [
     "badge",
@@ -84,14 +89,18 @@
     "tab",
     "text"
    ],
-   "nF": 13,
+   "nF": 12,
    "nP": 13,
-   "matched": 13,
+   "matched": 12,
    "missing": [],
    "added": [
     {
      "t": "Coupons 7",
      "kind": "tab"
+    },
+    {
+     "t": "CASHBACK PREVIEW",
+     "kind": "text"
     }
    ],
    "below_frame": 0,
@@ -109,9 +118,9 @@
    "state": "empty",
    "label": "쿠폰 없음",
    "vp": "pc",
-   "node": "11982:388195",
+   "node": "29335:140206",
    "src": "정밀",
-   "node_name": "Web",
+   "node_name": "쿠폰함 · 쿠폰 없음 / PC",
    "found": true,
    "fig_hidden": false,
    "full": true,
@@ -120,7 +129,7 @@
    "auth": "s4",
    "render_err": null,
    "opaque": {},
-   "generic": 0,
+   "generic": 13,
    "replaced": 0,
    "allow_added": [
     "badge",
@@ -138,24 +147,15 @@
     {
      "t": "Coupons 0",
      "kind": "tab"
-    },
-    {
-     "t": "To use a coupon, you must link at least one account (UID or wallet).",
-     "kind": "text"
-    },
-    {
-     "t": "'Coupon for UID binding' is given the first time you link a UID from a centralised exchange. Linking a DEX wallet does not qualify.",
-     "kind": "text"
     }
    ],
    "below_frame": 0,
-   "frame_cut": 2414,
+   "frame_cut": null,
    "unverifiable": 0,
    "diff": [],
    "excepted": [],
    "geom": null,
-   "scope_overlay": false,
-   "same_node": []
+   "scope_overlay": false
   },
   {
    "screen": "coupon.box",
@@ -210,9 +210,9 @@
    "state": "history",
    "label": "Completed 탭 · 사용/만료 이력",
    "vp": "pc",
-   "node": "26648:710899",
-   "src": "색인",
-   "node_name": "MAXOP-796 / Completed tab with Used and Expired / PC 1440",
+   "node": "29365:135006",
+   "src": "정밀",
+   "node_name": "쿠폰 · 사용 / 만료 이력 / PC",
    "found": true,
    "fig_hidden": false,
    "full": true,
@@ -220,20 +220,38 @@
    "lang": "en",
    "auth": "s4",
    "render_err": null,
-   "opaque": {
-    "content": 1
-   },
-   "generic": 0,
+   "opaque": {},
+   "generic": 14,
    "replaced": 0,
-   "allow_added": [],
-   "nF": 0,
+   "allow_added": [
+    "badge",
+    "button",
+    "chip",
+    "input",
+    "tab",
+    "text"
+   ],
+   "nF": 10,
    "nP": 44,
-   "matched": 0,
+   "matched": 10,
    "missing": [],
-   "added": [],
+   "added": [
+    {
+     "t": "CASHBACK PREVIEW",
+     "kind": "text"
+    },
+    {
+     "t": "CHALLENGE",
+     "kind": "text"
+    },
+    {
+     "t": "Expired 10. 01. 09:00",
+     "kind": "text"
+    }
+   ],
    "below_frame": 0,
-   "frame_cut": 2461.0,
-   "unverifiable": 44,
+   "frame_cut": null,
+   "unverifiable": 0,
    "diff": [],
    "excepted": [],
    "geom": null,
@@ -309,11 +327,11 @@
    "missing": [],
    "added": [
     {
-     "t": "To use a coupon, you must link at least one account (UID or wallet).",
+     "t": "In order to use a coupon, ‘UID or wallet binding’ must be completed with at least one exchange.",
      "kind": "text"
     },
     {
-     "t": "'Coupon for UID binding' is given the first time you link a UID from a centralised exchange. Linking a DEX wallet does not qualify.",
+     "t": "'Coupon for UID binding' is given after finishing binding exchanges' UID for the first time. Linking a DEX wallet does not qualify.",
      "kind": "text"
     }
    ],

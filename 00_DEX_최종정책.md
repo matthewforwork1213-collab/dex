@@ -2456,7 +2456,7 @@ Lighter 화면 어디에도 `Withdraw on Lighter`·인티그레이터 승인 상
 | 히어로 `Email address` 입력 | 입력한 이메일을 가입 화면 이메일 칸에 채워 검증한다(기존 동작) | REQ-288 |
 | Hero 카드 CTA(운영자 입력 `CTA Button Title`) | Hero 거래소 상세로 이동한다(CEX = 거래소 상세, DEX = DEX 상세) | REQ-288 |
 | `View live payouts` | Telegram 지급 채널 `t.me/TetherMax_Cashback`을 새 탭으로 연다(기존 동작) | REQ-288 |
-| 3단계(`Sign up with our code`·`Link your exchange account`·`Get cashback…`) | 누른 단계를 보이고 3초마다 자동으로 넘긴다(기존 동작) | REQ-288 |
+| 3단계(`Sign up exchange with our code`·`Link your exchange account`·`Get paid in USDT`) | 누른 단계를 보이고 3초마다 자동으로 넘긴다(기존 동작) | REQ-288 |
 | `Get Started`(Learn and earn) | `/beginner-guide`로 이동한다(기존 동작) | REQ-288 |
 | `Exchange Events` `See All` | `/events`로 이동한다(기존 동작) | REQ-288 |
 | 이벤트 카드 `Join Now` | 그 이벤트 외부 URL을 새 탭으로 연다(기존 동작) | REQ-288 |

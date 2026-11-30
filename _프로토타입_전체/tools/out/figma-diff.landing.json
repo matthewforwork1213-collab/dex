@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-27T22:13",
+ "generated": "2026-11-30T09:52",
  "html": "C:\\Users\\oem\\Desktop\\tethermax_project\\DEX\\_프로토타입_전체\\_latest.html",
  "results": [
   {
@@ -20,7 +20,7 @@
    "auth": "guest",
    "render_err": null,
    "opaque": {},
-   "generic": 20,
+   "generic": 21,
    "replaced": 0,
    "allow_added": [
     "badge",
@@ -30,9 +30,9 @@
     "tab",
     "text"
    ],
-   "nF": 74,
+   "nF": 70,
    "nP": 77,
-   "matched": 74,
+   "matched": 70,
    "missing": [],
    "added": [
     {
@@ -42,17 +42,41 @@
     {
      "t": "Ends in 45 M 37 S",
      "kind": "text"
+    },
+    {
+     "t": "How does TetherMax work?",
+     "kind": "text"
+    },
+    {
+     "t": "Who is TetherMax for?",
+     "kind": "text"
+    },
+    {
+     "t": "Can I switch to TetherMax if I already signed up through a YouTuber's link?",
+     "kind": "text"
+    },
+    {
+     "t": "Which exchanges does TetherMax support?",
+     "kind": "text"
+    },
+    {
+     "t": "How is TetherMax different from a referral code?",
+     "kind": "text"
+    },
+    {
+     "t": "What is the minimum payout?",
+     "kind": "text"
     }
    ],
    "below_frame": 0,
-   "frame_cut": 6988,
+   "frame_cut": null,
    "unverifiable": 0,
    "diff": [],
    "excepted": [],
    "geom": {
     "issues": [],
-    "pairs": 110,
-    "cards": 19,
+    "pairs": 107,
+    "cards": 15,
     "fw": 1440,
     "pw": 1440,
     "scope": false,

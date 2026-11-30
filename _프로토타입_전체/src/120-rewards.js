@@ -250,8 +250,8 @@ let cpNF=false; // notFound 상태는 기존 404 화면이 셸(GNB·상단 바)�
 const cpScr=R.screen({id:'coupon.box',group:'rewards',title:'쿠폰함',route:'/coupon',fu:['FU-070'],shell:{nav:'rewards',noTop:true},
  states:[
   {id:'normal',label:'Coupons 탭',figma:{pc:'11982:372438',mo:'11922:364127'},note:'[기존 MAX-499] 「Coupons available」 · V2.2 <code>cp/COUPON#normal</code>. 만료 쿠폰은 이 탭이 아니라 Completed 탭(MAXOP-796) · 같은 목록이 DEX 29062:117713/117894의 배경'},
-  {id:'empty',label:'쿠폰 없음',figma:{pc:'11982:388195',mo:'11982:387214'},note:'[기존 MAX-499] 「No coupons」 — <code>No coupons available</code> + <code>View Benefits</code> · V2.2 <code>cp/COUPON#empty</code>. 기존 Web 프레임은 탭 배지가 7로 남아 있어 0으로 표시'},
-  {id:'history',label:'Completed 탭 · 사용/만료 이력',figma:{pc:'26648:710899',mo:'25847:1339662'},note:'[기존 MAX-499] MAXOP-796(2026-09-29) 「Completed tab with Used and Expired」 — 행 오른쪽 <code>Used</code>/<code>Expired</code> 칩. 만료 쿠폰(V2.2 <code>Expired {date}</code>, REQ-402)도 여기. DEX 29062:115768/116256은 칩 개정 전 모양'},
+  {id:'empty',label:'쿠폰 없음',figma:{pc:'29335:140206',mo:'11982:387214'},note:'[기존 MAX-499] 「No coupons」 — <code>No coupons available</code> + <code>View Benefits</code> · V2.2 <code>cp/COUPON#empty</code>. 기존 Web 프레임은 탭 배지가 7로 남아 있어 0으로 표시'},
+  {id:'history',label:'Completed 탭 · 사용/만료 이력',figma:{pc:'29365:135006',mo:'25847:1339662'},note:'[기존 MAX-499] MAXOP-796(2026-09-29) 「Completed tab with Used and Expired」 — 행 오른쪽 <code>Used</code>/<code>Expired</code> 칩. 만료 쿠폰(V2.2 <code>Expired {date}</code>, REQ-402)도 여기. DEX 29062:115768/116256은 칩 개정 전 모양'},
   {id:'emptyDone',label:'Completed 비어 있음',figma:{pc:'11982:389627',mo:'11982:388898'},note:'[기존 MAX-499] 「No completed coupons」 — <code>You haven\'t use any coupons yet.</code>(원문 그대로) + <code>View Coupons</code> · V2.2 <code>cp/COUPON#emptyDone</code>'},
   {id:'picker',label:'계정 선택 — CEX/DEX 그룹',figma:{pc:'29062:117713',mo:'29062:117894'},note:'V2.2 <code>cp/COUPON#picker</code> · 모바일도 가운데 다이얼로그(DEX 모바일 프레임). 확인 중 지갑·이슈 계정은 목록에서 제외(REQ-403)'},
   {id:'picker1',label:'계정 1개',note:'재사용 — DEX 계정 선택 다이얼로그(29062:117713 · 117894)에 행 1개. 기존 MAX-499 흐름에도 1개 분기 프레임 없음 · V2.2 <code>cp/COUPON#picker1</code>'},
