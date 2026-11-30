@@ -10,9 +10,9 @@
 | 구분 | 행 수 | 설명 |
 |---|---|---|
 | 총 행 | **113** | 같은 뜻의 빈칸은 한 행으로 묶음 |
-| 언어팩 재사용 | **11** | 키의 국문·영문을 그대로 씀(DEX 행은 계정 표기만 바꿈) |
+| 언어팩 재사용 | **12** | 키의 국문·영문을 그대로 씀(DEX 행은 계정 표기만 바꿈) |
 | 웹 · 기존 문구 재사용 | **40** | 실제 웹 · STG · 기존 Figma · 이메일 템플릿 · 맥스보드 목업 · 알림 시트 `FCM.xlsx`(DEX 행은 계정 표기 ✏️ · DEX 때문에 달라지는 부분만) |
-| 신규 작성 | **48** | 언어팩 키를 UID→Account 등으로 고친 것(출처 칸에 바탕 키 표기)과, 영문은 정책 원문이 있고 국문만 새로 쓴 것(G-367 등) · 국문은 정책 원문이 있고 영문만 새로 번역한 것(#116) 포함 |
+| 신규 작성 | **47** | 언어팩 키를 UID→Account 등으로 고친 것(출처 칸에 바탕 키 표기)과, 영문은 정책 원문이 있고 국문만 새로 쓴 것(G-367 등) · 국문은 정책 원문이 있고 영문만 새로 번역한 것(#116) 포함 |
 | 표시 없음(결정) | **9** | 사용자 결정으로 문구·상태를 두지 않음 |
 | 운영 입력값 | **3** | 어드민·레코드가 채우는 값 — 문구표 대상 아님(프로토타입은 표본) |
 | 값 미정 | **2** | G-425(법무 문안) · G-025 · G-036(정산 주기) · G-089(지역 판정) — 4장 |
@@ -69,7 +69,7 @@
 | 118 | 랜딩 3단계 · 2번째 줄(라이트·다크 공통) | 제목 · 설명 | Link your exchange account / Link your exchange account to TetherMax | 거래소 거래 계정을 연동해요 / 가입한 거래소 거래 계정을 테더맥스에 연동하세요 | 웹 · 언어팩 UID→account 치환 | REQ-288 · N5 | 웹 `Link your exchange UID` / `Link your exchange UID to TetherMax`(tethermax.io · www-dev 랜딩, 2026-11-29) · 언어팩 `link your exchange uid`(`거래소 UID를 연동해요`) · `link your exchange uid to tethermax`(`가입한 거래소 UID를 테더맥스에 연동하세요`). CEX·DEX 공통 자리라 `UID` → `account`/`거래 계정`만. 같은 단락 1번째 줄 제목은 웹 `Sign up exchange with our code` 그대로 |
 | 45 | 게스트 조회 결과 · 10 USDT 이상 | 캡션 | 10 USDT minimum reached. Link this account to receive it. | 최소 금액 10 USDT를 넘었어요. 이 거래 계정을 연동하면 받을 수 있어요. | 신규 | 정책 6-5 · G-419 | |
 | 46 | 게스트 조회 결과 · 10 USDT 미만(DEX · CEX) | 캡션 | Below the 10 USDT minimum to claim. | 출금 최소 금액 10 USDT에 못 미쳐요. | 신규 | L-27 · G-419 | |
-| 47 | 허브 잔액 로드 실패 | 제목 · 본문 | Cashback could not load / We could not load your cashback. Please try again. | 캐시백을 불러오지 못했어요 / 캐시백을 불러오지 못했어요. 다시 시도해 주세요. | EN 정책 CH-10 · KO 신규 | G-367 | |
+| 47 | 허브 잔액 로드 실패 (카드는 기본 계산기 `CASHBACK ESTIMATE`) | 오류 토스트 | Something went wrong | 문제가 발생했습니다 | 언어팩 `something went wrong` (기존 Figma `Error` 토스트 6042:46857) | 결정 2026-11-30 · REQ-301 | 언어팩 `something went wrong` · Figma `Error` 토스트 문구 |
 | 48 | 홈 잔액 로드 실패 | 본문 | We can't load your balance right now. | 지금은 잔액을 불러올 수 없어요. | EN 정책 · KO 신규 | G-367 · REQ-269 | |
 | 49 | DEX 카드 파트너 오류 | 본문 | We can't load your latest {DEX} cashback right now. | 지금은 {DEX}의 최신 캐시백을 불러올 수 없어요. | EN 정책 · KO 신규 | G-367 · REQ-148 | |
 | 50 | 계산기 요율 로드 실패 | 수치 자리 | Estimate unavailable | 예상 금액을 계산할 수 없어요 | EN 정책(G-144) · KO 신규 | G-367 | |

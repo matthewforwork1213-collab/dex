@@ -4,7 +4,16 @@
   python -I tools/figma-fetch.py              # REST: 환경 변수 FIGMA_TOKEN 필요. 프로토타입이 참조하는 모든 노드를 받음
   python -I tools/figma-fetch.py --ids        # 노드 id 목록만 출력(Figma MCP use_figma 경로용) → tools/out/figma-ids.json
   python -I tools/figma-fetch.py --merge F    # tools/figma-text-dump.js 결과(압축 줄 모음 또는 JSON)를 캐시에 합침 → figma_text.json(+ figma_geom.json)
+  python -I tools/figma-fetch.py --style-ids [노드목록.json]
+                                              # 색 덤프 실행본 → tools/out/figma-style-dump.js (STYLE = true, EXP = 노드별 문구 캐시 해시)
+                                              #   노드 목록을 안 주면 마지막 전체 대조(tools/out/figma-diff.json)에 쓰인 노드 중 문구 캐시에 있는 것
+  python -I tools/figma-fetch.py --merge-style F
+                                              # 색 덤프 결과(한 줄에 하나)를 → ref/figma_style.json (figma_text.json · figma_geom.json은 건드리지 않음)
 
+색 캐시 ref/figma_style.json: {"fetched", "nodes": {"<id>": {"fetched", "hash", "stale", "bg", "texts": [[문구, 글자색, 배경색, 상자 등급, 테두리색]]}}}
+  상자 등급 = 문구를 감싼 가장 안쪽 칠한 상자: 0 없음 · 1 칩·배지(높이 32·폭 240 이하) · 2 컨트롤(높이 64 이하) · 3 영역
+  색 = 흰 바탕 위에 합성한 겉보기 색 '#rrggbb'(null = 이미지·그라데이션 위라 알 수 없음) · 테두리색 null = 높이 80 이하 테두리 상자 없음
+  stale = 문구 캐시와 덤프 문구 목록이 다른 노드(문구별 해시로 캐시 문구에 순서를 맞추고, 캐시에 없는 새 문구는 뺌)
 캐시 형식: {"fetched": ISO, "source": "rest|use_figma", "nodes": {"<id>": {"name","w","h","hidden","texts":[{"t","kind"}]}}}
 토큰은 파일에 저장하지 않는다.
 """
@@ -125,9 +134,104 @@ def fetch_rest(ids):
     save_cache(c, 'rest')
 
 
+STYLE_CACHE = ROOT / 'ref' / 'figma_style.json'
+
+
+def text_hash(texts):
+    """figma-text-dump.js의 djb()와 같은 해시 — 문구 목록(UTF-16 단위) → 36진수"""
+    h = 5381
+    for t in texts:
+        b = t.encode('utf-16-le', 'surrogatepass')
+        for j in range(0, len(b), 2):
+            h = (h * 33 + (b[j] | (b[j + 1] << 8))) & 0xFFFFFFFF
+        h = (h * 33 + 1) & 0xFFFFFFFF
+    d, out = '0123456789abcdefghijklmnopqrstuvwxyz', ''
+    while True:
+        h, r = divmod(h, 36); out = d[r] + out
+        if not h: return out
+
+
+def style_script(ids):
+    """색 덤프 실행본: 주석·들여쓰기를 뺀 figma-text-dump.js + STYLE = true + EXP(노드별 문구 캐시 해시)"""
+    c = load_cache()['nodes']
+    exp = {i: (text_hash([x['t'] for x in c[i]['texts']]) if i in c else '') for i in ids}
+    src = io.open(TOOLS / 'figma-text-dump.js', encoding='utf-8').read()
+    lines = [l.strip() for l in src.splitlines()]
+    src = '\n'.join(l for l in lines if l and not l.startswith('//'))
+    head = 'const IDS = [/* "28960:126884", ... */]; const GEO = false; const STYLE = false; const START = 0;'
+    assert head in src
+    src = src.replace(head, 'const EXP = ' + json.dumps(exp, separators=(',', ':')) + '; const IDS = Object.keys(EXP); const GEO = false; const STYLE = true; const START = 0;')
+    src = re.sub(r'^const EXP = \{/\*.*?\*/\};$', '', src, flags=re.M)
+    return src
+
+
+def merge_style(path):
+    import difflib
+    raw = io.open(path, encoding='utf-8').read().strip()
+    c = load_cache()['nodes']
+    sc = json.load(io.open(STYLE_CACHE, encoding='utf-8')) if STYLE_CACHE.exists() else {'nodes': {}}
+    now = datetime.datetime.now().isoformat(timespec='minutes')
+    th = lambda t: _b36(int(text_hash([t]), 36) % 1296).rjust(2, '0')
+    n = stale = miss = lost = 0
+    for ln in raw.splitlines():
+        ln = ln.strip()
+        if not ln.startswith('{'): continue
+        d = json.loads(ln)
+        pk = json.loads(unlz(d['z']).encode('utf-16-le', 'surrogatepass').decode('utf-16-le'))
+        if isinstance(pk, list): continue   # 한 노드도 못 담은 경우([id, 2])
+        P = pk['p'].split(',') if pk['p'] else []
+        U = [[int(v) for v in u.split('.')] for u in pk['u'].split(',')] if pk['u'] else []
+        col = lambda i: ('#' + P[i]) if i >= 0 else None
+        for r in pk['r']:
+            if r[1] != 3 or r[0] not in c: miss += 1; continue
+            nid, _, h, cnt, bg = r[:5]
+            TS = [int(v) for v in r[5].split('.')] if r[5] else []
+            cached = [x['t'] for x in c[nid]['texts']]
+            if len(r) > 6:   # 문구 캐시와 다름 → 문구별 2자 해시로 캐시 문구에 순서 맞춤(캐시에 없는 새 문구는 문구를 몰라 뺌)
+                hs = [r[6][j:j + 2] for j in range(0, len(r[6]), 2)]
+                ch = [th(t) for t in cached]
+                tx = [None] * cnt
+                for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, hs, ch, autojunk=False).get_opcodes():
+                    if tag == 'equal':
+                        for k in range(i2 - i1): tx[i1 + k] = cached[j1 + k]
+                lost += tx.count(None)
+            else:
+                tx = cached
+            if len(tx) != cnt or len(TS) != cnt: miss += 1; continue
+            rows = []
+            for t, k in zip(tx, TS):
+                if t is None: continue
+                tc, bc, cls, sc_ = U[k]
+                rows.append([t, col(tc), col(bc), cls, col(sc_)])
+            sc['nodes'][nid] = {'fetched': now, 'hash': h, 'stale': len(r) > 6, 'bg': col(bg), 'texts': rows}
+            n += 1; stale += len(r) > 6
+    sc['fetched'] = now
+    json.dump(sc, io.open(STYLE_CACHE, 'w', encoding='utf-8'), ensure_ascii=False)
+    print('색 캐시 합침', n, '· 문구 캐시와 달라 순서 맞춤', stale, '(새 문구라 뺀 것', lost, ') · 못 읽음', miss, '→', STYLE_CACHE, len(sc['nodes']), 'nodes')
+
+
+def _b36(h):
+    d, out = '0123456789abcdefghijklmnopqrstuvwxyz', ''
+    while True:
+        h, r = divmod(h, 36); out = d[r] + out
+        if not h: return out
+
 if __name__ == '__main__':
     a = sys.argv[1:]
-    if a and a[0] == '--ids':
+    if a and a[0] == '--style-ids':
+        if len(a) > 1:
+            ids = json.load(io.open(a[1], encoding='utf-8'))
+        else:
+            tc = load_cache()['nodes']
+            res = json.load(io.open(TOOLS / 'out' / 'figma-diff.json', encoding='utf-8'))['results']
+            ids = list(dict.fromkeys(r['node'] for r in res if r['node'] in tc))
+        (TOOLS / 'out').mkdir(exist_ok=True)
+        js = style_script(ids)
+        io.open(TOOLS / 'out' / 'figma-style-dump.js', 'w', encoding='utf-8').write(js)
+        print(len(ids), '노드 ·', len(js), '자 →', TOOLS / 'out' / 'figma-style-dump.js', '(use_figma로 실행, 끝나지 않으면 START = next로 다시)')
+    elif a and a[0] == '--merge-style':
+        merge_style(a[1])
+    elif a and a[0] == '--ids':
         ids = referenced_ids()
         (TOOLS / 'out').mkdir(exist_ok=True)
         json.dump(ids, io.open(TOOLS / 'out' / 'figma-ids.json', 'w', encoding='utf-8'))

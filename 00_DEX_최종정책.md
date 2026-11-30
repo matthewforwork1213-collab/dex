@@ -82,7 +82,7 @@
 | **P12** | **언어** | **하드코딩 문구 = 15개 언어** (`ko en es sc tc ru jp fr id pt mn tr uz ar vi`). 영역별 언어 세트: 사이트 하드코딩 15 · 수동 푸시 6 · SEO 4 · 거래소 가이드 편집기 2 · DEX 콘텐츠 에디터 4(EN·KO 필수 + RU·ID 선택, 9-9, G-261) · 백오피스 라벨 = 백오피스 지원 언어 전부(같은 릴리스). **운영자 입력 콘텐츠 = 어드민이 지원하는 언어만**, 그 외 언어 사용자는 **영어 폴백**(의도된 동작). 하드코딩 키도 키 단위 영어 폴백 (부록 F-1-3). 언어팩 DEX 신규 키 수(G-366 확정: 운영자 편집 영역도 고정 폴백 문구로 언어팩에 두고, 키 수는 언어팩 작업 때 재산정) — `101키 × 15 = 1,515건`은 DEX 랜딩·허브 계산기 라벨을 언어팩으로 센 값이라 9-9 운영자 편집 영역과 겹침. 운영자 편집 영역도 고정 폴백 문구로 언어팩에 둘지, 키 수를 다시 셀지 결정 필요(운영자 편집으로 두면 랜딩 번역 범위가 15 → 한/영 + EN 폴백으로 줄어듦) (G-366 확정: 운영자 편집 영역도 고정 폴백 문구로 언어팩에 둔다(키 수 재산정은 언어팩 작업 때)) |
 | **P13** | **홈은 앤드류 기획 우선** | 홈 화면 관련 지적은 참고용. 실제 반영은 홈 담당과 동기화 후 |
 | **P14** | **일정은 고려하지 않습니다** | 6주·10주·11~12월 등 문서 간 일정 차이는 무시 |
-| **P15** | **모름 ≠ 0** | 로드 실패 시 `0.00`을 보여 주지 않습니다. 오류 + `Try again` (부록 F-2) |
+| **P15** | **모름 ≠ 0** | 로드 실패 시 `0.00`을 보여 주지 않습니다. 오류 + `Try again` (부록 F-2). 허브 카드는 오류 토스트 `Something went wrong` + 기본 계산기 카드(부록 B-5-5) |
 | **P16** | **모든 제출은 1회만** | 연동·쿠폰·퀴즈 제출은 더블 클릭·재시도에도 1건. 자동 지급도 같은 잔액에 신청 1건 · 차감 1회 · 송금 1회(주기가 겹치거나 재시도해도) (부록 F-1·F-2) |
 | **P17** | **식별자는 화면 밖으로 내보내지 않음** | 분석 이벤트·URL·로그·운영 알림에 지갑 주소·UID를 넣지 않습니다. 화면 전체 노출(3-3)과 별개 (부록 F-1) |
 
@@ -1450,7 +1450,7 @@ PRD 숫자 설정: 탭 CEX / DEX · `Default Exchange` · `Select Partner` · Mi
 | Aster | 수수료 자산(`USDT, USD1, USDC, USDC.e, ETH, BTC, BNB, USDF, asBNB` 등) 대신 Aster 제공 **`usdtValue`만** 표시·합계·명세·지급에 사용(+ `payoutPrice`·`priceTime` 보관). 원 자산·수량은 감사용으로만. 예: BNB 지급 + `usdtValue` 4.20 → `4.20 USDT`, BNB 표기 없음. `usdtValue` 없는 레코드는 거부, 환산값은 지급 후 고정 |
 | 파트너 금액 형식 | 소수 **문자열**, 부동소수점 금지, 전체 정밀도 저장 (ApeX 제안 소수 6자리, Aster 예시 8자리 `"6.00000000"`) |
 | 값 없음 | 백엔드가 금액을 주지 않으면 **렌더하지 않고 오류 로그**. `0.00`으로 대체 금지 |
-| 불러오기 실패 | 오류 + `Try again`. `0.00` 금지. 실제 0만 `0.00 USDT` + 0 상태 캡션 |
+| 불러오기 실패 | 오류 + `Try again`. `0.00` 금지. 실제 0만 `0.00 USDT` + 0 상태 캡션 (허브 카드는 오류 토스트 `Something went wrong` + 기본 계산기 카드, B-5-5) |
 | 지연 데이터 | 마지막 값 유지, 반영 지연 표시 없음. 비우거나 0으로 바꾸지 않음 |
 | 증감 표시 | 적립 `+` 부호 + 이익 색, 출금 등 음수 `−` 부호 + 손실 색. **색만으로 구분하지 않음** |
 | 계산기 | Figma는 반올림(`Per day $0.19`/`$0.83`)이라 빌드와 다름 — 절삭으로 |
@@ -2116,7 +2116,7 @@ Lighter 화면 어디에도 `Withdraw on Lighter`·인티그레이터 승인 상
 
 | # | 규칙 | 세부 |
 |---|---|---|
-| G1 | 불러오기 실패 ≠ 0 | 값을 못 불러오면 오류 + `Try again`. `0.00` 표시 금지. 실제 0(정상 응답·캐시백 없음)일 때만 `0.00 USDT` + 0 상태 캡션 |
+| G1 | 불러오기 실패 ≠ 0 | 값을 못 불러오면 오류 + `Try again`. `0.00` 표시 금지. 실제 0(정상 응답·캐시백 없음)일 때만 `0.00 USDT` + 0 상태 캡션 (허브 카드는 오류 토스트 `Something went wrong` + 기본 계산기 카드, B-5-5) |
 | G2 | 지연 데이터는 마지막 값 유지 | 반영 지연 표시 없음. 비우거나 0으로 바꾸지 않음 |
 | G3 | 설정 없는 컨트롤은 렌더하지 않음 | 외부 경로 없는 파트너 → 외부 버튼 없음 · 상세 페이지 없는 거래소 → `Learn More` 없음 · 비활성 링크 대신 링크 없이 렌더 |
 | G4 | 비활성 컨트롤은 이유를 텍스트로 | 색만으로 표현 금지. 비활성 주요 버튼 옆에 활성 조건을 텍스트로(`Next`가 대표). 항상 비활성인 `Auto Claim`은 예외 — 안내 문구를 두지 않음(본문 6-1). 기존 화면을 그대로 쓰는 `/payback` 계산기 `Next`·`Check Results`와 소유권 인증 `Submit Claim`도 기존 화면처럼 조건 텍스트 없이 비활성(사용자 2026-11-27). 상태 점(dot)은 텍스트 병기 |
@@ -2404,7 +2404,7 @@ Lighter 화면 어디에도 `Withdraw on Lighter`·인티그레이터 승인 상
 | ApeX `AccountID` 미반환 · 제한 IP 거래(커미션 0) | 고유 칩 없음 — 회원에게는 `연동 완료`, `Account ID pending`은 어드민만 (G-177) |
 | 해지 경고 `이 UID와 연동이 해지되었습니다` | 원인이 소유권 이전 → DEX에도 발생(본문 5-10). DEX는 `UID` → `지갑` |
 | 칩 색상 | 기존에 칩 명칭·색상 토큰 체계 없음 → 명칭은 REQ-273 라벨 그대로, 색은 의미별 4토큰(완료 · 진행 · 주의 · 실패/해제)으로 디자인 시스템에서 지정 (G-058) |
-| 겹침 | 전역 우선순위 규칙은 기존에도 없음. 선례는 UID 홈 우선순위 1~7(정수 priority) 하나 → 같은 형식으로 확장(데이터 지연·로드 실패를 그 뒤 번호로, G-060). 겹침 대상: 데이터 지연(H6) · 잔액 로드 실패(H7) · 연동 대기 |
+| 겹침 | 전역 우선순위 규칙은 기존에도 없음. 선례는 UID 홈 우선순위 1~7(정수 priority) 하나 → 같은 형식으로 확장(데이터 지연·로드 실패를 그 뒤 번호로, G-060). 겹침 대상: 데이터 지연(H6) · 잔액 로드 실패 · 연동 대기 |
 
 **화면 요소 동작**
 
@@ -2569,6 +2569,7 @@ Per day  = 월 ÷ 30       Per year = 월 × 12      (월 전체 금액에서 �
 | 로그인 · 연동 0 | 같은 카드·목록·비교표, **이유 카드 없음** |
 | 로그인 · 선택 파트너에 연동 계정 있음 | 같은 자리에 `YOUR CASHBACK` 잔액 패널(탭·`PARTNER` 셀렉트 유지). 연동 없는 파트너 선택 시 계산기 카드로 복귀 |
 | DEX 패널 노출 조건 | DEX 라우트에서 **연동 지갑이 있고 그 DEX 캐시백 데이터를 받고 있을 때만.** 아니면 계산기(빈 잔액 패널·0 표시 금지). 잔액 서비스는 미연동 파트너 잔액 미반환 → 계산기 폴백 |
+| 로그인 · 잔액 로드 실패 | 실패 전용 카드 없음 — 기본 계산기 카드(`CASHBACK ESTIMATE`, 잔액 패널이 없을 때와 같은 카드) + 오류 토스트 `Something went wrong`(Figma `Error` 6042:46857). `Try again` 없음 (사용자 2026-11-30) |
 
 | 프레임 | 상태 | V2 판정 |
 |---|---|---|
@@ -2578,7 +2579,7 @@ Per day  = 월 ÷ 30       Per year = 월 × 12      (월 전체 금액에서 �
 | H4 | CEX 잔액 10 USDT 미만 | 유효 |
 | H5 | 로그인 DEX 지갑 연동 | 유효 (`DEX reported` 라벨 틀림) |
 | H6 | DEX 데이터 지연 | 없음 — 사용자 화면 지연 표시 없음 |
-| H7 | 잔액 로드 실패 | 유효 |
+| H7 | 잔액 로드 실패 | 두지 않음 — 기본 계산기 카드 + 오류 토스트 `Something went wrong` (사용자 2026-11-30) |
 | H8 | EdgeX 지갑 연동 | 유효 (`Paid to your EdgeX account`·`On the way` 문구 수정) |
 | H9 · H10 | Aster Expiring · Expired | ⛔ (본문 8-3) |
 | H11 · H12 · H14 | `Withdraw on Lighter` 다이얼로그 · 새 탭 열림 · 새 탭 차단 | V2 폐기 |
@@ -2605,7 +2606,7 @@ Per day  = 월 ÷ 30       Per year = 월 × 12      (월 전체 금액에서 �
 | 상태 | 표시 |
 |---|---|
 | 로딩 | 0 대신 로딩 상태 |
-| 로드 실패 | `Cashback could not load` · `We could not load your cashback. Please try again.` · `Try again` |
+| 로드 실패 | 패널 대신 기본 계산기 카드(`CASHBACK ESTIMATE`) + 오류 토스트 `Something went wrong` / `문제가 발생했습니다`(기존 토스트 — Figma `Error` 6042:46857, 언어팩 `something went wrong`). 실패 전용 카드·`Try again` 없음, 0 표시 금지 (사용자 2026-11-30) |
 | 최소액 미만 | 버튼 **숨기지 않고 비활성.** `Withdrawable {amount} USDT` 줄을 넛지로 교체 + `Minimum 10 USDT` 병기 + 각주 `You can withdraw once your available cashback reaches 10 USDT.` 10 도달 시 넛지 → `Withdrawable {amount} USDT` + 활성 |
 | 넛지 문구 | 원본 `Just {amount} USDT more to withdraw!`(단순 합 기준) / 기존 문구 en `You can claim cashback if you receive an additional {n} USDT in exchange Cashback.`(STG 현행, G-418)·ko `거래소 캐시백을 {n} USDT 더 받으면 출금할 수 있어요.` — **금액은 매칭 기준 계산값**(본문 4-1). 허브 패널도 같은 STG 현행 문구(G-139) |
 | 같은 DEX 지갑 여러 개 | 패널 버튼은 `Auto Claim`(비활성). 넛지 금액은 10에 가장 가까운 지갑의 부족분 |
@@ -3854,7 +3855,7 @@ Cashback Landing(허브) → **Centralised Exchanges**(= 기존 CEX 거래소 �
 | dexw76 | `webdex_comparison_view` | engagement / `comparison_view` | CEX/DEX 비교 진입 |
 | dexw77 | `webdex_steps_partners` | navigation / `steps_partners` | `See partner DEXs` |
 | dexw78 | `webdex_learn_start` | navigation / `learn_start` | `Start learning` |
-| dexw79 | `webhub_balance_retry` | balance / `balance_retry` | 잔액 로드 실패 후 Try again |
+| dexw79 | `webhub_balance_retry` | balance / `balance_retry` | 폐기 — 허브 잔액 로드 실패에 `Try again` 없음(오류 토스트, B-5-5) |
 | dexw84 | `webhub_compare_view` | engagement / `compare_view_{table\|card}` | 활성 칩 |
 | dexw85 | `webpb_view` | page / `pb_step_{step}` | landing / platform / profile / calculating / missing / summary, guest/로그인 |
 | dexw86 | `webpb_start` | engagement / `pb_start` | Start Cashback Preview |
@@ -6928,7 +6929,7 @@ EdgeX는 "확인을 받으면 엔드포인트·인증·서명·푸시 포맷·�
 
 | 규칙 | 내용 |
 |---|---|
-| 모름 ≠ 0 | 값을 못 불러오면 오류 + `Try again`. **`0.00` 금지.** 실제 0(피드 정상·캐시백 없음)일 때만 `0.00 USDT` + 0 상태 캡션 (EC-G1) |
+| 모름 ≠ 0 | 값을 못 불러오면 오류 + `Try again`. **`0.00` 금지.** 실제 0(피드 정상·캐시백 없음)일 때만 `0.00 USDT` + 0 상태 캡션 (EC-G1). 허브 카드는 오류 토스트 `Something went wrong` + 기본 계산기 카드(B-5-5) |
 | 지연 = 마지막 값 | 원장이 늦으면 **마지막 적립 금액**만, 반영 지연 표시 없음. 비우거나 0으로 바꾸지 않음. 확정 잔액은 출금 가능 유지 (EC-G2, 본문 8-1 데이터 지연) |
 | 값 없는 금액 | 백엔드가 금액 값을 안 주면 그 금액 요소를 **렌더하지 않고 오류 로그** (EC-BAL-13) |
 | 설정 없는 컨트롤 | **숨김**(깨진 채로 두지 않음) — 외부 경로 없는 파트너는 외부 버튼 없음, 상세 페이지 없으면 `Learn More` 없음 (EC-G3) |
@@ -6961,7 +6962,7 @@ EdgeX는 "확인을 받으면 엔드포인트·인증·서명·푸시 포맷·�
 |---|---|---|---|---|
 | 로딩 | 잔액·카드 요청 중 | **스켈레톤 행·카드, 금액 없음.** 허브 패널도 0이 아니라 로딩 상태 | — | EC-BAL-1, CH-10 |
 | 0 (정상) | 피드 정상 · 연동 완료 · 캐시백 없음 | `0.00 USDT` + 0 상태 캡션. 출금 확인 버튼 비활성 + 활성 조건 텍스트 | — | EC-G1, EC-BAL-5 |
-| 오류 — 허브 잔액 | 허브 잔액 로드 실패 | `Cashback could not load` / `We could not load your cashback. Please try again.` | `Try again` (이벤트 `dexw79`) | CH-10 |
+| 오류 — 허브 잔액 | 허브 잔액 로드 실패 | 오류 토스트 `Something went wrong`(Figma `Error` 6042:46857) + 기본 계산기 카드(`CASHBACK ESTIMATE`). 실패 전용 카드 없음, 0 표시 금지 | 버튼 없음 | CH-10 · B-5-5 |
 | 오류 — 테더맥스 잔액 | 홈 `Total Cashback Balance` 로드 실패 | `We can't load your balance right now.` | `Try again`. 0 표시 금지 | EC-BAL-2 |
 | 오류 — DEX 하나 | 한 DEX의 원장만 읽기 실패 | 그 DEX 카드에 `We can't load your latest {DEX} cashback right now.` | `Try again`. 다른 카드 정상 렌더, 이미 적립된 캐시백은 `Available Cashback`에 그대로, 자격 계정은 자동 지급 대상 유지 | EC-BAL-2 |
 | 오류 — 계산기 요율 | 요율 서비스 로드 실패 | 수치를 `Estimate unavailable`로 대체 (G-144). `$0` 금지, 탭은 계속 사용 가능 | `Try again` | EC-CALC-5 |
@@ -7146,7 +7147,7 @@ EdgeX는 "확인을 받으면 엔드포인트·인증·서명·푸시 포맷·�
 | dexw76 | `webdex_comparison_view` | engagement | `comparison_view` | CEX·DEX 비교가 화면에 들어옴(DX-12) | 유지 |
 | dexw77 | `webdex_steps_partners` | navigation | `steps_partners` | 3단계 경로 아래 `See partner DEXs`(DX-10) | 유지 |
 | dexw78 | `webdex_learn_start` | navigation | `learn_start` | Learn and Earn 띠 `Start learning`(DX-13) | 유지 |
-| dexw79 | `webhub_balance_retry` | balance | `balance_retry` | 허브 잔액 로드 실패 후 `Try again`(CH-10) | 유지 |
+| dexw79 | `webhub_balance_retry` | balance | `balance_retry` | 허브 잔액 로드 실패 후 `Try again`(CH-10) | **폐기** — 허브 잔액 로드 실패는 버튼 없이 오류 토스트 + 기본 계산기 카드(B-5-5) |
 | dexw80 | `webwithdraw_destination` | balance | `withdraw_destination_{type}` | 원문: 출금 창 **CEX 탭**에서 연동 UID 카드 선택(CH-13b), type = uid, DEX 탭은 카드 선택 없음. 거래소 · 진입 화면(home card / hub panel / selected account card) | **폐기** — 출금 버튼이 항상 비활성 `Auto Claim`이라 출금 화면 진입·카드 선택이 없음(본문 6-1) |
 | dexw81 | `webwithdraw_submit` | balance | `withdraw_submit_{type}` | 출금 확인. 원문: type = uid / wallet, 거래소(uid) 또는 포함 지갑 수(wallet), 잔액에 DEX 캐시백 포함 여부. 금액·UID·지갑 없음 | **폐기** — 회원의 출금 확인(제출)이 없음(자동 지급, 본문 6-1) |
 | dexw82 | `webwithdraw_payout_result` | balance | `payout_result_{status}` | DEX 지갑 지급 상태 도달(CH-13c). status = processing / sent / failed. venue. 금액·지갑·해시 없음 | **수정** — 결과를 보여 주는 회원 화면이 없으므로 **백엔드가 서버 이벤트로 전송**(G-421) |
@@ -7533,7 +7534,7 @@ PRD 작성자가 Confluence 원문을 고칠 때 쓰는 표입니다. **유지**
 |---|---|---|
 | `GL-1`·`GL-2` · `GN-6` | 유지 (앱 Cashback 진입 위치 ↔ DX-AP-01 ❓) | F-3-3 |
 | `CH-2`~`CH-9`, `CH-12`~`CH-15`, `CH-17`·`CH-18` | 유지 | — |
-| `CH-10`·`CH-11`·`CH-11a` | 수정 — 단순 합 → 매칭. Lighter 추정 줄 없음(G-100) | C-1, 판정 H-4 |
+| `CH-10`·`CH-11`·`CH-11a` | 수정 — 단순 합 → 매칭. Lighter 추정 줄 없음(G-100). 로드 실패 = 오류 토스트 `Something went wrong` + 기본 계산기 카드(`Cashback could not load` 카드·`Try again` 삭제) | C-1, 판정 H-4, B-5-5 |
 | `CH-13b` "자격 있는 지갑만 포함" | 수정 — 한 목록, 가능 위·불가 아래 | C-14 |
 | `CH-13c` · `CH-13d` | 유지 — 재시도 횟수·간격은 백오피스 설정 필드(G-117) | — |
 | `CH-16` 요율 입력 | 수정 — 거래소 레코드 | C-18 |

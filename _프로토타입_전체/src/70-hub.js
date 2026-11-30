@@ -113,8 +113,6 @@ function panelCard(c){
  const dest=`<p class="cap c2" style="margin:0">${T(`Cashback is sent automatically to your linked ${esc(p.name)} wallet.`,`캐시백은 연동한 ${esc(p.name)} 지갑으로 자동 지급돼요.`)}</p>`;
  const paid=capRow(T('Paid to your TetherMax balance','테더맥스 잔액으로 적립돼요'),'Minimum 10 USDT');
  if(c==='dexLoading')return receipt(`${head}<div class="col" style="gap:14px">${C.skel('60%',28)}${C.skel('100%',18)}${C.skel('100%',18)}${C.skel('40%',14)}</div>${autoClaim()}`)+C.note('로딩: 0 대신 스켈레톤(REQ-301). 근거: DEX(revision) 지갑 잔액 카드 메모(29026:97581) 「조회 중에는 스켈레톤」 — 같은 잔액 줄 자리에 코어 스켈레톤(C.skel). 로딩 화면 프레임 자체는 없음. V2.2 `hub/HUB#dexLoading`.');
- if(c==='dexError')return receipt(`${head}<span class="b1 semi">Cashback could not load</span>${C.btn('Try again',{v:'outlined',c:'primary',full:true})}${autoClaim()}<p class="cap c2" style="margin:0">We could not load your cashback. Please try again.</p>`)+
-  C.note('H7 잔액 로드 실패 — Figma H7은 CEX(Bybit) 탭이고 `Auto Claim` 버튼이 없음. DEX 탭으로 옮기고, REQ-301 「버튼은 항상 비활성 `Auto Claim`」에 따라 버튼을 둠. 0 표시 금지.');
  if(c==='dexPanel')return receipt(`${head}${bigLine(T('Paid to your TetherMax balance','테더맥스 잔액으로 적립돼요'),'3.10 USDT')}${rule()}${lineKV('Total exchange cashback','Paid records, reported by EdgeX','3.10 USDT')}${rule()}${paid}${autoClaim()}${dest}`)+
   C.note('H8 EdgeX 지갑 연동 — Figma 그대로(표본 금액 3.10). 다음 날 반영 예정 줄은 두지 않음(G-100 · 반영 지연 표시 없음 원칙, 최신 모바일 H8 29515:144188에도 없음). 큰 숫자 라벨이 H5(`Total available cashback`)와 다르고, REQ-300 원문(`Withdrawable {amount} USDT` · `Total event reward` · 각주 `You withdraw on TetherMax, …`)과도 다름 → 질문_hub #3.');
  // H5 구성 재사용: Total available cashback · Total exchange cashback + Reported by · Total event reward · Claimable · Total claimed · Paid to / Minimum · Auto Claim · 각주
@@ -246,7 +244,7 @@ function why(){
 
 // ---------- 페이지 조립 ----------
 const GUEST=['normal','cex','brokers','rateFail','cards','emptySearch'];
-const PANEL=['dexPanel','dexPartial','dexBelowMin','dexLoading','dexError','dexMulti','aster','totalClaimed','lighterAccruing','cexPanel','cexBelowMin'];
+const PANEL=['dexPanel','dexPartial','dexBelowMin','dexLoading','dexMulti','aster','totalClaimed','lighterAccruing','cexPanel','cexBelowMin'];
 function shell(guest,body){
  // 허브 상태가 회원 여부를 정한다 → 헤더도 상태에 맞춰 그린다(도구의 게스트/회원 토글과 무관). 셸은 코어 함수(gnb·moTop·footer) 그대로 — 모바일 웹에는 하단 탭 없음
  const keep=S.auth;S.auth=guest?'guest':'s4';
@@ -265,7 +263,7 @@ R.screen({id:'hub.main',group:'hub',title:'캐시백 허브',route:'/cashback-hu
   {id:'dexPartial',label:'A=3 · B=8 — 일부만 출금',note:'V2.2 hub/HUB#dexPartial · 재사용: H5 패널 + 지갑 잔액 카드 「부분 매칭 · 최소액 미만」(29026:97704)'},
   {id:'dexBelowMin',label:'최소액 미만 — 넛지 (H4 · DEX & CEX)',figma:{pc:'28960:126902',mo:'29515:140513'},note:'V2.2 hub/HUB#dexBelowMin · H4 웹 라벨 `DEX & CEX balance under 10 USDT`(28960:126903)'},
     {id:'dexLoading',label:'패널 로딩',note:'V2.2 hub/HUB#dexLoading · 재사용: H5 패널 + 코어 스켈레톤(지갑 카드 메모 29026:97581 「조회 중에는 스켈레톤」)'},
-  {id:'dexError',label:'패널 로드 실패 (H7 — CEX 탭 시안을 DEX로)',figma:{pc:'28960:126920',mo:'29515:142500'},note:'V2.2 hub/HUB#dexError · Figma H7은 Bybit(CEX) 탭'},
+  {id:'dexError',label:'잔액 로드 실패 → 기본 카드 + 오류 토스트',figma:{pc:'28960:126920',mo:'29515:142500'},note:'V2.2 hub/HUB#dexError · 사용자 결정 2026-11-30: 실패 전용 카드·`Try again` 없음 → 기본 계산기(`CASHBACK ESTIMATE`) + 공통 오류 토스트 `Something went wrong`(Figma Error 6042:46857 · 29571:250601). figma 참조는 H7 프레임 수정 대기(옛 실패 카드 시안)'},
   {id:'dexMulti',label:'같은 DEX 복수 지갑 +N',note:'V2.2 hub/HUB#dexMulti · 재사용: H5 패널 · `EdgeX +1` 표기는 상태 정의 S4_18(29002:128037)'},
   {id:'aster',label:'Aster — USDT value at payout',note:'V2.2 hub/HUB#aster · 재사용: H5 패널 · H9·H10은 숨김 폐기안이라 쓰지 않음'},
   {id:'totalClaimed',label:'Total claimed (G-053 유지)',note:'V2.2 hub/HUB#totalClaimed · 재사용: H5 패널 + 기존 `Total Claimed` 줄(29035:97792)'},
@@ -280,6 +278,7 @@ R.screen({id:'hub.main',group:'hub',title:'캐시백 허브',route:'/cashback-hu
   const route=st==='cex'||st==='cexPanel'||st==='cexBelowMin'?'CEX':st==='brokers'?'Brokers':'DEX';
   const right=PANEL.includes(st)?panelCard(st):calcCard(route,{member:!guest,rateFail:st==='rateFail',pid:'lighter'});
   const extra=st==='noLedger'?C.note('원장 미수신 DEX(Lighter 연동, 데이터 미수신) → 잔액 패널 대신 계산기. 빈 패널·0 표시 금지(REQ-299). 잔액 서비스는 미연동·미수신 파트너 잔액을 반환하지 않음 → 계산기 폴백.'):
+   st==='dexError'?`<span data-m-toast="Something went wrong" data-m-toast-err hidden></span>`+C.note('H7 잔액 로드 실패 → 실패 전용 카드 없이 기본 계산기(`CASHBACK ESTIMATE`)를 보이고 공통 오류 토스트(Figma Error 6042:46857 — 어두운 바탕 · 빨간 X · `Something went wrong`)를 띄움. 다시 시도 버튼 없음, 0 표시 금지(사용자 결정 2026-11-30).'):
    st==='member'?C.note('로그인 · 연동 0: 계산기 + `Paid to your TetherMax balance · Minimum 10 USDT` 줄(10은 서버값, 정책 B-5-2 — Figma H2에는 없음), 이유 카드 없음(REQ-298).'):'';
   const pad=mo()?'40px 16px 64px':'96px 120px 120px';
   const body=`${hero(right,route)}${extra}<section style="padding:${pad}"><div style="max-width:1200px;margin:0 auto">${routes()}${compare(route,st)}</div></section>${guest?why():''}

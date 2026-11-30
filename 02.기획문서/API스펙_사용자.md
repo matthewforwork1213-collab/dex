@@ -778,7 +778,7 @@ DEX 조회 성공 예시. `breakdown`은 두 항목을 공개할 수 있을 때�
 | 상태 코드 | 에러 코드 | 조건 |
 |---|---|---|
 | 401 | `UNAUTHORIZED` | 비로그인 |
-| 503 | `SERVICE_UNAVAILABLE` | 잔액 서비스 장애 → 프론트 `We can't load your balance right now.` + `Try again`(0 표시 금지) |
+| 503 | `SERVICE_UNAVAILABLE` | 잔액 서비스 장애 → 홈 총 잔액 카드 `We can't load your balance right now.` + `Try again`(0 표시 금지) · 허브 패널(`exchangeType` 지정 호출)은 오류 토스트 `Something went wrong` + 기본 계산기 카드(`CASHBACK ESTIMATE`), 재시도 버튼 없음(REQ-301) |
 
 #### API-012. 캐시백 요약 (월간 카드·일별 목록)
 

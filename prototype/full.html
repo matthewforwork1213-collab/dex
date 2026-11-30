@@ -273,6 +273,26 @@ body.design .note{display:none!important}
 /* 축약 지갑 주소 전체 툴팁 — Figma 8538:123923(꼬리 없는 변형): #616161 90% · 모서리 4 · 4/8 · Medium 12 · 140% · 가운데 · 폭 200 */
 .ui-tip[data-addr-tip]{width:200px;max-width:200px;box-sizing:border-box;background:rgba(97,97,97,.9);border-radius:4px;padding:4px 8px;font-size:12px;font-weight:500;line-height:1.4;text-align:center;color:#fff;white-space:normal;word-break:break-all}
 
+/* DEX 개요 「A simple 3 step path」 — 진행 막대·단계(03-motion.js 7). 기본(정적) = 세 단계 완료 상태. 스크롤 진입 시 한 번만 재생, 반복 없음 */
+.st-prog{position:relative;display:flex;gap:32px;height:24px}
+.st-col{flex:1 1 0;display:flex;justify-content:center;align-items:center;position:relative;z-index:1}
+.st-track,.st-fill{position:absolute;top:11px;height:2px;left:calc((100% - 64px) / 6)}
+.st-track{right:calc((100% - 64px) / 6);background:rgba(0,0,0,.12)}
+.st-fill{width:calc(100% - (100% - 64px) / 3);background:var(--blue);transform-origin:left center}
+.st-dot{width:22px;height:22px;border-radius:50%;box-sizing:border-box;border:2px solid var(--blue);background:var(--blue);position:relative}
+.st-dot::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--blue);opacity:0}
+/* 재생 전 상태 */
+[data-m-steps].st-play .st-fill{transform:scaleX(0)}
+[data-m-steps].st-play .st-dot{background:#fff;border-color:rgba(0,0,0,.12)}
+[data-m-steps].st-play [data-step]{opacity:.4;transform:translateY(8px)}
+[data-m-steps].st-play [data-step],[data-m-steps].st-play .st-dot{transition:opacity var(--m-steps-focus,.6s) var(--e-io),transform var(--m-steps-focus,.6s) var(--e-io),background-color .3s var(--e-io),border-color .3s var(--e-io)}
+/* 단계 완료 — 점이 채워지고 바깥 고리가 한 번 퍼지며 사라짐, 아래 내용이 또렷해짐 */
+[data-m-steps].st-play .st-dot.on{background:var(--blue);border-color:var(--blue);animation:st-pop .45s var(--e-io)}
+[data-m-steps].st-play .st-dot.on::after{animation:st-ring .7s var(--e-io)}
+[data-m-steps].st-play [data-step].on{opacity:1;transform:none}
+@keyframes st-pop{0%{transform:scale(.85)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes st-ring{0%{opacity:.45;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+
 /* ===== 사이트 모드 (도구 UI 없음) — 전환 시간·이징은 실사이트 스냅숏 CSS(.2s~.3s · cubic-bezier(.65,0,.35,1))에 맞춘다 ===== */
 :root{--site-ease:var(--e-io);--site-t:var(--m-std)}
 html,body{margin:0;background:#fff}
@@ -462,9 +482,10 @@ details[data-link-picker][open]>summary img[src*="arrow-drop-down"]{transform:ro
 [data-calc-chipv][aria-pressed="true"]:hover,[data-calc-freq][aria-pressed="true"]:hover{border-color:#0031c6!important}
 [data-calc-how-head]{transition:background-color var(--m-std)}
 /* 공통 오류 토스트 — Figma 29449:145568(기존 [MAX-426] Error 토스트 · 실사이트 ToastPopup 모양) */
-.site-toast.err{background:#1c1c1e;color:#fff;border-color:#1c1c1e;gap:16px;padding:12px 16px;font-size:13px;line-height:1.8;letter-spacing:-.13px;box-shadow:0 16px 24px rgba(0,0,0,.14),0 6px 30px rgba(0,0,0,.12),0 8px 10px rgba(0,0,0,.2)}
-.site-toast-x{width:28px;height:28px;border-radius:50%;background:rgba(94,36,41,.55);display:inline-flex;align-items:center;justify-content:center;flex:none}
-.site-toast-x i{width:16px;height:16px;border-radius:50%;background:#e5484d;color:#1c1c1e;font-style:normal;font-size:12px;font-weight:700;line-height:16px;text-align:center}
+.site-toast.err{min-width:343px;background:#1c1c1e;color:#fff;border:0;gap:16px;padding:12px 16px;font-size:13px;line-height:1.8;letter-spacing:-.13px;box-shadow:0 16px 24px rgba(0,0,0,.14),0 6px 30px rgba(0,0,0,.12),0 8px 10px rgba(0,0,0,.2)}
+/* 아이콘 = Figma Error(6042:46857) Icon 32 원 안 cancel 24 → 토스트 높이 56 */
+.site-toast-x{width:32px;height:32px;border-radius:50%;background:rgba(94,36,41,.55);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.site-toast-x i{width:20px;height:20px;border-radius:50%;background:#e5484d;color:#1c1c1e;font-style:normal;font-size:14px;font-weight:700;line-height:20px;text-align:center}
 .vp-mo .site-layer.k-full .site-box > [data-see-all],.site-layer.vp-mo.k-full .site-box > [data-see-all]{min-height:100vh}
 
 /* 목록판 전용 — 위 도구줄(고정) 아래로 실사이트 고정 요소를 내린다 */
@@ -476,6 +497,7 @@ body.pt-mo.pt-embed .site-layer.open{left:50%;right:auto;width:390px;max-width:1
 body.pt-mo.pt-embed .site-layer.k-side .site-box{width:390px;max-width:100%}
 body.pt-embed:not(.pt-mo) .site-layer.k-side .site-box{top:var(--pt-bar-h,48px)}
 body.pt-mo .site-toast{bottom:16px;max-width:335px;width:calc(390px - 40px);font-size:13px;line-height:18px;gap:8px}
+body.pt-mo .site-toast.err{gap:16px;line-height:1.8}
 
 /* 프로토타입 도구 — 화면은 실사이트처럼 전체 폭·전체 높이(결정 12차). 도구줄은 위에 고정, 화면 목록은 서랍 */
 html,body{margin:0}
@@ -887,8 +909,47 @@ window.addEventListener('click', e => {
   try { t.focus({ preventScroll: true }) } catch (x) { }
 }, true);
 
+// ---- 6) 화면이 그려질 때 띄우는 토스트([data-m-toast="문구"] · 오류면 data-m-toast-err) — 공통 토스트(site.js siteToast: 나타남·사라짐 --m-modal · --e-io)를 그대로 씀
+function toastPrep(root) {
+  root.querySelectorAll('[data-m-toast]:not([data-m-done])').forEach(el => {
+    el.setAttribute('data-m-done', '');
+    const msg = el.getAttribute('data-m-toast');
+    if (Array.from(document.querySelectorAll('.site-toast')).some(t => t.textContent.endsWith(msg))) return;   // 같은 화면을 다시 그려도 겹쳐 띄우지 않음
+    if (window.siteToast) window.siteToast(msg, { err: el.hasAttribute('data-m-toast-err') });
+  });
+}
+
+// ---- 7) 단계 진행([data-m-steps]) — DEX 개요 「A simple 3 step path」(사용자 2026-11-30): 섹션이 화면에 들어오면 한 번만 재생(반복 없음).
+//      1단계 점 완료 → 막대가 천천히 오른쪽으로 → 2단계 점 완료 → … 점이 완료되면 그 아래 단계 내용이 또렷해짐. 움직임 줄이기면 바로 최종 상태
+const SEG = 1600, LEAD = 350;   // 막대 한 구간 1.6s(천천히) · 첫 점까지 0.35s
+const sio = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { sio.unobserve(x.target); stepsPlay(x.target) } }), { threshold: .45 }) : null;
+function stepsPrep(root) {
+  root.querySelectorAll('[data-m-steps]:not([data-m-done])').forEach(el => {
+    el.setAttribute('data-m-done', '');
+    if (reduced() || !sio) return;
+    el.classList.add('st-play'); sio.observe(el);
+  });
+}
+function stepsPlay(el) {
+  const dots = [...el.querySelectorAll('.st-dot')], cols = [...el.querySelectorAll('[data-step]')], fill = el.querySelector('.st-fill');
+  const n = cols.length, on = i => { if (dots[i]) dots[i].classList.add('on'); if (cols[i]) cols[i].classList.add('on') };
+  setTimeout(() => on(0), LEAD);
+  if (fill && n > 1) {
+    // 막대: 구간마다 끝 점까지 채우고 그 점을 완료(점 사이에서 잠깐 멈춤)
+    for (let k = 1; k < n; k++) {
+      setTimeout(() => {
+        fill.style.transition = `transform ${SEG}ms cubic-bezier(.45,0,.25,1)`;
+        fill.style.transform = `scaleX(${k / (n - 1)})`;
+      }, LEAD + 250 + (k - 1) * (SEG + 250));
+      setTimeout(() => on(k), LEAD + 250 + k * SEG + (k - 1) * 250);
+    }
+  } else {
+    for (let k = 1; k < n; k++) setTimeout(() => on(k), LEAD + k * 700);   // 모바일(막대 없음): 내용만 차례로
+  }
+}
+
 // ---- 붙이기: 처음 + 화면이 바뀔 때마다
-function scan(root) { reveal(root); rollPrep(root) }
+function scan(root) { reveal(root); rollPrep(root); toastPrep(root); stepsPrep(root) }
 let pend = false;
 const run = () => { pend = false; scan(document) };
 // 화면 밖 렌더 점검(JSDOM — IntersectionObserver · requestAnimationFrame 없음)에서는 붙일 것이 없으니 감시도 하지 않는다
@@ -5493,8 +5554,6 @@ function panelCard(c){
  const dest=`<p class="cap c2" style="margin:0">${T(`Cashback is sent automatically to your linked ${esc(p.name)} wallet.`,`캐시백은 연동한 ${esc(p.name)} 지갑으로 자동 지급돼요.`)}</p>`;
  const paid=capRow(T('Paid to your TetherMax balance','테더맥스 잔액으로 적립돼요'),'Minimum 10 USDT');
  if(c==='dexLoading')return receipt(`${head}<div class="col" style="gap:14px">${C.skel('60%',28)}${C.skel('100%',18)}${C.skel('100%',18)}${C.skel('40%',14)}</div>${autoClaim()}`)+C.note('로딩: 0 대신 스켈레톤(REQ-301). 근거: DEX(revision) 지갑 잔액 카드 메모(29026:97581) 「조회 중에는 스켈레톤」 — 같은 잔액 줄 자리에 코어 스켈레톤(C.skel). 로딩 화면 프레임 자체는 없음. V2.2 `hub/HUB#dexLoading`.');
- if(c==='dexError')return receipt(`${head}<span class="b1 semi">Cashback could not load</span>${C.btn('Try again',{v:'outlined',c:'primary',full:true})}${autoClaim()}<p class="cap c2" style="margin:0">We could not load your cashback. Please try again.</p>`)+
-  C.note('H7 잔액 로드 실패 — Figma H7은 CEX(Bybit) 탭이고 `Auto Claim` 버튼이 없음. DEX 탭으로 옮기고, REQ-301 「버튼은 항상 비활성 `Auto Claim`」에 따라 버튼을 둠. 0 표시 금지.');
  if(c==='dexPanel')return receipt(`${head}${bigLine(T('Paid to your TetherMax balance','테더맥스 잔액으로 적립돼요'),'3.10 USDT')}${rule()}${lineKV('Total exchange cashback','Paid records, reported by EdgeX','3.10 USDT')}${rule()}${paid}${autoClaim()}${dest}`)+
   C.note('H8 EdgeX 지갑 연동 — Figma 그대로(표본 금액 3.10). 다음 날 반영 예정 줄은 두지 않음(G-100 · 반영 지연 표시 없음 원칙, 최신 모바일 H8 29515:144188에도 없음). 큰 숫자 라벨이 H5(`Total available cashback`)와 다르고, REQ-300 원문(`Withdrawable {amount} USDT` · `Total event reward` · 각주 `You withdraw on TetherMax, …`)과도 다름 → 질문_hub #3.');
  // H5 구성 재사용: Total available cashback · Total exchange cashback + Reported by · Total event reward · Claimable · Total claimed · Paid to / Minimum · Auto Claim · 각주
@@ -5626,7 +5685,7 @@ function why(){
 
 // ---------- 페이지 조립 ----------
 const GUEST=['normal','cex','brokers','rateFail','cards','emptySearch'];
-const PANEL=['dexPanel','dexPartial','dexBelowMin','dexLoading','dexError','dexMulti','aster','totalClaimed','lighterAccruing','cexPanel','cexBelowMin'];
+const PANEL=['dexPanel','dexPartial','dexBelowMin','dexLoading','dexMulti','aster','totalClaimed','lighterAccruing','cexPanel','cexBelowMin'];
 function shell(guest,body){
  // 허브 상태가 회원 여부를 정한다 → 헤더도 상태에 맞춰 그린다(도구의 게스트/회원 토글과 무관). 셸은 코어 함수(gnb·moTop·footer) 그대로 — 모바일 웹에는 하단 탭 없음
  const keep=S.auth;S.auth=guest?'guest':'s4';
@@ -5645,7 +5704,7 @@ R.screen({id:'hub.main',group:'hub',title:'캐시백 허브',route:'/cashback-hu
   {id:'dexPartial',label:'A=3 · B=8 — 일부만 출금',note:'V2.2 hub/HUB#dexPartial · 재사용: H5 패널 + 지갑 잔액 카드 「부분 매칭 · 최소액 미만」(29026:97704)'},
   {id:'dexBelowMin',label:'최소액 미만 — 넛지 (H4 · DEX & CEX)',figma:{pc:'28960:126902',mo:'29515:140513'},note:'V2.2 hub/HUB#dexBelowMin · H4 웹 라벨 `DEX & CEX balance under 10 USDT`(28960:126903)'},
     {id:'dexLoading',label:'패널 로딩',note:'V2.2 hub/HUB#dexLoading · 재사용: H5 패널 + 코어 스켈레톤(지갑 카드 메모 29026:97581 「조회 중에는 스켈레톤」)'},
-  {id:'dexError',label:'패널 로드 실패 (H7 — CEX 탭 시안을 DEX로)',figma:{pc:'28960:126920',mo:'29515:142500'},note:'V2.2 hub/HUB#dexError · Figma H7은 Bybit(CEX) 탭'},
+  {id:'dexError',label:'잔액 로드 실패 → 기본 카드 + 오류 토스트',figma:{pc:'28960:126920',mo:'29515:142500'},note:'V2.2 hub/HUB#dexError · 사용자 결정 2026-11-30: 실패 전용 카드·`Try again` 없음 → 기본 계산기(`CASHBACK ESTIMATE`) + 공통 오류 토스트 `Something went wrong`(Figma Error 6042:46857 · 29571:250601). figma 참조는 H7 프레임 수정 대기(옛 실패 카드 시안)'},
   {id:'dexMulti',label:'같은 DEX 복수 지갑 +N',note:'V2.2 hub/HUB#dexMulti · 재사용: H5 패널 · `EdgeX +1` 표기는 상태 정의 S4_18(29002:128037)'},
   {id:'aster',label:'Aster — USDT value at payout',note:'V2.2 hub/HUB#aster · 재사용: H5 패널 · H9·H10은 숨김 폐기안이라 쓰지 않음'},
   {id:'totalClaimed',label:'Total claimed (G-053 유지)',note:'V2.2 hub/HUB#totalClaimed · 재사용: H5 패널 + 기존 `Total Claimed` 줄(29035:97792)'},
@@ -5660,6 +5719,7 @@ R.screen({id:'hub.main',group:'hub',title:'캐시백 허브',route:'/cashback-hu
   const route=st==='cex'||st==='cexPanel'||st==='cexBelowMin'?'CEX':st==='brokers'?'Brokers':'DEX';
   const right=PANEL.includes(st)?panelCard(st):calcCard(route,{member:!guest,rateFail:st==='rateFail',pid:'lighter'});
   const extra=st==='noLedger'?C.note('원장 미수신 DEX(Lighter 연동, 데이터 미수신) → 잔액 패널 대신 계산기. 빈 패널·0 표시 금지(REQ-299). 잔액 서비스는 미연동·미수신 파트너 잔액을 반환하지 않음 → 계산기 폴백.'):
+   st==='dexError'?`<span data-m-toast="Something went wrong" data-m-toast-err hidden></span>`+C.note('H7 잔액 로드 실패 → 실패 전용 카드 없이 기본 계산기(`CASHBACK ESTIMATE`)를 보이고 공통 오류 토스트(Figma Error 6042:46857 — 어두운 바탕 · 빨간 X · `Something went wrong`)를 띄움. 다시 시도 버튼 없음, 0 표시 금지(사용자 결정 2026-11-30).'):
    st==='member'?C.note('로그인 · 연동 0: 계산기 + `Paid to your TetherMax balance · Minimum 10 USDT` 줄(10은 서버값, 정책 B-5-2 — Figma H2에는 없음), 이유 카드 없음(REQ-298).'):'';
   const pad=mo()?'40px 16px 64px':'96px 120px 120px';
   const body=`${hero(right,route)}${extra}<section style="padding:${pad}"><div style="max-width:1200px;margin:0 auto">${routes()}${compare(route,st)}</div></section>${guest?why():''}
@@ -5829,9 +5889,9 @@ function ovSteps(){
  const st=[['STEP 1','Create a Web 3 Wallet','Install a self-custody wallet, or sign up on the DEX with email to get a wallet made for you.','About 2 minutes','dex-ov-step1.webp'],
   ['STEP 2','Join the DEX through our link','Deposit funds and connect your wallet on the DEX via the TetherMax referral, then paste your address in TetherMax.','About 3 minutes','dex-ov-step2.webp'],
   ['STEP 3','Trade & get rewarded','TetherMax credits your cashback to your balance. Eligible balances of 10 USDT or more are paid to your linked wallet.','From your next trade','dex-ov-step3.webp']];
- const step=([c,t,b,m,img])=>`<div class="col" style="flex:1 1 0;min-width:0;gap:16px;align-items:center;text-align:center"><div style="width:220px;height:${mo()?143:208}px;${mo()?'margin-bottom:2px;':''}display:flex;align-items:center;justify-content:center;overflow:visible"><img src="${A(img)}" style="width:${mo()?(img.endsWith('step3.webp')?165:143):190}px;height:${img.endsWith('step3.webp')?'auto':mo()?'143px':'190px'};max-height:240px;object-fit:contain" alt=""></div>
+ const step=([c,t,b,m,img],i)=>`<div class="col" data-step="${i}" style="flex:1 1 0;min-width:0;gap:16px;align-items:center;text-align:center"><div style="width:220px;height:${mo()?143:208}px;${mo()?'margin-bottom:2px;':''}display:flex;align-items:center;justify-content:center;overflow:visible"><img src="${A(img)}" style="width:${mo()?(img.endsWith('step3.webp')?165:143):190}px;height:${img.endsWith('step3.webp')?'auto':mo()?'143px':'190px'};max-height:240px;object-fit:contain" alt=""></div>
   <span style="border:1px solid var(--blue);border-radius:999px;padding:4px 12px;color:var(--blue);font-size:14px;line-height:24px;font-weight:500">${c}</span><span class="h5">${t}</span><span class="b1 c2">${b}</span><span class="cap c2">${m}</span></div>`;
- const card=`<div style="background:#fff;border:1px solid var(--divider);border-radius:8px;padding:${mo()?'31px 20px 21px':'48px'};box-shadow:0 10px 24px rgba(0,0,0,.05)" class="col g32">${mo()?'':`<img src="${A('dex-ov-progress.svg')}" style="width:100%;height:24px" alt="">`}<div style="display:flex;${mo()?'flex-direction:column;gap:37px':'gap:32px'}">${st.map(step).join('')}</div></div>`;
+ const card=`<div data-m-steps style="background:#fff;border:1px solid var(--divider);border-radius:8px;padding:${mo()?'31px 20px 21px':'48px'};box-shadow:0 10px 24px rgba(0,0,0,.05)" class="col g32">${mo()?'':`<div class="st-prog" aria-hidden="true"><span class="st-track"></span><span class="st-fill"></span>${[0,1,2].map(i=>`<span class="st-col"><span class="st-dot" data-dot="${i}"></span></span>`).join('')}</div>`}<div style="display:flex;${mo()?'flex-direction:column;gap:37px':'gap:32px'}">${st.map(step).join('')}</div></div>`;
  return `<section style="background:#fff;padding:${mo()?'48px 0':'120px 0 96px'}">${wrap(`<div class="col" style="gap:${mo()?24:48}px;align-items:center"><h2 id="dex-steps" tabindex="-1" style="margin:0;font-weight:400;font-size:${mo()?24:48}px;line-height:1.167;text-align:center;outline:0">A simple 3 step path</h2><div style="align-self:stretch">${card}</div>${outlinedP('See partner DEXs').replace('<button','<button data-scroll-to="dex-venues"')}</div>`)}</section>`;
 }
 function ovBento(){

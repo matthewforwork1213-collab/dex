@@ -25,3 +25,23 @@
 [data-ev-list][hidden],[data-more-row][hidden],[data-mb-sched-body][hidden]{display:none!important}
 /* 축약 지갑 주소 전체 툴팁 — Figma 8538:123923(꼬리 없는 변형): #616161 90% · 모서리 4 · 4/8 · Medium 12 · 140% · 가운데 · 폭 200 */
 .ui-tip[data-addr-tip]{width:200px;max-width:200px;box-sizing:border-box;background:rgba(97,97,97,.9);border-radius:4px;padding:4px 8px;font-size:12px;font-weight:500;line-height:1.4;text-align:center;color:#fff;white-space:normal;word-break:break-all}
+
+/* DEX 개요 「A simple 3 step path」 — 진행 막대·단계(03-motion.js 7). 기본(정적) = 세 단계 완료 상태. 스크롤 진입 시 한 번만 재생, 반복 없음 */
+.st-prog{position:relative;display:flex;gap:32px;height:24px}
+.st-col{flex:1 1 0;display:flex;justify-content:center;align-items:center;position:relative;z-index:1}
+.st-track,.st-fill{position:absolute;top:11px;height:2px;left:calc((100% - 64px) / 6)}
+.st-track{right:calc((100% - 64px) / 6);background:rgba(0,0,0,.12)}
+.st-fill{width:calc(100% - (100% - 64px) / 3);background:var(--blue);transform-origin:left center}
+.st-dot{width:22px;height:22px;border-radius:50%;box-sizing:border-box;border:2px solid var(--blue);background:var(--blue);position:relative}
+.st-dot::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--blue);opacity:0}
+/* 재생 전 상태 */
+[data-m-steps].st-play .st-fill{transform:scaleX(0)}
+[data-m-steps].st-play .st-dot{background:#fff;border-color:rgba(0,0,0,.12)}
+[data-m-steps].st-play [data-step]{opacity:.4;transform:translateY(8px)}
+[data-m-steps].st-play [data-step],[data-m-steps].st-play .st-dot{transition:opacity var(--m-steps-focus,.6s) var(--e-io),transform var(--m-steps-focus,.6s) var(--e-io),background-color .3s var(--e-io),border-color .3s var(--e-io)}
+/* 단계 완료 — 점이 채워지고 바깥 고리가 한 번 퍼지며 사라짐, 아래 내용이 또렷해짐 */
+[data-m-steps].st-play .st-dot.on{background:var(--blue);border-color:var(--blue);animation:st-pop .45s var(--e-io)}
+[data-m-steps].st-play .st-dot.on::after{animation:st-ring .7s var(--e-io)}
+[data-m-steps].st-play [data-step].on{opacity:1;transform:none}
+@keyframes st-pop{0%{transform:scale(.85)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes st-ring{0%{opacity:.45;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}

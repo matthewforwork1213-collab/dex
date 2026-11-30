@@ -109,8 +109,47 @@ window.addEventListener('click', e => {
   try { t.focus({ preventScroll: true }) } catch (x) { }
 }, true);
 
+// ---- 6) 화면이 그려질 때 띄우는 토스트([data-m-toast="문구"] · 오류면 data-m-toast-err) — 공통 토스트(site.js siteToast: 나타남·사라짐 --m-modal · --e-io)를 그대로 씀
+function toastPrep(root) {
+  root.querySelectorAll('[data-m-toast]:not([data-m-done])').forEach(el => {
+    el.setAttribute('data-m-done', '');
+    const msg = el.getAttribute('data-m-toast');
+    if (Array.from(document.querySelectorAll('.site-toast')).some(t => t.textContent.endsWith(msg))) return;   // 같은 화면을 다시 그려도 겹쳐 띄우지 않음
+    if (window.siteToast) window.siteToast(msg, { err: el.hasAttribute('data-m-toast-err') });
+  });
+}
+
+// ---- 7) 단계 진행([data-m-steps]) — DEX 개요 「A simple 3 step path」(사용자 2026-11-30): 섹션이 화면에 들어오면 한 번만 재생(반복 없음).
+//      1단계 점 완료 → 막대가 천천히 오른쪽으로 → 2단계 점 완료 → … 점이 완료되면 그 아래 단계 내용이 또렷해짐. 움직임 줄이기면 바로 최종 상태
+const SEG = 1600, LEAD = 350;   // 막대 한 구간 1.6s(천천히) · 첫 점까지 0.35s
+const sio = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { sio.unobserve(x.target); stepsPlay(x.target) } }), { threshold: .45 }) : null;
+function stepsPrep(root) {
+  root.querySelectorAll('[data-m-steps]:not([data-m-done])').forEach(el => {
+    el.setAttribute('data-m-done', '');
+    if (reduced() || !sio) return;
+    el.classList.add('st-play'); sio.observe(el);
+  });
+}
+function stepsPlay(el) {
+  const dots = [...el.querySelectorAll('.st-dot')], cols = [...el.querySelectorAll('[data-step]')], fill = el.querySelector('.st-fill');
+  const n = cols.length, on = i => { if (dots[i]) dots[i].classList.add('on'); if (cols[i]) cols[i].classList.add('on') };
+  setTimeout(() => on(0), LEAD);
+  if (fill && n > 1) {
+    // 막대: 구간마다 끝 점까지 채우고 그 점을 완료(점 사이에서 잠깐 멈춤)
+    for (let k = 1; k < n; k++) {
+      setTimeout(() => {
+        fill.style.transition = `transform ${SEG}ms cubic-bezier(.45,0,.25,1)`;
+        fill.style.transform = `scaleX(${k / (n - 1)})`;
+      }, LEAD + 250 + (k - 1) * (SEG + 250));
+      setTimeout(() => on(k), LEAD + 250 + k * SEG + (k - 1) * 250);
+    }
+  } else {
+    for (let k = 1; k < n; k++) setTimeout(() => on(k), LEAD + k * 700);   // 모바일(막대 없음): 내용만 차례로
+  }
+}
+
 // ---- 붙이기: 처음 + 화면이 바뀔 때마다
-function scan(root) { reveal(root); rollPrep(root) }
+function scan(root) { reveal(root); rollPrep(root); toastPrep(root); stepsPrep(root) }
 let pend = false;
 const run = () => { pend = false; scan(document) };
 // 화면 밖 렌더 점검(JSDOM — IntersectionObserver · requestAnimationFrame 없음)에서는 붙일 것이 없으니 감시도 하지 않는다
