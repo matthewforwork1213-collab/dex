@@ -36,8 +36,7 @@ function msCoupon(c){
 }
 function msPoint(c){
  const modal=c==='manage'?adDlg(T('Point rates — EdgeX','포인트 적립률 — EdgeX'),`<div class="row2">${adFld(T('Cashback commission','캐시백 커미션'),'')}${adFld(T('Event reward','이벤트 리워드'),'')}</div><div class="row2">${adFld(T('Upline general account TP','상위 일반 계정 TP'),'')}${adFld(T('Upline partner TP','상위 파트너 TP'),'')}</div><p class="sb">${T('Unset = 0. Existing CEX input/validation unchanged; no DEX-specific limits.','미설정 0. 기존 CEX 입력·검증 그대로, DEX 전용 입력 제한 없음')}</p>`,v22Btn('Cancel','sec')+v22Btn(T('Save','저장'))):'';
- const feat=c==='featured'?adBx(T('Highlighted exchange (one)','강조할 거래소(한 곳)'),adSel(T('Exchange','거래소'),'EdgeX',['Bitget','OKX','ApeX','EdgeX','Aster'])):'';
- return v22AdmShell('Point','Point management',T('Point management','포인트 관리'),'',modal+feat+adBx('',adTbl(['Exchange Type',T('Exchange','거래소'),T('Cashback commission','캐시백 커미션'),T('Event reward','이벤트 리워드'),T('Upline general TP','상위 일반 계정 TP'),T('Upline partner TP','상위 파트너 TP'),''],[['CEX','Bitget','10%','5%','2%','3%',adBtn(T('Manage','관리'))],['DEX','EdgeX','0','0','0','0',adBtn(T('Manage','관리'))]])));
+ return v22AdmShell('Point','Point management',T('Point management','포인트 관리'),'',modal+adBx('',adTbl(['Exchange Type',T('Exchange','거래소'),T('Cashback commission','캐시백 커미션'),T('Event reward','이벤트 리워드'),T('Upline general TP','상위 일반 계정 TP'),T('Upline partner TP','상위 파트너 TP'),''],[['CEX','Bitget','10%','5%','2%','3%',adBtn(T('Manage','관리'))],['DEX','EdgeX','0','0','0','0',adBtn(T('Manage','관리'))]])));
 }
 // ---------- 글로벌 리그 (REQ-601 · 602)
 function lgCreate(c){
@@ -66,20 +65,16 @@ function qzAdmin(c){
  return v22AdmShell('Event','Quiz event',T('Quiz admin','퀴즈 어드민'),c==='cs'?'':adBtn(T('Register','등록'),''),adBx('',`${adSel('Exchange',c==='edit'?'EdgeX':'EdgeX',['Bitget','OKX','ApeX','EdgeX','Aster'],{ro:c==='edit'||c==='cs',hint:T('Not editable after registration; one exchange at a time.','등록 후 수정 불가, 한 번에 한 거래소')})}${adTbl([T('Score','점수'),T('Reward step amount (USDT)','보상 단계 금액(USDT)')],[['0',''],['1','1.00'],['2','3.00']])}<p class="sb">${T('Existing rules unchanged: wrong answers 10 per TUID per UTC day · quiz coupon 30 days · pre-announcement ≥ 1 day · shown 7 days after end · total ≤ 90 days · register/edit Master/Operator/PM, view CS.','기존 규칙 그대로: 오답 TUID당 UTC일 10회 · 퀴즈 쿠폰 30일 · 사전 공개 최소 1일 · 종료 후 7일 노출 · 합계 최대 90일 · 등록·수정 Master/Operator/PM, 조회 CS')}</p>`));
 }
 // ---------- 부스트 적용 거래소 (REQ-607)
-function bsAdmin(c){
- return v22AdmShell('Account','Boost',T('Boost — applied exchanges','부스트 적용 거래소'),adBtn(T('Save','저장'),''),adBx('',`<div>${['Bitget','OKX','Bybit'].map(n=>chip(n,['OKX'].includes(n))).join('')}</div><p class="sb">${T('Unchanged existing screen — CEX only. Boost does not cover DEX in this release (decision N7).','기존 화면 그대로 — CEX만. 부스트는 이번 범위에서 DEX를 다루지 않음(결정 N7)')}</p>`));
-}
 const R=(k,o)=>v22Register(k,o);
 R('sd/SD-1',{group:'발송',label:'수동 푸시 대상',states:[['normal','블록 1~6 · DEX 그룹','REQ-586 · 596'],['dexAll','DEX 전체 체크','REQ-586'],['saved','기존 저장 조건 재발송 — DEX 0','REQ-586'],['none','없음 칩','REQ-586 · G-399']],render:msPush,fu:['FA-056']});
 R('sd/SD-2',{label:'이메일 캠페인 대상',states:[['normal','필터로 선택 — DEX 그룹','REQ-591 · 597'],['dex','DEX 전체 범위','REQ-591'],['saved','저장된 CEX 캠페인 재사용','REQ-591'],['excel','엑셀 업로드','G-306']],render:msMail,fu:['FA-057']});
 R('sd/SD-3',{label:'이벤트 안내 이메일 이력',states:[['normal','DEX 대상 발송 이력','REQ-592 · G-282']],render:msEvMail,fu:['FA-057']});
 R('cp/CP-1',{group:'쿠폰',label:'수동 쿠폰 발송',states:[['normal','기존 화면 — 연동한 거래소에 DEX','REQ-593'],['dex','EdgeX 선택','REQ-593']],render:msCoupon,fu:['FA-058']});
-R('pt/PT-1',{group:'포인트',label:'포인트 관리',states:[['normal','CEX·DEX 목록','REQ-600'],['manage','적립률 4필드 모달','REQ-600'],['featured','강조할 거래소','REQ-600']],render:msPoint,fu:['FA-059']});
+R('pt/PT-1',{group:'포인트',label:'포인트 관리',states:[['normal','CEX·DEX 목록','REQ-600'],['manage','적립률 4필드 모달','REQ-600']],render:msPoint,fu:['FA-059']});
 R('lg/LG-1',{group:'글로벌 리그',label:'글로벌 리그 생성',states:[['normal','운영 거래소에 DEX','REQ-601 · G-398'],['missing','누락 — 알럿 + 빨간 안내','REQ-601'],['confirm','등록 확인 팝업','REQ-601']],render:lgCreate,fu:['FA-060']});
 R('lg/PART',{label:'리그 참가자 조회',states:[['normal','Participating Account','REQ-602'],['search','42자 주소 검색','REQ-602 · G-385'],['abuse','어뷰징 — Team total cashback','REQ-602']],render:lgPart,fu:['FA-060']});
 R('bd/LIST',{group:'맥스보드',label:'맥스보드 목록',states:[['normal','DEX 보드 — 지갑 라벨','REQ-603 · G-320'],['cex','CEX 보드','REQ-603'],['ownReset','초기화(소유권 이전)','REQ-603'],['cs','CS 조회만','REQ-603']],render:bdList,fu:['FA-061']});
 R('bd/LG-2',{label:'맥스보드 빙고판 생성',states:[['normal','DEX 거래소 선택','REQ-604 · G-317 · G-318 · G-325'],['streak','STREAK_DAYS_EXCEED_PERIOD','REQ-605 · G-391']],render:bdCreate,fu:['FA-061']});
 R('bd/BATCH',{label:'맥스보드 배치·복구',states:[['normal','배치 탭','REQ-605'],['recover','복구 팝업 — 파트너 원장 수신분','REQ-605'],['noSource','BATCH_SOURCE_NOT_FOUND','REQ-605'],['pending','원장 미완료 날','G-389']],render:bdBatch,fu:['FA-061']});
 R('dx/QZ',{label:'퀴즈 어드민',states:[['normal','Exchange에 DEX · 0/1/2 단계','REQ-606'],['edit','등록 후 — Exchange 수정 불가','REQ-606'],['cs','CS 조회','REQ-606']],render:qzAdmin,fu:['FA-062','FA-021']});
-R('ac/BSTX',{label:'부스트 적용 거래소 (DEX 범위 밖)',states:[['normal','기존 화면 그대로 — CEX만','N7']],render:bsAdmin,fu:[]});
 }

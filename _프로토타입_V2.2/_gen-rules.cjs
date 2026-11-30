@@ -4,7 +4,7 @@ const fs=require('fs'),path=require('path');
 const SPEC=path.join(__dirname,'..','02.기획문서');
 const PICK={
  user:{file:'프론트_기능명세서_사용자.md',prefix:'FU',ids:['001','002','003','004','005','006','007','008','009','010','012','018','019','020','021','026','029','072','074','087','089']},
- admin:{file:'프론트_기능명세서_백오피스.md',prefix:'FA',ids:['030','031','032']}};
+ admin:{file:'프론트_기능명세서_백오피스.md',prefix:'FA',ids:[]}};
 function parse(file,prefix){
  const lines=fs.readFileSync(path.join(SPEC,file),'utf8').split(/\r?\n/);const out={};let cur=null;
  for(const l of lines){
