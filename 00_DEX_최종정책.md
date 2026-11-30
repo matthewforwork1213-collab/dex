@@ -448,7 +448,7 @@ API-007 · API-109 · API-115 · JOB-D05 · JOB-D07 · JOB-D10은 이 표를 기
 | 비로그인 열람 | DEX 랜딩·허브·거래소 상세·서비스 소개·피드·계산기와 게스트 조회를 제공한다. |
 | 기존 게스트 잔액 | 게스트로 조회만 하고 출금하지 않은 UID의 잔액은 그 UID로 회원가입 후 연동할 때 **연동 전 잔액 처리**(5-6) — 10 USDT 이상이면 그 UID로 출금한 뒤 연동 완료, 미만이면 회원 계정으로 이관(부록 C-5-11) (G-416) |
 | 가입 후 이용 | 회원가입 후 연동(5장) → 자동 지급(6-1). 연동 전 적립분은 부록 A-22 |
-| 문구 정리 | 홈 FAQ와 Cashback Basics는 조회 가능·연동 후 지급을 함께 안내한다. 개인정보처리방침은 조회 입력 처리 범위를 법무 검토한다. |
+| 문구 정리 | 게스트 홈 FAQ와 Cashback Basics는 조회 가능·연동 후 지급을 함께 안내한다. 개인정보처리방침은 조회 입력 처리 범위를 법무 검토한다. |
 
 ---
 
@@ -477,7 +477,7 @@ API-007 · API-109 · API-115 · JOB-D05 · JOB-D07 · JOB-D10은 이 표를 기
 | 국가별 거래소 노출 제어 | ✅ | **적용 필수** — DEX 레코드의 `제한 지역`. 현행 규칙 그대로(서버 제외 `EX-05` · 로그인 회원만 `TG-01` · 기존 관계 유지 `PR-02` · 0건이면 영역 숨김 `EX-18`). DEX 전부 차단 국가는 영역 숨김(빈 상태 화면 없음, G-160 · 부록 B-2-1) |
 | 캐시백 요약 (히스토리) | ✅ | 8-9 |
 | 누적 캐시백 | ➖ | **이번 범위 제외** — 홈 누적 캐시백 블록(MAXOP-731)을 넣지 않음 |
-| 캐시백 타임라인 | ✅ | **홈** 기능. DEX 전용 단계 없음, 거래 시작 → 마감 → 업데이트 시각이 거래소별로 다름. "최대 1시간 차이" 문구도 DEX 기준으로 재작성 |
+| 캐시백 타임라인 | ✅ | **지갑·UID 상세** 기능 — 회원 홈 행에서 들어가는 상세의 `Earning Timeline`(회원 홈에는 섹션 없음). DEX 전용 단계 없음, 거래 시작 → 마감 → 업데이트 시각이 거래소별로 다름. "최대 1시간 차이" 문구도 DEX 기준으로 재작성 |
 | 캐시백 계산기 (미리보기) | ✅ | 8-22 |
 | 리포팅 (DEX 3종) | ✅ | DEX별 요약(Lighter 포함, G-428) 추가. Aster 바인딩 리포트(`RPT-3`)는 연속 유지로 의미 없음 → 대체 여부 (권고: 월 상한 소진율 리포트) (G-344 확정: Lighter 주간 요약 · ApeX/EdgeX 요약 유지, Aster 바인딩 리포트 삭제 → 월 상한 소진율 리포트로 대체(소진율 자동/수동은 G-039 회신 후)). `RPT-2` 메뉴 경로는 PRD 작성자 몫 |
 | 캐시백 챌린지 | ✅ | **DEX 포함** (사용자 2026-11-24) — 게이지에 DEX 커미션 캐시백 산입 · 수령 계정 선택에 DEX 지갑 · 챌린지 알림 DEX 포함. 리워드는 이벤트 리워드 → 매칭 (8-17) |
@@ -509,7 +509,7 @@ API-007 · API-109 · API-115 · JOB-D05 · JOB-D07 · JOB-D10은 이 표를 기
 | 표시 개수 | 거래소 웹 10곳 · 앱·모바일웹 3곳까지, 나머지는 `See All`(연동 계정 목록 모달 — STG `Linked UIDs` 팝업 모양 + `All`·`CEX`·`DEX` 칩, 표기는 Accounts). `Show More` 없음 |
 | 미연동 상태 | **모든 거래소(CEX·DEX)에 연동 계정이 없을 때만.** DEX만 연동한 회원을 미연동으로 분류하지 않음 |
 | 데이터 지연 | **사용자 화면에 반영 지연을 표시하지 않음**(지연 문구·`Last updated` 지연 표시·`Data delayed` 칩 없음 — 실서비스에 없는 표시). 확정 잔액·내역은 마지막 값으로 유지, 기존 잔액 자동 지급 막지 않음. 지연 감지(운영 알림·어드민 `Degraded`) 조건 = DEX 원장이 **예정 시각 + 임계값( G-348 확정: 예상 도착 + 2시간 — ApeX 2시간 · EdgeX 03:00 UTC · Aster 11:00 UTC(G-036 따라 조정) · Lighter 일일 원장(G-428) — 도착 시각 회신 후 같은 규칙 · 공통 24시간)** 까지 미도착. 홈 총액은 모든 적립액 합 하나 (부록 F-2-4) |
-| 캐시백 타임라인 | 거래 시작·마감·업데이트 시각을 거래소 설정 기준 로컬 타임으로 |
+| 캐시백 타임라인 | 회원 홈에는 섹션 없음 — 홈 행에서 들어가는 지갑·UID 상세의 `Earning Timeline`(B-3-4). 거래 시작·마감·업데이트 시각을 거래소 설정 기준 로컬 타임으로 |
 | 마일스톤 진행바 | ⛔ 없음 |
 | 계정 상세 | 기존 UID 상세 디자인 구성(잔액 카드 · 캐시백 타임라인, `Weekly Cashback History`·마일스톤 블록 없음 — B-3-4). 별도 계정 목록·지갑 관리 버튼 없음 |
 | 3 USDT 체크리스트 배지 | DEX 첫 연동 경로에서는 획득 안내 제거 (5-9) |
@@ -821,7 +821,7 @@ STG(`www-dev.tethermax.io`, 2026-11-16, 게스트·회원 · PC·390) 순회에�
 | 개인정보처리방침(약관 모달) | (b) 회원 수집 항목 `exchange name, exchange UID, exchange futures transaction history (date, volume)` · (c) 비회원 수집 항목 같은 형식 | (b)에 **지갑 주소 · DEX 거래 기록(수수료·거래 시각 등)** 추가, (c) 비회원 조회 식별자 처리 범위는 개정 6-5를 반영해 법무 검토. 개정 문안·시행 절차 ❓ (G-425, 법무) | S-08 |
 | 이용약관(약관 모달) 6.8 | `Users who have their own user code can link multiple UIDs, but only their own UIDs can be bound.` | 거래 계정(UID · 지갑) 기준으로 — 본인 지갑만 연동 가능. 문안 ❓ (G-425, 법무) | S-09 |
 | Beginner's Guide `Cashback Basics` `/beginner-guide/cashback-basics` | `Minimum claim: … for a UID reaches 10 USDT` · `Event reward rule: … for the same UID, at a 1:1 ratio` · `How: Members log in and click Claim from the home screen. Guest can select their exchange, enter their UID, and claim cashback from the homepage.` · `Link your UID: 3 USDT` | UID → 거래 계정 · 「Claim을 눌러 받는다」 → 10 USDT 이상이면 자동 지급(6-1) · 게스트 조회 가능·연동 후 지급으로 수정(6-5) · `Link your UID: 3 USDT`는 CEX 첫 연동만이므로 그대로 · 소제목은 웹 현행 `Claim cashback and rewards` 그대로 · 요약 박스 `KEY TAKEAWAYS`는 웹 현행 3줄에서 3번째 줄의 `UID`만 거래 계정으로. 문구 (G-419 확정: ①②③ 모두 진행 — 문구표에서 확정) | S-10 |
-| 홈 FAQ `/` | 회원 답변 `select your exchange, UID, and cashback type` · 비회원 답변 `Search for your exchange and UID on the TetherMax homepage…` · `Search for your exchange and UID to view your available cashback…` | 회원 답변 UID → 거래 계정 · 비회원 답변 삭제(6-5). 문구 (G-419 확정: ①②③ 모두 진행 — 문구표에서 확정) | S-11 |
+| 게스트 홈(프리로그인 랜딩) FAQ `/` | 회원 답변 `select your exchange, UID, and cashback type` · 비회원 답변 `Search for your exchange and UID on the TetherMax homepage…` · `Search for your exchange and UID to view your available cashback…` | 회원 답변 UID → 거래 계정 · 비회원 답변 삭제(6-5). 문구 (G-419 확정: ①②③ 모두 진행 — 문구표에서 확정) | S-11 |
 | 서비스 소개 `/service-intro-new` · TP `/tethermax-point` | `Join an exchange with your TetherMax code and just enter your UID.` · `links a UID` · `UID linked` · `trade using the exchange UID linked to your TetherMax account` | **UID → 거래 계정으로 교체**(G-424). 문구 (G-419 확정: ①②③ 모두 진행 — 문구표에서 확정) | S-13 |
 | 웹 UID 연동 `/uidlinking` (`?page=1` · `?page=2`) | `Have you registered a trading account with the TetherMax referral code?` · `You must link your UID to claim USDT from TetherMax.` · `Yes, I have one!` / `No, not yet!` · 2단계 `Please select the exchange…` + 거래소 배지 | 웹 연동은 **현행 프로덕트의 꽉 찬(전체 화면) 모달**(`/uidlinking`)에 DEX 분기(거래소 선택에 DEX · 지갑 주소 입력)를 넣음. 디자인의 화면 일부 모달은 꽉 찬 모달로 수정(G-423). 문구 UID → 거래 계정 / 지갑 | S-15 |
 | 거래소 배지 (어드민 입력) | `/uidlinking?page=2` 영문 화면에 한국어 배지 `최상위 거래소` · `신규 제휴` · `추천 거래소` · **`최대 페이백`** | 배지를 언어별로 입력(영문 화면 영문) · `페이백` → `캐시백`(3-1). DEX 배지 입력에도 같은 규칙 | S-18 |
@@ -834,7 +834,7 @@ STG(`www-dev.tethermax.io`, 2026-11-16, 게스트·회원 · PC·390) 순회에�
 |---|---|---|
 | 이용약관·개인정보처리방침 표시 | 페이지가 아니라 지금 화면 위 모달이다(실서비스 동작) — 푸터 Legal · 모바일 드로어 법적 행 · 가입 동의 문장 모두 같은 모달, 화면 이동·브라우저 기록 없음. 모달 = 오른쪽 위 X · 제목 `Terms of Use` / `Privacy Policy` · 본문 스크롤 영역(첫 줄 `TetherMax Terms of Service` / `TetherMax Privacy Policy`) · 아래 전폭 `Close`(PC·모바일 같은 모양) | REQ-718 |
 | 약관 모달 X · `Close` · 배경 · Esc | 모달만 닫고 지금 화면을 그대로 둔다(가입 화면에서 연 약관 모달과 같음) | REQ-718 |
-| 홈 FAQ 질문 | 펼침/접힘이며 한 번에 하나만 펼친다(약 0.3초, 기존 동작) | REQ-711 |
+| 게스트 홈 FAQ 질문 | 펼침/접힘이며 한 번에 하나만 펼친다(약 0.3초, 기존 동작) | REQ-711 |
 | Cashback Basics 브레드크럼 `Beginner's Guide` | 모듈 목록으로 이동한다(기존 동작) | REQ-714 |
 | Cashback Basics `Share` | 기존 가이드 `Share` 동작 그대로다 | REQ-714 |
 | Cashback Basics 목차 항목 | 해당 섹션으로 부드럽게 스크롤한다(기존 동작) | REQ-714 |
@@ -2254,7 +2254,7 @@ Lighter 화면 어디에도 `Withdraw on Lighter`·인티그레이터 승인 상
 
 근거: 부가서비스_DEX연동_가능여부_국문.md 2-1·3-4, 09.txt EC-LNK-32·EC-WD-17·EC-ACC-4
 
-### B-2-2 캐시백 타임라인 (본문 7장 "홈 기능")
+### B-2-2 캐시백 타임라인 (본문 7장 — 지갑·UID 상세 `Earning Timeline`)
 
 홈 누적 캐시백 블록(MAXOP-731)은 이번 범위에 넣지 않는다(REQ-283).
 
@@ -2272,7 +2272,7 @@ Lighter 화면 어디에도 `Withdraw on Lighter`·인티그레이터 승인 상
 
 | 요소 | 동작 · 조건 · 피드백 | REQ |
 |---|---|---|
-| 캐시백 타임라인 화면 형태 | 홈·지갑 상세 안의 섹션이라 별도 화면과 모바일 뒤로가 없다 | REQ-282 |
+| 캐시백 타임라인 화면 형태 | 지갑·UID 상세 안의 섹션이라 별도 화면과 모바일 뒤로가 없다 | REQ-282 |
 
 근거: 부가서비스_DEX연동_가능여부_국문.md 2-2·2-3, 10.txt LK-7
 
