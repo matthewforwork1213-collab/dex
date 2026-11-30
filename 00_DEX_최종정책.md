@@ -380,6 +380,7 @@ API-007 · API-109 · API-115 · JOB-D05 · JOB-D07 · JOB-D10은 이 표를 기
 | 모바일 소유권 제목 줄 ToggleButtonGroup | 두지 않는다(가이드 이동은 가이드 카드 안 이전/다음 화살표) | REQ-725 |
 | O16 닫기 X | 모달을 닫는다(기존 MAX-561 모달 구성) | REQ-729 |
 | O16 `Apply for Ownership` | 소유권 인증 화면으로 이동한다(재신청, 쿨다운 적용, 기존 동작) | REQ-729 |
+| O13 결과 모달 `OK`(본인 신청 거절) | 모달을 닫고 그 거래소·계정이 채워진 소유권 인증 화면으로 이동한다(사용자 2026-11-30) | REQ-728 |
 
 ---
 
@@ -501,17 +502,18 @@ API-007 · API-109 · API-115 · JOB-D05 · JOB-D07 · JOB-D10은 이 표를 기
 | 기능 | 정책 |
 |---|---|
 | 총 캐시백 잔액 | CEX+DEX 합산 · **매칭 전 금액(기존 로직)** · 연동 미완료 제외 |
-| 연동 계정 목록 (`Linked Accounts`) | **CEX UID와 DEX 지갑을 한 목록**에. 라벨만 다르고 섞여 나옴 (`UID 685432171` / `Wallet 0x7a3F…51E9` — 폭이 좁을 때의 축약. 행을 누르면 상세로 가므로 주소 툴팁 없음) |
+| 연동 계정 목록 (`Linked Accounts`) | **CEX UID와 DEX 지갑을 한 목록**에. 라벨만 다르고 섞여 나옴 (`UID 685432171` / `Wallet 0x7a3F…51E9` — 폭이 좁을 때의 축약. 행을 누르면 상세로 가므로 주소 툴팁 없음). **현재 STG 회원 홈 `Linked UID` 카드 구성 그대로**(사용자 2026-11-30) — 거래소별 한 행 · 거래소 금액 큰 순 · 계정이 여럿이면 `{n} UIDs` / `{n} Wallets` + ▾로 그 자리에서 펼침 · 카드 아래 구분선 + ⊕ 푸터 링크 (REQ-271) |
 | 상태 우선순위 | 기존 UID 7단계 그대로 — `소유 확인중`1 · `연동 시도중`2 · `이슈`3 · `연동 완료`4 · `연동 실패`5 · `소유 확인 실패`6 · `연동 해제`7. DEX도 소유권 계열(1·6·7 중 소유권 원인)이 같은 규칙으로 발생(5-10) |
-| 상태 표시 | 칩 없이 기존 홈 행 디자인(행 상태 점 + 행 아래 배너, 이슈는 행 탭 → 모달). 캐시백 0은 `0.00 USDT`만(0원 칩·배너 없음). 자동 연동 실패는 목록에 표시하지 않고 수동 연동 실패만 표시. `Data delayed`·`Inactive` 칩 없음 — 오프보딩 계정은 이슈 처리(사용자 2026-11-27). 문구는 REQ-273·문구표 |
+| 상태 표시 | 칩 없이 기존 홈 행 디자인(행 상태 점 + 행 아래 배너, 이슈는 행 탭 → 모달). 캐시백 0은 `0.00 USDT`만(0원 칩·배너 없음). 자동 연동 실패는 목록에 표시하지 않고 수동 연동 실패만 표시. `Data delayed`·`Inactive` 칩 없음 — 오프보딩 계정은 이슈 처리(사용자 2026-11-27). 소유 확인 실패 배너는 원인별 두 문구 — 본인 신청 거절 `Ownership verification was unsuccessful. Please try again.` → 결과 모달 `OK` → 소유권 인증 화면 · 재청구 거절 `Ownership verification was unsuccessful. View reason.` → 사유 모달(`Apply for Ownership` → 소유권 인증 화면). 홈 행과 `See All` 행이 같음. 문구는 REQ-273·문구표 |
 | 상태 겹침 | 데이터 지연 + 로드 실패 등 동시 발생 규칙 (G-060 확정: UID 7단계와 같은 정수 priority로 확장(데이터 지연·로드 실패를 그 뒤 번호로)) |
-| 11개 이상 | `더보기`(`Show More`, 문구표 #14) 전까지 10개 |
+| 표시 개수 | 거래소 웹 10곳 · 앱·모바일웹 3곳까지, 나머지는 `See All`(연동 계정 목록 모달 — STG `Linked UIDs` 팝업 모양 + `All`·`CEX`·`DEX` 칩, 표기는 Accounts). `Show More` 없음 |
 | 미연동 상태 | **모든 거래소(CEX·DEX)에 연동 계정이 없을 때만.** DEX만 연동한 회원을 미연동으로 분류하지 않음 |
 | 데이터 지연 | **사용자 화면에 반영 지연을 표시하지 않음**(지연 문구·`Last updated` 지연 표시·`Data delayed` 칩 없음 — 실서비스에 없는 표시). 확정 잔액·내역은 마지막 값으로 유지, 기존 잔액 자동 지급 막지 않음. 지연 감지(운영 알림·어드민 `Degraded`) 조건 = DEX 원장이 **예정 시각 + 임계값( G-348 확정: 예상 도착 + 2시간 — ApeX 2시간 · EdgeX 03:00 UTC · Aster 11:00 UTC(G-036 따라 조정) · Lighter 일일 원장(G-428) — 도착 시각 회신 후 같은 규칙 · 공통 24시간)** 까지 미도착. 홈 총액은 모든 적립액 합 하나 (부록 F-2-4) |
 | 캐시백 타임라인 | 거래 시작·마감·업데이트 시각을 거래소 설정 기준 로컬 타임으로 |
 | 마일스톤 진행바 | ⛔ 없음 |
 | 계정 상세 | 기존 UID 상세 디자인 구성(잔액 카드 · 캐시백 타임라인, `Weekly Cashback History`·마일스톤 블록 없음 — B-3-4). 별도 계정 목록·지갑 관리 버튼 없음 |
 | 3 USDT 체크리스트 배지 | DEX 첫 연동 경로에서는 획득 안내 제거 (5-9) |
+| 오른쪽 열 | 현재 STG 회원 홈 그대로 — `Exchange Events`(웹 2장 + 이전/다음 · 모바일 1장 + 점) · `Top Popular Exchanges`. 모바일은 1열(사용자 2026-11-30, REQ-284) |
 
 **화면 요소 동작**
 
@@ -525,12 +527,11 @@ API-007 · API-109 · API-115 · JOB-D05 · JOB-D07 · JOB-D10은 이 표를 기
 | My Page `Account Security` | 계정 보안 화면으로 이동한다(기존 동작) | REQ-284 |
 | My Page `Notification Settings` | 알림 설정으로 이동한다(기존 동작) | REQ-284 |
 | My Page `Log Out` | 로그아웃 후 비로그인 랜딩을 보인다(기존 동작) | REQ-284 |
-| `Exclusive For Members` `See All` | 혜택 목록 `/benefits`로 이동한다(홈 담당 기획 확인 대상, REQ-284) | REQ-284 |
-| `Exclusive For Members` 카드(웹 `Join Now`·모바일 카드) | 그 혜택 상세로 이동하며 웹·모바일이 같다 | REQ-284 |
-| `Limited Time Offers` `See All` | `/events`로 이동한다(기존 동작) | REQ-284 |
-| `Limited Time Offers` 카드 `Join Now` | 그 이벤트 외부 링크를 새 탭으로 연다(기존 동작) | REQ-284 |
-| 홈 `Top Partner Exchanges` `See All` | CEX 거래소 목록 페이지(`/{lang}/affiliated`)로 이동한다(기존 동작) | REQ-284 |
-| 홈 `Top Partner Exchanges` 거래소 카드 | 그 거래소 상세로 이동한다(기존 동작) | REQ-284 |
+| `Exchange Events` `See All` | `/events`로 이동한다(기존 동작) | REQ-284 |
+| `Exchange Events` 카드 `Join Now` | 그 이벤트 외부 링크를 새 탭으로 연다(기존 동작) | REQ-284 |
+| `Exchange Events` 이전/다음 버튼(웹)·점(모바일) | 이벤트 카드를 넘긴다(기존 동작) | REQ-284 |
+| `Top Popular Exchanges` `See All` | CEX 거래소 목록 페이지(`/{lang}/affiliated`)로 이동한다(기존 동작) | REQ-284 |
+| `Top Popular Exchanges` 거래소 타일 | 그 거래소 상세로 이동한다(기존 동작) | REQ-284 |
 
 ## 8-2. 게스트 홈 · 서비스 소개
 
@@ -1547,8 +1548,8 @@ Aster는 회원별 테더맥스 커미션 필드를 요청한 적이 없음(트�
 |---|---|---|---|
 | `checklist` | 웹 | 홈 S3 체크리스트 `Unlock Your First Cashback in 3 Steps!`의 3단계 `Link your account with us` | 현행 그대로 — 거래소 목록의 첫 거래소가 기본 선택(G-379) |
 | `empty_state` | 앱·모바일웹 | 연동 계정 없을 때 홈 카드 `Link once and cashback keeps coming` + `Link Account` | 위와 같음 |
-| `home_link_account` | 웹 | 홈 Linked Accounts 푸터 `Using multiple platforms? Link more accounts` / 홈 `+ Link Account` | 공통 거래소 선택기 `All` 상태로 열림 |
-| (푸터) | 앱·모바일웹 | `Trading on multiple exchanges? Link more` | 위와 같음 |
+| `home_link_account` | 웹·모바일웹 | 홈 Linked Accounts 푸터 `Using multiple platforms? Link more accounts` / 홈 `+ Link Account` | 공통 거래소 선택기 `All` 상태로 열림 |
+| (푸터) | 앱 | `Trading on multiple exchanges? Link more` | 위와 같음 |
 | `dex_detail` | 공통 | DEX 거래소 상세의 연동 진입 | 해당 DEX가 이미 선택된 지갑 주소 입력 폼. 거래소 드롭다운을 열면 공통 선택기의 `All` 상태 |
 | `hub` | 공통 | 허브에서 진입 | **해당 거래소가 미리 선택**된 채 |
 
@@ -2302,7 +2303,7 @@ Lighter 화면 어디에도 `Withdraw on Lighter`·인티그레이터 승인 상
 | 3단계 배지 | `3 USDT` 선물 배지 — DEX 첫 연동 경로에서는 획득 안내 제거(본문 5-9). 원본 디자인 문구 `Link your wallet with us` 옆 배지가 대상 |
 | `Cashback Preview` 카드 | `{n} of our users earn an average of {min} USDT to {max} USDT in cashback per month.` (예 81,836 / 47.00 / 284.00) → `/payback` 진입점 |
 | 앱·모바일 웹 빈 홈 카드 | `Link once and cashback keeps coming` + `Link Account` |
-| 메인 열 | `Exclusive For Members` · `Limited Time Offers` · `Top Partner Exchanges` (웹 1440, 사이드바 = 잔액 카드 → `Linked Accounts`). 본문 P13(홈 담당 우선) 참고용 |
+| 메인 열 | `Exchange Events` · `Top Popular Exchanges` — 현재 STG 회원 홈 구성 그대로(사용자 2026-11-30, REQ-284). 웹 1440, 사이드바 = 잔액 카드 → 체크리스트 · `Cashback Preview`. 본문 P13(홈 담당 우선) |
 | S3 발생 상태 | 연동 0개라 `Already Added`·한도 초과는 발생하지 않음. 발생 가능 = 캡차 한도 · 기타 실패 · 레퍼럴 아님 · 타인 사용 중 · 확인 중 |
 
 **첫 연동 후 전환**: `Back to Home` → **S4 홈**(잔액 + `Auto Claim`, `Linked Accounts` 새 행, 푸터, 토스트 `Account linked successfully`). **체크리스트와 `Cashback Preview`는 렌더하지 않음.** 새로고침 없이. 앱·모바일 웹은 잔액 카드 유지 + 체크리스트·Preview 자리를 `Linked Accounts`로 교체. 새 행은 `연동 완료`·`0.00 USDT`.
@@ -2322,12 +2323,12 @@ Lighter 화면 어디에도 `Withdraw on Lighter`·인티그레이터 승인 상
 
 | 요소 | 원문·규칙 |
 |---|---|
-| 제목 | `Linked Accounts` + `See All` |
-| 행 | 파트너 로고 · 파트너 이름 · 계정 `Available Cashback`(USDT) · 식별자 줄(`UID {UID}` / `Wallet {주소}`) + 상태 점. **앱·모바일 웹은 식별자 줄에 `Wallet` 라벨 없이 주소만** |
+| 구성 | 현재 STG 회원 홈 `Linked UID` 카드 그대로(사용자 2026-11-30) — 제목 `Linked Accounts` + `See All` · 거래소 행 목록 · 구분선 · ⊕ 푸터 링크 |
+| 행 | 거래소별 한 행 — 파트너 로고 · 파트너 이름 · 거래소 금액(연동 완료 계정 `Available Cashback` 합계, 없으면 `-`). 계정 1개 = 행 아래 계정 줄(상태 점 + `UID {UID}` / `Wallet {주소}`) · 계정 2개 이상 = 이름 아래 `{n} UIDs` / `{n} Wallets` + ▾(그 자리에서 계정 줄 펼침, 계정 줄마다 금액). **앱은 식별자 줄에 `Wallet` 라벨 없이 주소만**, 모바일 웹은 웹과 같음 |
 | 상태 점 | 텍스트 병기 필수(B-1-1 G4) |
-| 넘침 | 패널 높이를 넘으면 **패널 안에서 스크롤** (11개 이상 `더보기`는 본문 8-1) |
+| 순서 · 개수 | 거래소 금액 큰 순(금액 없는 거래소는 아래) · 웹 10곳 · 앱·모바일웹 3곳까지, 나머지는 `See All` (`Show More` 없음) |
 | 행 선택 | CEX → 계정 페이지 · DEX → 지갑 페이지(B-3-4) |
-| 푸터 링크 | 웹 `Using multiple platforms? Link more accounts` / 앱·모바일 웹 `Trading on multiple exchanges? Link more` → Link Account |
+| 푸터 링크 | 카드 아래 구분선 + ⊕(회색). 웹·모바일 웹 `Using multiple platforms? Link more accounts` / 앱 `Trading on multiple exchanges? Link more` → Link Account |
 | 로딩 | 스켈레톤 행, 금액 미렌더 |
 | 지연 | 행은 마지막 적립 금액, 계정 페이지에 갱신 시각 |
 | Link Account 진입점 | `home_link_account`(홈 `+ Link Account`) · `empty_state` · `dex_detail` · `hub` · `checklist` |
@@ -2336,10 +2337,12 @@ Lighter 화면 어디에도 `Withdraw on Lighter`·인티그레이터 승인 상
 
 | 요소 | 동작 · 조건 · 피드백 | REQ |
 |---|---|---|
-| Linked Accounts 행 | 축약 주소·UID를 포함해 행 어디를 눌러도 상세로 이동하며 주소 툴팁은 없다 | REQ-271 |
-| See All 모달 행 | 같은 규칙(행 클릭 = 상세, 주소 툴팁 없음) | REQ-271 |
-| 거래소 묶음 행(같은 CEX 여러 UID) | 연동 계정 목록 모달(`See All`)을 연다 | REQ-271 |
-| See All 모달 계정 행 | 홈 행과 같은 규칙으로 CEX는 계정 페이지, DEX는 지갑 상세로 가고 연동 완료가 아니면 진입하지 않는다 | REQ-271 |
+| Linked Accounts 행(계정 1개) | 축약 주소·UID를 포함해 행 어디를 눌러도 그 계정 상세로 이동하며 주소 툴팁은 없다. 연동 완료가 아닌 계정은 상태별 동작(B-3-5) | REQ-271 |
+| 펼친 계정 줄 | 홈 행과 같은 규칙(행 클릭 = 상세, 주소 툴팁 없음) | REQ-271 |
+| 여러 계정 거래소 행(`{n} UIDs` / `{n} Wallets` ▾) | 그 자리에서 계정 줄을 펼치고 접는다(▾ 회전) | REQ-271 |
+| See All 모달 계정 행 | 홈 행과 같은 규칙으로 CEX는 계정 페이지, DEX는 지갑 상세로 가고(주소 툴팁 없음) 연동 완료가 아닌 계정은 상태별 동작(B-3-5) | REQ-271 |
+| See All 모달 `All`·`CEX`·`DEX` 칩 | 목록을 그 유형으로 거른다 | REQ-271 |
+| See All 모달 `Close` | 모달을 닫는다 | REQ-271 |
 
 근거: 10.txt LK-1 (p.30~31), 13.txt RK-2, 08.txt dexw30·dexw49
 
@@ -2411,7 +2414,12 @@ Lighter 화면 어디에도 `Withdraw on Lighter`·인티그레이터 승인 상
 
 | 요소 | 동작 · 조건 · 피드백 | REQ |
 |---|---|---|
-| 소유 확인 실패 배너 `View reason.` | 본인 신청이 거절된 행은 `Ownership Verification Unsuccessful`(REQ-728, `OK`)을, 연동 해제 행에서 낸 재청구가 거절된 행은 사유 다이얼로그(REQ-729, `Reason from review: {reason}` · `Remove Wallet` · `Apply for Ownership`)를 연다 | REQ-273 |
+| 소유 확인 실패 배너 `Please try again.`(본인 신청 거절) | 결과 모달 `Ownership Verification Unsuccessful`(REQ-728)을 열고 `OK`는 모달을 닫고 그 거래소·계정이 채워진 소유권 인증 화면으로 이동한다(사용자 2026-11-30) | REQ-273 |
+| 소유 확인 실패 배너 `View reason.`(재청구 거절) | 사유 모달(기존 MAX-561 Web 13060:147002 · REQ-729 — CEX `{Reason provided by backend}` · DEX `We were unable to verify your wallet ownership.` + `Reason from review: {reason}` / `Apply for Ownership` · `Remove UID`/`Remove Wallet`)을 연다 | REQ-273 |
+| 사유 모달 `Apply for Ownership` | 그 거래소·계정이 채워진 소유권 인증 화면으로 이동한다 | REQ-273 |
+| 사유 모달 `Remove UID`/`Remove Wallet` | 그 행을 지우고 모달을 닫는다 | REQ-273 |
+| 연동 해제 행·배너 | `Verify Ownership to Reclaim This UID`/`…This Wallet` 모달(REQ-729)을 연다 — `Submit UID Ownership`/`Submit Wallet Ownership` = 소유권 인증 화면, `Remove UID`/`Remove Wallet` = 그 행 제거 | REQ-273 |
+| 결과·사유·재청구 모달 닫기 X | 모달을 닫는다(기존 동작) | REQ-273 |
 | 수동 연동 실패 모달 `Remove UID`/`Remove Wallet` | 그 실패 행(연동 실패 기록)을 지우고 모달을 닫는다(기존 동작 — 연동 완료 계정의 해제가 아니므로 REQ-113과 별개) | REQ-273 |
 | 수동 연동 실패 모달 `UID Link`/`Wallet Link` | 그 거래소가 선택된 연동 모달(입력 비움)을 연다 | REQ-273 |
 | 수동 연동 실패 모달 닫기 X | 모달을 닫는다(기존 동작) | REQ-273 |
@@ -3784,7 +3792,7 @@ Cashback Landing(허브) → **Centralised Exchanges**(= 기존 CEX 거래소 �
 
 | 화면 | 앱·모바일 웹 |
 |---|---|
-| 홈 `Linked Accounts` | 식별자 줄에 `Wallet` 라벨 없이 주소만 · 푸터 `Trading on multiple exchanges? Link more` |
+| 홈 `Linked Accounts` | 앱: 식별자 줄에 `Wallet` 라벨 없이 주소만 · 푸터 `Trading on multiple exchanges? Link more`. 모바일 웹: 웹과 같은 표기·푸터. 둘 다 거래소 3곳까지(나머지 `See All`) |
 | 홈 S3 | 체크리스트 대신 카드 `Link once and cashback keeps coming` + `Link Account` |
 | 쿠폰 | 계정 선택 제목 `Select an account to apply this coupon` · 수령은 전체 화면 `You've received {n} USDT as a reward!` |
 | `/payback` | 375폭 1열 (PB-9) |
