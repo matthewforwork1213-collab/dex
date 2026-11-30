@@ -136,7 +136,7 @@ function currentChangeNotes(root){
    case 'ex/EX-5':
     dexRows('DEX 거래소 이벤트','일반 거래소 이벤트 관리에 DEX도 포함합니다. UID 연동 3 USDT·챌린지와 같은 CEX 전용 보상은 별도 대상 제한을 유지합니다.');break;
    case 'ex/EX-6':
-    matching('.bx','지갑 주소 찾기|How to find your wallet address','DEX 지갑 주소 가이드','UID 찾기 대신 지갑 주소 찾기 콘텐츠를 관리합니다. DEX에 KYC·소유권 확인 가이드를 만들지 않습니다.','new');break;
+    matching('.bx','지갑 주소 찾기|How to find your wallet address','DEX 섹션 구성','CEX·DEX 같은 메뉴 · 같은 팝업. DEX를 고르면 KYC 섹션 대신 「단계 가이드」(Edit Detailed Content에서 이동, 이미지 대신 영상), 「UID 연동 가이드 > UID 찾기」 대신 「지갑 연동 가이드 > 지갑 주소 찾기」, 「소유 확인 가이드」는 그대로입니다.','new');break;
    case 'ac/AC-1':case 'pa/MB-5':
     one('#scope','통합 거래소 필터','전체·CEX·DEX로 거래 계정을 조회합니다.');dexRows('DEX 계정 실적','UID 대신 전체 지갑 주소를 표시하고 페이백·이벤트 리워드·누적 출금에 DEX를 포함합니다.');break;
    case 'ac/AC-2':

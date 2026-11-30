@@ -23,7 +23,7 @@ R.screen({id:'quiz.list',group:'quiz',title:'Beginner’s Guide 모듈 목록',r
   {id:'normal',label:'회원 · 모듈 4·5 카드',figma:{pc:'28960:130554'},note:'V2.2 <code>qz/QUIZ#normal</code> · 회원도 카드 구성 같음(GNB만 다름) — 같은 Figma 프레임 기준'},
   {id:'completed',label:'완료 모듈 (Completed)',figma:{pc:'19604:31447'},note:'[기존 MAX-] Quiz 카드 상태 「Post claim rewards」 — 빨간 <code>Completed</code> 칩 + <code>View</code>(outlined) · V2.2 <code>qz/QUIZ#completed</code>(REQ-447). 모바일 카드 상태 프레임 없음 — 같은 칩·버튼을 모바일 카드에'},
  ],
- render(st){return qzList(st)+C.note('카드의 <code>Get up to 2 USDT</code> 칩은 보상이 설정된 모듈만(REQ-442). 금액은 백오피스 설정(G-205)')}});
+ render(st){return qzList(st)+C.note('카드의 <code>Get up to 2 USDT</code> 칩은 보상이 설정된 모듈만(REQ-442). 금액은 하드코딩(어드민 없음, G-205)')}});
 
 // ---------- 아티클 ----------
 const ART={
@@ -119,7 +119,7 @@ R.screen({id:'quiz.result',group:'quiz',title:'퀴즈 결과',route:'/beginner-g
  ],
  render(st){const m=+st.slice(-1);
   if(st.startsWith('done'))return qzStateFrame(m,`<div style="font-size:${MO()?24:28}px;font-weight:600;margin:20px 0 16px">Completed</div><div class="b1" style="margin-bottom:48px">You've already completed this module. Your original result is saved.</div>${C.btn('Back to module',{size:'md',go:'quiz.list:completed'}).replace('class="btn','style="min-width:215px" class="btn')}`);
-  return qzResult(m,+st[1])+C.note('보상: 퀴즈 쿠폰 발급 → 지정 계정에서 사용 시 이벤트 리워드 적립(REQ-448), 퀴즈 보상만으로는 출금 불가. 점수별 보상 금액은 백오피스 설정(G-205)');
+  return qzResult(m,+st[1])+C.note('보상: 퀴즈 쿠폰 발급 → 지정 계정에서 사용 시 이벤트 리워드 적립(REQ-448), 퀴즈 보상만으로는 출금 불가. 점수별 보상 금액은 하드코딩(어드민 없음, G-205)');
  }});
 
 // ---------- Cashback Basics (FU-076) ----------

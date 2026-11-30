@@ -33,6 +33,7 @@
     if (path === '/payback') return 'calc.p1:normal';
     if (path === '/summary') return 'summary.main:normal';
     if (path === '/ownership') return 'own.verify:normal';
+    if (path === '/guide') { const g = (window.DEXSTATE && DEXSTATE.load().guide) || { ex: 'EdgeX', type: 'DEX' }; return g.type === 'DEX' ? 'dex.guide:' + g.ex.toLowerCase() : 'cex.guide:' + (g.ex.toLowerCase() === 'binance' ? 'binance' : 'bitget') }   // 블로그형 가입 가이드(165-guide.js)
     if (path === '/account') return 'home.wallet:normal';
     if (path === '/benefits') return 'benefits.list';
     const bd = /^\/benefits\/([a-z]+)$/.exec(path); if (bd) return 'benefits.detail:' + (window.BD_STATE ? BD_STATE(bd[1], q.st, S.auth !== 'guest') : 'uid-before');   // 혜택 상세(125-benefits.js)

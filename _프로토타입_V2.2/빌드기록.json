@@ -2,10 +2,10 @@
   {
     "mode": "user",
     "input": "사용자화면_DEX영향도.html",
-    "output": "사용자화면_DEX_V2.2_20261130_2326.html",
+    "output": "사용자화면_DEX_V2.2_20261201_0007.html",
     "sourceHash": "5417ffe4153a5e816e86e0ba682a711f48955c7a07be47cdbb6c65ce4ab0ee0e",
-    "outputHash": "32c73f459a3c526b6a5102ed14ab543902efe8c4eb68cc6ebf5d59ac4636e1eb",
-    "bytes": 2667218,
+    "outputHash": "67bc6a95996752afe60650952de49ebd971a905a816ef12d9578492aea93fb54",
+    "bytes": 2669786,
     "embeddedAssets": [
       "ab5e4c99539fa8538d4b49ec363434b8234b08cc2375b11bb33638cc4545c6df"
     ]
@@ -13,10 +13,10 @@
   {
     "mode": "admin",
     "input": "백오피스_DEX영향도.html",
-    "output": "백오피스_DEX_V2.2_20261130_2326.html",
+    "output": "백오피스_DEX_V2.2_20261201_0007.html",
     "sourceHash": "08e5df45735a62a20f353b7519fccdff9b0347d0f703d137ea3bb69c6ceabfbb",
-    "outputHash": "9920500eb2de2d02b189b73fcc313c08f4f1fb7b21dce07247055dbd3448d673",
-    "bytes": 2589155,
+    "outputHash": "cf20c5c8e20af4742e13edf6e5c16c4a848554a6662f5af57d176f9cd426bfde",
+    "bytes": 2591723,
     "embeddedAssets": [
       "ab5e4c99539fa8538d4b49ec363434b8234b08cc2375b11bb33638cc4545c6df"
     ]

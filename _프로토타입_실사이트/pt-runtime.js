@@ -203,6 +203,9 @@
     if (t.closest('[class*="__LinkedFooter"]')) { e.preventDefault(); e.stopPropagation(); return dexLink() }   // DEX 연결
     if (t.closest('[class*="__SideButton"]')) { e.preventDefault(); e.stopPropagation(); return post({ dexLink: { mode: 'drawer' } }) }   // DEX 연결: 모바일 드로어(결정 D4 구성)
     if (t.closest('[data-dex-own]')) return;
+    // 거래소 상세 `Already have an account?`(웹 오퍼 박스 · 모바일 하단 고정 바) → 모달 `Do you already have a {거래소} account?` · `Learn more` = 블로그형 가입 가이드(사용자 결정 2026-11-30)
+    var alr = /exchangeDetail__(.+)-referral$/.exec(PT.key || ''), ab = alr && t.closest('[class*="CtaLinkUidBtn"],[class*="CtaAlreadyText"],[class*="StickyAlready"]');
+    if (ab && /Already have an/.test(ab.textContent || '')) { e.preventDefault(); e.stopPropagation(); return alreadyPop(CEXN[alr[1]] || alr[1]) }
     var xrow = /^en__affiliated$/.test(PT.key) && !t.closest('a[href],button') && exRowHref(t);   // 거래소 목록 행 본문 클릭 → 거래소 상세(기존 동작, 결정 2026-11-27 목록 페이지 유지)
     if (xrow) { e.preventDefault(); e.stopPropagation(); return nav(xrow) }
     var lrow = PT.key === 'en' && PT.auth === 'member' && t.closest('[class*="__LinkedUidRow"]');
@@ -932,7 +935,13 @@
     if (act === 'relink' && a) return post({ dexLink: { ex: a.ex, type: a.type } });
     if (act === 'support') return window.ptSupport ? ptSupport() : generic({ innerText: 'Contact Support' });
     if (act === 'reclaim' && a) { st.own = { ex: a.ex, type: a.type, id: a.id }; Sx.save(st); return nav(ORIGIN + '/en/ownership-verification') }
+    if (act === 'guide' && popAcc) { st.guide = { ex: popAcc.ex, type: popAcc.type }; Sx.save(st); return nav(ORIGIN + '/en/guide') }
     if (act === 'close') return;
+  }
+  function alreadyPop(ex) {
+    var Sx = window.DEXSTATE; if (!Sx) { var sc = document.createElement('script'); sc.src = '../dex/dex-state.js'; sc.onload = function () { alreadyPop(ex) }; document.head.appendChild(sc); return }
+    popAcc = { ex: ex, type: 'CEX', id: '' };
+    centerPopup('Do you already have a ' + ex + ' account?', 'If you have an existing ' + ex + ' account, please contact customer support.', [['Learn more', 'guide'], ['Contact Customer Support', 'support']]);
   }
   function rowBannerClick(id) {
     var Sx = window.DEXSTATE, st = Sx.load(), a = st.accounts.filter(function (y) { return y.id === id })[0]; if (!a) return;

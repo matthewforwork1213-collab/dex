@@ -118,7 +118,6 @@ function cleanDesignRoot(root){
  }
  // A read-only ledger result is product data; changing the result is a review control.
  root.querySelectorAll('h2,h3').forEach(el=>{el.textContent=el.textContent.replace(/ · \d+개 (영역|필드 그룹)/g,'')});
- if(MODE==='admin'&&key()==='ex/EX-6')root.querySelectorAll('.bx').forEach(el=>{if(/KYC 내용|소유 확인 가이드/.test(el.textContent))el.remove()});
  root.querySelectorAll('.tg').forEach(el=>{if(/NEW|^신규$|DEX에서 숨김/.test(el.textContent.trim()))el.remove()});
  root.querySelectorAll('[data-action=selectRewardAccount],[data-action=selectLeagueAccount]').forEach(el=>el.setAttribute('role','radio'));
  root.querySelectorAll('.clk,.v21-scope-only').forEach(el=>el.classList.remove('clk','v21-scope-only'));

@@ -11,7 +11,7 @@ const short = a => a.slice(0, 6) + '…' + a.slice(-4);
 const app = document.getElementById('app');
 // Get Started · Join Now: 레퍼럴 링크는 어드민 입력값(미보유) — 프로토타입은 각 DEX 공식 사이트를 새 탭으로 연다
 const OFFICIAL = { lighter: 'https://lighter.xyz', apex: 'https://omni.apex.exchange', edgex: 'https://www.edgex.exchange', aster: 'https://www.asterdex.com' };
-const REAL_ROUTE = { '/benefits': '/en/benefits', '/events': '/en/events', '/hub': '/en/cashback', '/dex': '/en/dex', '/summary': '/en/rewardHistory', '/account': '/en/account', '/ownership': '/en/ownership-verification' };
+const REAL_ROUTE = { '/guide': '/en/guide', '/benefits': '/en/benefits', '/events': '/en/events', '/hub': '/en/cashback', '/dex': '/en/dex', '/summary': '/en/rewardHistory', '/account': '/en/account', '/ownership': '/en/ownership-verification' };
 // 모달 모드(셸 레이어 iframe)에서 페이지 이동은 셸에 맡긴다
 function go2(path, q) {
   if (API.MODAL) { closeLayer(true); const real = REAL_ROUTE[path] || (path.startsWith('/dex/') ? '/en' + path : '/en'); return post({ nav: API.ORIGIN + real + (q && q.tab ? '?tab=' + q.tab : '') }) }
@@ -29,7 +29,7 @@ function memberOf(slug) {
 }
 function withSD(o, f) { window.SITED = o; try { return f() } finally { window.SITED = null } }
 const site2 = {
-  title(p) { return { '/summary': 'Cashback Summary | TetherMax', '/account': 'Account | TetherMax', '/ownership': 'Ownership Verification | TetherMax', '/payback': 'Cashback Calculator | TetherMax', '/tp-intro': 'TetherMax Point | TetherMax', '/events': 'TetherMax and Crypto Exchange Events | Cashback', '/benefits': 'Benefits | TetherMax', '/search': 'TetherMax', '/search/result': 'TetherMax' }[p] || (/^\/benefits\//.test(p) ? 'Benefits | TetherMax' : undefined) },
+  title(p) { return { '/guide': 'Guides | TetherMax', '/summary': 'Cashback Summary | TetherMax', '/account': 'Account | TetherMax', '/ownership': 'Ownership Verification | TetherMax', '/payback': 'Cashback Calculator | TetherMax', '/tp-intro': 'TetherMax Point | TetherMax', '/events': 'TetherMax and Crypto Exchange Events | Cashback', '/benefits': 'Benefits | TetherMax', '/search': 'TetherMax', '/search/result': 'TetherMax' }[p] || (/^\/benefits\//.test(p) ? 'Benefits | TetherMax' : undefined) },
   dexLanding() { S.auth = isMember() ? 's3' : 'guest'; return withSD({ guest: !isMember(), list: SD.list }, () => renderInner('dex.overview:' + (isMember() ? 'member' : 'normal'))) },
   dexDetail(slug) {
     if (SD.slug !== slug) Object.assign(SD, { slug, maker: false, vol: 400000, step: 0, faq: new Set([0]), sort: 0 });
@@ -47,6 +47,8 @@ const site2 = {
     // 혜택 상세(_프로토타입_전체/src/125-benefits.js) — /benefits/{혜택}?st={상태}. 상태가 로그인 상태와 안 맞으면 그 혜택의 게스트·회원 첫 상태
     if (/^\/benefits\/[a-z]+$/.test(p)) { S.auth = isMember() ? 's4' : 'guest'; return renderInner('benefits.detail:' + (window.BD_STATE ? BD_STATE(p.split('/')[2], q && q.st, isMember()) : 'uid-before')) }
     if (p === '/summary') { if (!isMember()) { navReal('/en/login'); return '' } S.auth = 's4'; return withSum(() => renderInner('summary.main:normal')) }
+    // 블로그형 가입 가이드(165-guide.js · 사용자 결정 2026-11-30) — 거래소는 저장소 guide(모달 `Learn more`에서 넘김). 게스트 · 회원 같은 화면
+    if (p === '/guide') { const g = API.ST.guide || { ex: 'EdgeX', type: 'DEX' }; S.auth = isMember() ? 's4' : 'guest'; window.SITEG = g; try { return renderInner(g.type === 'DEX' ? 'dex.guide:' + g.ex.toLowerCase() : 'cex.guide:x') } finally { window.SITEG = null } }
     if (p === '/account') { if (!isMember()) { navReal('/en/login'); return '' } return accountHTML() }
     if (p === '/ownership') { if (!isMember()) { navReal('/en/login'); return '' } return ownHTML() }
     return null;
@@ -80,6 +82,9 @@ const site2 = {
     if (id === 'home.main' && L.open && L.step === 'custom' && L.kind !== 'full') { closeLayer(); return true }
     if (/^link./.test(id) && L.open && L.step === 'custom') { closeLayer(true); setTimeout(() => API.openLink(id === 'link.addr' ? { ex: 'Lighter', type: 'DEX' } : {}), 230); return true }
     if (id === 'own.verify') return ownGo(st, inLayer);
+    // 거래소 상세 `Already have an account?` → 모달 · `Learn more` → 가이드 페이지(사용자 결정 2026-11-30, 165-guide.js)
+    if (id === 'dex.detail' && st === 'already') { const ex = (el && el.dataset.already) || 'EdgeX'; openCustom(() => GUIDEX.alreadyDialog(ex), 'center'); return true }
+    if (id === 'dex.guide' || id === 'cex.guide') { const ex = (el && el.dataset.guideEx) || ({ lighter: 'Lighter', apex: 'ApeX', edgex: 'EdgeX', aster: 'Aster' }[st]) || st; API.ST.guide = { ex, type: id === 'dex.guide' ? 'DEX' : 'CEX' }; API.persist(); closeLayer(true); go2('/guide'); return true }
     if (id === 'own.home') return ownHomeGo(st);
     return false;
   },

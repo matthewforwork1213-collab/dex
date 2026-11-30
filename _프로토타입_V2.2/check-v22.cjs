@@ -57,6 +57,9 @@ check('지갑 상세 · 홈 지갑 표기는 0x 형식',()=>assert(/0x5290…9EE
 check('출금 피드는 지갑 전체 주소',()=>assert(/0x52908400098527886E0F7030069857D2E4169EE7/.test(at(u,'etc/FEED'))));
 check('백오피스 메뉴 Account',()=>{at(a,'ac/AC-1');assert(/Account/.test(txt(a))&&/계정 리스트/.test(txt(a)))});
 check('소유 확인 심사에 DEX 행',()=>assert(/EdgeX/.test(at(a,'ac/AC-2'))&&/10 ?(분|minutes)/.test(at(a,'ac/AC-2'))));
+check('거래소 가이드: 기존 화면 · DEX는 단계·지갑 연동·소유 확인 세 섹션, KYC 없음',()=>{const d=at(a,'ex/EX-6','dex');for(const w of ['단계 가이드','지갑 연동 가이드','지갑 주소 찾기','소유 확인 가이드'])assert(d.includes(w),w);assert(/1번 부가\(PC\/영문\/선택\)/.test(at(a,'ex/EX-6','cexModal')),'기존 팝업 14필드');assert(/페이백 엑셀 업로드/.test(at(a,'ex/EX-6','list')),'목록 기존 버튼');assert(!/KYC 내용|거래소 어떻게 가입해요/.test(d),'DEX에 KYC 섹션');assert(/KYC 내용/.test(at(a,'ex/EX-6','cex')),'CEX 기존 섹션');assert(/\.mp4/.test(at(a,'ex/EX-6','dexStep')),'단계 영상')});
+check('Edit Detailed Content: 단계 가이드 필드 없음(거래소 가이드로 이동)',()=>{for(const s of ['basic','rightBox','keyFeat','structure','banner','faq','terms'])assert(!/No\. of Guide Steps|Guide Title/.test(at(a,'nw/NW-3',s)),s)});
+check('백오피스: 사이드바에 퀴즈 이벤트 메뉴 없음',()=>{const src=fs.readFileSync(path.join(__dirname,FILES.admin),'utf8');assert(!/'Quiz event'/.test(src))});
 check('소유 확인: 기존 승인·거절 모달',()=>{assert(/UID 소유권을 승인하시겠습니까/.test(at(a,'ac/AC-2','approve')));assert(/소유 확인 거절|Reject ownership verification/.test(at(a,'ac/AC-2','reject')))});
 
 check('전체 내역: 네트워크 · tx hash 열',()=>{const t=at(a,'pb/PB-1');assert(/tx hash/.test(t)&&!/통합 신청 ID|Request No/.test(t))});

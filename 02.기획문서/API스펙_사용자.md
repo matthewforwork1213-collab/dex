@@ -409,7 +409,7 @@ DEX 조회 성공 예시. `breakdown`은 두 항목을 공개할 수 있을 때�
     "offerBox": { "tabs": [ { "name": "Premium", "label": "Trading fees cashback up to", "headline": "20%", "getStartedUrl": "…", "stages": [ { "feeStage": "Without TetherMax", "finalTaker": "0.0280%", "finalMaker": "0.0040%" }, { "feeStage": "After cashback", "finalTaker": "0.0224%", "finalMaker": "0.0032%" } ] } ] },
     "reasonCards": { "title": "Why traders choose Lighter", "items": [ { "imageUrl": "…", "alt": "…", "description": "…" } ] },
     "calculator": { "minVolume": "…", "maxVolume": "…" },
-    "guide": { "title": "Step by step guide on starting your trading journey on Lighter", "steps": [ { "no": 1, "title": "Create a Web3 wallet", "description": "…", "media": { "desktop": { "url": "…/step1_2x1.mp4", "alt": "…" }, "mobile": { "url": "…/step1_1x1.mp4", "alt": "…" } } } ] },
+    "guide": { "title": "Step by step guide on starting your trading journey on Lighter", "steps": [ { "no": 1, "title": "Create a Web3 wallet", "description": "…", "extra": null, "media": { "url": "…/step1_2x1.mp4", "alt": "Create a Web3 wallet" } } ] },
     "banner": { "desktopImageUrl": "…", "mobileImageUrl": "…", "liner": "Start Earning Cashback with Lighter", "ctaTitle": "Join Now", "ctaUrl": "…", "style": { "fontSize": "…", "fontWeight": "…", "color": "…" } },
     "faq": [ { "section": "General Partnership", "items": [ { "q": "…", "a": "…" } ] } ],
     "terms": null,
@@ -422,7 +422,7 @@ DEX 조회 성공 예시. `breakdown`은 두 항목을 공개할 수 있을 때�
 
 - `memberState` = 기존 상태 `exchange_guest` / `exchange_member_unlinked` / `exchange_member_linked`(REQ-338).
 - 어드민 Edit Detailed Content(API-128 `DETAIL`)와 1:1이다: `hero.introduction` = `Introduction` · `hero.markets` = 마켓 태그(G-273) · `hero.deposit` = `Deposit` · `hero.benefits` = Edit Landing Content `Bullet 1~4`(빈 줄 제외, G-157 · G-441) · `hero.eligibilityNote` = `Additional Notes`(거래소별 자격 안내, 비면 `null` → 숨김, G-440) · `offerBox.tabs[]` = Right Box 탭(`name` = `Tab Name` · `label` = `Line 1` · `headline` = `Line 2`의 `{요율}` 치환값 · `getStartedUrl` = `Get Started link`, G-438). 탭이 1개면 토글 없음, `stages`는 레코드 요율로 서버가 계산 · `reasonCards` = `Key Features Title` + 주요 특징 4개(썸네일 · 설명) · `calculator` = `Structure` · `banner` = 배너(`Banner Liner` · `CTA button title` · `CTA link` · 문구 스타일) · `faq[].items` = 섹션의 질문·답변 쌍(G-439) · `terms` = `Terms and Conditions`. `seo`는 SEO 관리(REQ-630)에서 온다.
-- `guide`는 어드민 REQ-622 필드와 1:1이다: `guide.title` = `Guide Title` · `steps[].title` = `Step N Title`(왼쪽 목록과 오른쪽 패널 제목 공용) · `steps[].description` = `Step N Description`(경고·안전 메시지 포함, 별도 필드 없음) · `steps[].media.desktop` = 2:1 `.mp4` · `steps[].media.mobile` = 1:1 `.mp4`. `steps` 길이 = `No. of Guide Steps`(1~5)이고 `Step n of N`의 N은 배열 길이다. 요청 언어 영상이 없으면 영어 영상 URL을 준다. 지원 카드(`Stuck partway through?`)는 고정 문구라 응답에 없다.
+- `guide`는 어드민 거래소 가이드 「{DEX} 단계 가이드」(REQ-622, API-139 `STEP_GUIDE`)와 1:1이다: 요청 `device`(모바일 / PC)의 값 — `steps[].title` = `n번 제목(기기/언어)`(왼쪽 목록과 오른쪽 패널 제목 공용) · `steps[].description` = `n번 설명(기기/언어)`(경고·안전 메시지 포함) · `steps[].extra` = `n번 부가(기기/언어/선택)` · `steps[].media` = `n번 영상(기기)`(모바일 1:1 · PC 2:1 `.mp4`). 텍스트는 한/영이고 그 외 언어는 영어(P12). `steps` 길이 = 단계 수(1~5)이고 `Step n of N`의 N은 배열 길이다. `guide.title`의 출처(어드민 `Guide Title` 칸)와 `extra`의 화면 표시는 ❓ G-486. 지원 카드(`Stuck partway through?`)는 고정 문구라 응답에 없다.
 - `terms: null`이면 약관 섹션 숨김. 약관은 거래소별로 어드민(EDC `Terms and Conditions`)에서 입력(G-369). 단계 가이드 구조 G-270 · G-437 확정, FAQ 구조 G-272 · G-439 확정: 섹션 단위 — Section Name 40자 + 질문·답변 쌍(섹션 합계 2,000자).
 - 오프보딩 DEX 요청은 404가 아니라 `301` → DEX 랜딩(REQ-358).
 

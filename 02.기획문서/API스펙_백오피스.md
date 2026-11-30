@@ -118,7 +118,7 @@
 
 ## API 엔드포인트 목록
 
-엔드포인트 29개 + 내부 작업 13개.
+엔드포인트 30개 + 내부 작업 13개.
 
 | API-ID | Method | URL | 기능명 | 관련 기능 ID | 구분 | 상태 |
 |---|---|---|---|---|---|---|
@@ -135,20 +135,21 @@
 | API-125 | POST | `/api/admin/event-rewards` | 이벤트 리워드 지급·회수 | FA-020 · FA-053 · BA-048 · BA-074 · BA-084 | 기존·변경 ⚠경로 | 확정 |
 | API-127 | GET·PUT | `/api/admin/cashback-products/dex-landing` | DEX Landing Page 콘텐츠·리스트 | FA-027 · FA-064 · FA-065 · BA-058 · BA-094 · BA-095 | 신규 | G-266 확정: 놓으면 자동 저장 + `Saved` + 10초 Undo, 다른 페이지 이동은 `Move to position N`. 값은 전역 순위 · G-002 |
 | API-128 | GET·PUT | `/api/admin/cashback-products/exchanges/{exchangeNo}/content` | 거래소 랜딩·상세 콘텐츠 편집 | FA-027 · FA-064 · FA-066 · FA-067 · BA-058 · BA-094 · BA-096 · BA-097 | 신규 | G-366 확정: 운영자 편집 영역도 고정 폴백 문구로 언어팩에 둔다(키 수 재산정은 언어팩 작업 때) 🔴 |
-| API-129 | POST | `/api/admin/media` | 미디어 업로드 | FA-064 · FA-067 · BA-094 · BA-097 | 신규 | 일부 미정 |
+| API-129 | POST | `/api/admin/media` | 미디어 업로드 | FA-040 · FA-064 · FA-067 · BA-071 · BA-094 · BA-097 | 신규 | 일부 미정 |
 | API-130 | GET·PUT | `/api/admin/cashback-products/spending-estimate` | Spending Estimate 설정 | FA-027 · FA-068 · BA-058 · BA-098 | 신규 | 확정 |
 | API-131 | POST | `/api/admin/messaging/target-count` | 발송 대상 해석 (수동 푸시·이메일 캠페인·쿠폰 발송) | FA-056 · FA-057 · FA-058 · BA-087 · BA-088 · BA-089 | 기존·변경 ⚠경로 | G-240 확정: 회원 수동 캐시백은 DEX 행 포함, 인도네시안 캐시백 내역은 미포함 |
 | API-132 | POST | `/api/admin/exports` | 내보내기 | FA-029 · FA-044 · BA-060 · BA-075 | 기존·변경 ⚠경로 | G-232 확정: 10,000행까지 즉시, 초과 시 백그라운드 + 알림 + 7일 만료 링크 · `=` `+` `-` `@` 이스케이프 |
 | API-133 | GET | `/api/admin/audit-logs` | 감사 로그 | FA-030 · BA-061 | 기존·변경 ⚠경로 | 확정 |
 | API-134 | POST | `/api/admin/global-leagues` | 글로벌 리그 생성 (DEX 운영 거래소) | FA-060 · BA-091 | 기존·변경 ⚠경로 | G-398 확정: 슬러그(`apex` · `edgex` · `aster`) |
 | API-137 | 기존 | 기존 `Ownership Verification` 큐 조회·승인·거절 API | 소유 확인 큐 — DEX 지갑 신청 포함 | FA-047 · BA-013 · BA-078 | 기존·변경 ⚠경로 | G-063 확정: 1차 출시 미도입 — 기존 CEX처럼 캡차만. REQ-073 다이얼로그·어드민 제한 타입 추가 안 함 |
+| API-139 | 기존 | 기존 `거래소 가이드` 조회·등록 API | 거래소 가이드 — DEX 섹션(단계 가이드 · 지갑 연동 가이드 · 소유 확인 가이드) | FA-040 · BA-071 | 기존·변경 ⚠경로 | 구성 G-484 확정 · 노출 필수 판정 기준 ❓ G-485 · 단계 가이드 칸 ❓ G-486 |
 | API-138 | GET·PUT | `/api/admin/cashback-products/dex-landing/promo-banners` | DEX 개요 배너 조회·저장 | FA-065 · BA-095 | 신규 | 확정 |
 | MB-API-115 | GET | `/api/admin/maxboard/exchanges` | 맥스보드 생성 거래소 목록 | FA-019 · FA-061 · BA-045 · BA-092 | 기존·변경 | G-317 확정: ① 목록에서 뺌(Lighter 보류 중) · G-318 확정: `LIGHTER` · `APEX` · `EDGEX` · `ASTER`(기존 대문자 규칙) |
 | API-201 | POST | `/api/webhooks/dex/apex` | ApeX 웹훅 수신 | BA-025 · BA-028 | 신규 | ❓ G-024 |
 | API-202 | POST | `/api/webhooks/dex/edgex` | EdgeX 웹훅 수신 (로드맵) | BA-025 · BA-029 | 신규 | ⏳ G-033 |
 | API-203 | POST | `/api/webhooks/dex/aster` | Aster 웹훅 수신 (요청 단계) | BA-025 | 신규 | 확정 (G-035) |
 
-### 경로 확정 필요 (⚠경로) — 19개
+### 경로 확정 필요 (⚠경로) — 20개
 
 이 목록은 기획 미정 항목이 아니라 **백엔드 연동 작업**입니다(부록 G 미정 건수와 따로 관리). 아래 API는 기능은 이미 있으나 실제 경로를 확인하지 못했습니다. 백엔드 담당이 현재 라우터 기준으로 **Method · 경로 · 인증 주체 · 기존 응답 봉투 · DEX 추가 필드 위치**를 확정해 이 표와 상세에 적어야, 프론트가 실서버와 연동하고 기존 CEX 호출의 회귀를 검증할 수 있습니다. 요청·응답 계약(필드·에러 코드)은 이 문서를 따릅니다.
 
@@ -169,6 +170,7 @@
 | API-133 | 감사 로그 | `/api/admin/audit-logs` | — |
 | API-134 | 글로벌 리그 생성 (DEX 운영 거래소) | `/api/admin/global-leagues` | — |
 | API-137 | 소유 확인 큐 — DEX 지갑 신청 포함 | 기존 `Ownership Verification` 큐 조회·승인·거절 API | 기존 `Account > Ownership Verification`(`/UID/ownership`) · `/UID/restrict` 화면이 쓰는 API |
+| API-139 | 거래소 가이드 — DEX 섹션 | 기존 `거래소 가이드` 조회·등록 API | 기존 `거래소 > 거래소 가이드`(`/exchange/guide` · `/exchange/guideDetail`) 화면이 쓰는 API(Postman `exchange` 도메인 exchange guide info) |
 
 ### 두지 않는 API · 작업
 
@@ -719,7 +721,7 @@
 |---|---|
 | Method | GET · PUT |
 | URL | `/api/admin/cashback-products/exchanges/{exchangeNo}/content` |
-| 설명 | `Edit Landing Content`(Venue 카드)와 `Edit Detailed Content`(`EDC-4`~`EDC-23`: 소개·마켓 태그·Deposit·Right Box·주요 특징·Structure·단계 가이드·배너·약관·FAQ)를 조회·저장한다. 요율은 레코드 참조(`{요율}` 치환) |
+| 설명 | `Edit Landing Content`(Venue 카드)와 `Edit Detailed Content`(`EDC-4`~`EDC-23`: 소개·마켓 태그·Deposit·Right Box·주요 특징·Structure·배너·약관·FAQ)를 조회·저장한다. 단계 가이드는 거래소 가이드(API-139 `STEP_GUIDE`)에서 등록한다. 요율은 레코드 참조(`{요율}` 치환) |
 | 구분 | 신규 |
 | 권한 | Master · Operator · PM |
 | 관련 기능 | FA-027 · FA-064 · FA-066 · FA-067 · BA-058 · BA-094 · BA-096 · BA-097 |
@@ -734,7 +736,7 @@
 | content | object | 필수 | 언어별 필드. 미디어는 API-129 업로드 ID로 참조 |
 
 ```json
-{ "version": 3, "section": "DETAIL", "content": { "en": { "introduction": "…", "markets": ["BTC"], "deposit": ["CRYPTO"], "additionalNotes": "…", "rightBox": [ { "tabName": "Taker", "line1": "Trading fees cashback up to", "line2": "{요율}", "getStartedUrl": "https://…" } ], "keyFeatures": { "title": "…", "items": [ { "thumbnailId": "md_…", "description": "…" } ] }, "structure": { "minVolume": "1000", "maxVolume": "250000" }, "guide": { "title": "…", "steps": [ { "title": "…", "description": "…", "desktopMediaId": "md_…", "mobileMediaId": "md_…" } ] }, "banner": { "desktopId": "md_…", "mobileId": "md_…", "liner": "…", "ctaTitle": "Join Now", "ctaUrl": "https://…", "style": { "fontSize": "…", "fontWeight": "…", "color": "…" } }, "terms": null, "faq": [ { "sectionName": "…", "items": [ { "q": "…", "a": "…" } ] } ] } } }
+{ "version": 3, "section": "DETAIL", "content": { "en": { "introduction": "…", "markets": ["BTC"], "deposit": ["CRYPTO"], "additionalNotes": "…", "rightBox": [ { "tabName": "Taker", "line1": "Trading fees cashback up to", "line2": "{요율}", "getStartedUrl": "https://…" } ], "keyFeatures": { "title": "…", "items": [ { "thumbnailId": "md_…", "description": "…" } ] }, "structure": { "minVolume": "1000", "maxVolume": "250000" }, "banner": { "desktopId": "md_…", "mobileId": "md_…", "liner": "…", "ctaTitle": "Join Now", "ctaUrl": "https://…", "style": { "fontSize": "…", "fontWeight": "…", "color": "…" } }, "terms": null, "faq": [ { "sectionName": "…", "items": [ { "q": "…", "a": "…" } ] } ] } } }
 ```
 
 **Response (200 OK)**
@@ -746,7 +748,7 @@
 - `section=LANDING_CARD`의 `content.{lang}` = `{ line1, line2, line3, bullets[≤4], learnMoreUrl, getStartedUrl, tvlEndpoint, volumeEndpoint }`(REQ-617, G-269 · G-441). 랜딩 카드(API-003 `venues[].card`)에는 Line 1~3 · 링크만 나가고, `bullets`는 상세 히어로 혜택 줄(API-004 `hero.benefits`)로 나간다(G-157 · G-441).
 - Right Box 탭 1개 = 상세 오퍼 박스 토글 1칸(G-438), FAQ는 섹션마다 질문·답변 쌍 1개 이상·섹션 합계 2,000자(G-439), `additionalNotes` = 상세 히어로 자격 안내(선택, G-440). 사용자 응답 대응은 API-004.
 - 검증(UI·서버 동일): `Introduction` 필수 300자 · `Key Features Title` 40자 · Right Box 탭 최대 3·전부 필수 · Structure 양의 정수·최대 1조·최대 > 최소 · 배너 데스크톱 854×173 `.webp` + 모바일 2:1 `.webp` 둘 다 · 약관 2,000자(선택) · Venue `Line 1` 20자 · `Line 2` 10자. 글자 수 = 사용자가 보는 글자 단위.
-- 단계 가이드·FAQ 구조 G-270 확정: PRD 구조 — Guide Title 100 · 단계 1~5 · Step Title 80 · Description 500 · 데스크톱 2:1 + 모바일 1:1 .mp4 필수 · G-271 확정: 단계 수 축소 시 삭제될 단계 명시 확인 창 · 단계 수는 언어 공통 · 영상은 언어별 선택 업로드 · G-272 · G-439 확정: 섹션 단위 — Section Name 40자 + 질문·답변 쌍(섹션 합계 2,000자), 약관은 거래소별 어드민 입력 · 상세 약관 서랍 표시(G-369).
+- FAQ 구조 G-272 · G-439 확정: 섹션 단위 — Section Name 40자 + 질문·답변 쌍(섹션 합계 2,000자), 약관은 거래소별 어드민 입력 · 상세 약관 서랍 표시(G-369).
 
 **에러 Response**
 
@@ -762,10 +764,10 @@
 |---|---|
 | Method | POST |
 | URL | `/api/admin/media` |
-| 설명 | 콘텐츠 에디터·가이드 편집의 이미지·영상 업로드. 형식·비율·용량을 검사하고 업로드 ID를 돌려준다. 저장(API-127·128)에서 참조될 때 커밋되며, 참조되지 않은 파일은 정리한다 |
+| 설명 | 콘텐츠 에디터·가이드 편집의 이미지·영상 업로드. 형식·비율·용량을 검사하고 업로드 ID를 돌려준다. 저장(API-127·128·139)에서 참조될 때 커밋되며, 참조되지 않은 파일은 정리한다 |
 | 구분 | 신규 |
 | 권한 | Master · Operator · PM |
-| 관련 기능 | FA-064 · FA-067 · BA-094 · BA-097 |
+| 관련 기능 | FA-040 · FA-064 · FA-067 · BA-071 · BA-094 · BA-097 |
 
 **Request** (`multipart/form-data`)
 
@@ -1036,6 +1038,46 @@
 | 400 | `VALIDATION_ERROR` | 기존 「거래소 목록 상단 배너」 모달과 같은 필수·규격 검증 실패 |
 | 403 | `FORBIDDEN` | 권한 없음 |
 | 409 | `VERSION_CONFLICT` | 동시 편집 |
+
+#### API-139. 거래소 가이드 — DEX 섹션
+
+| 항목 | 내용 |
+|---|---|
+| Method | 기존 Method 유지 |
+| URL | 기존 `거래소 > 거래소 가이드`(목록 `/exchange/guide` · 상세 `/exchange/guideDetail?exchangeNo={n}&enName={Name}`) 조회·등록 API — 경로 문자열은 확인하지 못했다 |
+| 설명 | 기존 거래소 가이드(섹션 3개, 행마다 항목명 + 부제 + `상세` → 단계 편집 팝업)에 DEX 섹션 구성을 더한다(G-484). 거래소가 DEX면 섹션은 「{DEX} 단계 가이드」(Edit Detailed Content에서 이동) · 「{DEX} 지갑 연동 가이드 > 지갑 주소 찾기」(기존 `UID 찾기`와 같은 팝업) · 「{DEX} 소유 확인 가이드」이고 「KYC 내용」 섹션은 없다. 미디어는 API-129 업로드 ID로 참조 |
+| 구분 | 기존·변경 ⚠경로 |
+| 권한 | 기존 규칙 그대로 |
+| 관련 기능 | FA-040 · BA-071 |
+
+**Request** (추가·변경 필드만)
+
+| 파라미터 | 타입 | 필수 | 설명 |
+|---|---|---|---|
+| exchangeNo | integer | 필수 | 거래소 |
+| item | string | 필수 | DEX: `STEP_GUIDE` / `WALLET_ADDRESS` / `OWNERSHIP` |
+| steps | array | 필수 | 단계 n번마다 기존 팝업 14필드: `mobile` · `pc` 각각 `media`(이미지 · `STEP_GUIDE`는 영상) + `title` · `description` · `extra`(한/영, `extra`는 선택). `STEP_GUIDE`는 1~5단계, 영상 모바일 1:1 · PC 2:1 `.mp4` |
+
+```json
+{ "exchangeNo": 41, "item": "STEP_GUIDE", "steps": [ { "no": 1, "mobile": { "mediaId": "md_…", "title": { "ko": "…", "en": "Create a Web3 wallet" }, "description": { "ko": "…", "en": "Install a self-custody wallet such as MetaMask and save your recovery phrase." }, "extra": { "ko": null, "en": null } }, "pc": { "mediaId": "md_…", "title": { "ko": "…", "en": "Create a Web3 wallet" }, "description": { "ko": "…", "en": "…" }, "extra": { "ko": null, "en": null } } } ] }
+```
+
+**Response (200 OK)**
+
+```json
+{ "status": "success", "data": { "exchangeNo": 41, "item": "STEP_GUIDE", "stepCount": 3 }, "meta": { "requestId": "req_…" } }
+```
+
+- 검증(UI·서버 동일): `STEP_GUIDE`는 단계 1~5 · 제목 80자 · 설명 500자 · 영상 2개 · 제목 · 설명 필수. 미입력·초과 시 등록 차단 + 단계·필드 지목. 줄여 등록하면 삭제될 단계를 명시한 확인 창 뒤 등록(G-265 · G-270 · G-271 · G-437). `Guide Title` 칸 · 영상 언어별 업로드 ❓ G-486.
+- 사용자 응답 대응: `STEP_GUIDE` → API-004 `guide` · `WALLET_ADDRESS` → API-005 `text` · `screenshots` · `OWNERSHIP` → API-005 `ownershipGuide`.
+- 노출 필수: 기존 거래소 가이드 필수 규칙을 DEX에는 세 섹션 기준으로 같은 방식 적용. 기존 판정 기준 ❓ G-485.
+
+**에러 Response**
+
+| 상태 코드 | 에러 코드 | 조건 |
+|---|---|---|
+| 400 | `VALIDATION_ERROR` | 필드 제약 위반(단계 → 필드 순 전부) |
+| 409 | `UPLOAD_INCOMPLETE` | 미완료 업로드 참조 |
 
 #### MB-API-115. 맥스보드 생성 거래소 목록
 

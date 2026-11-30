@@ -2975,7 +2975,7 @@ R.screen({id:'quiz.list',group:'quiz',title:'Beginner’s Guide 모듈 목록',r
   {id:'normal',label:'회원 · 모듈 4·5 카드',figma:{pc:'28960:130554'},note:'V2.2 <code>qz/QUIZ#normal</code> · 회원도 카드 구성 같음(GNB만 다름) — 같은 Figma 프레임 기준'},
   {id:'completed',label:'완료 모듈 (Completed)',figma:{pc:'19604:31447'},note:'[기존 MAX-] Quiz 카드 상태 「Post claim rewards」 — 빨간 <code>Completed</code> 칩 + <code>View</code>(outlined) · V2.2 <code>qz/QUIZ#completed</code>(REQ-447). 모바일 카드 상태 프레임 없음 — 같은 칩·버튼을 모바일 카드에'},
  ],
- render(st){return qzList(st)+C.note('카드의 <code>Get up to 2 USDT</code> 칩은 보상이 설정된 모듈만(REQ-442). 금액은 백오피스 설정(G-205)')}});
+ render(st){return qzList(st)+C.note('카드의 <code>Get up to 2 USDT</code> 칩은 보상이 설정된 모듈만(REQ-442). 금액은 하드코딩(어드민 없음, G-205)')}});
 
 // ---------- 아티클 ----------
 const ART={
@@ -3071,7 +3071,7 @@ R.screen({id:'quiz.result',group:'quiz',title:'퀴즈 결과',route:'/beginner-g
  ],
  render(st){const m=+st.slice(-1);
   if(st.startsWith('done'))return qzStateFrame(m,`<div style="font-size:${MO()?24:28}px;font-weight:600;margin:20px 0 16px">Completed</div><div class="b1" style="margin-bottom:48px">You've already completed this module. Your original result is saved.</div>${C.btn('Back to module',{size:'md',go:'quiz.list:completed'}).replace('class="btn','style="min-width:215px" class="btn')}`);
-  return qzResult(m,+st[1])+C.note('보상: 퀴즈 쿠폰 발급 → 지정 계정에서 사용 시 이벤트 리워드 적립(REQ-448), 퀴즈 보상만으로는 출금 불가. 점수별 보상 금액은 백오피스 설정(G-205)');
+  return qzResult(m,+st[1])+C.note('보상: 퀴즈 쿠폰 발급 → 지정 계정에서 사용 시 이벤트 리워드 적립(REQ-448), 퀴즈 보상만으로는 출금 불가. 점수별 보상 금액은 하드코딩(어드민 없음, G-205)');
  }});
 
 // ---------- Cashback Basics (FU-076) ----------
@@ -3864,6 +3864,81 @@ R.screen({ id: 'brokers.detail', group: 'cex', title: 'Brokers — 브로커 상
   render(st) { return detail(st) + C.note('`Select Account` · 1단계 `referral link` · 아래 띠 `Get Started` = Account Type 구역으로 스크롤. 가입(`Sign Up` · INFINOX `Sign Up for STP/ECN Account` · 계정 카드 `Get Started`) = 브로커 가입 사이트 새 탭(실서비스 링크, 계정 유형별 — 라이브 측정). `Compare Brokers` → compare. 단계 점 = 단계 전환. 모바일 Figma `View Website`는 실서비스 `Sign Up`. ' + NOTE_GNB) } });
 
 })()}catch(e){console.error('155-brokers.js',e);(window.PT_ERR=window.PT_ERR||[]).push('155-brokers.js: '+e.message)}
+</script>
+<script>// ===== 165-guide.js =====
+try{(()=>{
+// 16. 블로그형 가입 가이드 — 거래소 상세 `Already have an account?` → 모달 `Do you already have a {거래소} account?` → `Learn more` → 가이드 페이지
+// 사용자 결정 2026-11-30: DEX 상세에도 STG(CEX 거래소 상세)와 같은 흐름. 어드민 = 거래소 상세 `기존 계정 유의사항 입력`(모달 본문, 거래소별) · `가입 가이드(블로그)`(가이드 글) 드롭다운에 DEX 포함
+// 노출(STG 수집본 _프로토타입_실사이트/pages/*exchangeDetail* 게스트·회원 비교): 게스트 · 그 거래소를 연동하지 않은 회원에게 보임, 연동한 회원(Trade 버튼)에게는 없음
+// 모양: 웹 = 오퍼 박스 버튼 아래 글자 링크(STG CtaAlreadyText 15/26 500 #1c1c1e · 가운데) · 모바일 게스트 = 하단 고정 바 외곽선 버튼(Figma D4 sticky) · 모달 = 실서비스 CenterPopup(행 모달과 같은 값)
+// 정책 B-7 · REQ-736 · REQ-737 · 문구표 #133~#135 · 정보구조도_사용자 「가입 가이드(블로그)」
+const GUIDE_DEX={lighter:'Lighter',apex:'ApeX',edgex:'EdgeX',aster:'Aster'};
+const GUIDE_URL={Lighter:'https://lighter.xyz',ApeX:'https://omni.apex.exchange',EdgeX:'https://www.edgex.exchange',Aster:'https://www.asterdex.com'};
+const gName=st=>GUIDE_DEX[st]||(window.SITEG&&SITEG.ex)||st||'EdgeX';
+const gSlug=n=>String(n).toLowerCase().replace(/\s+/g,'-');
+const gDex=n=>Object.values(GUIDE_DEX).includes(n);
+// 모달 — 본문은 어드민 거래소 상세 `기존 계정 유의사항 입력` 값(거래소별 · 표본 = STG 원문). 버튼: `Learn more`(파랑) = 가이드 페이지 · `Contact Customer Support`(글자) = 고객지원 · X = 닫기
+function alreadyDialog(ex,close){
+ const mo=S.vp==='mo';
+ const b=(t,act,go,i)=>`<button type="button" data-pop-act="${act}" data-go="${go}" data-guide-ex="${esc(ex)}" style="display:flex;justify-content:center;align-items:center;width:100%;border:0;cursor:pointer;font:inherit;font-weight:500;${i?'padding:12px 0;margin:0;background:none;font-size:14px;line-height:14px;color:rgba(0,0,0,.6)':'padding:8px 24px;margin:0 0 8px;border-radius:4px;background:var(--blue);color:#fff;font-size:15px;line-height:26px;letter-spacing:-.15px'}">${t}</button>`;
+ return `<div role="dialog" aria-modal="true" data-already-dlg style="position:relative;background:#fff;border-radius:4px;box-shadow:0 6px 30px 5px rgba(0,0,0,.12),0 16px 24px 2px rgba(0,0,0,.14),0 8px 10px -5px rgba(0,0,0,.2);width:${mo?'100%':'480px'};max-width:480px;box-sizing:border-box;padding:24px;text-align:left"><div style="margin-bottom:24px"><p style="margin:0 0 16px;padding-right:28px;font-size:20px;line-height:32px;font-weight:500;letter-spacing:.15px;color:rgba(0,0,0,.87)">Do you already have a ${esc(ex)} account?</p><p style="margin:4px 0 24px;font-size:14px;line-height:21px;letter-spacing:.17px;color:rgba(0,0,0,.6)">If you have an existing ${esc(ex)} account, please contact customer support.</p>${b('Learn more','guide',(gDex(ex)?'dex.guide:':'cex.guide:')+gSlug(ex),0)}${b('Contact Customer Support','support','support.main',1)}</div><button type="button" aria-label="close" data-pop-act="close" data-go="${close||'dex.detail:close'}" style="position:absolute;right:24px;top:24px;width:18px;height:18px;padding:0;border:0;background:none;cursor:pointer;display:block"><svg viewBox="0 0 24 24" width="18" height="18" style="display:block"><path d="M20.094 5.72a1.282 1.282 0 1 0-1.813-1.814L12 10.187l-6.28-6.28a1.282 1.282 0 1 0-1.814 1.812L10.187 12l-6.28 6.28a1.282 1.282 0 0 0 1.812 1.814L12 13.813l6.28 6.28a1.282 1.282 0 0 0 1.814-1.812L13.813 12l6.28-6.28Z" fill="rgba(0,0,0,.56)"/></svg></button></div>`}
+// 오퍼 박스 글자 링크(세 번째 영역) — STG CtaAlreadyText
+const alreadyLink=ex=>`<button type="button" data-already="${esc(ex)}" data-go="dex.detail:already" style="width:100%;margin-top:4px;padding:8px 11px;border:0;background:none;cursor:pointer;font:inherit;font-size:15px;line-height:26px;font-weight:500;letter-spacing:-.15px;color:#1c1c1e;text-align:center">Already have an account?</button>`;
+window.GUIDEX={alreadyDialog,alreadyLink};
+
+// ---------- 가이드 페이지(블로그형) — 어드민 `가입 가이드(블로그)` 글. 머리: GUIDES · 제목 · 작성자 · 날짜, 본문 = 운영 입력(표본: 인사 · 공식 사이트 링크 · 혜택 1·2 · Don't miss out) ----------
+function guidePage(ex,o={}){
+ const mo=S.vp==='mo',dex=gDex(ex),url=GUIDE_URL[ex]||('https://www.'+gSlug(ex)+'.com');
+ const back=o.back||(dex?'back:dex.detail:'+gSlug(ex):'back:cexd:'+gSlug(ex));
+ const p=t=>`<p style="margin:0 0 20px;font-size:16px;line-height:1.75;letter-spacing:.15px;color:rgba(0,0,0,.87)">${t}</p>`;
+ const h=t=>`<h3 style="margin:36px 0 12px;font-size:20px;line-height:1.6;font-weight:600;color:rgba(0,0,0,.87)">${t}</h3>`;
+ const a=(t,href)=>`<a href="${href}" target="_blank" rel="noopener" data-guide-out style="color:var(--blue);text-decoration:underline;word-break:break-all">${t}</a>`;
+ const body=`${p(`Hello, this is TetherMax. In this guide, we will show you how to create a ${ex} account through TetherMax so that you receive cashback on your trading fees from your very first trade.`)}
+  ${p(`Start by visiting the official ${ex} website: ${a(url,url)}`)}
+  ${h(`Benefit 1. Cashback on every trade`)}${p(dex?`Accounts created through TetherMax receive a share of the trading fees you pay on ${ex} as cashback. Link your wallet address on TetherMax and your cashback is recorded automatically.`:`Accounts created through TetherMax receive a share of the trading fees you pay on ${ex} as cashback. Link your UID on TetherMax and your cashback is recorded automatically.`)}
+  ${h(`Benefit 2. ${dex?'Paid to your wallet automatically':'Track your cashback in one place'}`)}${p(dex?`Once your cashback reaches 10 USDT, TetherMax sends it to your linked wallet automatically. Gas fees are covered by TetherMax.`:`See your cashback by exchange, account and date in Cashback Summary.`)}
+  ${h(`Don’t miss out`)}${p(`Already have a ${ex} account? Contact our customer support team and we will help you check whether it can be linked.`)}`;
+ const w=mo?'100%':'800px';
+ return `<div style="background:#fff;min-height:${mo?812:900}px;padding:${mo?'16px 16px 48px':'40px 0 80px'}"><div style="width:${w};max-width:100%;margin:0 auto">
+  <button class="icon-btn" type="button" aria-label="Back" data-go="${back}" style="margin:0 0 ${mo?16:24}px -8px"><img class="ic" src="${A('cmn-ic-back.svg')}" alt=""></button>
+  <div style="font-size:12px;line-height:1.66;font-weight:600;letter-spacing:1px;color:var(--blue)">GUIDES</div>
+  <h1 style="margin:8px 0 12px;font-size:${mo?24:32}px;line-height:1.3;font-weight:700;color:rgba(0,0,0,.87)">How to create ${esc(ex)} Cashback Account (feat. TetherMax)</h1>
+  <div style="font-size:14px;line-height:1.43;color:rgba(0,0,0,.6)">TetherMax · 2026.11.12</div>
+  <hr class="divider" style="margin:${mo?20:28}px 0">
+  <article data-guide-body>${body}</article></div></div>`}
+const GUIDE_NOTE='블로그형 가입 가이드 — 글은 어드민 `가입 가이드(블로그)`에서 거래소별로 작성(제목 · 작성자 · 날짜 · 본문). 본문은 운영 입력 표본(STG 글 구성: 인사 · 공식 사이트 링크 · 혜택 1·2 · Don’t miss out). 진입: 거래소 상세 `Already have an account?` → 모달 `Learn more`(사용자 결정 2026-11-30 · REQ-737). 경로 웹 `/{lang}/dex/{slug}/guide` · CEX `/{lang}/exchangeDetail/{slug}/guide`(정보구조도_사용자). ← = 그 거래소 상세';
+R.screen({id:'dex.guide',group:'dex',title:'가입 가이드 (블로그형)',route:'/dex/{slug}/guide',fu:['FU-054'],
+ shell:{nav:'cashback',accent:false,moNav:'home'},
+ states:Object.keys(GUIDE_DEX).filter(k=>k!=='lighter').concat(['lighter']).map(k=>({id:k,label:`${GUIDE_DEX[k]} 가이드`,figma:null,note:GUIDE_NOTE+(k==='lighter'?' · Lighter 온보딩 후(보류 G-428)':'')})),
+ render(st){return guidePage(gName(st))}});
+R.screen({id:'cex.guide',group:'cex',title:'가입 가이드 (블로그형 · CEX)',route:'/exchangeDetail/{slug}/guide',fu:[],
+ shell:{nav:'cashback',accent:false,moNav:'home'},
+ states:[{id:'bitget',label:'Bitget 가이드',figma:null,note:GUIDE_NOTE},{id:'binance',label:'Binance 가이드',figma:null,note:GUIDE_NOTE}],
+ render(st){const n=(window.SITEG&&SITEG.ex)||{bitget:'Bitget',binance:'Binance'}[st]||'Bitget';return guidePage(n)}});
+
+// ---------- 목록판 동작: 링크 → 모달(연 화면 위 · 기록 없음) → Learn more = 가이드 페이지 · Contact Customer Support · X · 배경 · Esc = 닫기 ----------
+// DEX 상세 기본 상태는 실제 동작판 코드로 그려지므로(embed) 그 안의 클릭은 사이트 런타임(site2.go)이 같은 모달을 연다. 여기는 목록판이 직접 그린 상태(dex.detail:already 등)용
+if(!window.__guideBound&&typeof document!=='undefined'&&document.addEventListener){window.__guideBound=1;
+ const fx=(el,kf)=>{if(!el||!el.animate||(window.MOTION&&MOTION.reduced&&MOTION.reduced()))return null;try{return el.animate(kf,{duration:225,easing:'cubic-bezier(.4,0,.2,1)',fill:'both'})}catch(e){return null}};
+ let POP=null;
+ const close=now=>{if(!POP)return;const el=POP;POP=null;if(now)return el.remove();el.style.pointerEvents='none';const a=fx(el,[{opacity:1},{opacity:0}]);fx(el.firstElementChild,[{transform:'none'},{transform:'translateY(-30px)'}]);if(a)a.onfinish=()=>el.remove();else el.remove()};
+ const open=ex=>{close(true);const f=document.getElementById('pt-frame');if(!f)return;const el=document.createElement('div');el.className='scrim pt-fixed center';el.setAttribute('data-guide-pop','');el.style.cssText='background:rgba(0,0,0,.7);align-items:center;z-index:40';el.innerHTML=alreadyDialog(ex);f.appendChild(el);POP=el;fx(el,[{opacity:0},{opacity:1}]);fx(el.firstElementChild,[{transform:'translateY(30px)'},{transform:'none'}])};
+ window.addEventListener('click',e=>{
+  const t=e.target;if(!t||!t.closest)return;const fr=document.getElementById('pt-frame');if(!fr||!fr.contains(t)||(window.PT_EMBED&&PT_EMBED.on()&&PT_EMBED.owns(t)))return;
+  const stop=()=>{e.preventDefault();e.stopImmediatePropagation()};
+  if(POP&&POP.contains(t)){
+   if(t===POP){stop();return close()}
+   const b=t.closest('[data-pop-act]');if(!b)return;stop();const k=b.dataset.popAct;
+   if(k==='close')return close();
+   close(true);return go(b.dataset.go);
+  }
+  const l=t.closest('[data-already]');if(l&&!/^dex\.detail:already$/.test(S.screen+':'+S.state)){stop();return open(l.dataset.already)}
+ },true);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&POP)close()});
+ window.addEventListener('hashchange',()=>close(true));
+}
+
+})()}catch(e){console.error('165-guide.js',e);(window.PT_ERR=window.PT_ERR||[]).push('165-guide.js: '+e.message)}
 </script>
 <script>// ===== 20-landing.js =====
 try{(()=>{
@@ -6284,7 +6359,7 @@ function offerBox(d,member,maker){
   pending:`<button class="btn outlined black lg full" disabled>${T('Trying to link','연동 시도중이에요')}</button>`}[member];
  return `<div class="col" style="gap:12px;${mo()?'border-left:1px solid var(--divider);padding:0 16px':'width:400px;flex:none;border-left:1px solid var(--divider);padding:0 16px 0 24px'}">
   <div class="row between" style="align-items:flex-start"><div class="col" style="gap:0"><span class="b2 med">Trading fees cashback up to</span><span style="font-size:34px;line-height:1.235;font-weight:700;color:var(--blue)">${d.rate}%</span></div>${lighter?toggle('Premium','Plus',0):toggle('Taker','Maker',maker?1:0)}</div>
-  ${tbl}${ret?outlinedP('Get Started',{full:true}):`<button class="btn contained primary lg full">Get Started${ext()}</button>`}${cta}</div>`;
+  ${tbl}${ret?outlinedP('Get Started',{full:true}):`<button class="btn contained primary lg full">Get Started${ext()}</button>`}${cta}${(member==='guest'&&!mo())||member==='unlinked'||member==='return'?(window.GUIDEX?GUIDEX.alreadyLink(d.name):''):''}</div>`;   // 세 번째 영역(사용자 결정 2026-11-30 · STG CtaAlreadyText) — 연동 완료 · 확인 중 회원에게는 없음(STG 연동 회원 = 없음)
 }
 function dtHero(d,member,maker){
  const chip=(x,out)=>`<span style="height:24px;display:inline-flex;align-items:center;padding:0 9px;border-radius:100px;font-size:13px;line-height:18px;letter-spacing:.16px;${out?'border:1px solid #bdbdbd;padding:0 8px':out===0?'background:#b3e5fc;color:#01579b':'background:var(--action-selected)'}">${esc(x)}</span>`;   // out = 1 외곽선 · 0 거래소 유형 칩(Figma DEX 칩 하늘색)
@@ -6393,7 +6468,7 @@ function dtReviews(d,member,c){
  const empty=c==='reviewsEmpty';const n=empty?0:23;
  const head=`<div class="row between" style="min-height:36px"><div class="row" style="gap:8px"><span class="h6">Global Reviews</span><span class="b2 c2">${n}</span></div>${member==='guest'?`<button class="btn contained primary md" style="width:150px;box-shadow:var(--elev2)" data-go="auth.signup">Sign up</button>`:''}</div>`;
  // 게스트 리뷰 안내 = Figma D4 리뷰 영역의 안내 카드(태그 줄 아래 · 1008×210: 제목 · 안내 · 전폭 Sign up 48)
- const gateCard=member==='guest'?`<div class="col" style="border:1px solid var(--divider);border-radius:8px;padding:${mo()?'32px 16px 16px':'59px 23px 15px'};gap:0;text-align:center"><span style="font-size:20px;line-height:32px;font-weight:600">Log in or sign up to write a review</span><span class="b1 c2" style="line-height:24px">After signing up, link your ${d.name} wallet address to post (anyone can read)</span><button class="btn contained primary" style="height:48px;width:100%;margin-top:30px" data-go="auth.signup">Sign up</button></div>`:'';
+ const gateCard=member==='guest'?`<div class="col" style="border:1px dashed #D8DADB;background:#F5F7F8;border-radius:8px;padding:${mo()?'32px 16px 16px':'23px 23px 15px'};gap:0;text-align:center"><svg aria-hidden="true" width="24" height="32" viewBox="0 0 24 32" style="display:block;margin:0 auto 4px"><path fill="var(--blue)" d="M20 12h-2V8A6 6 0 0 0 6 8v4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V14a2 2 0 0 0-2-2ZM12 23a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.1-11H8.9V8a3.1 3.1 0 1 1 6.2 0v4Z"/></svg><span style="font-size:20px;line-height:32px;font-weight:600">Log in or sign up to write a review</span><span class="b1 c2" style="line-height:24px">After signing up, link your ${d.name} wallet address to post (anyone can read)</span><button class="btn contained primary" style="height:48px;width:100%;margin-top:30px" data-go="auth.signup">Sign up</button></div>`:'';
  const gate=member==='guest'?''
   :member==='unlinked'?`<p class="b2 c2" style="margin:0">${T(`Link your ${d.name} wallet to write a review.`)}</p>`:'';
  if(empty){
@@ -6401,14 +6476,14 @@ function dtReviews(d,member,c){
   const btn=member==='guest'?`<button class="btn contained primary md" style="width:150px;box-shadow:var(--elev2)" data-go="auth.signup">Sign up</button>`:member==='linked'||member==='return'?C.btn('Write a review',{size:'md'}):'';
   return `<div style="padding:${mo()?'16px 0 40px':'32px 0 80px'}"><div style="max-width:1056px;margin:0 auto;background:#fff;border:1px solid var(--divider);border-radius:${mo()?0:16}px;padding:${mo()?'24px 16px':'24px'}" class="col"><div class="row between" style="padding-bottom:16px;border-bottom:1px solid var(--divider)"><div class="row" style="gap:8px"><span class="h6">Global Reviews</span><span class="b2 c2">0</span></div>${btn}</div>${gate?`<div style="padding-top:12px">${gate}</div>`:''}<p class="b2 c2" style="margin:0;padding:48px 0 ${mo()?40:50}px;text-align:center">${T('No reviews yet','아직 작성된 리뷰가 없습니다')}</p>${C.note('[기존 MAX-1216] S6 Empty — 0 reviews 배치(헤더·구분선·가운데 한 줄). 기존 문구 <code>Be the first to review.</code> 대신 G-169 확정 <code>No reviews yet</code>, 요약·히스토그램·AI 요약 숨김, 탭 <code>Reviews (0)</code>(REQ-355). DEX(revision) 상태 정의 S5_19 <code>Global Reviews (0)</code>(29002:128806).')}</div></div>`;
  }
- const hist=[['5 Stars',7],['4 Stars',13],['3 Stars',2],['2 Stars',1],['1 Star',0]].map(([l,v])=>`<div class="row" style="gap:12px"><span class="cap ${v?'c2':'c3'}" style="width:44px">${l}</span><div style="flex:1;height:8px;border-radius:999px;background:var(--divider);overflow:hidden;${v?'':'opacity:.5'}">${v?`<div style="width:40%;height:100%;background:var(--blue);border-radius:999px"></div>`:''}</div><span class="cap ${v?'c2':'c3'}" style="width:30px">(${v})</span></div>`).join('');
+ const hist=[['5 Stars',7],['4 Stars',13],['3 Stars',2],['2 Stars',1],['1 Star',0]].map(([l,v])=>`<div class="row" style="gap:12px"><span class="cap ${v?'c2':'c3'}" style="width:44px">${l}</span><div style="flex:1;height:8px;border-radius:999px;background:var(--divider);overflow:hidden;${v?'':'opacity:.5'}">${v?`<div style="width:${Math.round(v/23*100)}%;height:100%;background:var(--blue);border-radius:999px"></div>`:''}</div><span class="cap ${v?'c2':'c3'}" style="width:30px">(${v})</span></div>`).join('');
  const axis=(v,l)=>`<div class="col" style="gap:2px;align-items:center"><span class="h5">${v}</span><span class="cap c2">${l}</span></div>`;
  const vdiv=mo()?'<hr class="divider">':'<div style="width:1px;height:99px;background:var(--divider)"></div>';
  const summary=`<div style="border:1px solid var(--divider);border-radius:12px;padding:${mo()?24:23}px;display:flex;${mo()?'flex-direction:column;gap:16px':'gap:24px;align-items:center'}"><div class="col" style="gap:4px;align-items:center"><span style="font-size:48px;line-height:1.2;font-weight:600">4.0</span>${stars(3.5)}<span class="b2 c2">23 reviews</span></div>${vdiv}<div class="col" style="flex:1;gap:4px">${hist}</div>${vdiv}<div class="row" style="gap:12px;justify-content:center">${axis('4.2','Overall experience')}${axis('4.2','Cashback earning')}${axis('3.7','Cashback payouts')}</div></div>`;
- const ai=`<div class="col" style="gap:10px;background:rgba(0,49,198,.04);border-radius:12px;padding:16px 20px 18px"><span class="row b2 semi" style="gap:6px;color:var(--blue)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="flex:none;display:block"><path d="M12.9733 5.33333L13.5 4.16666L14.6667 3.63999C14.9267 3.51999 14.9267 3.15333 14.6667 3.03333L13.5 2.50666L12.9733 1.33333C12.8533 1.07333 12.4867 1.07333 12.3667 1.33333L11.84 2.49999L10.6667 3.02666C10.4067 3.14666 10.4067 3.51333 10.6667 3.63333L11.8333 4.15999L12.36 5.33333C12.48 5.59333 12.8533 5.59333 12.9733 5.33333ZM7.66667 6.33333L6.60667 3.99999C6.37334 3.47999 5.62667 3.47999 5.39334 3.99999L4.33334 6.33333L2.00001 7.39333C1.48001 7.63333 1.48001 8.37332 2.00001 8.60666L4.33334 9.66666L5.39334 12C5.63334 12.52 6.37334 12.52 6.60667 12L7.66667 9.66666L10 8.60666C10.52 8.36666 10.52 7.62666 10 7.39333L7.66667 6.33333ZM12.36 10.6667L11.8333 11.8333L10.6667 12.36C10.4067 12.48 10.4067 12.8467 10.6667 12.9667L11.8333 13.4933L12.36 14.6667C12.48 14.9267 12.8467 14.9267 12.9667 14.6667L13.4933 13.5L14.6667 12.9733C14.9267 12.8533 14.9267 12.4867 14.6667 12.3667L13.5 11.84L12.9733 10.6667C12.8533 10.4067 12.48 10.4067 12.36 10.6667Z" fill="currentColor"/></svg><span>AI review summary</span></span>
+ const ai=`<div class="col" style="gap:10px;background:#F5FAFF;border-radius:12px;padding:16px 20px 18px"><span class="row b2 semi" style="gap:6px;color:var(--blue)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="flex:none;display:block"><path d="M12.9733 5.33333L13.5 4.16666L14.6667 3.63999C14.9267 3.51999 14.9267 3.15333 14.6667 3.03333L13.5 2.50666L12.9733 1.33333C12.8533 1.07333 12.4867 1.07333 12.3667 1.33333L11.84 2.49999L10.6667 3.02666C10.4067 3.14666 10.4067 3.51333 10.6667 3.63333L11.8333 4.15999L12.36 5.33333C12.48 5.59333 12.8533 5.59333 12.9733 5.33333ZM7.66667 6.33333L6.60667 3.99999C6.37334 3.47999 5.62667 3.47999 5.39334 3.99999L4.33334 6.33333L2.00001 7.39333C1.48001 7.63333 1.48001 8.37332 2.00001 8.60666L4.33334 9.66666L5.39334 12C5.63334 12.52 6.37334 12.52 6.60667 12L7.66667 9.66666L10 8.60666C10.52 8.36666 10.52 7.62666 10 7.39333L7.66667 6.33333ZM12.36 10.6667L11.8333 11.8333L10.6667 12.36C10.4067 12.48 10.4067 12.8467 10.6667 12.9667L11.8333 13.4933L12.36 14.6667C12.48 14.9267 12.8467 14.9267 12.9667 14.6667L13.4933 13.5L14.6667 12.9733C14.9267 12.8533 14.9267 12.4867 14.6667 12.3667L13.5 11.84L12.9733 10.6667C12.8533 10.4067 12.48 10.4067 12.36 10.6667Z" fill="currentColor"/></svg><span>AI review summary</span></span>
   <div class="col" style="gap:6px">${[['Cashback reaches my TetherMax balance every day.',11],[`Frequent traders notice the cashback on ${d.tiers?'Premium ':''}fees.`,7],['Support replies quickly, even at weekends.',4]].map(([t,k])=>`<div class="row" style="gap:10px;align-items:flex-start"><span class="b2 semi" style="color:var(--blue)">·</span><span class="b2 semi grow" style="line-height:20px">${t}</span><span class="cap c2" style="line-height:20px">(${k} reviews)</span></div>`).join('')}</div>
   <span class="cap c2" style="line-height:20px">From real reviews, summarised by AI. Wording may differ from individual reviews.</span></div>`;
- const tagChip=(t,on,big)=>`<span style="border:1px solid #bdbdbd;border-radius:100px;padding:${big?'6px 10px':'3px 10px'};font-size:13px;line-height:18px;${on?'background:rgba(0,0,0,.12)':''}">${t}</span>`;
+ const tagChip=(t,on,big)=>`<span style="border:1px solid #EBEBEB;background:#EBEBEB;border-radius:100px;padding:${big?'6px 10px':'3px 10px'};font-size:13px;line-height:18px">${t}</span>`;   // STG 실측 칩 #EBEBEB · 테두리 없음
  const tags=`<div class="row wrap" style="gap:6px;padding:9px 12px 10px;border-radius:10px"><span class="cap c2" style="line-height:20px">Browse by tag</span>${tagChip('#'+d.name.toLowerCase(),1,1)}${tagChip('#fee',0,1)}${tagChip('#cashback',0,1)}</div>`;
  const sorts=['Newest','Oldest','Highest rated','Lowest rated','Most useful'];
  const SW=[81,75,119,116,106];   // Figma 정렬 탭 폭(28960:127454)
@@ -6439,13 +6514,13 @@ function dtReviewsMo({d,member,c,hist,ai,thumb,list,mnote}){
  // CTA: 게스트 `Sign up`(REQ-354) · 연동 완료 `Write a review` — Figma 모바일은 요약 카드 아래 전폭 버튼 자리
  const cta=member==='guest'?`<button class="btn contained primary lg full" data-go="auth.signup">Sign up</button>`:member==='linked'||member==='return'?`<button class="btn contained primary lg full">Write a review</button>`
   :member==='unlinked'?`<p class="b2 c2" style="margin:0">${T(`Link your ${d.name} wallet to write a review.`)}</p>`:'';
- const chip=(t,on,logo)=>`<span class="row" style="gap:5px;border-radius:100px;padding:3px 9px 3px ${logo?4:9}px;font-size:13px;line-height:18px;white-space:nowrap;${on?'background:var(--blue-accentlight);color:var(--blue)':'background:var(--action-selected)'}">${logo?C.dex(d.name,18):''}${t}</span>`;
+ const chip=(t,on,logo)=>`<span class="row" style="gap:5px;border-radius:100px;padding:3px 9px 3px ${logo?4:9}px;font-size:13px;line-height:18px;white-space:nowrap;background:#EBEBEB">${logo?C.dex(d.name,18):''}${t}</span>`;
  const tags=`<div class="row" style="gap:6px;border-radius:8px;padding:7px 9px"><span class="c2" style="font-size:13px;line-height:20px;white-space:nowrap">Browse by tag</span>${chip('#'+d.name.toLowerCase(),1,1)}${chip('#fee')}${chip('#cashback')}</div>`;
  const lock=`<svg aria-hidden="true" width="24" height="32" viewBox="0 0 24 32" style="display:block;margin:0 auto 4px"><path fill="var(--blue)" d="M20 12h-2V8A6 6 0 0 0 6 8v4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V14a2 2 0 0 0-2-2ZM12 23a2 2 0 1 1 0-4 2 2 0 0 1 0 4Zm3.1-11H8.9V8a3.1 3.1 0 1 1 6.2 0v4Z"/></svg>`;
- const gateCard=member==='guest'?`<div class="col" style="border:1px dashed #cfd8dc;background:#fafbfc;border-radius:8px;padding:23px 23px 15px;gap:0;text-align:center">${lock}<span style="font-size:20px;line-height:32px;font-weight:600">Log in or sign up to write a review</span><span class="b1 c2" style="line-height:24px">After signing up, link your ${d.name} wallet address to post (anyone can read)</span><button class="btn contained primary" style="height:48px;width:100%;margin-top:30px" data-go="auth.signup">Sign up</button></div>`:'';
+ const gateCard=member==='guest'?`<div class="col" style="border:1px dashed #D8DADB;background:#F5F7F8;border-radius:8px;padding:23px 23px 15px;gap:0;text-align:center">${lock}<span style="font-size:20px;line-height:32px;font-weight:600">Log in or sign up to write a review</span><span class="b1 c2" style="line-height:24px">After signing up, link your ${d.name} wallet address to post (anyone can read)</span><button class="btn contained primary" style="height:48px;width:100%;margin-top:30px" data-go="auth.signup">Sign up</button></div>`:'';
  const sorts=['Newest','Oldest','Highest rated','Lowest rated','Most useful'];
  const sort=`<div class="col" style="gap:6px"><div class="row" style="gap:0;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px">${sorts.map((s,i)=>`<span data-rv-sort="${i}" style="cursor:pointer;padding:9px 16px;font-size:14px;line-height:24px;font-weight:500;white-space:nowrap;${i===0?'color:var(--blue);border-bottom:2px solid var(--blue)':'color:var(--text-secondary);border-bottom:2px solid transparent'}">${s}</span>`).join('')}</div><span class="b2 c2" style="text-align:center;line-height:20px">23 reviews</span></div>`;
- const tchip=(t,on)=>`<span style="border-radius:100px;padding:3px 10px;font-size:13px;line-height:18px;${on?'background:var(--blue-accentlight);color:var(--blue)':'background:var(--action-selected)'}">${t}</span>`;
+ const tchip=(t,on)=>`<span style="border-radius:100px;padding:3px 10px;font-size:13px;line-height:18px;background:#EBEBEB">${t}</span>`;
  const rv=o=>`<div class="col" data-rv data-v="${o.v||0}" data-date="${o.date||''}" style="gap:12px;padding:20px 0;border-top:1px solid var(--divider)">
   <div class="row" style="gap:8px"><span style="width:32px;height:32px;border-radius:999px;background:${o.col};color:#fff;display:inline-flex;align-items:center;justify-content:center" class="b2 semi">${o.nick[0]}</span><span class="b2 semi">${o.nick}</span><span class="row" style="gap:3px;color:var(--success)"><span class="b2 semi">✓</span><span style="font-size:12px;font-weight:500">Verified</span></span></div>
   ${o.mod?`<div class="col" style="gap:4px;background:var(--action-selected);border-radius:8px;padding:12px 16px"><span class="b1 semi">This review is under moderation</span><span class="cap c2">It was flagged and is hidden while our team checks it against the review guidelines.</span></div>`
@@ -6496,7 +6571,7 @@ function dtPage(c){
  if(member==='linked')notes.push('연동 완료 — 출금 자리는 비활성 <code>Auto Claim</code>(10분 주기 자동 지급), 리뷰 쓰기. V2.2 <code>exd/DETAIL#linked</code>');
  if(c==='offboarded')return `<div style="padding:8px 16px">${C.note('DEX 오프보딩 — 상세 URL <code>/dex/{slug}</code>는 DEX 랜딩으로 301 리다이렉트(REQ-121·358). 아래는 리다이렉트된 랜딩 · 디자인 없음. V2.2 <code>exd/DETAIL#offboarded</code>')}</div>${ovPage('normal')}`;
  const top=`${notes.length?`<div style="padding:8px 16px">${notes.map(C.note).join('')}</div>`:''}`;
- const sticky=mo()&&member==='guest'?`<div style="position:sticky;bottom:0;z-index:5;background:#fff;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 -1px 0 var(--divider)"><button class="btn contained primary lg full" data-go="auth.signup" data-after="link.addr:${d.name.toLowerCase()}">Sign Up${ext()}</button><button class="btn outlined black lg full" data-go="auth.login" data-after="link.addr:${d.name.toLowerCase()}">Already have an account?</button></div>${C.note('모바일 게스트 하단 고정 CTA — DEX(revision) 모바일 D4 「sticky bottom CTA (guest)」(I28960:131011;27610:306639): <code>Sign Up</code> + <code>Already have an account?</code>. 모바일 오퍼 박스에는 <code>Get Started</code>만 있다.')}`:'';
+ const sticky=mo()&&member==='guest'?`<div style="position:sticky;bottom:0;z-index:5;background:#fff;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 -1px 0 var(--divider)"><button class="btn contained primary lg full" data-go="auth.signup" data-after="link.addr:${d.name.toLowerCase()}">Sign Up${ext()}</button><button class="btn outlined black lg full" data-go="dex.detail:already" data-already="${d.name}">Already have an account?</button></div>${C.note('모바일 게스트 하단 고정 CTA — DEX(revision) 모바일 D4 「sticky bottom CTA (guest)」(I28960:131011;27610:306639): <code>Sign Up</code> + <code>Already have an account?</code>(→ 모달 `Do you already have a {DEX} account?` · 사용자 결정 2026-11-30). 모바일 오퍼 박스에는 <code>Get Started</code>만 있다.')}`:'';
  return `${top}${dtHero(d,member,maker)}${member==='linked'?dtMyReview():''}${dtTabs(c)}<div data-dt-sec="0">${dtWhy(d)}</div><div data-dt-sec="1">${dtStructure(d,maker)}</div><div data-dt-sec="2">${dtGuide(d,c)}</div>${dtClosing(d)}<div data-dt-sec="3">${dtFaq(d,c)}</div><div data-dt-sec="4">${dtReviews(d,member,c)}</div>${sticky}`;
 }
 
@@ -6518,10 +6593,12 @@ R.screen({id:'dex.detail',group:'dex',title:'DEX 상세 (공용 템플릿)',rout
   {id:'faq2',label:'FAQ 두 구역 펼침 — Withdrawals & Account Management',figma:{pc:'29367:138679'},note:'Figma CT-29 ② — 첫 구역과 `Withdrawals & Account Management` 동시 펼침. 질문·답변은 운영자 입력 예시(8차 결정)'},
   {id:'moderation',label:'리뷰 검토 중',figma:{pc:'27392:937',mo:'27392:1062'},note:'[기존 MAX-1216] Reviews / Card · State=In moderation(27392:937 · 모바일 27392:1062) · 상태 정의 S5_20(29002:128826) · V2.2 exd/DETAIL#moderation'},
   {id:'reviewsEmpty',label:'리뷰 없음 (G-169)',figma:{pc:'29367:137704',mo:'29369:136809'},note:'Figma D3 「Reviews 0」(29367:137704 · 모바일 29369:136809) · 문구는 G-169 `No reviews yet` · V2.2 exd/DETAIL#reviewsEmpty'},
+  {id:'already',label:'Already have an account? → 모달 (블로그형 가이드 진입)',figma:null,note:'사용자 결정 2026-11-30 · REQ-736 — STG CEX 거래소 상세와 같은 흐름: 글자 링크 → `Do you already have a {DEX} account?`(본문 = 어드민 거래소 상세 `기존 계정 유의사항 입력`, 거래소별) · `Learn more` = 가이드 페이지(dex.guide) · `Contact Customer Support`. <b>Figma 미반영 — 프레임 추가 예정</b>'},
   {id:'pendingLink',label:'확인 중 지갑만 있음 — 연동 버튼 자리 비활성 「확인 중」',figma:null,note:'근거: DEX 상세 회원 오퍼 박스(28969:129666 · 28969:129751)의 버튼 자리 + 홈 행 확인 중 표기(<code>연동 시도중이에요</code>) · 결정 Q6 B. <b>Figma 미반영 — 승인 후 Figma에 추가</b>'},
   {id:'offboarded',label:'DEX 오프보딩 — 랜딩 리다이렉트',note:'V2.2 exd/DETAIL#offboarded · 상태 정의 S5_16 `Exchange unavailable`·S5_17 자동 이동(29002:128736·128761) — 결정(301 리다이렉트)대로 별도 화면 없음'},
  ],
  render(st,ctx){
+  if(st==='already'&&!ctx.asBg){const html=window.GUIDEX?GUIDEX.alreadyDialog('EdgeX','dex.detail:normal'):'';return `<div style="position:relative">${dtPage('normal')}<div class="scrim pt-fixed center" style="background:rgba(0,0,0,.7);align-items:center">${html}</div></div>`}
   if(st==='drawer'&&!ctx.asBg)return `<div style="position:relative">${dtPage('edgex')}<div class="scrim pt-fixed" data-drawer-scrim style="display:block;padding:0"><div class="pt-side-drawer" style="position:absolute;top:0;right:0;bottom:0;width:${mo()?'100%':'420px'};background:#fff;overflow:auto;box-shadow:-8px 0 24px rgba(0,0,0,.2)">${dtDrawer(DX.edgex,false).replace('width:343px;max-width:100%;background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.24)','width:100%;background:#fff;border-radius:0;box-shadow:none')}</div></div></div>`;
   return dtPage(st);
  }});
@@ -7835,7 +7912,7 @@ const short = a => a.slice(0, 6) + '…' + a.slice(-4);
 const app = document.getElementById('app');
 // Get Started · Join Now: 레퍼럴 링크는 어드민 입력값(미보유) — 프로토타입은 각 DEX 공식 사이트를 새 탭으로 연다
 const OFFICIAL = { lighter: 'https://lighter.xyz', apex: 'https://omni.apex.exchange', edgex: 'https://www.edgex.exchange', aster: 'https://www.asterdex.com' };
-const REAL_ROUTE = { '/benefits': '/en/benefits', '/events': '/en/events', '/hub': '/en/cashback', '/dex': '/en/dex', '/summary': '/en/rewardHistory', '/account': '/en/account', '/ownership': '/en/ownership-verification' };
+const REAL_ROUTE = { '/guide': '/en/guide', '/benefits': '/en/benefits', '/events': '/en/events', '/hub': '/en/cashback', '/dex': '/en/dex', '/summary': '/en/rewardHistory', '/account': '/en/account', '/ownership': '/en/ownership-verification' };
 // 모달 모드(셸 레이어 iframe)에서 페이지 이동은 셸에 맡긴다
 function go2(path, q) {
   if (API.MODAL) { closeLayer(true); const real = REAL_ROUTE[path] || (path.startsWith('/dex/') ? '/en' + path : '/en'); return post({ nav: API.ORIGIN + real + (q && q.tab ? '?tab=' + q.tab : '') }) }
@@ -7853,7 +7930,7 @@ function memberOf(slug) {
 }
 function withSD(o, f) { window.SITED = o; try { return f() } finally { window.SITED = null } }
 const site2 = {
-  title(p) { return { '/summary': 'Cashback Summary | TetherMax', '/account': 'Account | TetherMax', '/ownership': 'Ownership Verification | TetherMax', '/payback': 'Cashback Calculator | TetherMax', '/tp-intro': 'TetherMax Point | TetherMax', '/events': 'TetherMax and Crypto Exchange Events | Cashback', '/benefits': 'Benefits | TetherMax', '/search': 'TetherMax', '/search/result': 'TetherMax' }[p] || (/^\/benefits\//.test(p) ? 'Benefits | TetherMax' : undefined) },
+  title(p) { return { '/guide': 'Guides | TetherMax', '/summary': 'Cashback Summary | TetherMax', '/account': 'Account | TetherMax', '/ownership': 'Ownership Verification | TetherMax', '/payback': 'Cashback Calculator | TetherMax', '/tp-intro': 'TetherMax Point | TetherMax', '/events': 'TetherMax and Crypto Exchange Events | Cashback', '/benefits': 'Benefits | TetherMax', '/search': 'TetherMax', '/search/result': 'TetherMax' }[p] || (/^\/benefits\//.test(p) ? 'Benefits | TetherMax' : undefined) },
   dexLanding() { S.auth = isMember() ? 's3' : 'guest'; return withSD({ guest: !isMember(), list: SD.list }, () => renderInner('dex.overview:' + (isMember() ? 'member' : 'normal'))) },
   dexDetail(slug) {
     if (SD.slug !== slug) Object.assign(SD, { slug, maker: false, vol: 400000, step: 0, faq: new Set([0]), sort: 0 });
@@ -7871,6 +7948,8 @@ const site2 = {
     // 혜택 상세(_프로토타입_전체/src/125-benefits.js) — /benefits/{혜택}?st={상태}. 상태가 로그인 상태와 안 맞으면 그 혜택의 게스트·회원 첫 상태
     if (/^\/benefits\/[a-z]+$/.test(p)) { S.auth = isMember() ? 's4' : 'guest'; return renderInner('benefits.detail:' + (window.BD_STATE ? BD_STATE(p.split('/')[2], q && q.st, isMember()) : 'uid-before')) }
     if (p === '/summary') { if (!isMember()) { navReal('/en/login'); return '' } S.auth = 's4'; return withSum(() => renderInner('summary.main:normal')) }
+    // 블로그형 가입 가이드(165-guide.js · 사용자 결정 2026-11-30) — 거래소는 저장소 guide(모달 `Learn more`에서 넘김). 게스트 · 회원 같은 화면
+    if (p === '/guide') { const g = API.ST.guide || { ex: 'EdgeX', type: 'DEX' }; S.auth = isMember() ? 's4' : 'guest'; window.SITEG = g; try { return renderInner(g.type === 'DEX' ? 'dex.guide:' + g.ex.toLowerCase() : 'cex.guide:x') } finally { window.SITEG = null } }
     if (p === '/account') { if (!isMember()) { navReal('/en/login'); return '' } return accountHTML() }
     if (p === '/ownership') { if (!isMember()) { navReal('/en/login'); return '' } return ownHTML() }
     return null;
@@ -7904,6 +7983,9 @@ const site2 = {
     if (id === 'home.main' && L.open && L.step === 'custom' && L.kind !== 'full') { closeLayer(); return true }
     if (/^link./.test(id) && L.open && L.step === 'custom') { closeLayer(true); setTimeout(() => API.openLink(id === 'link.addr' ? { ex: 'Lighter', type: 'DEX' } : {}), 230); return true }
     if (id === 'own.verify') return ownGo(st, inLayer);
+    // 거래소 상세 `Already have an account?` → 모달 · `Learn more` → 가이드 페이지(사용자 결정 2026-11-30, 165-guide.js)
+    if (id === 'dex.detail' && st === 'already') { const ex = (el && el.dataset.already) || 'EdgeX'; openCustom(() => GUIDEX.alreadyDialog(ex), 'center'); return true }
+    if (id === 'dex.guide' || id === 'cex.guide') { const ex = (el && el.dataset.guideEx) || ({ lighter: 'Lighter', apex: 'ApeX', edgex: 'EdgeX', aster: 'Aster' }[st]) || st; API.ST.guide = { ex, type: id === 'dex.guide' ? 'DEX' : 'CEX' }; API.persist(); closeLayer(true); go2('/guide'); return true }
     if (id === 'own.home') return ownHomeGo(st);
     return false;
   },
