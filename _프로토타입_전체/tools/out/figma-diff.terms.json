@@ -1,13 +1,13 @@
 {
- "generated": "2026-11-30T10:43",
+ "generated": "2026-11-30T11:10",
  "html": "C:\\Users\\oem\\Desktop\\tethermax_project\\DEX\\_프로토타입_전체\\_latest.html",
  "results": [
   {
    "screen": "terms.use",
    "group": "common",
-   "title": "이용약관",
+   "title": "이용약관 (모달)",
    "state": "normal",
-   "label": "이용약관 — 6.8 거래 계정 기준 개정",
+   "label": "모달 열림 — Terms of Use (배경 홈/랜딩)",
    "vp": "pc",
    "node": "12474:202799",
    "src": "색인",
@@ -26,13 +26,13 @@
    "replaced": 0,
    "allow_added": [],
    "nF": 0,
-   "nP": 5,
+   "nP": 24,
    "matched": 0,
    "missing": [],
    "added": [],
    "below_frame": 0,
    "frame_cut": 7297.0,
-   "unverifiable": 5,
+   "unverifiable": 24,
    "diff": [],
    "excepted": [],
    "geom": null,
@@ -42,9 +42,9 @@
   {
    "screen": "terms.use",
    "group": "common",
-   "title": "이용약관",
+   "title": "이용약관 (모달)",
    "state": "normal",
-   "label": "이용약관 — 6.8 거래 계정 기준 개정",
+   "label": "모달 열림 — Terms of Use (배경 홈/랜딩)",
    "vp": "mo",
    "node": "11572:247028",
    "src": "정밀",
@@ -68,7 +68,7 @@
     "text"
    ],
    "nF": 2,
-   "nP": 6,
+   "nP": 20,
    "matched": 1,
    "missing": [
     {
@@ -76,15 +76,76 @@
      "kind": "text"
     }
    ],
-   "added": [],
-   "below_frame": 0,
+   "added": [
+    {
+     "t": "Total Cashback Balance",
+     "kind": "text"
+    },
+    {
+     "t": "Auto Claim",
+     "kind": "button"
+    },
+    {
+     "t": "Linked Accounts",
+     "kind": "text"
+    },
+    {
+     "t": "See All",
+     "kind": "button"
+    },
+    {
+     "t": "Trading on multiple exchanges? Link more",
+     "kind": "text"
+    },
+    {
+     "t": "Exclusive For Members",
+     "kind": "text"
+    },
+    {
+     "t": "Guess Bitcoin Price",
+     "kind": "text"
+    },
+    {
+     "t": "Win Up to 1,000 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Earn More Cashback",
+     "kind": "text"
+    },
+    {
+     "t": "Earn extra USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Limited Time Offers",
+     "kind": "text"
+    },
+    {
+     "t": "TetherMax Terms of Service Effective [05 11, 2026] The purpose of these Terms of Service is to set forth the rights, obligations, and responsibilities of JOO HOLDINGS LTD, a company incorporated in the British Virgin Islands(“TetherMax,” “we,” “us,” “our”) and the User (as defined below) in relation to the use of the referral platform, TetherMax, provided by Company, and all its associated services incidental thereto (collectively referred to as the “Service”). Please carefully read these Terms of Service in its entirety before using the Service, and contact us if you have any questions. By visiting our website (https://tethermax.io) or using the TetherMax application (the “App”) to use the Service, you acknowledge that you have carefully read and understood these Terms, and you enter into a User Agreement (as defined below) to comply with and be bound by the terms and conditions of these Terms of Service. If you do not agree to any of the terms and conditions hereunder, you may not access or use our Service. 1. DEFINITIONS The terms used in these Terms of Service have the meaning set forth below: (a) “Partner Exchange” shall mean a virtual asset exchange where the User inputs TetherMax as the referrer when signing up or using the exchange, and TetherMax can verify the transaction fees on the User’s exchange account; (b) “Member” shall mean a User who has registered and created an account for the Service as a member;",
+     "kind": "text"
+    }
+   ],
+   "below_frame": 5,
    "frame_cut": 852,
    "unverifiable": 0,
    "diff": [],
    "excepted": [],
    "geom": null,
    "color": {
-    "issues": [],
+    "issues": [
+     {
+      "type": "배경색",
+      "kind": "버튼",
+      "figma": "#0031c6",
+      "proto": "#2453f0",
+      "d": 11.0,
+      "label": "Close",
+      "labels": [
+       "Close"
+      ]
+     }
+    ],
     "pairs": 1,
     "dark": false,
     "excepted": []
@@ -95,9 +156,9 @@
   {
    "screen": "terms.privacy",
    "group": "common",
-   "title": "개인정보처리방침",
+   "title": "개인정보처리방침 (모달)",
    "state": "normal",
-   "label": "개인정보처리방침 — 지갑 주소 · DEX 거래 기록 추가",
+   "label": "모달 열림 — Privacy Policy (배경 홈/랜딩)",
    "vp": "pc",
    "node": "12474:202970",
    "src": "색인",
@@ -116,13 +177,13 @@
    "replaced": 0,
    "allow_added": [],
    "nF": 0,
-   "nP": 1,
+   "nP": 24,
    "matched": 0,
    "missing": [],
    "added": [],
    "below_frame": 0,
    "frame_cut": 3610.0,
-   "unverifiable": 1,
+   "unverifiable": 24,
    "diff": [],
    "excepted": [],
    "geom": null,
@@ -132,9 +193,9 @@
   {
    "screen": "terms.privacy",
    "group": "common",
-   "title": "개인정보처리방침",
+   "title": "개인정보처리방침 (모달)",
    "state": "normal",
-   "label": "개인정보처리방침 — 지갑 주소 · DEX 거래 기록 추가",
+   "label": "모달 열림 — Privacy Policy (배경 홈/랜딩)",
    "vp": "mo",
    "node": "11572:247029",
    "src": "정밀",
@@ -158,7 +219,7 @@
     "text"
    ],
    "nF": 2,
-   "nP": 2,
+   "nP": 20,
    "matched": 1,
    "missing": [
     {
@@ -166,15 +227,72 @@
      "kind": "text"
     }
    ],
-   "added": [],
-   "below_frame": 0,
+   "added": [
+    {
+     "t": "Total Cashback Balance",
+     "kind": "text"
+    },
+    {
+     "t": "Auto Claim",
+     "kind": "button"
+    },
+    {
+     "t": "Linked Accounts",
+     "kind": "text"
+    },
+    {
+     "t": "See All",
+     "kind": "button"
+    },
+    {
+     "t": "Trading on multiple exchanges? Link more",
+     "kind": "text"
+    },
+    {
+     "t": "Exclusive For Members",
+     "kind": "text"
+    },
+    {
+     "t": "Guess Bitcoin Price",
+     "kind": "text"
+    },
+    {
+     "t": "Win Up to 1,000 USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Earn More Cashback",
+     "kind": "text"
+    },
+    {
+     "t": "Earn extra USDT",
+     "kind": "text"
+    },
+    {
+     "t": "Limited Time Offers",
+     "kind": "text"
+    }
+   ],
+   "below_frame": 6,
    "frame_cut": 852,
    "unverifiable": 0,
    "diff": [],
    "excepted": [],
    "geom": null,
    "color": {
-    "issues": [],
+    "issues": [
+     {
+      "type": "배경색",
+      "kind": "버튼",
+      "figma": "#0031c6",
+      "proto": "#2453f0",
+      "d": 11.0,
+      "label": "Close",
+      "labels": [
+       "Close"
+      ]
+     }
+    ],
     "pairs": 1,
     "dark": false,
     "excepted": []

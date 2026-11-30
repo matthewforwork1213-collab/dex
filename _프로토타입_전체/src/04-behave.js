@@ -99,7 +99,7 @@ function termsOpen(kind) {
   el.classList.add('enter'); document.body.appendChild(el);
   document.documentElement.classList.add('tm-lock');
   requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('enter')));
-  const x = el.querySelector('.tx'); if (x) try { x.focus({ preventScroll: true }) } catch (e) { }
+  const tw = el.querySelector('.tw'); if (tw) try { tw.focus({ preventScroll: true }) } catch (e) { }   // 포커스는 모달 안으로(X에 링 표시 없이 — 실서비스 모양)
   window.PT_LAST_TERMS = kind;
 }
 function termsClose(now) {

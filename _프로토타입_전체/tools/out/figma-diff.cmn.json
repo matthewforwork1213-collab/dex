@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T10:43",
+ "generated": "2026-11-30T11:10",
  "html": "C:\\Users\\oem\\Desktop\\tethermax_project\\DEX\\_프로토타입_전체\\_latest.html",
  "results": [
   {
@@ -513,8 +513,8 @@
    "replaced": 0,
    "allow_added": [],
    "nF": 10,
-   "nP": 10,
-   "matched": 9,
+   "nP": 9,
+   "matched": 8,
    "missing": [],
    "added": [],
    "below_frame": 0,
@@ -522,6 +522,11 @@
    "unverifiable": 0,
    "diff": [],
    "excepted": [
+    {
+     "type": "missing",
+     "t": "Affiliate Partner Inquiry",
+     "rule": "EX-C20"
+    },
     {
      "type": "diff",
      "t": "Terms of Use ⇄ Terms of Service",
@@ -531,7 +536,7 @@
    "geom": null,
    "color": {
     "issues": [],
-    "pairs": 9,
+    "pairs": 8,
     "dark": false,
     "excepted": []
    },
@@ -566,7 +571,7 @@
     "text"
    ],
    "nF": 0,
-   "nP": 10,
+   "nP": 9,
    "matched": 0,
    "missing": [],
    "added": [
@@ -588,10 +593,6 @@
     },
     {
      "t": "Notices",
-     "kind": "text"
-    },
-    {
-     "t": "Affiliate Partner Inquiry",
      "kind": "text"
     },
     {

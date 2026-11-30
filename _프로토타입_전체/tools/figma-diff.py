@@ -876,7 +876,8 @@ def color_rule(sid, st, vp, iss):
         sc = r.get('scope', '*')
         if sc != '*' and not (f'{sid}:{st}' == sc or sid == sc or (sc.endswith('.') and sid.startswith(sc)) or (sc.endswith('*') and f'{sid}:{st}'.startswith(sc[:-1]))): continue
         if r.get('vp', '*') not in ('*', vp): continue
-        if rx(r.get('label', '/.*/'), iss['label']) and (r.get('colorType') is None or rx(r['colorType'], iss['type'])): return r
+        if r.get('figmaColor') and r['figmaColor'].lower() != (iss['figma'] or '').lower(): continue   # Figma 쪽 색이 이 값일 때만(예: Figma 수정 필요 색)
+        if any(rx(r.get('label', '/.*/'), lb) for lb in iss.get('labels') or [iss['label']]) and (r.get('colorType') is None or rx(r['colorType'], iss['type'])): return r
     return None
 
 COLOR_KIND_KO = {'badge': '배지', 'chip': '칩', 'button': '버튼', 'tab': '탭', 'input': '입력'}
@@ -1307,7 +1308,7 @@ def write_color_report(reg, results):
           '| 할 일 | 명령 (`_프로토타입_전체/`에서) |', '|---|---|',
           '| Figma 색 캐시 다시 받기 | `python -I tools/figma-fetch.py --style-ids` → `tools/out/figma-style-dump.js`를 `use_figma`로 실행(끝나지 않으면 `START = next`로 이어서) → 반환 JSON을 한 줄씩 파일에 모아 `python -I tools/figma-fetch.py --merge-style 파일` |',
           '| 전체 대조 + 이 문서 갱신 | `python -I tools/figma-diff.py` (색만 끄기 `--no-color` · 이 문서만 안 쓰기 `--no-color-report` · 허용 오차 `--color-tol 5`) |',
-          '| 예외 추가 | `figma-diff-exceptions.json` `rules`에 `{"id","scope","vp","type":"color","label","colorType","reason","ref"}` — `label` = 문구(또는 `/정규식/i`), `colorType` = 배경색·글자색·테두리색·테두리 있음/없음. **결정 기록·REQ 근거가 있는 요소만** |', '']
+          '| 예외 추가 | `figma-diff-exceptions.json` `rules`에 `{"id","scope","vp","type":"color","label","colorType","figmaColor","reason","ref"}`(`figmaColor` = Figma 쪽 색이 이 값일 때만) — `label` = 문구(또는 `/정규식/i`), `colorType` = 배경색·글자색·테두리색·테두리 있음/없음. **결정 기록·REQ 근거가 있는 요소만** |', '']
     io.open(COLOR_MD, 'w', encoding='utf-8').write('\n'.join(L))
     return len(rows)
 

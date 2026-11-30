@@ -110,7 +110,7 @@ R.screen({id:'cmn.lang',group:'common',title:'언어 설정 시트',route:'모�
 R.screen({id:'cmn.footer',group:'common',title:'푸터',route:'전 페이지',fu:['FU-083'],shell:false,
  states:[{id:'normal',label:'Live Chat · 지원 메일 · Company · Legal · 소셜',figma:{pc:'28967:127334',mo:'29062:118042'},note:'DEX(revision) FooterA · Footer/mWeb · V2.2 cmn/FOOTER#normal'},
   {id:'guest',label:'게스트 — Company › Claim Cashback (PC·모바일)',figma:{mo:'29072:1797'},note:'DEX(revision) Footer / Company / Claim Cashback — PC 게스트도 같은 항목(결정: 푸터 PC 게스트 Claim Cashback)'}],
- render(st){return withAuth(st==='guest'?'guest':S.auth,()=>`${pageBg(mo()?120:200)}${footer()}`)+C.note('지원 연락처 + 복사 · Company · Legal · 소셜 4종(기존 푸터 링크 — 블로그 · YouTube · X · Telegram). Legal <code>Terms of Service</code>(→ /terms/use). 게스트는 PC·모바일 모두 Company 3행이 <code>Claim Cashback</code>(→ guest.search).')}});
+ render(st){return withAuth(st==='guest'?'guest':S.auth,()=>`${pageBg(mo()?120:200)}${footer()}`)+C.note('지원 연락처 + 복사 · Company · Legal · 소셜 4종(기존 푸터 링크 — 블로그 · YouTube · X · Telegram). Company = 실서비스 푸터 그대로: 게스트 <code>About TetherMax</code> · <code>Notices</code> · <code>Claim Cashback</code>(→ guest.search, PC·모바일) / 회원 <code>About TetherMax</code> · <code>Notices</code>(<code>Affiliate Partner Inquiry</code> 없음 — 사용자 2026-11-30, Figma 푸터 수정 대상). Legal <code>Privacy Policy</code> · <code>Terms of Service</code> → 지금 화면 위 약관 모달(화면 이동 없음).')}});
 
 // ---------- 앱 하단 탭 (코어 moNav({app:true})) ----------
 R.screen({id:'cmn.appnav',group:'common',title:'앱 하단 내비',route:'앱',fu:['FU-085'],shell:false,
@@ -154,7 +154,7 @@ const TERMS_X='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true
 // 모달 마크업(배경 포함). o.static = 목록판 화면 상태(모달이 열린 상태 그림), o.bg = 닫으면 돌아갈 화면
 function termsModal(kind,o={}){
  const d=TERMS_DOC[kind]||TERMS_DOC.use;
- return `<div class="tm-terms${o.static?' static':''}${mo()?' mo':''}" data-terms="${kind}"${o.bg?` data-terms-bg="${o.bg}"`:''} role="presentation"><div class="tw" role="dialog" aria-modal="true" aria-label="${d.t}"><div class="th"><button type="button" class="tx" data-terms-close aria-label="Close">${TERMS_X}</button></div><div class="tcw"><div class="tt">${d.t}</div><div class="tc">${d.body}</div><div class="tb"><button type="button" class="tok" data-terms-close>Close</button></div></div></div></div>`}
+ return `<div class="tm-terms${o.static?' static':''}${mo()?' mo':''}" data-terms="${kind}"${o.bg?` data-terms-bg="${o.bg}"`:''} role="presentation"><div class="tw" role="dialog" aria-modal="true" aria-label="${d.t}" tabindex="-1"><div class="th"><button type="button" class="tx" data-terms-close aria-label="Close">${TERMS_X}</button></div><div class="tcw"><div class="tt">${d.t}</div><div class="tc">${d.body}</div><div class="tb"><button type="button" class="tok" data-terms-close>Close</button></div></div></div></div>`}
 window.TERMS_MODAL=termsModal;
 // 목록판 화면 = 「모달이 열린 상태」 — 배경은 지금 로그인 상태의 홈(회원) / 랜딩(게스트)
 const termsBg=()=>S.auth==='guest'?'landing.main':'home.main:'+(S.auth==='s3'?'s3':'normal');
@@ -219,7 +219,7 @@ const extDoc=(id,title,route,body)=>R.screen({id,group:'common',title,route,fu:[
  render(){return `<div style="padding:40px 24px">${C.note(body)}</div>`}});
 extDoc('faq.main','FAQ (외부 · 화면 없음)','Zendesk Help Center','<b>사이트 안 FAQ 화면 근거 없음.</b> V2.2에 FAQ 단독 화면 없음(홈 FAQ는 FU-044 홈 담당), Figma에 단독 FAQ 프레임 없음(랜딩 안 블록 3677:42998만). LLM_wiki: 고객지원은 Zendesk(Help Center 공지·FAQ). 코어 푸터의 FAQ 링크 처리 → <code>ref/질문_common.md</code>.');
 extDoc('support.main','고객지원 (Zendesk · 화면 없음)','Zendesk 위젯','<b>사이트 안 문의 화면 없음.</b> LLM_wiki: 24/7 고객지원은 앱·웹의 Zendesk 실행 버튼(푸터 <code>Live Chat</code> · 떠 있는 상담 버튼)으로 연다. Figma에도 문의 화면 없음.');
-extDoc('partner.apply','제휴 문의 (외부 Tally 폼)','https://tally.so/r/obEp4N (새 탭)','<b>사이트 안 제휴 신청 화면 없음.</b> LLM_wiki service-intro: 파트너십 CTA는 외부 Tally 폼을 새 탭으로 연다. Figma는 푸터·드로어의 <code>Affiliate Partner Inquiry</code> 링크만 있음 → 만들지 않음(<code>ref/질문_common.md</code>).');
+extDoc('partner.apply','제휴 문의 (외부 Tally 폼)','https://tally.so/r/obEp4N (새 탭)','<b>사이트 안 제휴 신청 화면 없음.</b> LLM_wiki service-intro: 파트너십 CTA는 외부 Tally 폼을 새 탭으로 연다. 진입은 드로어 <code>Affiliate Partner Inquiry</code> · 서비스 소개 <code>Contact for Partnership</code>(푸터에는 없음 — 실서비스 푸터) → 사이트 안 화면 만들지 않음(<code>ref/질문_common.md</code>).');
 
 // ====================== 0. 시작 · 범위 ======================
 const GDEC=RULES.D;

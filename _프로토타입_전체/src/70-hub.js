@@ -127,7 +127,7 @@ function panelCard(c){
  const claimed=lineKV('Total claimed','',c==='totalClaimed'?'240.00 USDT':'0.00 USDT');
  const multiNote=c==='dexMulti'?`<p class="b2 c2" style="margin:0">${T('Wallets: 12.00 (auto-paid next cycle) · 4.00 (not included)','지갑 12.00(다음 10분 주기 자동 지급) · 4.00(제외)')}</p>`:'';
  const accr='';
- const bottom=c==='dexBelowMin'?`${rule()}${capRow(T(`You can claim cashback if you receive an additional ${amt(n).replace(' USDT','')} USDT in exchange Cashback.`,`거래소 캐시백을 ${amt(n).replace(' USDT','')} USDT 더 받으면 출금할 수 있어요.`),'Minimum 10 USDT',{blue:true})}${autoClaim()}<p class="cap c2" style="margin:0">${T('Cashback is claimed automatically once your claimable amount reaches 10 USDT.','출금 가능액이 10 USDT가 되면 자동으로 출금돼요.')}</p>${dest}`
+ const bottom=c==='dexBelowMin'?`${rule()}<span class="b2 cb"${mo()?' style="max-width:224px"':''}>${T(`You can claim cashback if you receive an additional ${amt(n).replace(' USDT','')} USDT in exchange Cashback.`,`거래소 캐시백을 ${amt(n).replace(' USDT','')} USDT 더 받으면 출금할 수 있어요.`)}</span>${paid}${autoClaim()}<p class="cap c2" style="margin:0">${T('Cashback is claimed automatically once your claimable amount reaches 10 USDT.','출금 가능액이 10 USDT가 되면 자동으로 출금돼요.')}</p>${dest}`
   :`${paid}${autoClaim()}${dest}`;
  const notes={
   dexPartial:'A=3 · B=8 → 3 + MIN(8, 3) = 6.00. 패널은 H5(28960:126908) 구성, 매칭 설명 3줄은 DEX(revision) 지갑 잔액 카드 「부분 매칭 · 최소액 미만」(29026:97704) 문구·스타일 그대로(<code>Matched … in event rewards</code> · <code>Claimable … · Minimum 10 USDT</code> · <code>Additional exchange cashback needed</code>). Total event reward 줄 = 매칭된 금액 min(A,B). V2.2 `hub/HUB#dexPartial`(V2.2 안내 문장 대신 Figma 문구).',
@@ -275,7 +275,7 @@ R.screen({id:'hub.main',group:'hub',title:'캐시백 허브',route:'/cashback-hu
  ],
  render(st){
   const guest=GUEST.includes(st);
-  const route=st==='cex'||st==='cexPanel'||st==='cexBelowMin'||st==='dexError'?'CEX':st==='brokers'?'Brokers':'DEX';
+  const route=st==='cex'||st==='cexPanel'||st==='cexBelowMin'?'CEX':st==='brokers'?'Brokers':'DEX';
   const right=PANEL.includes(st)?panelCard(st):calcCard(route,{member:!guest,rateFail:st==='rateFail',pid:'lighter'});
   const extra=st==='noLedger'?C.note('원장 미수신 DEX(Lighter 연동, 데이터 미수신) → 잔액 패널 대신 계산기. 빈 패널·0 표시 금지(REQ-299). 잔액 서비스는 미연동·미수신 파트너 잔액을 반환하지 않음 → 계산기 폴백.'):
    st==='dexError'?`<span data-m-toast="Something went wrong" data-m-toast-err hidden></span>`+C.note('H7 잔액 로드 실패 → 실패 전용 카드 없이 기본 계산기(`CASHBACK ESTIMATE`)를 보이고 공통 오류 토스트(Figma Error 6042:46857 — 어두운 바탕 · 빨간 X · `Something went wrong`)를 띄움. 다시 시도 버튼 없음, 0 표시 금지(사용자 결정 2026-11-30).'):

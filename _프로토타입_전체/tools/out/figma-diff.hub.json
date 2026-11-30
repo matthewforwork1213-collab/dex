@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T10:37",
+ "generated": "2026-11-30T11:13",
  "html": "C:\\Users\\oem\\Desktop\\tethermax_project\\DEX\\_프로토타입_전체\\_latest.html",
  "results": [
   {
@@ -55,193 +55,8 @@
     "excepted": []
    },
    "color": {
-    "issues": [
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#212121",
-      "proto": "#ffffff",
-      "d": 80.9,
-      "label": "Centralised exchanges",
-      "labels": [
-       "Centralised exchanges",
-       "Decentralised exchanges",
-       "Brokers",
-       "Support in 2 minutes",
-       "More cashback from events",
-       "Invite friends, earn more"
-      ]
-     },
-     {
-      "type": "배경색",
-      "kind": "칩",
-      "figma": "#e4e6e8",
-      "proto": "#ffffff",
-      "d": 5.4,
-      "label": "Centralised Exchanges",
-      "labels": [
-       "Centralised Exchanges",
-       "Brokers"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "칩",
-      "figma": "#1e1e1e",
-      "proto": "#ffffff",
-      "d": 83.2,
-      "label": "Centralised Exchanges",
-      "labels": [
-       "Centralised Exchanges",
-       "Brokers"
-      ]
-     },
-     {
-      "type": "배경색",
-      "kind": "칩",
-      "figma": "#0031c6",
-      "proto": "#ffffff",
-      "d": 64.8,
-      "label": "Decentralised Exchanges",
-      "labels": [
-       "Decentralised Exchanges"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#202021",
-      "proto": "#ffffff",
-      "d": 81.6,
-      "label": "Pick where you trade",
-      "labels": [
-       "Pick where you trade",
-       "Compare cashback across 4 exchanges",
-       "Why sign up with TetherMax?"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#636465",
-      "proto": "#ffffff",
-      "d": 44.0,
-      "label": "Every route pays back a share of your trading fees. Open one to see its partners and rates.",
-      "labels": [
-       "Every route pays back a share of your trading fees. Open one to see its partners and rates.",
-       "\"Up to\" is the highest rate among the partners on that route. Each partner's own rate is in the table and on its page.",
-       "Monthly cashback at $100,000 monthly trading volume, from the calculator above."
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#666666",
-      "proto": "#ffffff",
-      "d": 43.1,
-      "label": "For traders who keep their own keys",
-      "labels": [
-       "For traders who keep their own keys",
-       "PARTNERS",
-       "PARTNERS",
-       "PARTNERS",
-       "Claimed automatically from 10 USDT",
-       "Claimed automatically from 10 USDT",
-       "UP TO",
-       "UP TO",
-       "UP TO",
-       "trading fee cashback",
-       "For futures traders on exchanges",
-       "futures cashback",
-       "For forex and CFD traders",
-       "Forex, commodities and indices",
-       "cashback",
-       "cashback",
-       "Responsive customer support, query attended in 2 minutes.",
-       "Earn more cashbacks by completing tasks and exchange event challenges.",
-       "Grow your cashback when you invite partners and friends."
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "입력",
-      "figma": "#9a9b9c",
-      "proto": "#ffffff",
-      "d": 24.5,
-      "label": "Search for a DEX",
-      "labels": [
-       "Search for a DEX"
-      ]
-     },
-     {
-      "type": "테두리 있음/없음",
-      "kind": "입력",
-      "figma": "#bfc0c2",
-      "proto": "없음",
-      "d": 14.2,
-      "label": "Search for a DEX",
-      "labels": [
-       "Search for a DEX"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "컨트롤",
-      "figma": "#666666",
-      "proto": "#ffffff",
-      "d": 43.1,
-      "label": "DEX",
-      "labels": [
-       "DEX",
-       "Final Taker",
-       "Final Maker",
-       "Est. monthly cashback",
-       "Rating"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "버튼",
-      "figma": "#0031c6",
-      "proto": "#ffffff",
-      "d": 64.8,
-      "label": "Join EdgeX",
-      "labels": [
-       "Join EdgeX",
-       "Join ApeX",
-       "Join Lighter",
-       "Join Aster"
-      ]
-     },
-     {
-      "type": "테두리 있음/없음",
-      "kind": "버튼",
-      "figma": "#0031c6",
-      "proto": "없음",
-      "d": 64.8,
-      "label": "Join EdgeX",
-      "labels": [
-       "Join EdgeX",
-       "Join ApeX",
-       "Join Lighter",
-       "Join Aster"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#0031c6",
-      "proto": "#ffffff",
-      "d": 64.8,
-      "label": "Speak to us  →",
-      "labels": [
-       "Speak to us  →",
-       "See Benefits  →",
-       "Find out more  →"
-      ]
-     }
-    ],
-    "pairs": 60,
+    "issues": [],
+    "pairs": 64,
     "dark": false,
     "excepted": []
    },
@@ -300,187 +115,7 @@
     "excepted": []
    },
    "color": {
-    "issues": [
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#212121",
-      "proto": "#ffffff",
-      "d": 80.9,
-      "label": "Brokers",
-      "labels": [
-       "Brokers",
-       "Decentralised exchanges",
-       "Centralised exchanges",
-       "Up to 30% cashback",
-       "Up to 30% cashback",
-       "Up to 20% cashback",
-       "Up to 20% cashback",
-       "Support in 2 minutes",
-       "More cashback from events",
-       "Invite friends, earn more"
-      ]
-     },
-     {
-      "type": "배경색",
-      "kind": "칩",
-      "figma": "#e4e6e8",
-      "proto": "#ffffff",
-      "d": 5.4,
-      "label": "Brokers",
-      "labels": [
-       "Brokers",
-       "CEX"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "칩",
-      "figma": "#1e1e1e",
-      "proto": "#ffffff",
-      "d": 83.2,
-      "label": "Brokers",
-      "labels": [
-       "Brokers",
-       "CEX"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#202021",
-      "proto": "#ffffff",
-      "d": 81.6,
-      "label": "Pick where you trade",
-      "labels": [
-       "Pick where you trade",
-       "Compare cashback across 4 DEXs",
-       "Why sign up with TetherMax?"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#636465",
-      "proto": "#ffffff",
-      "d": 44.0,
-      "label": "Every route pays back a share of your trading fees. Open one to see its partners and rates.",
-      "labels": [
-       "Every route pays back a share of your trading fees. Open one to see its partners and rates.",
-       "\"Up to\" is the highest rate among the partners on that route. Each partner's own rate is in the table and on its page.",
-       "Monthly cashback at $100,000 monthly trading volume, from the calculator above."
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#666666",
-      "proto": "#ffffff",
-      "d": 43.1,
-      "label": "For traders who keep their own keys",
-      "labels": [
-       "For traders who keep their own keys",
-       "PARTNERS",
-       "PARTNERS",
-       "PARTNERS",
-       "UP TO",
-       "UP TO",
-       "UP TO",
-       "trading fee cashback",
-       "For futures traders on exchanges",
-       "Claimed automatically from 10 USDT",
-       "futures cashback",
-       "For forex and CFD traders",
-       "Forex, commodities and indices",
-       "cashback",
-       "Final Taker",
-       "Final Taker",
-       "Final Taker",
-       "Final Taker",
-       "Final Maker",
-       "Final Maker",
-       "Final Maker",
-       "Final Maker",
-       "Responsive customer support, query attended in 2 minutes.",
-       "Earn more cashbacks by completing tasks and exchange event challenges.",
-       "Grow your cashback when you invite partners and friends."
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "입력",
-      "figma": "#9a9b9c",
-      "proto": "#ffffff",
-      "d": 24.5,
-      "label": "Search for a DEX",
-      "labels": [
-       "Search for a DEX"
-      ]
-     },
-     {
-      "type": "테두리 있음/없음",
-      "kind": "입력",
-      "figma": "#bfc0c2",
-      "proto": "없음",
-      "d": 14.2,
-      "label": "Search for a DEX",
-      "labels": [
-       "Search for a DEX"
-      ]
-     },
-     {
-      "type": "배경색",
-      "kind": "칩",
-      "figma": "#0031c6",
-      "proto": "#ffffff",
-      "d": 64.8,
-      "label": "DEX",
-      "labels": [
-       "DEX"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "버튼",
-      "figma": "#0031c6",
-      "proto": "#ffffff",
-      "d": 64.8,
-      "label": "Join EdgeX",
-      "labels": [
-       "Join EdgeX",
-       "Join ApeX",
-       "Join Lighter",
-       "Join Aster"
-      ]
-     },
-     {
-      "type": "테두리 있음/없음",
-      "kind": "버튼",
-      "figma": "#0031c6",
-      "proto": "없음",
-      "d": 64.8,
-      "label": "Join EdgeX",
-      "labels": [
-       "Join EdgeX",
-       "Join ApeX",
-       "Join Lighter",
-       "Join Aster"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#0031c6",
-      "proto": "#ffffff",
-      "d": 64.8,
-      "label": "Speak to us  →",
-      "labels": [
-       "Speak to us  →",
-       "See Benefits  →",
-       "Find out more  →"
-      ]
-     }
-    ],
+    "issues": [],
     "pairs": 69,
     "dark": false,
     "excepted": []
@@ -532,218 +167,8 @@
    "excepted": [],
    "geom": null,
    "color": {
-    "issues": [
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#212121",
-      "proto": "#ffffff",
-      "d": 80.9,
-      "label": "Centralised exchanges",
-      "labels": [
-       "Centralised exchanges",
-       "Decentralised exchanges",
-       "Brokers",
-       "BVOX",
-       "Support in 2 minutes",
-       "More cashback from events",
-       "Invite friends, earn more"
-      ]
-     },
-     {
-      "type": "배경색",
-      "kind": "칩",
-      "figma": "#0031c6",
-      "proto": "#ffffff",
-      "d": 64.8,
-      "label": "Centralised Exchanges",
-      "labels": [
-       "Centralised Exchanges"
-      ]
-     },
-     {
-      "type": "배경색",
-      "kind": "칩",
-      "figma": "#e4e6e8",
-      "proto": "#ffffff",
-      "d": 5.4,
-      "label": "Decentralised Exchanges",
-      "labels": [
-       "Decentralised Exchanges",
-       "Brokers"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "칩",
-      "figma": "#1e1e1e",
-      "proto": "#ffffff",
-      "d": 83.2,
-      "label": "Decentralised Exchanges",
-      "labels": [
-       "Decentralised Exchanges",
-       "Brokers"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#202021",
-      "proto": "#ffffff",
-      "d": 81.6,
-      "label": "Pick where you trade",
-      "labels": [
-       "Pick where you trade",
-       "Compare cashback across 16 exchanges",
-       "Why sign up with TetherMax?"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#636465",
-      "proto": "#ffffff",
-      "d": 44.0,
-      "label": "Every route pays back a share of your trading fees. Open one to see its partners and rates.",
-      "labels": [
-       "Every route pays back a share of your trading fees. Open one to see its partners and rates.",
-       "\"Up to\" is the highest rate among the partners on that route. Each partner's own rate is in the table and on its page.",
-       "Monthly cashback at $100,000 monthly trading volume, from the calculator above."
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#666666",
-      "proto": "#ffffff",
-      "d": 43.1,
-      "label": "For traders who keep their own keys",
-      "labels": [
-       "For traders who keep their own keys",
-       "PARTNERS",
-       "PARTNERS",
-       "PARTNERS",
-       "Claimed automatically from 10 USDT",
-       "Claimed automatically from 10 USDT",
-       "UP TO",
-       "UP TO",
-       "UP TO",
-       "trading fee cashback",
-       "For futures traders on exchanges",
-       "futures cashback",
-       "For forex and CFD traders",
-       "Forex, commodities and indices",
-       "cashback",
-       "cashback",
-       "Responsive customer support, query attended in 2 minutes.",
-       "Earn more cashbacks by completing tasks and exchange event challenges.",
-       "Grow your cashback when you invite partners and friends."
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "입력",
-      "figma": "#9a9b9c",
-      "proto": "#ffffff",
-      "d": 24.5,
-      "label": "Search for a partner",
-      "labels": [
-       "Search for a partner"
-      ]
-     },
-     {
-      "type": "테두리 있음/없음",
-      "kind": "입력",
-      "figma": "#bfc0c2",
-      "proto": "없음",
-      "d": 14.2,
-      "label": "Search for a partner",
-      "labels": [
-       "Search for a partner"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "컨트롤",
-      "figma": "#666666",
-      "proto": "#ffffff",
-      "d": 43.1,
-      "label": "Exchange",
-      "labels": [
-       "Exchange",
-       "Final Taker",
-       "Final Maker",
-       "Est. monthly cashback",
-       "Rating"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "버튼",
-      "figma": "#0031c6",
-      "proto": "#ffffff",
-      "d": 64.8,
-      "label": "Join Bitget",
-      "labels": [
-       "Join Bitget",
-       "Join OKX",
-       "Join Bybit",
-       "Join Binance",
-       "Join MEXC",
-       "Join Gate",
-       "Join DeepCoin",
-       "Join BingX",
-       "Join BitMEX",
-       "Join LBank",
-       "Join BlockFin",
-       "Join Kucoin",
-       "Join Zoomex",
-       "Join Bitunix",
-       "Join BioFin",
-       "Join BVOX"
-      ]
-     },
-     {
-      "type": "테두리 있음/없음",
-      "kind": "버튼",
-      "figma": "#0031c6",
-      "proto": "없음",
-      "d": 64.8,
-      "label": "Join Bitget",
-      "labels": [
-       "Join Bitget",
-       "Join OKX",
-       "Join Bybit",
-       "Join Binance",
-       "Join MEXC",
-       "Join Gate",
-       "Join DeepCoin",
-       "Join BingX",
-       "Join BitMEX",
-       "Join LBank",
-       "Join BlockFin",
-       "Join Kucoin",
-       "Join Zoomex",
-       "Join Bitunix",
-       "Join BioFin",
-       "Join BVOX"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#0031c6",
-      "proto": "#ffffff",
-      "d": 64.8,
-      "label": "Speak to us  →",
-      "labels": [
-       "Speak to us  →",
-       "See Benefits  →",
-       "Find out more  →"
-      ]
-     }
-    ],
-    "pairs": 73,
+    "issues": [],
+    "pairs": 77,
     "dark": false,
     "excepted": []
    },
@@ -806,232 +231,7 @@
     "excepted": []
    },
    "color": {
-    "issues": [
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#212121",
-      "proto": "#ffffff",
-      "d": 80.9,
-      "label": "Brokers",
-      "labels": [
-       "Brokers",
-       "Decentralised exchanges",
-       "Centralised exchanges",
-       "BVOX",
-       "Support in 2 minutes",
-       "More cashback from events",
-       "Invite friends, earn more"
-      ]
-     },
-     {
-      "type": "배경색",
-      "kind": "칩",
-      "figma": "#e4e6e8",
-      "proto": "#ffffff",
-      "d": 5.4,
-      "label": "Brokers",
-      "labels": [
-       "Brokers",
-       "DEX"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "칩",
-      "figma": "#1e1e1e",
-      "proto": "#ffffff",
-      "d": 83.2,
-      "label": "Brokers",
-      "labels": [
-       "Brokers",
-       "DEX"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#202021",
-      "proto": "#ffffff",
-      "d": 81.6,
-      "label": "Pick where you trade",
-      "labels": [
-       "Pick where you trade",
-       "Compare cashback across 16 exchanges",
-       "Why sign up with TetherMax?"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#636465",
-      "proto": "#ffffff",
-      "d": 44.0,
-      "label": "Every route pays back a share of your trading fees. Open one to see its partners and rates.",
-      "labels": [
-       "Every route pays back a share of your trading fees. Open one to see its partners and rates.",
-       "\"Up to\" is the highest rate among the partners on that route. Each partner's own rate is in the table and on its page.",
-       "Monthly cashback at $100,000 monthly trading volume, from the calculator above."
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#666666",
-      "proto": "#ffffff",
-      "d": 43.1,
-      "label": "For traders who keep their own keys",
-      "labels": [
-       "For traders who keep their own keys",
-       "PARTNERS",
-       "PARTNERS",
-       "PARTNERS",
-       "UP TO",
-       "UP TO",
-       "UP TO",
-       "trading fee cashback",
-       "For futures traders on exchanges",
-       "Claimed automatically from 10 USDT",
-       "futures cashback",
-       "For forex and CFD traders",
-       "Forex, commodities and indices",
-       "cashback",
-       "Final Taker",
-       "Final Taker",
-       "Final Taker",
-       "Final Taker",
-       "Final Taker",
-       "Final Taker",
-       "Final Taker",
-       "Final Taker",
-       "Final Taker",
-       "Final Taker",
-       "Final Taker",
-       "Final Taker",
-       "Final Taker",
-       "Final Taker",
-       "Final Taker",
-       "Final Taker",
-       "Final Maker",
-       "Final Maker",
-       "Final Maker",
-       "Final Maker",
-       "Final Maker",
-       "Final Maker",
-       "Final Maker",
-       "Final Maker",
-       "Final Maker",
-       "Final Maker",
-       "Final Maker",
-       "Final Maker",
-       "Final Maker",
-       "Final Maker",
-       "Final Maker",
-       "Final Maker",
-       "Responsive customer support, query attended in 2 minutes.",
-       "Earn more cashbacks by completing tasks and exchange event challenges.",
-       "Grow your cashback when you invite partners and friends."
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "입력",
-      "figma": "#9a9b9c",
-      "proto": "#ffffff",
-      "d": 24.5,
-      "label": "Search for a partner",
-      "labels": [
-       "Search for a partner"
-      ]
-     },
-     {
-      "type": "테두리 있음/없음",
-      "kind": "입력",
-      "figma": "#bfc0c2",
-      "proto": "없음",
-      "d": 14.2,
-      "label": "Search for a partner",
-      "labels": [
-       "Search for a partner"
-      ]
-     },
-     {
-      "type": "배경색",
-      "kind": "칩",
-      "figma": "#0031c6",
-      "proto": "#ffffff",
-      "d": 64.8,
-      "label": "CEX",
-      "labels": [
-       "CEX"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "버튼",
-      "figma": "#0031c6",
-      "proto": "#ffffff",
-      "d": 64.8,
-      "label": "Join Bitget",
-      "labels": [
-       "Join Bitget",
-       "Join OKX",
-       "Join Bybit",
-       "Join Binance",
-       "Join MEXC",
-       "Join Gate",
-       "Join DeepCoin",
-       "Join BingX",
-       "Join BitMEX",
-       "Join LBank",
-       "Join BlockFin",
-       "Join Kucoin",
-       "Join Zoomex",
-       "Join Bitunix",
-       "Join BioFin",
-       "Join BVOX"
-      ]
-     },
-     {
-      "type": "테두리 있음/없음",
-      "kind": "버튼",
-      "figma": "#0031c6",
-      "proto": "없음",
-      "d": 64.8,
-      "label": "Join Bitget",
-      "labels": [
-       "Join Bitget",
-       "Join OKX",
-       "Join Bybit",
-       "Join Binance",
-       "Join MEXC",
-       "Join Gate",
-       "Join DeepCoin",
-       "Join BingX",
-       "Join BitMEX",
-       "Join LBank",
-       "Join BlockFin",
-       "Join Kucoin",
-       "Join Zoomex",
-       "Join Bitunix",
-       "Join BioFin",
-       "Join BVOX"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#0031c6",
-      "proto": "#ffffff",
-      "d": 64.8,
-      "label": "Speak to us  →",
-      "labels": [
-       "Speak to us  →",
-       "See Benefits  →",
-       "Find out more  →"
-      ]
-     }
-    ],
+    "issues": [],
     "pairs": 102,
     "dark": false,
     "excepted": []
@@ -1093,197 +293,8 @@
    ],
    "geom": null,
    "color": {
-    "issues": [
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#212121",
-      "proto": "#ffffff",
-      "d": 80.9,
-      "label": "Centralised exchanges",
-      "labels": [
-       "Centralised exchanges",
-       "Decentralised exchanges",
-       "Brokers",
-       "RS Finance",
-       "$21 / lot",
-       "$30.00 / lot",
-       "$9.00 / lot",
-       "$7.00 / lot",
-       "$1.40 / lot",
-       "INFINOX",
-       "Up to 84% off",
-       "Support in 2 minutes",
-       "More cashback from events",
-       "Invite friends, earn more"
-      ]
-     },
-     {
-      "type": "배경색",
-      "kind": "칩",
-      "figma": "#e4e6e8",
-      "proto": "#ffffff",
-      "d": 5.4,
-      "label": "Centralised Exchanges",
-      "labels": [
-       "Centralised Exchanges",
-       "Decentralised Exchanges"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "칩",
-      "figma": "#1e1e1e",
-      "proto": "#ffffff",
-      "d": 83.2,
-      "label": "Centralised Exchanges",
-      "labels": [
-       "Centralised Exchanges",
-       "Decentralised Exchanges"
-      ]
-     },
-     {
-      "type": "배경색",
-      "kind": "칩",
-      "figma": "#0031c6",
-      "proto": "#ffffff",
-      "d": 64.8,
-      "label": "Brokers",
-      "labels": [
-       "Brokers"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#202021",
-      "proto": "#ffffff",
-      "d": 81.6,
-      "label": "Pick where you trade",
-      "labels": [
-       "Pick where you trade",
-       "Compare cashback across 2 brokers",
-       "Why sign up with TetherMax?"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#636465",
-      "proto": "#ffffff",
-      "d": 44.0,
-      "label": "Every route pays back a share of your trading fees. Open one to see its partners and rates.",
-      "labels": [
-       "Every route pays back a share of your trading fees. Open one to see its partners and rates.",
-       "\"Up to\" is the highest rate among the partners on that route. Each partner's own rate is in the table and on its page.",
-       "Monthly cashback at 2 lots a month, from the calculator above."
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#666666",
-      "proto": "#ffffff",
-      "d": 43.1,
-      "label": "For traders who keep their own keys",
-      "labels": [
-       "For traders who keep their own keys",
-       "PARTNERS",
-       "PARTNERS",
-       "PARTNERS",
-       "Claimed automatically from 10 USDT",
-       "Claimed automatically from 10 USDT",
-       "UP TO",
-       "UP TO",
-       "UP TO",
-       "trading fee cashback",
-       "For futures traders on exchanges",
-       "futures cashback",
-       "For forex and CFD traders",
-       "Forex, commodities and indices",
-       "cashback",
-       "cashback",
-       "Responsive customer support, query attended in 2 minutes.",
-       "Earn more cashbacks by completing tasks and exchange event challenges.",
-       "Grow your cashback when you invite partners and friends."
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "입력",
-      "figma": "#9a9b9c",
-      "proto": "#ffffff",
-      "d": 24.5,
-      "label": "Search for a broker",
-      "labels": [
-       "Search for a broker"
-      ]
-     },
-     {
-      "type": "테두리 있음/없음",
-      "kind": "입력",
-      "figma": "#bfc0c2",
-      "proto": "없음",
-      "d": 14.2,
-      "label": "Search for a broker",
-      "labels": [
-       "Search for a broker"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "컨트롤",
-      "figma": "#666666",
-      "proto": "#ffffff",
-      "d": 43.1,
-      "label": "Broker",
-      "labels": [
-       "Broker",
-       "Commission",
-       "Discounted commission",
-       "Est. monthly cashback",
-       "Rating"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "버튼",
-      "figma": "#0031c6",
-      "proto": "#ffffff",
-      "d": 64.8,
-      "label": "Join RS Finance",
-      "labels": [
-       "Join RS Finance",
-       "Join INFINOX"
-      ]
-     },
-     {
-      "type": "테두리 있음/없음",
-      "kind": "버튼",
-      "figma": "#0031c6",
-      "proto": "없음",
-      "d": 64.8,
-      "label": "Join RS Finance",
-      "labels": [
-       "Join RS Finance",
-       "Join INFINOX"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#0031c6",
-      "proto": "#ffffff",
-      "d": 64.8,
-      "label": "Speak to us  →",
-      "labels": [
-       "Speak to us  →",
-       "See Benefits  →",
-       "Find out more  →"
-      ]
-     }
-    ],
-    "pairs": 66,
+    "issues": [],
+    "pairs": 70,
     "dark": false,
     "excepted": []
    },
@@ -1348,183 +359,7 @@
     "excepted": []
    },
    "color": {
-    "issues": [
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#212121",
-      "proto": "#ffffff",
-      "d": 80.9,
-      "label": "Brokers",
-      "labels": [
-       "Brokers",
-       "RS Finance",
-       "Decentralised exchanges",
-       "Centralised exchanges",
-       "$21 / lot cashback",
-       "$30.00 / lot",
-       "$9.00 / lot",
-       "$7.00 / lot",
-       "$1.40 / lot",
-       "INFINOX",
-       "Up to 84% off commission",
-       "Support in 2 minutes",
-       "More cashback from events",
-       "Invite friends, earn more"
-      ]
-     },
-     {
-      "type": "배경색",
-      "kind": "칩",
-      "figma": "#0031c6",
-      "proto": "#ffffff",
-      "d": 64.8,
-      "label": "Brokers",
-      "labels": [
-       "Brokers"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#202021",
-      "proto": "#ffffff",
-      "d": 81.6,
-      "label": "Pick where you trade",
-      "labels": [
-       "Pick where you trade",
-       "Compare cashback across 2 brokers",
-       "Why sign up with TetherMax?"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#636465",
-      "proto": "#ffffff",
-      "d": 44.0,
-      "label": "Every route pays back a share of your trading fees. Open one to see its partners and rates.",
-      "labels": [
-       "Every route pays back a share of your trading fees. Open one to see its partners and rates.",
-       "\"Up to\" is the highest rate among the partners on that route. Each partner's own rate is in the table and on its page.",
-       "Monthly cashback at 2 lots a month, from the calculator above."
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#666666",
-      "proto": "#ffffff",
-      "d": 43.1,
-      "label": "For traders who keep their own keys",
-      "labels": [
-       "For traders who keep their own keys",
-       "PARTNERS",
-       "PARTNERS",
-       "PARTNERS",
-       "UP TO",
-       "UP TO",
-       "UP TO",
-       "trading fee cashback",
-       "For futures traders on exchanges",
-       "Claimed automatically from 10 USDT",
-       "futures cashback",
-       "For forex and CFD traders",
-       "Forex, commodities and indices",
-       "cashback",
-       "Commission",
-       "Commission",
-       "Discounted commission",
-       "Discounted commission",
-       "Responsive customer support, query attended in 2 minutes.",
-       "Earn more cashbacks by completing tasks and exchange event challenges.",
-       "Grow your cashback when you invite partners and friends."
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "입력",
-      "figma": "#9a9b9c",
-      "proto": "#ffffff",
-      "d": 24.5,
-      "label": "Search for a broker",
-      "labels": [
-       "Search for a broker"
-      ]
-     },
-     {
-      "type": "테두리 있음/없음",
-      "kind": "입력",
-      "figma": "#bfc0c2",
-      "proto": "없음",
-      "d": 14.2,
-      "label": "Search for a broker",
-      "labels": [
-       "Search for a broker"
-      ]
-     },
-     {
-      "type": "배경색",
-      "kind": "칩",
-      "figma": "#e4e6e8",
-      "proto": "#ffffff",
-      "d": 5.4,
-      "label": "CEX",
-      "labels": [
-       "CEX",
-       "DEX"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "칩",
-      "figma": "#1e1e1e",
-      "proto": "#ffffff",
-      "d": 83.2,
-      "label": "CEX",
-      "labels": [
-       "CEX",
-       "DEX"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "버튼",
-      "figma": "#0031c6",
-      "proto": "#ffffff",
-      "d": 64.8,
-      "label": "Join RS Finance",
-      "labels": [
-       "Join RS Finance",
-       "Join INFINOX"
-      ]
-     },
-     {
-      "type": "테두리 있음/없음",
-      "kind": "버튼",
-      "figma": "#0031c6",
-      "proto": "없음",
-      "d": 64.8,
-      "label": "Join RS Finance",
-      "labels": [
-       "Join RS Finance",
-       "Join INFINOX"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#0031c6",
-      "proto": "#ffffff",
-      "d": 64.8,
-      "label": "Speak to us  →",
-      "labels": [
-       "Speak to us  →",
-       "See Benefits  →",
-       "Find out more  →"
-      ]
-     }
-    ],
+    "issues": [],
     "pairs": 71,
     "dark": false,
     "excepted": []
@@ -1615,172 +450,7 @@
     ]
    },
    "color": {
-    "issues": [
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#212121",
-      "proto": "#ffffff",
-      "d": 80.9,
-      "label": "Centralised exchanges",
-      "labels": [
-       "Centralised exchanges",
-       "Decentralised exchanges",
-       "Brokers"
-      ]
-     },
-     {
-      "type": "배경색",
-      "kind": "칩",
-      "figma": "#e4e6e8",
-      "proto": "#ffffff",
-      "d": 5.4,
-      "label": "Centralised Exchanges",
-      "labels": [
-       "Centralised Exchanges",
-       "Brokers"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "칩",
-      "figma": "#1e1e1e",
-      "proto": "#ffffff",
-      "d": 83.2,
-      "label": "Centralised Exchanges",
-      "labels": [
-       "Centralised Exchanges",
-       "Brokers"
-      ]
-     },
-     {
-      "type": "배경색",
-      "kind": "칩",
-      "figma": "#0031c6",
-      "proto": "#ffffff",
-      "d": 64.8,
-      "label": "Decentralised Exchanges",
-      "labels": [
-       "Decentralised Exchanges"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#202021",
-      "proto": "#ffffff",
-      "d": 81.6,
-      "label": "Pick where you trade",
-      "labels": [
-       "Pick where you trade",
-       "Compare cashback across 4 exchanges"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#636465",
-      "proto": "#ffffff",
-      "d": 44.0,
-      "label": "Every route pays back a share of your trading fees. Open one to see its partners and rates.",
-      "labels": [
-       "Every route pays back a share of your trading fees. Open one to see its partners and rates.",
-       "\"Up to\" is the highest rate among the partners on that route. Each partner's own rate is in the table and on its page.",
-       "Monthly cashback at $100,000 monthly trading volume, from the calculator above."
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#666666",
-      "proto": "#ffffff",
-      "d": 43.1,
-      "label": "For traders who keep their own keys",
-      "labels": [
-       "For traders who keep their own keys",
-       "PARTNERS",
-       "PARTNERS",
-       "PARTNERS",
-       "Claimed automatically from 10 USDT",
-       "Claimed automatically from 10 USDT",
-       "UP TO",
-       "UP TO",
-       "UP TO",
-       "trading fee cashback",
-       "For futures traders on exchanges",
-       "futures cashback",
-       "For forex and CFD traders",
-       "Forex, commodities and indices",
-       "cashback",
-       "cashback"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "입력",
-      "figma": "#9a9b9c",
-      "proto": "#ffffff",
-      "d": 24.5,
-      "label": "Search for a DEX",
-      "labels": [
-       "Search for a DEX"
-      ]
-     },
-     {
-      "type": "테두리 있음/없음",
-      "kind": "입력",
-      "figma": "#bfc0c2",
-      "proto": "없음",
-      "d": 14.2,
-      "label": "Search for a DEX",
-      "labels": [
-       "Search for a DEX"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "컨트롤",
-      "figma": "#666666",
-      "proto": "#ffffff",
-      "d": 43.1,
-      "label": "DEX",
-      "labels": [
-       "DEX",
-       "Final Taker",
-       "Final Maker",
-       "Est. monthly cashback",
-       "Rating"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "버튼",
-      "figma": "#0031c6",
-      "proto": "#ffffff",
-      "d": 64.8,
-      "label": "Join EdgeX",
-      "labels": [
-       "Join EdgeX",
-       "Join ApeX",
-       "Join Lighter",
-       "Join Aster"
-      ]
-     },
-     {
-      "type": "테두리 있음/없음",
-      "kind": "버튼",
-      "figma": "#0031c6",
-      "proto": "없음",
-      "d": 64.8,
-      "label": "Join EdgeX",
-      "labels": [
-       "Join EdgeX",
-       "Join ApeX",
-       "Join Lighter",
-       "Join Aster"
-      ]
-     }
-    ],
+    "issues": [],
     "pairs": 53,
     "dark": false,
     "excepted": []
@@ -2095,168 +765,8 @@
     ]
    },
    "color": {
-    "issues": [
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#212121",
-      "proto": "#ffffff",
-      "d": 80.9,
-      "label": "Brokers",
-      "labels": [
-       "Brokers",
-       "Decentralised exchanges",
-       "Centralised exchanges",
-       "Up to 30% cashback",
-       "Up to 30% cashback",
-       "Up to 20% cashback",
-       "Up to 20% cashback"
-      ]
-     },
-     {
-      "type": "배경색",
-      "kind": "칩",
-      "figma": "#e4e6e8",
-      "proto": "#ffffff",
-      "d": 5.4,
-      "label": "Brokers",
-      "labels": [
-       "Brokers",
-       "CEX"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "칩",
-      "figma": "#1e1e1e",
-      "proto": "#ffffff",
-      "d": 83.2,
-      "label": "Brokers",
-      "labels": [
-       "Brokers",
-       "CEX"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#202021",
-      "proto": "#ffffff",
-      "d": 81.6,
-      "label": "Pick where you trade",
-      "labels": [
-       "Pick where you trade",
-       "Compare cashback across 4 DEXs"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#636465",
-      "proto": "#ffffff",
-      "d": 44.0,
-      "label": "Every route pays back a share of your trading fees. Open one to see its partners and rates.",
-      "labels": [
-       "Every route pays back a share of your trading fees. Open one to see its partners and rates.",
-       "\"Up to\" is the highest rate among the partners on that route. Each partner's own rate is in the table and on its page.",
-       "Monthly cashback at $100,000 monthly trading volume, from the calculator above."
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#666666",
-      "proto": "#ffffff",
-      "d": 43.1,
-      "label": "For traders who keep their own keys",
-      "labels": [
-       "For traders who keep their own keys",
-       "PARTNERS",
-       "PARTNERS",
-       "PARTNERS",
-       "UP TO",
-       "UP TO",
-       "UP TO",
-       "trading fee cashback",
-       "For futures traders on exchanges",
-       "Claimed automatically from 10 USDT",
-       "futures cashback",
-       "For forex and CFD traders",
-       "Forex, commodities and indices",
-       "cashback",
-       "Final Taker",
-       "Final Taker",
-       "Final Taker",
-       "Final Taker",
-       "Final Maker",
-       "Final Maker",
-       "Final Maker",
-       "Final Maker"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "입력",
-      "figma": "#9a9b9c",
-      "proto": "#ffffff",
-      "d": 24.5,
-      "label": "Search for a DEX",
-      "labels": [
-       "Search for a DEX"
-      ]
-     },
-     {
-      "type": "테두리 있음/없음",
-      "kind": "입력",
-      "figma": "#bfc0c2",
-      "proto": "없음",
-      "d": 14.2,
-      "label": "Search for a DEX",
-      "labels": [
-       "Search for a DEX"
-      ]
-     },
-     {
-      "type": "배경색",
-      "kind": "칩",
-      "figma": "#0031c6",
-      "proto": "#ffffff",
-      "d": 64.8,
-      "label": "DEX",
-      "labels": [
-       "DEX"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "버튼",
-      "figma": "#0031c6",
-      "proto": "#ffffff",
-      "d": 64.8,
-      "label": "Join EdgeX",
-      "labels": [
-       "Join EdgeX",
-       "Join ApeX",
-       "Join Lighter",
-       "Join Aster"
-      ]
-     },
-     {
-      "type": "테두리 있음/없음",
-      "kind": "버튼",
-      "figma": "#0031c6",
-      "proto": "없음",
-      "d": 64.8,
-      "label": "Join EdgeX",
-      "labels": [
-       "Join EdgeX",
-       "Join ApeX",
-       "Join Lighter",
-       "Join Aster"
-      ]
-     }
-    ],
-    "pairs": 54,
+    "issues": [],
+    "pairs": 58,
     "dark": false,
     "excepted": []
    },
@@ -2307,34 +817,7 @@
    "excepted": [],
    "geom": null,
    "color": {
-    "issues": [
-     {
-      "type": "테두리색",
-      "kind": "버튼",
-      "figma": "#0031c6",
-      "proto": "#8098e3",
-      "d": 34.8,
-      "label": "Join Bitget",
-      "labels": [
-       "Join Bitget",
-       "Join OKX",
-       "Join Bybit",
-       "Join Binance",
-       "Join MEXC",
-       "Join Gate",
-       "Join DeepCoin",
-       "Join BingX",
-       "Join BitMEX",
-       "Join LBank",
-       "Join BlockFin",
-       "Join Kucoin",
-       "Join Zoomex",
-       "Join Bitunix",
-       "Join BioFin",
-       "Join BVOX"
-      ]
-     }
-    ],
+    "issues": [],
     "pairs": 66,
     "dark": false,
     "excepted": []
@@ -2398,34 +881,7 @@
     "excepted": []
    },
    "color": {
-    "issues": [
-     {
-      "type": "테두리색",
-      "kind": "버튼",
-      "figma": "#0031c6",
-      "proto": "#8098e3",
-      "d": 34.8,
-      "label": "Join Bitget",
-      "labels": [
-       "Join Bitget",
-       "Join OKX",
-       "Join Bybit",
-       "Join Binance",
-       "Join MEXC",
-       "Join Gate",
-       "Join DeepCoin",
-       "Join BingX",
-       "Join BitMEX",
-       "Join LBank",
-       "Join BlockFin",
-       "Join Kucoin",
-       "Join Zoomex",
-       "Join Bitunix",
-       "Join BioFin",
-       "Join BVOX"
-      ]
-     }
-    ],
+    "issues": [],
     "pairs": 91,
     "dark": false,
     "excepted": []
@@ -2477,34 +933,7 @@
    "excepted": [],
    "geom": null,
    "color": {
-    "issues": [
-     {
-      "type": "테두리색",
-      "kind": "버튼",
-      "figma": "#0031c6",
-      "proto": "#8098e3",
-      "d": 34.8,
-      "label": "Join Bitget",
-      "labels": [
-       "Join Bitget",
-       "Join OKX",
-       "Join Bybit",
-       "Join Binance",
-       "Join MEXC",
-       "Join Gate",
-       "Join DeepCoin",
-       "Join BingX",
-       "Join BitMEX",
-       "Join LBank",
-       "Join BlockFin",
-       "Join Kucoin",
-       "Join Zoomex",
-       "Join Bitunix",
-       "Join BioFin",
-       "Join BVOX"
-      ]
-     }
-    ],
+    "issues": [],
     "pairs": 66,
     "dark": false,
     "excepted": []
@@ -2568,34 +997,7 @@
     "excepted": []
    },
    "color": {
-    "issues": [
-     {
-      "type": "테두리색",
-      "kind": "버튼",
-      "figma": "#0031c6",
-      "proto": "#8098e3",
-      "d": 34.8,
-      "label": "Join Bitget",
-      "labels": [
-       "Join Bitget",
-       "Join OKX",
-       "Join Bybit",
-       "Join Binance",
-       "Join MEXC",
-       "Join Gate",
-       "Join DeepCoin",
-       "Join BingX",
-       "Join BitMEX",
-       "Join LBank",
-       "Join BlockFin",
-       "Join Kucoin",
-       "Join Zoomex",
-       "Join Bitunix",
-       "Join BioFin",
-       "Join BVOX"
-      ]
-     }
-    ],
+    "issues": [],
     "pairs": 91,
     "dark": false,
     "excepted": []
@@ -2635,184 +1037,8 @@
    "excepted": [],
    "geom": null,
    "color": {
-    "issues": [
-     {
-      "type": "글자색",
-      "kind": "컨트롤",
-      "figma": "#202021",
-      "proto": "#ffffff",
-      "d": 81.6,
-      "label": "Cashback",
-      "labels": [
-       "Cashback"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#666666",
-      "proto": "#ffffff",
-      "d": 43.1,
-      "label": "cashback",
-      "labels": [
-       "cashback",
-       "For traders who keep their own keys",
-       "PARTNERS",
-       "PARTNERS",
-       "PARTNERS",
-       "Claimed automatically from 10 USDT",
-       "Claimed automatically from 10 USDT",
-       "UP TO",
-       "UP TO",
-       "UP TO",
-       "trading fee cashback",
-       "For futures traders on exchanges",
-       "futures cashback",
-       "For forex and CFD traders",
-       "Forex, commodities and indices"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "컨트롤",
-      "figma": "#666666",
-      "proto": "#ffffff",
-      "d": 43.1,
-      "label": "Cashback",
-      "labels": [
-       "Cashback",
-       "DEX",
-       "Final Taker",
-       "Final Maker",
-       "Est. monthly cashback",
-       "Rating"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#212121",
-      "proto": "#ffffff",
-      "d": 80.9,
-      "label": "Centralised exchanges",
-      "labels": [
-       "Centralised exchanges",
-       "Decentralised exchanges",
-       "Brokers"
-      ]
-     },
-     {
-      "type": "배경색",
-      "kind": "칩",
-      "figma": "#e4e6e8",
-      "proto": "#ffffff",
-      "d": 5.4,
-      "label": "Centralised Exchanges",
-      "labels": [
-       "Centralised Exchanges",
-       "Brokers"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "칩",
-      "figma": "#1e1e1e",
-      "proto": "#ffffff",
-      "d": 83.2,
-      "label": "Centralised Exchanges",
-      "labels": [
-       "Centralised Exchanges",
-       "Brokers"
-      ]
-     },
-     {
-      "type": "배경색",
-      "kind": "칩",
-      "figma": "#0031c6",
-      "proto": "#ffffff",
-      "d": 64.8,
-      "label": "Decentralised Exchanges",
-      "labels": [
-       "Decentralised Exchanges"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#202021",
-      "proto": "#ffffff",
-      "d": 81.6,
-      "label": "Pick where you trade",
-      "labels": [
-       "Pick where you trade",
-       "Compare cashback across 4 exchanges"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#636465",
-      "proto": "#ffffff",
-      "d": 44.0,
-      "label": "Every route pays back a share of your trading fees. Open one to see its partners and rates.",
-      "labels": [
-       "Every route pays back a share of your trading fees. Open one to see its partners and rates.",
-       "\"Up to\" is the highest rate among the partners on that route. Each partner's own rate is in the table and on its page.",
-       "Monthly cashback at $100,000 monthly trading volume, from the calculator above."
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "입력",
-      "figma": "#9a9b9c",
-      "proto": "#ffffff",
-      "d": 24.5,
-      "label": "Search for a DEX",
-      "labels": [
-       "Search for a DEX"
-      ]
-     },
-     {
-      "type": "테두리 있음/없음",
-      "kind": "입력",
-      "figma": "#bfc0c2",
-      "proto": "없음",
-      "d": 14.2,
-      "label": "Search for a DEX",
-      "labels": [
-       "Search for a DEX"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "버튼",
-      "figma": "#0031c6",
-      "proto": "#ffffff",
-      "d": 64.8,
-      "label": "Join EdgeX",
-      "labels": [
-       "Join EdgeX",
-       "Join ApeX",
-       "Join Lighter",
-       "Join Aster"
-      ]
-     },
-     {
-      "type": "테두리 있음/없음",
-      "kind": "버튼",
-      "figma": "#0031c6",
-      "proto": "없음",
-      "d": 64.8,
-      "label": "Join EdgeX",
-      "labels": [
-       "Join EdgeX",
-       "Join ApeX",
-       "Join Lighter",
-       "Join Aster"
-      ]
-     }
-    ],
-    "pairs": 52,
+    "issues": [],
+    "pairs": 49,
     "dark": false,
     "excepted": []
    },
@@ -2851,167 +1077,7 @@
    "excepted": [],
    "geom": null,
    "color": {
-    "issues": [
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#212121",
-      "proto": "#ffffff",
-      "d": 80.9,
-      "label": "Brokers",
-      "labels": [
-       "Brokers",
-       "Decentralised exchanges",
-       "Centralised exchanges",
-       "Up to 30% cashback",
-       "Up to 30% cashback",
-       "Up to 20% cashback",
-       "Up to 20% cashback"
-      ]
-     },
-     {
-      "type": "배경색",
-      "kind": "칩",
-      "figma": "#e4e6e8",
-      "proto": "#ffffff",
-      "d": 5.4,
-      "label": "Brokers",
-      "labels": [
-       "Brokers",
-       "CEX"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "칩",
-      "figma": "#1e1e1e",
-      "proto": "#ffffff",
-      "d": 83.2,
-      "label": "Brokers",
-      "labels": [
-       "Brokers",
-       "CEX"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#202021",
-      "proto": "#ffffff",
-      "d": 81.6,
-      "label": "Pick where you trade",
-      "labels": [
-       "Pick where you trade",
-       "Compare cashback across 4 DEXs"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#636465",
-      "proto": "#ffffff",
-      "d": 44.0,
-      "label": "Every route pays back a share of your trading fees. Open one to see its partners and rates.",
-      "labels": [
-       "Every route pays back a share of your trading fees. Open one to see its partners and rates.",
-       "\"Up to\" is the highest rate among the partners on that route. Each partner's own rate is in the table and on its page.",
-       "Monthly cashback at $100,000 monthly trading volume, from the calculator above."
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#666666",
-      "proto": "#ffffff",
-      "d": 43.1,
-      "label": "For traders who keep their own keys",
-      "labels": [
-       "For traders who keep their own keys",
-       "PARTNERS",
-       "PARTNERS",
-       "PARTNERS",
-       "UP TO",
-       "UP TO",
-       "UP TO",
-       "trading fee cashback",
-       "For futures traders on exchanges",
-       "Claimed automatically from 10 USDT",
-       "futures cashback",
-       "For forex and CFD traders",
-       "Forex, commodities and indices",
-       "cashback",
-       "Final Taker",
-       "Final Taker",
-       "Final Taker",
-       "Final Taker",
-       "Final Maker",
-       "Final Maker",
-       "Final Maker",
-       "Final Maker"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "입력",
-      "figma": "#9a9b9c",
-      "proto": "#ffffff",
-      "d": 24.5,
-      "label": "Search for a DEX",
-      "labels": [
-       "Search for a DEX"
-      ]
-     },
-     {
-      "type": "테두리 있음/없음",
-      "kind": "입력",
-      "figma": "#bfc0c2",
-      "proto": "없음",
-      "d": 14.2,
-      "label": "Search for a DEX",
-      "labels": [
-       "Search for a DEX"
-      ]
-     },
-     {
-      "type": "배경색",
-      "kind": "칩",
-      "figma": "#0031c6",
-      "proto": "#ffffff",
-      "d": 64.8,
-      "label": "DEX",
-      "labels": [
-       "DEX"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "버튼",
-      "figma": "#0031c6",
-      "proto": "#ffffff",
-      "d": 64.8,
-      "label": "Join EdgeX",
-      "labels": [
-       "Join EdgeX",
-       "Join ApeX",
-       "Join Lighter",
-       "Join Aster"
-      ]
-     },
-     {
-      "type": "테두리 있음/없음",
-      "kind": "버튼",
-      "figma": "#0031c6",
-      "proto": "없음",
-      "d": 64.8,
-      "label": "Join EdgeX",
-      "labels": [
-       "Join EdgeX",
-       "Join ApeX",
-       "Join Lighter",
-       "Join Aster"
-      ]
-     }
-    ],
+    "issues": [],
     "pairs": 57,
     "dark": false,
     "excepted": []
@@ -3023,11 +1089,11 @@
    "group": "hub",
    "title": "캐시백 허브",
    "state": "dexBelowMin",
-   "label": "최소액 미만 — 넛지 (H4 · DEX & CEX)",
+   "label": "최소액 미만 — 넛지 (H4-DEX)",
    "vp": "pc",
-   "node": "28960:126902",
+   "node": "29327:390594",
    "src": "정밀",
-   "node_name": "DEX / Web / Hub H4 Exchange balance under 10 USDT (S4) / Light",
+   "node_name": "DEX / Web / Hub H4-DEX DEX balance under 10 USDT (S4) / Light",
    "found": true,
    "fig_hidden": false,
    "full": true,
@@ -3036,7 +1102,7 @@
    "auth": "s4",
    "render_err": null,
    "opaque": {},
-   "generic": 1,
+   "generic": 0,
    "replaced": 0,
    "allow_added": [
     "badge",
@@ -3046,13 +1112,13 @@
     "tab",
     "text"
    ],
-   "nF": 40,
-   "nP": 42,
-   "matched": 36,
+   "nF": 38,
+   "nP": 43,
+   "matched": 38,
    "missing": [],
    "added": [
     {
-     "t": "Reported by EdgeX",
+     "t": "From events. Invitation rewards are separate.",
      "kind": "text"
     },
     {
@@ -3068,125 +1134,31 @@
      "kind": "text"
     },
     {
-     "t": "DEX",
-     "kind": "text"
-    },
-    {
      "t": "Highest payout",
      "kind": "badge"
     }
    ],
    "below_frame": 0,
-   "frame_cut": 3828,
+   "frame_cut": 2973,
    "unverifiable": 0,
    "diff": [],
-   "excepted": [
-    {
-     "type": "missing",
-     "t": "From your Bybit trades",
-     "rule": "EX-A02"
-    },
-    {
-     "type": "missing",
-     "t": "BVOX",
-     "rule": "EX-A02"
-    },
-    {
-     "type": "missing",
-     "t": "Join BVOX",
-     "rule": "EX-A02"
-    },
-    {
-     "type": "diff",
-     "t": "Search for a partner ⇄ Search for a DEX",
-     "rule": "EX-A02"
-    }
-   ],
+   "excepted": [],
    "geom": null,
    "color": {
     "issues": [
      {
       "type": "글자색",
-      "kind": "컨트롤",
+      "kind": "문구",
       "figma": "#212121",
-      "proto": "#626262",
-      "d": 21.6,
-      "label": "Centralised Exchanges",
-      "labels": [
-       "Centralised Exchanges"
-      ]
-     },
-     {
-      "type": "배경색",
-      "kind": "칩",
-      "figma": "#0031c6",
-      "proto": "#e4e6e8",
-      "d": 58.5,
-      "label": "Centralised Exchanges",
-      "labels": [
-       "Centralised Exchanges"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "칩",
-      "figma": "#ffffff",
-      "proto": "#1e1e1e",
-      "d": 83.2,
-      "label": "Centralised Exchanges",
-      "labels": [
-       "Centralised Exchanges"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "컨트롤",
-      "figma": "#626262",
-      "proto": "#212121",
-      "d": 21.6,
-      "label": "Decentralised Exchanges",
-      "labels": [
-       "Decentralised Exchanges"
-      ]
-     },
-     {
-      "type": "배경색",
-      "kind": "칩",
-      "figma": "#e4e6e8",
       "proto": "#0031c6",
-      "d": 58.5,
-      "label": "Decentralised Exchanges",
+      "d": 32.3,
+      "label": "You can claim cashback if you receive an additional 3.00 USDT in exchange Cashback.",
       "labels": [
-       "Decentralised Exchanges"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "칩",
-      "figma": "#1e1e1e",
-      "proto": "#ffffff",
-      "d": 83.2,
-      "label": "Decentralised Exchanges",
-      "labels": [
-       "Decentralised Exchanges"
-      ]
-     },
-     {
-      "type": "테두리색",
-      "kind": "버튼",
-      "figma": "#0031c6",
-      "proto": "#8098e3",
-      "d": 34.8,
-      "label": "Join Bitget",
-      "labels": [
-       "Join Bitget",
-       "Join Bitget",
-       "Join Bitget",
-       "Join Bitget"
+       "You can claim cashback if you receive an additional 3.00 USDT in exchange Cashback."
       ]
      }
     ],
-    "pairs": 50,
+    "pairs": 53,
     "dark": false,
     "excepted": []
    },
@@ -3197,7 +1169,7 @@
    "group": "hub",
    "title": "캐시백 허브",
    "state": "dexBelowMin",
-   "label": "최소액 미만 — 넛지 (H4 · DEX & CEX)",
+   "label": "최소액 미만 — 넛지 (H4-DEX)",
    "vp": "mo",
    "node": "29515:140513",
    "src": "정밀",
@@ -3221,7 +1193,7 @@
     "text"
    ],
    "nF": 42,
-   "nP": 44,
+   "nP": 45,
    "matched": 37,
    "missing": [],
    "added": [
@@ -3235,6 +1207,10 @@
     },
     {
      "t": "Total claimed",
+     "kind": "text"
+    },
+    {
+     "t": "Paid to your TetherMax balance",
      "kind": "text"
     },
     {
@@ -3302,9 +1278,9 @@
        16,
        474,
        343,
-       944
+       996
       ],
-      "d": 168,
+      "d": 220,
       "card": [
        16,
        522,
@@ -3315,7 +1291,7 @@
        16,
        474,
        343,
-       944
+       996
       ],
       "rule": "EX-A46"
      },
@@ -3347,7 +1323,7 @@
        16,
        474,
        343,
-       944
+       996
       ],
       "rule": "EX-A46"
      },
@@ -3379,7 +1355,7 @@
        16,
        474,
        343,
-       944
+       996
       ],
       "rule": "EX-A46"
      },
@@ -3411,7 +1387,7 @@
        16,
        474,
        343,
-       944
+       996
       ],
       "rule": "EX-A46"
      },
@@ -3426,13 +1402,13 @@
       ],
       "proto": [
        36,
-       1194,
+       1246,
        116,
        16
       ],
-      "d": 108,
+      "d": 160,
       "fv": 620,
-      "pv": 728,
+      "pv": 780,
       "card": [
        16,
        522,
@@ -3443,7 +1419,7 @@
        16,
        474,
        343,
-       944
+       996
       ],
       "rule": "EX-A46"
      },
@@ -3458,13 +1434,13 @@
       ],
       "proto": [
        36,
-       1296,
+       1348,
        264,
        34
       ],
-      "d": 107,
+      "d": 159,
       "fv": 732,
-      "pv": 839,
+      "pv": 891,
       "card": [
        16,
        522,
@@ -3475,7 +1451,7 @@
        16,
        474,
        343,
-       944
+       996
       ],
       "rule": "EX-A46"
      },
@@ -3507,7 +1483,7 @@
        16,
        474,
        343,
-       944
+       996
       ],
       "rule": "EX-A46"
      },
@@ -3539,14 +1515,49 @@
        16,
        474,
        343,
-       944
+       996
+      ],
+      "rule": "EX-A46"
+     },
+     {
+      "type": "요소 간격",
+      "label": "you can claim cashback if you receive an additional # usdt in exchange cashback → minimum # usdt",
+      "figma": [
+       36,
+       1132,
+       116,
+       20
+      ],
+      "proto": [
+       36,
+       1246,
+       116,
+       16
+      ],
+      "d": 52,
+      "fv": 44,
+      "pv": 96,
+      "card": [
+       16,
+       522,
+       343,
+       776
+      ],
+      "pcard": [
+       16,
+       474,
+       343,
+       996
       ],
       "rule": "EX-A46"
      }
     ]
    },
    "color": {
-    "issues": [
+    "issues": [],
+    "pairs": 51,
+    "dark": false,
+    "excepted": [
      {
       "type": "글자색",
       "kind": "컨트롤",
@@ -3556,7 +1567,8 @@
       "label": "CEXs",
       "labels": [
        "CEXs"
-      ]
+      ],
+      "rule": "EX-COL-H4"
      },
      {
       "type": "글자색",
@@ -3567,7 +1579,8 @@
       "label": "DEXs",
       "labels": [
        "DEXs"
-      ]
+      ],
+      "rule": "EX-COL-H4"
      },
      {
       "type": "배경색",
@@ -3578,7 +1591,8 @@
       "label": "CEX",
       "labels": [
        "CEX"
-      ]
+      ],
+      "rule": "EX-COL-H4"
      },
      {
       "type": "글자색",
@@ -3589,7 +1603,8 @@
       "label": "CEX",
       "labels": [
        "CEX"
-      ]
+      ],
+      "rule": "EX-COL-H4"
      },
      {
       "type": "배경색",
@@ -3600,7 +1615,8 @@
       "label": "DEX",
       "labels": [
        "DEX"
-      ]
+      ],
+      "rule": "EX-COL-H4"
      },
      {
       "type": "글자색",
@@ -3611,26 +1627,10 @@
       "label": "DEX",
       "labels": [
        "DEX"
-      ]
-     },
-     {
-      "type": "테두리색",
-      "kind": "버튼",
-      "figma": "#0031c6",
-      "proto": "#8098e3",
-      "d": 34.8,
-      "label": "Join Bitget",
-      "labels": [
-       "Join Bitget",
-       "Join Bitget",
-       "Join Bitget",
-       "Join Bitget"
-      ]
+      ],
+      "rule": "EX-COL-H4"
      }
-    ],
-    "pairs": 51,
-    "dark": false,
-    "excepted": []
+    ]
    },
    "scope_overlay": false
   },
@@ -4072,90 +2072,81 @@
    "color": {
     "issues": [
      {
-      "type": "글자색",
-      "kind": "컨트롤",
-      "figma": "#212121",
-      "proto": "#626262",
-      "d": 21.6,
-      "label": "Centralised Exchanges",
-      "labels": [
-       "Centralised Exchanges"
-      ]
-     },
-     {
       "type": "배경색",
-      "kind": "칩",
-      "figma": "#0031c6",
-      "proto": "#e4e6e8",
-      "d": 58.5,
-      "label": "Centralised Exchanges",
-      "labels": [
-       "Centralised Exchanges"
-      ]
-     },
-     {
-      "type": "글자색",
       "kind": "칩",
       "figma": "#ffffff",
-      "proto": "#1e1e1e",
-      "d": 83.2,
-      "label": "Centralised Exchanges",
+      "proto": "#e4e6e8",
+      "d": 5.4,
+      "label": "Centralised exchanges",
       "labels": [
-       "Centralised Exchanges"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "컨트롤",
-      "figma": "#626262",
-      "proto": "#212121",
-      "d": 21.6,
-      "label": "Decentralised Exchanges",
-      "labels": [
-       "Decentralised Exchanges"
-      ]
-     },
-     {
-      "type": "배경색",
-      "kind": "칩",
-      "figma": "#e4e6e8",
-      "proto": "#0031c6",
-      "d": 58.5,
-      "label": "Decentralised Exchanges",
-      "labels": [
-       "Decentralised Exchanges"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "칩",
-      "figma": "#1e1e1e",
-      "proto": "#ffffff",
-      "d": 83.2,
-      "label": "Decentralised Exchanges",
-      "labels": [
-       "Decentralised Exchanges"
-      ]
-     },
-     {
-      "type": "테두리색",
-      "kind": "버튼",
-      "figma": "#0031c6",
-      "proto": "#8098e3",
-      "d": 34.8,
-      "label": "Learn More",
-      "labels": [
-       "Learn More",
-       "Join Bitget",
-       "Join Bitget",
-       "Join Bitget",
-       "Join Bitget"
+       "Centralised exchanges"
       ]
      }
     ],
     "pairs": 50,
     "dark": false,
-    "excepted": []
+    "excepted": [
+     {
+      "type": "배경색",
+      "kind": "칩·배지",
+      "figma": "#0031c6",
+      "proto": "#f5f5f5",
+      "d": 63.4,
+      "label": "Centralised Exchanges",
+      "labels": [
+       "Centralised Exchanges"
+      ],
+      "rule": "EX-COL-H7"
+     },
+     {
+      "type": "글자색",
+      "kind": "칩·배지",
+      "figma": "#ffffff",
+      "proto": "#626262",
+      "d": 44.8,
+      "label": "Centralised Exchanges",
+      "labels": [
+       "Centralised Exchanges"
+      ],
+      "rule": "EX-COL-H7"
+     },
+     {
+      "type": "배경색",
+      "kind": "칩·배지",
+      "figma": "#e4e6e8",
+      "proto": "#ffffff",
+      "d": 5.4,
+      "label": "Decentralised Exchanges",
+      "labels": [
+       "Decentralised Exchanges"
+      ],
+      "rule": "EX-COL-H7"
+     },
+     {
+      "type": "배경색",
+      "kind": "칩",
+      "figma": "#f5f5f5",
+      "proto": "#0031c6",
+      "d": 63.4,
+      "label": "Decentralised Exchanges",
+      "labels": [
+       "Decentralised Exchanges"
+      ],
+      "rule": "EX-COL-H7"
+     },
+     {
+      "type": "글자색",
+      "kind": "칩",
+      "figma": "#626262",
+      "proto": "#ffffff",
+      "d": 44.8,
+      "label": "Decentralised Exchanges",
+      "labels": [
+       "Decentralised Exchanges"
+      ],
+      "rule": "EX-COL-H7"
+     }
+    ]
    },
    "scope_overlay": false
   },
@@ -4373,7 +2364,10 @@
     ]
    },
    "color": {
-    "issues": [
+    "issues": [],
+    "pairs": 53,
+    "dark": false,
+    "excepted": [
      {
       "type": "글자색",
       "kind": "컨트롤",
@@ -4383,7 +2377,8 @@
       "label": "CEXs",
       "labels": [
        "CEXs"
-      ]
+      ],
+      "rule": "EX-COL-H7"
      },
      {
       "type": "글자색",
@@ -4394,22 +2389,8 @@
       "label": "DEXs",
       "labels": [
        "DEXs"
-      ]
-     },
-     {
-      "type": "테두리색",
-      "kind": "버튼",
-      "figma": "#0031c6",
-      "proto": "#8098e3",
-      "d": 34.8,
-      "label": "Learn More",
-      "labels": [
-       "Learn More",
-       "Join Bitget",
-       "Join Bitget",
-       "Join Bitget",
-       "Join Bitget"
-      ]
+      ],
+      "rule": "EX-COL-H7"
      },
      {
       "type": "배경색",
@@ -4420,7 +2401,8 @@
       "label": "CEX",
       "labels": [
        "CEX"
-      ]
+      ],
+      "rule": "EX-COL-H7"
      },
      {
       "type": "글자색",
@@ -4431,7 +2413,8 @@
       "label": "CEX",
       "labels": [
        "CEX"
-      ]
+      ],
+      "rule": "EX-COL-H7"
      },
      {
       "type": "배경색",
@@ -4442,7 +2425,8 @@
       "label": "DEX",
       "labels": [
        "DEX"
-      ]
+      ],
+      "rule": "EX-COL-H7"
      },
      {
       "type": "글자색",
@@ -4453,12 +2437,10 @@
       "label": "DEX",
       "labels": [
        "DEX"
-      ]
+      ],
+      "rule": "EX-COL-H7"
      }
-    ],
-    "pairs": 53,
-    "dark": false,
-    "excepted": []
+    ]
    },
    "scope_overlay": false
   },
@@ -4546,23 +2528,7 @@
     ]
    },
    "color": {
-    "issues": [
-     {
-      "type": "테두리색",
-      "kind": "버튼",
-      "figma": "#0031c6",
-      "proto": "#8098e3",
-      "d": 34.8,
-      "label": "Learn More",
-      "labels": [
-       "Learn More",
-       "Join EdgeX",
-       "Join ApeX",
-       "Join Lighter",
-       "Join Aster"
-      ]
-     }
-    ],
+    "issues": [],
     "pairs": 53,
     "dark": false,
     "excepted": []
@@ -4877,23 +2843,7 @@
     ]
    },
    "color": {
-    "issues": [
-     {
-      "type": "테두리색",
-      "kind": "버튼",
-      "figma": "#0031c6",
-      "proto": "#8098e3",
-      "d": 34.8,
-      "label": "Learn More",
-      "labels": [
-       "Learn More",
-       "Join EdgeX",
-       "Join ApeX",
-       "Join Lighter",
-       "Join Aster"
-      ]
-     }
-    ],
+    "issues": [],
     "pairs": 58,
     "dark": false,
     "excepted": []
@@ -5217,42 +3167,13 @@
     "issues": [
      {
       "type": "글자색",
-      "kind": "문구",
+      "kind": "컨트롤",
       "figma": "#202021",
-      "proto": "#ffffff",
-      "d": 81.6,
+      "proto": "#626262",
+      "d": 21.9,
       "label": "Centralised Exchanges",
       "labels": [
        "Centralised Exchanges"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "칩",
-      "figma": "#202021",
-      "proto": "#ffffff",
-      "d": 81.6,
-      "label": "Centralised Exchanges",
-      "labels": [
-       "Centralised Exchanges"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#666666",
-      "proto": "#ffffff",
-      "d": 43.1,
-      "label": "Final Taker",
-      "labels": [
-       "Final Taker",
-       "Final Taker",
-       "Final Taker",
-       "Final Taker",
-       "Final Maker",
-       "Final Maker",
-       "Final Maker",
-       "Final Maker"
       ]
      }
     ],
@@ -5316,188 +3237,8 @@
     "excepted": []
    },
    "color": {
-    "issues": [
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#212121",
-      "proto": "#ffffff",
-      "d": 80.9,
-      "label": "Brokers",
-      "labels": [
-       "Brokers",
-       "Decentralised exchanges",
-       "Centralised exchanges",
-       "Up to 30% cashback",
-       "Up to 30% cashback",
-       "Up to 20% cashback",
-       "Up to 20% cashback",
-       "Support in 2 minutes",
-       "More cashback from events",
-       "Invite friends, earn more"
-      ]
-     },
-     {
-      "type": "배경색",
-      "kind": "칩",
-      "figma": "#e4e6e8",
-      "proto": "#ffffff",
-      "d": 5.4,
-      "label": "Brokers",
-      "labels": [
-       "Brokers",
-       "CEX"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "칩",
-      "figma": "#1e1e1e",
-      "proto": "#ffffff",
-      "d": 83.2,
-      "label": "Brokers",
-      "labels": [
-       "Brokers",
-       "CEX"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#202021",
-      "proto": "#ffffff",
-      "d": 81.6,
-      "label": "Pick where you trade",
-      "labels": [
-       "Pick where you trade",
-       "Compare cashback across 4 DEXs",
-       "Why sign up with TetherMax?"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#636465",
-      "proto": "#ffffff",
-      "d": 44.0,
-      "label": "Every route pays back a share of your trading fees. Open one to see its partners and rates.",
-      "labels": [
-       "Every route pays back a share of your trading fees. Open one to see its partners and rates.",
-       "\"Up to\" is the highest rate among the partners on that route. Each partner's own rate is in the table and on its page.",
-       "Monthly cashback at $100,000 monthly trading volume, from the calculator above."
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#666666",
-      "proto": "#ffffff",
-      "d": 43.1,
-      "label": "For traders who keep their own keys",
-      "labels": [
-       "For traders who keep their own keys",
-       "PARTNERS",
-       "PARTNERS",
-       "PARTNERS",
-       "UP TO",
-       "UP TO",
-       "UP TO",
-       "trading fee cashback",
-       "For futures traders on exchanges",
-       "Claimed automatically from 10 USDT",
-       "futures cashback",
-       "For forex and CFD traders",
-       "Forex, commodities and indices",
-       "cashback",
-       "Final Taker",
-       "Final Taker",
-       "Final Taker",
-       "Final Taker",
-       "Final Maker",
-       "Final Maker",
-       "Final Maker",
-       "Final Maker",
-       "Responsive customer support, query attended in 2 minutes.",
-       "Earn more cashbacks by completing tasks and exchange event challenges.",
-       "Grow your cashback when you invite partners and friends."
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "입력",
-      "figma": "#9a9b9c",
-      "proto": "#ffffff",
-      "d": 24.5,
-      "label": "Search for a DEX",
-      "labels": [
-       "Search for a DEX"
-      ]
-     },
-     {
-      "type": "테두리 있음/없음",
-      "kind": "입력",
-      "figma": "#bfc0c2",
-      "proto": "없음",
-      "d": 14.2,
-      "label": "Search for a DEX",
-      "labels": [
-       "Search for a DEX"
-      ]
-     },
-     {
-      "type": "배경색",
-      "kind": "칩",
-      "figma": "#0031c6",
-      "proto": "#ffffff",
-      "d": 64.8,
-      "label": "DEX",
-      "labels": [
-       "DEX"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "버튼",
-      "figma": "#0031c6",
-      "proto": "#ffffff",
-      "d": 64.8,
-      "label": "Join EdgeX",
-      "labels": [
-       "Join EdgeX",
-       "Join ApeX",
-       "Join Lighter",
-       "Join Aster"
-      ]
-     },
-     {
-      "type": "테두리 있음/없음",
-      "kind": "버튼",
-      "figma": "#0031c6",
-      "proto": "없음",
-      "d": 64.8,
-      "label": "Join EdgeX",
-      "labels": [
-       "Join EdgeX",
-       "Join ApeX",
-       "Join Lighter",
-       "Join Aster"
-      ]
-     },
-     {
-      "type": "글자색",
-      "kind": "문구",
-      "figma": "#0031c6",
-      "proto": "#ffffff",
-      "d": 64.8,
-      "label": "Speak to us  →",
-      "labels": [
-       "Speak to us  →",
-       "See Benefits  →",
-       "Find out more  →"
-      ]
-     }
-    ],
-    "pairs": 65,
+    "issues": [],
+    "pairs": 69,
     "dark": false,
     "excepted": []
    },
