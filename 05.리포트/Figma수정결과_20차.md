@@ -1,0 +1,85 @@
+# Figma 수정 결과 — 20차 (회원 홈 = 현재 STG 구성 · 허브 보완 · 소유권 홈)
+
+2026-11-30 · 대상 Figma `DEX(revision)` [28960:125519](https://www.figma.com/design/hsa3bSV9QmFTe2jsf6tzTm/UI-UX-Design?node-id=28960-125519) · 사용자 결정 2026-11-30 「회원 홈 = 현재 STG 구성」 · 이전 [19차](Figma수정결과_19차.md) · 기준 `05.리포트/실동작프로토타입_img/home_rebuild_compare_pc.png` · `_mo.png`, 프로토타입 `src/40-home.js` · 캡처 [Figma수정결과_img/](Figma수정결과_img/) `r20_*.jpg`
+
+- 범위: DEX(revision)만 고쳤다. 컴포넌트 메인·다른 페이지는 고치지 않았다. 삭제는 없다(기존 노드는 숨김).
+- 화면 ID가 바뀐 곳: 화면 인스턴스를 detach한 곳은 화면 ID가 바뀌었다. 아래 대응표에 적었다.
+
+## 1. 새 섹션 「회원 홈 · STG 구성 (20차)」 — 29602:135800 (21200, 24900 · 4800×3620)
+
+### 홈 화면 (대조 연결용)
+
+| 화면 | 새 노드 | 만든 방법 · 내용 |
+|---|---|---|
+| PC 회원 홈 · Linked Accounts 기본 | **29602:135801** (1440×1199) | 28960:126108 복제 |
+| 모바일 회원 홈 · Linked Accounts 기본 | **29603:140285** (375×1945) | 29381:137457 복제 |
+
+**PC 29602:135801 구성**
+- Linked Accounts: 행 Lighter 120.00 · Bitget 14.00 · ApeX 14.00(프로토타입 기본 상태). 행 아래에 점과 「Wallet 0x7a3F…51e9」/「UID 685432171」/「Wallet 0x91c4…a07b」 줄을 따로 두었다(account / Lighter 29602:136153 · account / Bitget 29602:136159 · account / ApeX 29602:136164).
+- 하단: 구분선 29602:136168 + ⊕ 회색 「Using multiple platforms? Link more accounts」 29602:136169. 기존 파란 글자 버튼과 Aster 행은 숨김.
+- Auto Claim: 잔액 카드(29602:136307, 이 복제본 안에서만 detach) 버튼 29602:136319을 102×37로.
+- 오른쪽 열 Exchange Events 29602:136325:
+  - 카드 2장 = 29602:136443(Bitget · Vol & ROI Trading Competition · Total Prize Pool 150,000 USDT · 22 D 09 H 23 M 19 S), 29602:136372(Bybit · WSOT Vol & PnL Trading Competition · Up to 3,200,000 USDT · 6 D 04 H 24 M 19 S).
+  - 다음 버튼 29602:136496. 카드 그림은 프로토타입 `home-stg-ev1/2` 업로드.
+- 오른쪽 열 Top Popular Exchanges 29602:136408: Bitget 77% · WOO X Pro 93% · Bybit 52% · Toobit 65% Total Savings. WOO X Pro · Bybit · Toobit 타일은 프로토타입 `home-stg-lg-*` 로고 업로드.
+- 기존 오른쪽 열(Exclusive For Members 등)은 숨김.
+
+**모바일 29603:140285 구성**
+- 잔액 148.00 USDT · Auto Claim 102×37 · BASIC 태그 숨김.
+- 행: Lighter / Bitget / ApeX(점+UID/Wallet 줄은 행 아래). 하단 「Using multiple platforms? Link more accounts」.
+- Exchange Events 29603:140646: 카드 1장 29603:140650 + 점 29603:140686(24×6 파랑 + 회색 2).
+- Top Popular Exchanges 29603:140690: 타일 29603:140696 가로 넘침. 토스트는 숨김.
+
+### 행 모달 · See All (프로토타입 rowDialog / seeAllBox 모양)
+
+| 상태 | 새 프레임 | 팝업 |
+|---|---|---|
+| 수동 연동 실패 CEX — UID Linking Unsuccessful · Remove UID / UID Link | **29606:136055** | 29606:136058 |
+| 수동 연동 실패 DEX — Wallet Linking Unsuccessful · {Reason provided by backend} · Remove Wallet / Wallet Link | **29606:136070** | 29606:136073 |
+| 연동 해제 되찾기 — Verify Ownership to Reclaim This Wallet · Submit Wallet Ownership / Remove Wallet | **29606:136085** | 29606:136088 |
+| 소유 확인 실패(Please try again) — Ownership Verification Unsuccessful · OK | **29606:136100** | 29606:136103 |
+| 소유 확인 실패(View reason) — 사유 · Apply for Ownership / Remove Wallet | **29606:136112** | 29606:136115 |
+| See All — Linked Accounts(5) · 6 Total · All·CEX·DEX 칩 · 거래소 묶음(Bybit 2 accounts) · Close | **29606:136127** | 29606:136130 (532 폭) |
+
+- 팝업 모양: 480 폭, 안쪽 24, 모서리 4. 제목 20/32 Medium, 본문 14/21 회색. 파란 버튼(42, #0031C6) 아래에 회색 글자 버튼, 오른쪽 위 X 18. 딤 rgba(0,0,0,.7).
+- 배경: 위 PC 홈 29602:135801 렌더 이미지.
+- 기존 모달 화면 **29447:143890 · 29447:144198은 숨김.** 프로토타입 `home.main:linkFail` → 29606:136055, `linkFailWallet` → 29606:136070으로 연결하면 된다.
+
+## 2. 기존 화면 — 소유권 홈 (배경을 STG 홈으로, 소유 확인 중은 행 아래 한 줄)
+
+| 화면 | 노드 | 내용 |
+|---|---|---|
+| O11 Review in progress / PC | 29453:143874(ID 그대로) | 기존 홈 인스턴스 29453:143875 숨김 → STG 홈 복제 29606:142999. Lighter 행 「-」, 행 아래 「Ownership verification in progress · 06:46」 29606:143516(12 · 회색) |
+| O14 Wallet unlinked / PC | **28960:127727 → 29606:143518**(화면 인스턴스 detach — 이름 끝 「(원본 28960:127727)」) | STG 홈 복제 29606:144012, Lighter 「-」, 행 아래 연동 해제 배너(기존 알림 복제 29606:144002) |
+| Ownership / Review in progress / 모바일 | 28982:126253(ID 그대로) | 기존 내용 29207:124871 숨김 → STG 모바일 내용 복제 29606:144771, Lighter 「-」 + 「Ownership verification in progress · 06:46」 29606:145116 |
+| 12783:404139 | — | [MAX-561] 페이지(DEX(revision) 밖)라 고치지 않음 |
+
+## 3. 허브 보완
+
+| 항목 | 노드 | 내용 |
+|---|---|---|
+| PC H4-DEX 넛지 색 | I29327:390594;27610:202721;417:46785(아래 detach 뒤 새 화면 안) | 검정 → #0031C6(모바일과 같음) |
+| PC H4-DEX `Total claimed` | **29327:390594 → 29606:139634**(화면 인스턴스 detach, 이름 끝 「(원본 29327:390594)」) · 히어로 29606:139886 | 히어로 변형에 줄이 없어 detach. PC H5 29352:145077의 「line / total claimed」 복제 29606:139960을 넛지 아래에 넣음(Total claimed 0.00 USDT) |
+| 모바일 H4-DEX `Total claimed` | 29606:139980(화면 29585:135008) | 모바일 H5의 같은 줄 복제, 넛지 아래 |
+| 모바일 H4-DEX 비교표 | 새 29606:139988(모바일 H5 29352:145638 「routes (index list) + compare table」 복제, DEX 칩·DEX 행) · 기존 CEX 목록 29585:135036 숨김 | PC H4-DEX와 같은 DEX 목록 |
+| PC H8 `Total claimed` | 29606:139984(화면 29354:139273) | PC H5 줄 복제를 「per day and year」 위에 넣음. 영수증 줄 간격 24 → 20(모바일 H8 29515:144188과 같게) |
+
+## 4. 남은 것 (확인 필요)
+
+- 이번 차수에서 손대지 않은 기존 홈 프레임: 28960:127837 · 28960:127759 · 28960:127795 · 28960:127867(PC 스토리, 화면 전체가 인스턴스) · 29330:208569 · 29420:138295 · 29530:134341 · 28960:126108 · 29447:141189(PC·모바일 상태판). 프로토타입 대조는 위 새 홈 29602:135801(PC) · 29603:140285(모바일)과 행 모달·See All 새 프레임으로 연결하는 것을 권한다. 기존 프레임도 하나씩 STG로 바꿀지는 정해 주셔야 한다.
+- 7633:92140 · 8582:156599는 [MAX-7] Landing Page 페이지(DEX(revision) 밖)라 고치지 않았다.
+- 그리지 않은 것:
+  - 여러 계정 묶음 행(「2 UIDs」 ▾)은 See All 안(Bybit 2 accounts)에만 그렸고, 홈 카드 상태판에는 그리지 않았다.
+  - 모바일 행 모달·See All은 만들지 않았다(PC만).
+- 이벤트 카드 아이콘: 보상 줄 아이콘은 기존 카드 컴포넌트 아이콘을 그대로 썼다. 프로토타입은 트로피 아이콘이다.
+
+## 캡처
+
+| 항목 | 캡처 |
+|---|---|
+| PC 회원 홈 STG 29602:135801 | ![PC](Figma수정결과_img/r20_01_pcHomeSTG.jpg) |
+| 모바일 회원 홈 STG 29603:140285 | ![모바일](Figma수정결과_img/r20_02_moHomeSTG.jpg) |
+| 행 모달 DEX 수동 연동 실패 29606:136070 | ![모달](Figma수정결과_img/r20_03_rowModal_walletFail.jpg) |
+| See All 29606:136127 | ![See All](Figma수정결과_img/r20_04_seeAll.jpg) ![상자](Figma수정결과_img/r20_04_seeAll_box.jpg) |
+| O11 PC 29453:143874 · 모바일 28982:126253 | ![O11](Figma수정결과_img/r20_05_ownO11_pc.jpg) ![모바일](Figma수정결과_img/r20_06_ownReview_mo.jpg) |
+| PC H4-DEX 29606:139634 · 모바일 H4-DEX 29585:135008 · PC H8 29354:139273 영수증 | ![PC H4](Figma수정결과_img/r20_07_pcH4DEX_receipt.jpg) ![모바일 H4](Figma수정결과_img/r20_08_moH4DEX_receipt.jpg) ![비교표](Figma수정결과_img/r20_08_moH4DEX_compare.jpg) ![PC H8](Figma수정결과_img/r20_09_pcH8_receipt.jpg) |
