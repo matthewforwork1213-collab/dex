@@ -344,6 +344,28 @@ html.tm-lock{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){[data-m-focus],[data-m-focus] [data-m-focus-img]{transition:none}}
 
+/* DEX 개요 히어로 컨베이어 — 정지 그림(1280×720 좌표) 위에 얹는 은은한 움직임. 좌표는 그림 기준 %라 그림과 같이 늘고 줄어듦 */
+.cvy-stage{position:absolute;background-size:100% 100%;background-repeat:no-repeat;overflow:hidden;pointer-events:none}
+.cvy-stage i{position:absolute;display:block;pointer-events:none}
+.cvy-glow{left:70.6%;top:51.5%;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(190,172,255,.75) 0,rgba(150,120,255,.28) 38%,rgba(140,110,255,0) 68%);mix-blend-mode:screen;animation:cvyBreath 3.4s ease-in-out infinite}
+@keyframes cvyBreath{0%,100%{opacity:.35;transform:translate(-50%,-50%) scale(.94)}50%{opacity:.9;transform:translate(-50%,-50%) scale(1.06)}}
+.cvy-shine{inset:0;clip-path:polygon(59.8% 16.9%,74.6% 27.5%,63.4% 40.3%,47.3% 29.4%);background:linear-gradient(115deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 58%) no-repeat;background-size:300% 100%;background-position:130% 0;mix-blend-mode:screen;animation:cvyShine 7s ease-in-out infinite}
+@keyframes cvyShine{0%,62%{background-position:130% 0}80%,100%{background-position:-30% 0}}
+.cvy-led{width:.55%;height:1.5%;border-radius:2px;background:#d9d0ff;box-shadow:0 0 6px 1px rgba(200,186,255,.9);opacity:.15;transform:translate(-50%,-50%);animation:cvyLed 1.6s steps(1,end) infinite}
+@keyframes cvyLed{0%{opacity:.15}20%,55%{opacity:.95}75%,100%{opacity:.15}}
+.cvy-ring{width:2.3%;aspect-ratio:1;border-radius:50%;border:2px solid rgba(176,158,255,.85);transform:translate(-50%,-50%) scale(1);opacity:0;animation:cvyRing 2.8s ease-out infinite}
+@keyframes cvyRing{0%{opacity:.85;transform:translate(-50%,-50%) scale(1)}70%,100%{opacity:0;transform:translate(-50%,-50%) scale(2.1)}}
+.cvy-dot{width:.9%;aspect-ratio:1;border-radius:50%;background:#e4ddff;box-shadow:0 0 10px 3px rgba(190,172,255,.9);transform:translate(-50%,-50%);animation:cvyBlink 2.2s ease-in-out infinite}
+@keyframes cvyBlink{0%,100%{opacity:.2}50%{opacity:1}}
+.cvy-flow{width:8%;height:2.6%;border-radius:50%;background:radial-gradient(closest-side,rgba(214,204,255,.85),rgba(170,148,255,.35) 55%,rgba(150,120,255,0));mix-blend-mode:screen;opacity:0}
+.cvy-flow.lo{transform:translate(-50%,-50%) rotate(29deg);animation:cvyLo 5.4s linear infinite}
+.cvy-flow.up{transform:translate(-50%,-50%) rotate(-37deg);animation:cvyUp 6s linear infinite}
+@keyframes cvyLo{0%{left:71.5%;top:55.8%;opacity:0}12%{opacity:.85}80%{opacity:.6}100%{left:101%;top:84.5%;opacity:0}}
+@keyframes cvyUp{0%{left:101%;top:1.5%;opacity:0}15%{opacity:.75}85%{opacity:.55}100%{left:77.5%;top:32.5%;opacity:0}}
+.cvy-spark{width:1.6%;aspect-ratio:1;transform:translate(-50%,-50%) scale(0);background:#fff;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);filter:drop-shadow(0 0 4px rgba(214,204,255,1));animation:cvySpark 4.8s ease-in-out infinite}
+@keyframes cvySpark{0%,70%,100%{transform:translate(-50%,-50%) scale(0) rotate(0)}80%{transform:translate(-50%,-50%) scale(1) rotate(45deg)}90%{transform:translate(-50%,-50%) scale(0) rotate(90deg)}}
+@media (prefers-reduced-motion:reduce){.cvy-stage i{animation:none!important;opacity:0!important}}
+
 /* ===== 사이트 모드 (도구 UI 없음) — 전환 시간·이징은 실사이트 스냅숏 CSS(.2s~.3s · cubic-bezier(.65,0,.35,1))에 맞춘다 ===== */
 :root{--site-ease:var(--e-io);--site-t:var(--m-std)}
 html,body{margin:0;background:#fff}
@@ -6295,6 +6317,15 @@ const outlinedP=(label,o={})=>`<button class="btn outlined primary ${o.size||'lg
 // =====================================================================
 // DEX 개요 (/dex) — FU-049 ~ FU-053
 // =====================================================================
+// 히어로 컨베이어 움직임(원래 동영상이던 자리) — 그림 좌표(1280×720) 기준 %. 벨트 빛 흐름 · 출구 빛 · 윗면 반사 · 디스플레이 · 전원 · 동전 반짝임
+function cvyFx(){
+ const P=(x,y)=>`left:${(x/12.8).toFixed(2)}%;top:${(y/7.2).toFixed(2)}%`;
+ const leds=[[676,311],[685,316],[691,316],[699,316],[706,320],[712,321],[720,324]].map(([x,y],i)=>`<i class="cvy-led" style="${P(x,y)};animation-delay:${(i*.11).toFixed(2)}s"></i>`).join('');
+ const lo=[0,1.8,3.6].map(d=>`<i class="cvy-flow lo" style="animation-delay:-${d}s"></i>`).join('');
+ const up=[0,2,4].map(d=>`<i class="cvy-flow up" style="animation-delay:-${d}s"></i>`).join('');
+ const sp=[[884,361,0],[1066,455,1.6],[1219,521,3.2]].map(([x,y,d])=>`<i class="cvy-spark" style="${P(x,y)};animation-delay:${d}s"></i>`).join('');
+ return `<i class="cvy-glow"></i><i class="cvy-shine"></i>${up}${lo}${leds}<i class="cvy-ring" style="${P(624,292)}"></i><i class="cvy-dot" style="${P(606,424)}"></i>${sp}`;
+}
 function ovHero(list){
  const marks=`<div style="display:flex">${list.map((id,i)=>`<span style="margin-right:${i<list.length-1?-9:0}px;border-radius:50%;box-shadow:0 0 0 2px #fff">${C.dex(DX[id].name,37)}</span>`).join('')}</div>`;
  // Figma 최신 OA(29361:137628 · 모바일 29363:135072): 제목 → 마크 → 파트너 수 → 설명(한 줄) → 버튼
@@ -6303,8 +6334,8 @@ function ovHero(list){
   <div class="col" style="gap:8px">${marks}<div class="col" style="gap:2px"><span class="b2 semi">${list.length} partner DEXs you can start earning Cashback with</span><span class="b2 c2" style="max-width:460px">${T('Trade with your own wallet on the DEX. Paste your wallet address into Paybacks and we pay your cashback into your Paybacks balance.','내 지갑으로 DEX에서 거래하고, Paybacks에 지갑 주소만 붙여넣으면 캐시백을 Paybacks 잔액으로 드려요.')}</span></div></div>
   <div class="row" style="gap:16px">${C.btn('DEX Overview',{cls:mo()?'grow':''}).replace('<button','<button data-scroll-to="dex-venues"')}${outlinedP('Guide to DEX').replace('<button','<button data-scroll-to="dex-steps"').replace('style="border-color:var(--blue)"',mo()?'style="border-color:var(--blue);flex:1 1 0"':'style="border-color:var(--blue)"')}</div></div>`;
  const risk=`<p class="cap c2" style="margin:0;max-width:720px">※ Decentralized trading carries risks, including smart contract vulnerabilities, slippage, MEV, and potential loss of funds. Please conduct your own research prior to trading onchain.</p>`;
- if(mo())return `<section style="background:linear-gradient(180deg,#f3f2fc 0%,#e9e8f9 70%,#fff 100%)"><div style="height:300px;background:url(${A('dex-ov-hero.jpg')}) 78% 30%/auto 420px no-repeat"></div><div class="col" style="gap:24px;padding:0 16px 40px">${copy}${risk}</div></section>`;
- return `<section style="position:relative;height:810px;background:#ededfc url(${A('dex-ov-hero.jpg')}) center/cover no-repeat"><div style="position:absolute;left:max(120px, calc((100% - 1440px) / 2 + 120px));top:150px">${copy}</div><div style="position:absolute;left:max(120px, calc((100% - 1440px) / 2 + 120px));bottom:20px">${risk}</div></section>`;   // 넓은 화면: 1440 틀 가운데(실사이트 규칙)
+ if(mo())return `<section style="background:linear-gradient(180deg,#f3f2fc 0%,#e9e8f9 70%,#fff 100%)"><div style="height:300px;position:relative;overflow:hidden"><div class="cvy-stage" style="width:746.67px;height:420px;left:calc((100% - 746.67px) * .78);top:-36px;background-image:url(${A('dex-ov-hero.jpg')})">${cvyFx()}</div></div><div class="col" style="gap:24px;padding:0 16px 40px">${copy}${risk}</div></section>`;
+ return `<section style="position:relative;height:810px;overflow:hidden;background:#ededfc"><div class="cvy-stage" style="width:max(100%,1440px);aspect-ratio:16/9;left:50%;top:50%;transform:translate(-50%,-50%);background-image:url(${A('dex-ov-hero.jpg')})">${cvyFx()}</div><div style="position:absolute;left:max(120px, calc((100% - 1440px) / 2 + 120px));top:150px">${copy}</div><div style="position:absolute;left:max(120px, calc((100% - 1440px) / 2 + 120px));bottom:20px">${risk}</div></section>`;   // 넓은 화면: 1440 틀 가운데(실사이트 규칙)
 }
 function ovGlance(list,c){
  // Figma 최신 OA(29361:136089) glance 카드: 위 줄(로고·이름 / Up to) + TVL · 24H Vol 칸 두 개(115×69). DefiLlama 24시간 실패면 칸 숨김(REQ-323)
